@@ -54,6 +54,21 @@ describe.each(LANGUES)("EXEMPLES_DE_DEPOT, en %s", (langue) => {
       expect(exemple.etiquette.length).toBeLessThan(40);
     }
   });
+
+  /** L'aperçu se rend tel quel : un trou sans coupe, ou un choix sans options, serait faux à l'écran. */
+  it("donne à chaque aperçu la forme de son format", () => {
+    for (const { apercu } of exemples) {
+      expect(apercu.concept.length).toBeGreaterThan(20);
+      expect(apercu.enonce).toHaveLength(apercu.format === "CLOZE" ? 2 : 1);
+      if (apercu.format === "CLOZE") expect(apercu.options).toBeUndefined();
+      else expect(apercu.options?.length).toBeGreaterThanOrEqual(2);
+      expect(apercu.retour).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("montre trois formats différents", () => {
+    expect(new Set(exemples.map((exemple) => exemple.apercu.format)).size).toBe(3);
+  });
 });
 
 describe("les deux langues", () => {

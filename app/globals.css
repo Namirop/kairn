@@ -11,10 +11,12 @@
 @import "./styles/tokens/couleurs.css";
 @import "./styles/tokens/echelle.css";
 @import "./styles/tokens/paysage.css";
+@import "./styles/tokens/profondeur.css";
 @import "./styles/tokens/grand-ecran.css";
 @import "./styles/theme.css";
 @import "./styles/ciel.css";
 @import "./styles/coquille.css";
+@import "./styles/accueil.css";
 @import "./styles/base.css";
 @import "./styles/utilities/barres-de-defilement.css";
 @import "./styles/utilities/mouvement.css";

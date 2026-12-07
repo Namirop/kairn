@@ -1,0 +1,23 @@
+/*
+  La profondeur des objets posés sur la page publique : des ombres courtes,
+  teintées de l'encre bleu de nuit, jamais grises. Trois hauteurs, du jeton
+  posé à plat à la carte qui flotte au-dessus des autres.
+
+  Le filet clair du haut (`inset`) fait l'arête qui prend la lumière : sans
+  lui, une carte claire sur un fond clair ne se lit que par son ombre et
+  paraît décollée.
+*/
+
+:root {
+  --profondeur-1:
+    inset 0 1px 0 color-mix(in oklab, var(--stone-50) 70%, transparent),
+    0 1px 2px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 4px 12px -4px color-mix(in oklab, var(--stone-900) 10%, transparent);
+  --profondeur-2:
+    inset 0 1px 0 color-mix(in oklab, var(--stone-50) 80%, transparent),
+    0 2px 4px color-mix(in oklab, var(--stone-900) 7%, transparent),
+    0 14px 30px -10px color-mix(in oklab, var(--stone-900) 22%, transparent);
+  --profondeur-3:
+    0 3px 6px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 22px 44px -14px color-mix(in oklab, var(--stone-900) 32%, transparent);
+}

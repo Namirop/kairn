@@ -32,6 +32,7 @@ export function Panneau({
   centre = false,
   remplit = false,
   fond: matiere,
+  pied,
   ciel = false,
   className,
   children,
@@ -65,6 +66,13 @@ export function Panneau({
   remplit?: boolean;
   /** Ce qui vit derrière le contenu, sous le grain. Une texture, jamais un texte. */
   fond?: ReactNode;
+  /**
+   * Ce qui ferme le panneau sous son contenu, hors de son rythme : le pied de la
+   * page publique. Dans la même section, pour en partager la lumière et le
+   * grain ; posé à côté, il recommencerait l'une et l'autre, et la couture se
+   * verrait. Il porte sa propre mesure.
+   */
+  pied?: ReactNode;
   className?: string;
   children: ReactNode;
 }) {
@@ -110,6 +118,8 @@ export function Panneau({
       >
         {children}
       </div>
+
+      {pied}
     </section>
   );
 }

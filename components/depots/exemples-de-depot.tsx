@@ -30,21 +30,28 @@ export function ExemplesDeDepot({ onChoisir }: { onChoisir: (texte: string) => v
  */
 export function PucesDExemples({
   onChoisir,
+  presse,
   className,
 }: {
-  onChoisir: (texte: string) => void;
+  onChoisir: (texte: string, rang: number) => void;
+  /**
+   * L'exemple dont le texte est dans le champ, tant qu'on ne l'a pas retouché.
+   * Sans lui, les puces ne disent pas d'état.
+   */
+  presse?: number | null;
   className?: string;
 }) {
   const langue = useLangue();
 
   return (
     <ul className={cn("gap-pas-2 flex flex-wrap", className)}>
-      {EXEMPLES_DE_DEPOT[langue].map((exemple) => (
+      {EXEMPLES_DE_DEPOT[langue].map((exemple, rang) => (
         <li key={exemple.etiquette}>
           <button
             type="button"
-            onClick={() => onChoisir(exemple.texte)}
-            className="rounded-galet px-pas-3 py-pas-2 text-petit hover:border-accent focus-visible:border-accent border border-stone-300 text-stone-500 transition-colors hover:text-stone-900"
+            onClick={() => onChoisir(exemple.texte, rang)}
+            aria-pressed={presse === undefined ? undefined : presse === rang}
+            className="rounded-galet px-pas-3 py-pas-2 text-petit hover:border-accent focus-visible:border-accent border border-stone-300 text-stone-500 transition-colors hover:text-stone-900 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:text-stone-50"
           >
             {exemple.etiquette}
           </button>

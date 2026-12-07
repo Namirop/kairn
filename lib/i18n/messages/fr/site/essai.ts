@@ -19,6 +19,16 @@ export const essai = {
     enGrand: "Écrire en grand",
     descriptionEnGrand:
       "La même zone de dépôt, en plus grand. Ce que tu écris ici se retrouve dans le formulaire.",
+    garder: "Garder ce texte",
+    repris: "Texte repris",
+    caracteres: "{nombre, plural, one {# caractère} other {# caractères}}",
+  },
+  /** L'aperçu posé à côté du champ : le contenu vient de l'exemple choisi. */
+  apercu: {
+    titre: "Ce qu'un dépôt peut donner",
+    legende: "Exemple · {etiquette}",
+    concept: "Concept",
+    retour: "{jours, plural, =1 {Revient demain} other {Revient dans # jours}}",
   },
   action: {
     envoyer: "Voir ce que ça donne",

@@ -6,7 +6,7 @@
 
 :root {
   /*
-    Les cinq surfaces. C'est le changement de fond qui sépare deux panneaux,
+    Les six surfaces. C'est le changement de fond qui sépare deux panneaux,
     jamais un filet d'un pixel.
 
     papier   la surface de lecture, par défaut
@@ -16,6 +16,9 @@
     session  le sol de l'écran de session, et d'aucun autre
     roche    deux panneaux par page, pas trois. Le texte et les pierres s'y
              inversent en clairs ; le sommet lichen reste lichen
+    lac      le panneau des trois gestes de la page publique, et d'aucun
+             autre : le bleu du ciel au fond de la vallée. Sombre comme la
+             roche, il en prend les encres
 
     Papier contre ombre : 1,20 pour 1, volontairement faible. En dessous, une
     carte posée sur un panneau ne se détache plus ; au-dessus, la bande
@@ -25,6 +28,10 @@
   --surface-ombre: #cfe3ec;
   --surface-givre: #e4eff2;
   --surface-roche: #1e2b3c;
+  --surface-lac: #173f94;
+  /* Le creux du lac, où jouent les scènes des trois gestes : un écrin plus
+     profond que le panneau, pour que les cartes claires s'y posent. */
+  --lac-creux: #0f2c6c;
   /*
     Le sol de la session, et d'aucun autre écran. La carte de la question, en
     papier, s'y pose à 1,47 pour 1. Chroma volontairement basse : étendu à tout

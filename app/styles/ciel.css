@@ -1,72 +1,52 @@
 /*
-  La peinture d'un aplat coloré (ciel, en-tête) : le lavis de `--ciel`, puis un
-  grain plus fort que celui de `.grain`, qui disparaîtrait sur une couleur
-  saturée. En `overlay` : il éclaircit et assombrit, là où `multiply` ne fait
-  que salir.
+  L'en-tête public : une capsule qui flotte au-dessus de la page et la suit.
+  Sur le ciel, elle laisse passer la couleur (voile et flou) ; ailleurs, ou
+  une fois le ciel passé, elle prend l'encre de la nuit, la seule qui reste
+  lisible sur toutes les surfaces qui défilent dessous.
 */
-.entete-du-site {
-  background: var(--entete);
-  /* Éteint par défaut (`--entete-filet`) : l'en-tête et le ciel sont la même
-     couleur à la même colonne. */
-  border-bottom: 1px solid var(--entete-filet, transparent);
+.capsule-du-site {
+  color: var(--stone-50);
+  background-color: rgb(9 26 70 / 0.34);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow: 0 10px 30px -14px rgb(3 12 32 / 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transition: background-color 0.35s;
+}
+
+/* `data-plein` est posé au défilement par `CapsuleDuSite` ; une page sans ciel
+   n'en a pas besoin, elle est pleine d'emblée et sans attendre le script. */
+.capsule-du-site[data-plein],
+body:not(:has(.ciel)) .capsule-du-site {
+  background-color: color-mix(in oklab, var(--geste-ciel) 90%, transparent);
 }
 
 /*
-  Encre claire sur le ciel. La marque est peinte par des utilitaires Tailwind,
-  repeints ici : c'est la surface qui décide de l'encre, la marque ne sait pas
-  sur quoi elle est posée.
+  Le survol est un voile clair et non `surface-ombre` : celle-ci y ferait une
+  pastille presque blanche sous un mot en encre claire, donc illisible.
 */
-.ciel,
-.entete-du-site {
-  color: var(--stone-50);
-}
-
-.entete-du-site {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Le grain du ciel : sans lui, l'en-tête serait le seul aplat lisse et la
-   couture se verrait. */
-.entete-du-site::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.72;
-  mix-blend-mode: overlay;
-  background-size: 128px 128px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.entete-du-site a {
-  color: var(--stone-50);
-}
-
-/*
-  Sur le ciel, le survol est un voile clair et non `surface-ombre` : celle-ci
-  y ferait une pastille presque blanche sous un mot en encre claire, donc
-  illisible.
-*/
-.entete-du-site a:hover {
+.capsule-du-site .lien-de-capsule:hover {
   background-color: rgb(255 255 255 / 0.12);
-  color: var(--stone-50);
 }
 
-.entete-du-site .fill-stone-900 {
+/*
+  Encre claire dans la capsule. La marque est peinte par des utilitaires
+  Tailwind, repeints ici : c'est la surface qui décide de l'encre, la marque ne
+  sait pas sur quoi elle est posée.
+*/
+.capsule-du-site .fill-stone-900 {
   fill: var(--stone-50);
 }
 
-.entete-du-site .fill-stone-800 {
+.capsule-du-site .fill-stone-800 {
   fill: var(--stone-100);
 }
 
-.entete-du-site .fill-stone-700 {
+.capsule-du-site .fill-stone-700 {
   fill: var(--stone-300);
 }
 
-.entete-du-site .text-stone-900 {
+.capsule-du-site .text-stone-900 {
   color: var(--stone-50);
 }
 
@@ -86,7 +66,13 @@
   border-color: transparent;
 }
 
+/*
+  La peinture du ciel : le lavis de `--ciel`, puis un grain plus fort que
+  celui de `.grain`, qui disparaîtrait sur une couleur saturée. En `overlay` :
+  il éclaircit et assombrit, là où `multiply` ne fait que salir.
+*/
 .ciel {
+  color: var(--stone-50);
   background: var(--ciel);
   position: relative;
   isolation: isolate;
@@ -107,8 +93,8 @@
   l'ouverture, pour que la strate ne porte pas seule l'écart entre un sol
   saturé et une surface de lecture.
 
-  Pas de lavis radial par-dessus : il éclaircirait le coin haut-gauche, qui
-  doit se fondre dans l'en-tête.
+  Pas de lavis radial par-dessus : il éclaircirait le coin haut-gauche, là où
+  le versant d'ombre porte la marque.
 */
 .ciel::before {
   z-index: 1;

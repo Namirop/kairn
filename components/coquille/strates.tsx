@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { HAUTEUR_STRATES, LARGEUR_STRATES, strates } from "@/lib/domain/strates";
+import { cn } from "@/lib/fusion-des-classes";
 import { SURFACES, variableDe, type Surface } from "./surfaces";
 
 /**
@@ -23,8 +24,23 @@ const DERIVE_BASSE = 0.6;
 /**
  * La coupe, elle, ne bouge pas : elle porte la surface du dessous jusqu'en bas
  * de la bande, et la décaler découvrirait une couture d'un pixel.
+ *
+ * `enBord` : la coupe est le bord haut d'une feuille de la page publique (voir
+ * `PileDeFeuilles`). La bande se pose alors au-dessus de la feuille, sans fond
+ * à elle : c'est la feuille d'avant qu'on voit entre les veines. Elle porte une
+ * ombre vers le haut, qui dit que la feuille passe par-dessus.
  */
-export function Strates({ de, vers, graine }: { de: Surface; vers: Surface; graine: string }) {
+export function Strates({
+  de,
+  vers,
+  graine,
+  enBord = false,
+}: {
+  de: Surface;
+  vers: Surface;
+  graine: string;
+  enBord?: boolean;
+}) {
   const { coupe, veines } = strates(graine);
   const bande = useRef<HTMLDivElement>(null);
   const immobile = useReducedMotion() ?? false;
@@ -41,11 +57,23 @@ export function Strates({ de, vers, graine }: { de: Surface; vers: Surface; grai
     `color-mix(in oklab, ${variableDe(surface)} ${part}%, var(--stone-500))`;
 
   return (
-    <div ref={bande} aria-hidden className={`relative h-8 w-full md:h-14 ${SURFACES[de].fond}`}>
+    <div
+      ref={bande}
+      aria-hidden
+      className={
+        enBord
+          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-10 w-full md:h-16"
+          : `relative h-8 w-full md:h-14 ${SURFACES[de].fond}`
+      }
+    >
       <svg
         viewBox={`0 0 ${LARGEUR_STRATES} ${HAUTEUR_STRATES}`}
         preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
+        className={cn(
+          "absolute inset-0 h-full w-full",
+          enBord &&
+            "drop-shadow-[0_-6px_14px_color-mix(in_oklab,var(--stone-900)_22%,transparent)]",
+        )}
       >
         <motion.path
           d={veines[0]}

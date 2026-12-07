@@ -32,6 +32,12 @@ const buttonVariants = cva(
         outlineClair: "border-stone-700 text-stone-50 hover:border-stone-500 hover:bg-stone-700",
         linkClair:
           "text-stone-300 underline decoration-stone-700 underline-offset-4 hover:text-stone-50 hover:decoration-stone-300",
+        /*
+          Le geste principal de la page publique sur une surface sombre (la
+          capsule, le lac, la roche) : un galet de lichen à l'encre de nuit.
+          Le survol éclaircit plutôt que d'assombrir, la surface l'étant déjà.
+        */
+        lichen: "bg-lichen font-bold text-stone-900 hover:brightness-110",
       },
       // Au doigt, toute cible fait 44 px : la densité ne se paie qu'à la souris.
       size: {

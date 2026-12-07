@@ -11,7 +11,7 @@
  * panneau sombre qui hériterait des gris du papier serait illisible.
  */
 
-export type Surface = "papier" | "ombre" | "givre" | "roche" | "session";
+export type Surface = "papier" | "ombre" | "givre" | "roche" | "lac" | "session";
 
 type Habillage = {
   fond: string;
@@ -70,6 +70,18 @@ export const SURFACES: Record<Surface, Habillage> = {
       Plus clair que la roche et non plus sombre : sur une surface sombre, un
       objet posé capte la lumière, il ne creuse pas.
     */
+    objet: "bg-stone-700",
+    sombre: true,
+  },
+  /*
+    Le panneau des trois gestes, sur la page publique. Ses objets sont des
+    vitres plus claires que lui, comme sur la roche : voir `accueil.css`.
+  */
+  lac: {
+    fond: "bg-surface-lac",
+    encre: "text-stone-50",
+    second: "text-stone-100",
+    grain: "grain grain-clair",
     objet: "bg-stone-700",
     sombre: true,
   },

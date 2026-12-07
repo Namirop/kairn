@@ -7,8 +7,8 @@ import { conclure, noter } from "./cases/journal";
  * `app/styles/tokens/`, des combinaisons que le produit pose réellement. Deux
  * gris passables sur un écran calibré deviennent illisibles au soleil.
  *
- * Piège de nommage : la surface « ombre » est claire, seule « roche » est
- * sombre.
+ * Piège de nommage : la surface « ombre » est claire ; « roche » et « lac »
+ * sont les sombres.
  *
  *   npm run verifier:contrastes
  */
@@ -38,8 +38,8 @@ function contraste(texte: string, fond: string): number {
 type Combinaison = { texte: string; fond: string; role: string; seuil: number };
 
 /**
- * Ce que le produit pose, surface par surface. La roche, seule surface sombre,
- * porte ses propres variantes éclaircies : un accent réglé pour du clair ne
+ * Ce que le produit pose, surface par surface. Les surfaces sombres, roche et
+ * lac, portent leurs propres variantes éclaircies : un accent réglé pour du clair ne
  * tient pas sur du sombre.
  */
 const COMBINAISONS: Combinaison[] = [
@@ -67,6 +67,12 @@ const COMBINAISONS: Combinaison[] = [
   { texte: "stone-300", fond: "surface-roche", role: "texte second sur roche", seuil: AA_TEXTE },
   { texte: "stone-400", fond: "surface-roche", role: "niveau et XP sur roche", seuil: AA_TEXTE },
   { texte: "ember-clair", fond: "surface-roche", role: "série sur roche", seuil: AA_TEXTE },
+  { texte: "stone-50", fond: "surface-lac", role: "encre sur lac", seuil: AA_TEXTE },
+  { texte: "stone-100", fond: "surface-lac", role: "texte second sur lac", seuil: AA_TEXTE },
+  { texte: "accent-clair", fond: "surface-lac", role: "focus sur lac", seuil: AA_LARGE },
+  // Le geste principal des surfaces sombres (capsule, lac, roche) est un galet
+  // de lichen à l'encre de nuit.
+  { texte: "stone-900", fond: "lichen", role: "geste sur lichen", seuil: AA_TEXTE },
   { texte: "alerte", fond: "surface-papier", role: "erreur sur papier", seuil: AA_TEXTE },
   { texte: "alerte", fond: "surface-ombre", role: "erreur sur ombre", seuil: AA_TEXTE },
   // L'aplat d'alerte porte son propre texte : badge, bouton destructif, énoncé

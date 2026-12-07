@@ -60,6 +60,7 @@
   --color-surface-givre: var(--surface-givre);
   --color-surface-session: var(--surface-session);
   --color-surface-roche: var(--surface-roche);
+  --color-surface-lac: var(--surface-lac);
 
   --radius-plein: var(--r-plein);
   --radius-pierre: var(--r-pierre);
