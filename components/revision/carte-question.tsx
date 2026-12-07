@@ -56,19 +56,27 @@ export function CarteQuestion({
         ) : null}
       </div>
 
-      {/* `--pas-dedans` suit la hauteur de fenêtre et serait trop large autour
-          de la colonne étroite d'un téléphone : un cran de moins y suffit. */}
-      <div className="rounded-carte bg-surface-papier mt-pas-3 p-pas-4 md:p-pas-dedans">
-        {/* L'énoncé porte son propre titre, et parfois un extrait de code en bloc
-            qui ne peut pas vivre dans un `h1`. Voir `EnonceDeQuestion`. */}
-        {enonce}
+      {/* Une carte par question, posée sur celles qui restent : la clé la fait
+          monter de la pile à chaque question. Voir `app/styles/revision.css`. */}
+      <div
+        key={rang}
+        className="carte-en-pile mt-pas-3"
+        data-reste={Math.min(2, Math.max(0, total - rang - 1))}
+      >
+        {/* `--pas-dedans` suit la hauteur de fenêtre et serait trop large autour
+            de la colonne étroite d'un téléphone : un cran de moins y suffit. */}
+        <div className="carte-du-dessus rounded-carte bg-surface-papier p-pas-4 md:p-pas-dedans">
+          {/* L'énoncé porte son propre titre, et parfois un extrait de code en
+              bloc qui ne peut pas vivre dans un `h1`. Voir `EnonceDeQuestion`. */}
+          {enonce}
 
-        {/* L'intervalle qu'on vient de tenir explique l'effort demandé. */}
-        {vuIlYaJours === null ? null : (
-          <p className="mt-pas-6 text-petit text-stone-500 max-md:text-center">
-            {t("dernierPassage", { jours: vuIlYaJours })}
-          </p>
-        )}
+          {/* L'intervalle qu'on vient de tenir explique l'effort demandé. */}
+          {vuIlYaJours === null ? null : (
+            <p className="mt-pas-6 text-petit text-stone-500 max-md:text-center">
+              {t("dernierPassage", { jours: vuIlYaJours })}
+            </p>
+          )}
+        </div>
       </div>
 
       {children}

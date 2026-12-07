@@ -10,9 +10,9 @@ import { MotDeMarge } from "@/components/revision/mot-de-marge";
  * cadre avant la question. Elle passe à droite (`lg:order-2`) dès qu'il y a la
  * largeur d'une colonne.
  *
- * La colonne est plus large que la mesure de lecture : une question est un
- * titre, et serrée à 65 caractères elle se casse en lignes de trois mots. Le
- * corps de texte (réponse, consignes, champ) garde sa propre mesure.
+ * La colonne tient une carte, au milieu : une question à la fois. Elle reste
+ * plus large que la mesure de lecture, car une question est un titre, et serrée
+ * à 65 caractères elle se casse en lignes de trois mots.
  *
  * Le contenu est centré en hauteur par `m-auto` et non `justify-center` : quand
  * une question dépasse la fenêtre, les marges tombent à zéro, alors qu'un
@@ -53,7 +53,7 @@ export function SceneDeSession({
         ) : null}
 
         <div className="px-pas-4 md:px-pas-8 py-pas-scene grain @container relative flex flex-1 overflow-hidden lg:order-1">
-          <div className="relative z-10 m-auto w-full max-w-6xl">
+          <div className="relative z-10 m-auto w-full max-w-3xl">
             {mention ? <MotDeMarge mot={mention} /> : null}
 
             {enTete ? <div className="mb-pas-8">{enTete}</div> : null}

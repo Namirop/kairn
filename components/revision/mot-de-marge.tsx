@@ -41,11 +41,11 @@ export function MotDeMarge({ mot }: { mot: string }) {
     // qu'on veut à distance fixe, et sa largeur dépend du corps. Le seuil porte
     // sur la colonne et non sur la fenêtre, le rail changeant les marges.
     //
-    // 92rem est le plancher : la colonne est bornée à 72rem, la marge vaut donc
+    // 68rem est le plancher : la colonne est bornée à 48rem, la marge vaut donc
     // 10rem de chaque côté, et « SESSION » (sept lettres, 93 px) plus ses 3rem
     // d'écart en demande 9. En dessous, le mot touche le texte.
     <p
-      className="mr-pas-12 pointer-events-none absolute inset-y-0 right-full hidden justify-between font-mono leading-none text-stone-300 uppercase select-none [writing-mode:vertical-rl] @min-[92rem]:flex"
+      className="mr-pas-12 pointer-events-none absolute inset-y-0 right-full hidden justify-between font-mono leading-none text-stone-300 uppercase select-none [writing-mode:vertical-rl] @min-[68rem]:flex"
       style={{ fontSize: `${corpsDeLaMarge(lettres.length)}px` }}
     >
       {/* Lettre à lettre pour l'œil, d'un bloc pour l'oreille : épelé, le mot
