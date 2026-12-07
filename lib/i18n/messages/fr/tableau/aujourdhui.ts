@@ -1,6 +1,6 @@
 /**
- * L'écran Aujourd'hui : le compteur du jour, le signal de retard, la liste des
- * dépôts récents, le panneau du cairn et sa progression.
+ * L'écran Aujourd'hui : le compteur du jour, le signal de retard, ce qui revient
+ * dans la semaine, les dépôts récents, le cairn et sa progression.
  *
  * Le compteur affiche son nombre en grand au-dessus de sa phrase : `aRevoir` ne
  * le répète donc pas, il n'en prend que l'accord.
@@ -34,6 +34,15 @@ export const aujourdhui = {
     deuxFacons:
       "Deux façons de le résorber : lever le pied sur les dépôts quelques jours, ou <lien>monter le plafond de ta session</lien>, aujourd'hui à {plafond} concepts par jour.",
   },
+  semaine: {
+    titre: "Ce qui revient",
+    demain: "Demain",
+    total:
+      "{nombre, plural, one {# concept revient} other {# concepts reviennent}} dans la semaine.",
+    vide: "Rien n'arrive à échéance dans les sept jours qui viennent.",
+    /** Lu par un lecteur d'écran à la place de la ligne, qui est muette. */
+    retour: "{jour} : {nombre, plural, =0 {rien} one {# concept} other {# concepts}}",
+  },
   depots: {
     titre: "Ce que tu as déposé",
     toutVoir: "Tout voir",
@@ -51,8 +60,6 @@ export const aujourdhui = {
       "{nombre, plural, one {# concept retenu} other {# concepts retenus}}. Une pierre chacun.",
     promesse:
       "Une pierre par concept retenu : quand il revient de loin et que tu le retrouves trois fois de suite, ou quand tu déclares le maîtriser. Pas quand tu l'as lu.",
-    forme:
-      "La forme de chaque pierre est tirée du concept qu'elle représente. Personne n'empile les mêmes.",
   },
   progression: {
     serie: "Série",

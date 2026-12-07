@@ -41,9 +41,9 @@ export function CompteurDu({
   const t = useTranslations("tableau.aujourdhui");
 
   return (
-    // Centré sur une colonne, au fer à gauche en deux colonnes (un seul axe de
-    // lecture par écran). Le point de bascule est celui de la grille.
-    <section aria-labelledby="titre-aujourdhui" className="text-center md:text-left">
+    // Au fer à gauche, comme le texte des cases qui l'entourent : un seul axe
+    // de lecture par écran.
+    <section aria-labelledby="titre-aujourdhui">
       <h1
         id="titre-aujourdhui"
         className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase"
@@ -57,9 +57,9 @@ export function CompteurDu({
       <p className="mt-pas-2 font-display text-compteur leading-[0.8] font-bold tabular-nums">
         {aujourdhui}
       </p>
-      <span aria-hidden className="mt-pas-4 bg-accent mx-auto block h-1 w-20 md:mx-0 md:w-28" />
+      <span aria-hidden className="mt-pas-4 bg-accent block h-1 w-20 md:w-28" />
 
-      <p className="mt-pas-4 mx-auto text-stone-500 md:mx-0">
+      <p className="mt-pas-4 text-stone-500">
         {aujourdhui === 0 ? (
           <PhraseDuJour
             aDesAtoms={aDesAtoms}
@@ -72,7 +72,7 @@ export function CompteurDu({
       </p>
 
       {enAttente > 0 && !detteSignalee ? (
-        <p className="mt-pas-2 text-petit mx-auto text-stone-500 md:mx-0">
+        <p className="mt-pas-2 text-petit max-w-prose text-stone-500">
           <PourquoiCertainsAttendent enAttente={enAttente} plafond={plafond} />
         </p>
       ) : null}
@@ -80,7 +80,7 @@ export function CompteurDu({
       {/* Des concepts encore sans question : sans cette phrase, ils
           manqueraient à la session sans explication. */}
       {questionsEnRoute && aujourdhui > 0 ? (
-        <p className="mt-pas-2 text-petit mx-auto text-stone-500 md:mx-0">
+        <p className="mt-pas-2 text-petit max-w-prose text-stone-500">
           {t("compteur.sansQuestions", { nombre: conceptsSansQuestions })}
         </p>
       ) : null}
@@ -92,7 +92,7 @@ export function CompteurDu({
       ) : aDesAtoms && !questionsEnRoute ? (
         // L'entraînement ne se propose que quand la session n'a rien à donner :
         // côte à côte, les deux boutons auraient l'air de se valoir.
-        <div className="mt-pas-6 flex flex-col items-center md:items-start">
+        <div className="mt-pas-6 flex flex-col items-start">
           <Button asChild size="lg" variant="outline" className="w-full md:w-fit">
             <Link href={ROUTES.entrainement}>{t("compteur.entrainer")}</Link>
           </Button>

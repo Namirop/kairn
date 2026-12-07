@@ -74,13 +74,12 @@ function Niveau({ xp }: { xp: number }) {
 }
 
 /**
- * Centrée et bornée, pour que les deux mesures se lisent ensemble plutôt
- * qu'aux deux bords de l'écran. Sur téléphone, c'est la gouttière qui écarte :
- * elle s'y resserre.
+ * Au pied de la case du cairn, sur lequel elle s'appuie : les deux mesures se
+ * lisent ensemble, séparées du dessin par le filet du sol.
  */
 export function ProgressionDuCairn({ streak, xp }: { streak: number; xp: number }) {
   return (
-    <div className="pt-pas-8 gap-pas-4 md:gap-pas-16 mx-auto grid w-full max-w-2xl grid-cols-2 items-start border-t border-stone-700">
+    <div className="pt-pas-6 gap-pas-6 grid w-full grid-cols-2 items-start border-t border-stone-700">
       <Serie streak={streak} />
       <Niveau xp={xp} />
     </div>

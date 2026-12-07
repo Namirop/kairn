@@ -58,7 +58,7 @@ export function ListeDepots({
    */
   titre?: string | null;
   avecLien?: boolean;
-  /** La surface du panneau qui porte la liste : les cartes prennent l'autre. */
+  /** La surface qui porte la liste : une ligne survolée prend l'autre. */
   surface?: "papier" | "ombre";
 }) {
   const tTemps = useTranslations("temps");
@@ -90,19 +90,18 @@ export function ListeDepots({
           <EtatVide constat={t("videConstat")} contexte={t("videContexte")} />
         </div>
       ) : (
-        <ul className="mt-pas-4 gap-pas-2 flex max-w-3xl flex-col">
+        <ul className="mt-pas-3 gap-pas-1 flex max-w-3xl flex-col">
           {depots.map((depot) => (
             <li key={depot.id}>
               <Link
                 href={`${ROUTES.depots}/${depot.id}`}
-                // Une carte cliquable se soulève : le survol change de surface
-                // et décolle d'un cheveu, il ne baisse pas l'opacité.
+                // Des lignes et non des cartes : la case qui les porte est déjà
+                // un objet, et des cartes dedans en feraient un tiroir. Le
+                // survol pose la ligne sur l'autre surface, débordant d'un cran
+                // pour que le texte garde l'alignement de la case.
                 className={cn(
-                  "p-pas-4 rounded-carte block transition-[transform,background-color] duration-150",
-                  "hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
-                  surface === "ombre"
-                    ? "bg-surface-papier hover:bg-surface-papier"
-                    : "bg-surface-ombre hover:bg-surface-ombre/70",
+                  "-mx-pas-3 px-pas-3 py-pas-3 rounded-champ block transition-colors duration-150",
+                  surface === "ombre" ? "hover:bg-surface-papier/70" : "hover:bg-surface-ombre/70",
                 )}
               >
                 <div className="gap-pas-3 flex">
@@ -126,7 +125,7 @@ export function ListeDepots({
                           s'affiche littéralement, c'est voulu. */}
                       <TexteTechnique>{depot.apercu || t("captureEnLecture")}</TexteTechnique>
                     </p>
-                    <p className="mt-pas-2 gap-pas-3 text-mono flex flex-wrap items-center text-stone-500">
+                    <p className="mt-pas-1 gap-pas-3 text-mono flex flex-wrap items-center text-stone-500">
                       <Avancement depot={depot} />
                       <span aria-hidden>·</span>
                       <span>

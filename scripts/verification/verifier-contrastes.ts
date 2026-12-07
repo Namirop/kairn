@@ -47,6 +47,8 @@ const COMBINAISONS: Combinaison[] = [
   { texte: "stone-500", fond: "surface-papier", role: "texte second sur papier", seuil: AA_TEXTE },
   { texte: "stone-900", fond: "surface-ombre", role: "encre sur ombre", seuil: AA_TEXTE },
   { texte: "stone-500", fond: "surface-ombre", role: "texte second sur ombre", seuil: AA_TEXTE },
+  // Une barre se lit comme un élément graphique : 3:1 lui suffit.
+  { texte: "stone-700", fond: "surface-ombre", role: "barre des retours", seuil: AA_LARGE },
   // Sur le sol de la session, le texte second (tags, consigne de réponse) est
   // en `stone-700` : le `stone-500` du papier y passe sous le seuil.
   {
