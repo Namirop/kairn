@@ -11,6 +11,8 @@ import { useLangue } from "@/lib/i18n/use-langue";
  * Emporter ses données, ou les effacer. La suppression, irréversible, demande
  * de recopier un mot (une case se coche sans lire), et son formulaire ne se
  * déplie qu'au clic.
+ *
+ * Sans titre : c'est le thème de la page des réglages qui le porte.
  */
 export function MesDonnees() {
   const [ouvert, setOuvert] = useState(false);
@@ -22,12 +24,8 @@ export function MesDonnees() {
   const mot = MOT_DE_CONFIRMATION[useLangue()];
 
   return (
-    <section className="mt-pas-12">
-      <h2 className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
-        {t("titre")}
-      </h2>
-
-      <p className="mt-pas-4 text-petit max-w-prose text-stone-500">{t("texte")}</p>
+    <div>
+      <p className="text-petit max-w-prose text-stone-500">{t("texte")}</p>
 
       <div className="mt-pas-4">
         <a
@@ -79,6 +77,6 @@ export function MesDonnees() {
           </button>
         )}
       </div>
-    </section>
+    </div>
   );
 }

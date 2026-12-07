@@ -53,10 +53,12 @@ export function TonOffre({
   const portail = dossier && ouvert && (vend || paye);
 
   return (
-    <section className="mt-pas-12">
-      <h2 className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
+    <section>
+      {/* Un sous-groupe du thème « Ton compte », nommé comme les groupes du
+          formulaire de réglages. */}
+      <h3 className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
         {t("titre")}
-      </h2>
+      </h3>
 
       <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-papier mt-pas-3">
         <p className="text-h2-app leading-none font-semibold text-stone-900">
