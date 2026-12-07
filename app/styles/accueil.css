@@ -495,12 +495,43 @@
 
   /* ---------- Ce que ce n'est pas ---------- */
 
-  /* Le trait de la rature, à la hauteur du milieu des minuscules. Sa
-     longueur (`background-size`) est animée par `Negations`. */
+  /* La rature : un trait plein à mi-hauteur des minuscules, et la chose qui
+     s'éteint sous lui. Sans mouvement, c'est l'état rayé ; le trait porte le
+     sens de la liste. Le trait est un fond, pas une ligne posée dessus : sur
+     une chose qui passe à la ligne, il court d'une ligne à l'autre au lieu
+     de tomber entre les deux. */
   .rature {
-    --trait-de-rature: color-mix(in oklab, var(--stone-50) 75%, transparent);
-    background: linear-gradient(var(--trait-de-rature), var(--trait-de-rature)) no-repeat 0 58% /
-      100% 2px;
+    --epaisseur-de-rature: max(2px, 0.09em);
+    color: var(--stone-400);
+    background: linear-gradient(var(--stone-50), var(--stone-50)) no-repeat 0% 60% / 100%
+      var(--epaisseur-de-rature);
+  }
+
+  /* Rayée une chose après l'autre à l'arrivée dans la vue, puis gommée et
+     rayée de nouveau, dans le même ordre, tant que la liste reste à l'écran.
+     Les écarts entre les trois tiennent le rythme d'une main : ensemble, elles
+     se liraient comme un style de texte, pas comme un refus. */
+  @media (prefers-reduced-motion: no-preference) {
+    .liste-de-negations .rature {
+      color: var(--stone-100);
+      background-size: 0% var(--epaisseur-de-rature);
+    }
+
+    .liste-de-negations[data-en-vue] .rature {
+      animation-name: rature;
+      animation-duration: 9s;
+      animation-iteration-count: infinite;
+      animation-fill-mode: both;
+      animation-delay: 0.3s;
+    }
+
+    .liste-de-negations[data-en-vue] li:nth-child(2) .rature {
+      animation-delay: 0.9s;
+    }
+
+    .liste-de-negations[data-en-vue] li:nth-child(3) .rature {
+      animation-delay: 1.5s;
+    }
   }
 
   /* ---------- Le pied de page ---------- */
@@ -930,5 +961,36 @@
 
   to {
     background-position: 100% 0;
+  }
+}
+
+/* Le trait part de la gauche, accélère et se pose ; gommé, il repart par la
+   droite. Il passe à droite quand il est entier, où le saut ne se voit pas. */
+@keyframes rature {
+  0% {
+    color: var(--stone-100);
+    background-position: 0% 60%;
+    background-size: 0% var(--epaisseur-de-rature);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+
+  9% {
+    color: var(--stone-400);
+    background-position: 0% 60%;
+    background-size: 100% var(--epaisseur-de-rature);
+  }
+
+  86% {
+    color: var(--stone-400);
+    background-position: 100% 60%;
+    background-size: 100% var(--epaisseur-de-rature);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+
+  92%,
+  100% {
+    color: var(--stone-100);
+    background-position: 100% 60%;
+    background-size: 0% var(--epaisseur-de-rature);
   }
 }

@@ -28,7 +28,8 @@ const DERIVE_BASSE = 0.6;
  * `enBord` : la coupe est le bord haut d'une feuille de la page publique (voir
  * `PileDeFeuilles`). La bande se pose alors au-dessus de la feuille, sans fond
  * à elle : c'est la feuille d'avant qu'on voit entre les veines. Elle porte une
- * ombre vers le haut, qui dit que la feuille passe par-dessus.
+ * ombre vers le haut, qui dit que la feuille passe par-dessus. Sa hauteur vient
+ * de la feuille, qui en a besoin pour la découper.
  */
 export function Strates({
   de,
@@ -62,7 +63,7 @@ export function Strates({
       aria-hidden
       className={
         enBord
-          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-10 w-full md:h-16"
+          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-(--hauteur-du-bord) w-full"
           : `relative h-8 w-full md:h-14 ${SURFACES[de].fond}`
       }
     >

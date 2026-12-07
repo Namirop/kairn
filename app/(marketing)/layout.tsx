@@ -66,8 +66,9 @@ export default async function CoquilleSite({ children }: { children: React.React
       {/* L'en-tête colle en haut et laisse voir ce qui défile autour de sa
           capsule. Sa hauteur (`h-20`) est reprise par la pile de la page
           d'accueil, qui remonte dessous pour que le ciel passe derrière : les
-          deux se changent ensemble. */}
-      <header className="px-pas-3 md:px-pas-6 sticky top-0 z-40 flex h-20 items-center">
+          deux se changent ensemble. Seule la capsule prend les clics : la
+          bande vide autour d'elle, posée sur la page, les laisse passer. */}
+      <header className="px-pas-3 md:px-pas-6 pointer-events-none sticky top-0 z-40 flex h-20 items-center">
         <CapsuleDuSite>
           <Link
             href={ROUTES.accueil}
@@ -86,10 +87,12 @@ export default async function CoquilleSite({ children }: { children: React.React
 
             {/* Le visiteur a un second geste, l'essai. `<a>` et non `Link` :
                 sur l'accueil, c'est un saut dans la page, que la pile de
-                feuilles rattrape. Masqué sur les téléphones étroits, où la
-                capsule ne tient pas trois cibles. */}
+                feuilles rattrape. Sur le ciel, il attend que l'ouverture,
+                qui porte le même geste, soit passée (`ciel.css`). Masqué sur
+                les téléphones étroits, où la capsule ne tient pas trois
+                cibles. */}
             {utilisateur ? null : (
-              <Button asChild variant="lichen" className="max-[26rem]:hidden">
+              <Button asChild variant="lichen" className="essai-de-capsule max-[26rem]:hidden">
                 <a href={`${adressePublique(ROUTES.accueil, langue)}#depot`}>{t("essayer")}</a>
               </Button>
             )}

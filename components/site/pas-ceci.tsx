@@ -19,7 +19,9 @@ import { adressePublique } from "@/lib/i18n/adresses";
  * milieu, redeviendrait une illustration.
  *
  * Les négations arrivent avant l'affirmation, qui en est la conclusion : lue en
- * même temps, elle deviendrait un élément de plus de la liste.
+ * même temps, elle deviendrait un élément de plus de la liste. Sur deux
+ * colonnes, elle se pose sous le titre, au pied de la liste : le titre ouvre,
+ * la liste se lit, l'affirmation ferme, sans colonne laissée vide.
  */
 export function PasCeci({ connecte, langue }: { connecte: boolean; langue: LangueDuProduit }) {
   const t = useTranslations("site.accueil.pasCeci");
@@ -28,14 +30,13 @@ export function PasCeci({ connecte, langue }: { connecte: boolean; langue: Langu
     <Panneau
       surface="roche"
       aere
-      className="gap-pas-8 md:gap-pas-16 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
+      className="gap-x-pas-16 gap-y-pas-12 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:grid-rows-[auto_1fr]"
       fond={
         <SilhouetteDeCairn className="absolute top-[4%] -right-8 h-[min(70%,35rem)] md:right-[1%]" />
       }
       pied={<PiedDePage langue={langue} />}
     >
-      {/* Le titre reste en vue le temps de la liste qu'il annonce. */}
-      <Apparition ecart={0.26} className="md:sticky md:top-32 md:self-start">
+      <Apparition ecart={0.26} className="md:col-start-1 md:row-start-1">
         <h2 className="font-display text-h2-site leading-[1] font-bold tracking-[-0.02em]">
           <Temps balise="span" pierre className="block">
             {t("titreHaut")}
@@ -46,7 +47,7 @@ export function PasCeci({ connecte, langue }: { connecte: boolean; langue: Langu
         </h2>
       </Apparition>
 
-      <div>
+      <div className="md:pt-pas-2 md:col-start-2 md:row-span-2 md:row-start-1">
         <Negations
           negations={[
             { chose: t("negations.fiches.chose"), raison: t("negations.fiches.raison") },
@@ -54,23 +55,23 @@ export function PasCeci({ connecte, langue }: { connecte: boolean; langue: Langu
             { chose: t("negations.assistant.chose") },
           ]}
         />
-
-        <Apparition attente={0.9}>
-          <Temps>
-            <p className="mt-pas-12 max-w-[24em] text-[clamp(1.375rem,2.3vw,1.75rem)] leading-[1.35] font-medium text-stone-50">
-              {t("affirmation")}
-            </p>
-          </Temps>
-
-          <Temps>
-            <Button asChild size="lg" variant="lichen" className="mt-pas-8">
-              <Link href={connecte ? ROUTES.aujourdhui : ROUTES.connexion}>
-                {connecte ? t("aujourdhui") : t("creerCompte")}
-              </Link>
-            </Button>
-          </Temps>
-        </Apparition>
       </div>
+
+      <Apparition attente={0.9} className="md:col-start-1 md:row-start-2 md:self-end">
+        <Temps>
+          <p className="max-w-[22em] text-[clamp(1.25rem,1.9vw,1.5rem)] leading-[1.35] font-medium text-stone-50">
+            {t("affirmation")}
+          </p>
+        </Temps>
+
+        <Temps>
+          <Button asChild size="lg" variant="lichen" className="mt-pas-6">
+            <Link href={connecte ? ROUTES.aujourdhui : ROUTES.connexion}>
+              {connecte ? t("aujourdhui") : t("creerCompte")}
+            </Link>
+          </Button>
+        </Temps>
+      </Apparition>
     </Panneau>
   );
 }
