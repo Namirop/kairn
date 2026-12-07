@@ -17,7 +17,7 @@ import { conceptsLisibles, travailEnCours } from "@/lib/domain/etat-depot";
  * questions. L'alerte est réservée à la panne : un texte qui ne portait rien à
  * retenir n'est pas une avarie.
  */
-function Avancement({ depot }: { depot: DepotListe }) {
+export function Avancement({ depot }: { depot: DepotListe }) {
   const tEtat = useTranslations("etatDepot");
   const t = useTranslations("tableau.aujourdhui.depots");
   const concepts = t("concepts", { nombre: depot.nombreAtoms });
