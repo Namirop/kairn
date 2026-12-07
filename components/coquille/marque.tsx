@@ -14,7 +14,11 @@ import { densiteDuSymbole } from "@/lib/design/marque";
  * pierre n'existe que pour le mot seul.
  */
 
-export type VarianteDeMarque = "symbole" | "mot" | "verrouillage";
+/**
+ * `pile` est le verrouillage debout, le mot sous le symbole : la seule forme qui
+ * tienne dans le rail, trop étroit pour les deux côte à côte.
+ */
+export type VarianteDeMarque = "symbole" | "mot" | "verrouillage" | "pile";
 export type TonDeMarque = "encre" | "papier";
 
 /** La hauteur du symbole, en pixels, quand l'appelant n'en demande pas d'autre. */
@@ -41,6 +45,17 @@ export function Marque({
 
   if (variante === "symbole") {
     return <SymboleDeMarque clair={clair} taille={taille} pierres={densiteDuSymbole(taille)} />;
+  }
+
+  // Debout, le mot prend la moitié du corps du symbole : à corps égal, il
+  // serait plus large que le rail.
+  if (variante === "pile") {
+    return (
+      <span className="gap-pas-2 inline-flex flex-col items-center">
+        <SymboleDeMarque clair={clair} taille={taille} pierres={densiteDuSymbole(taille)} />
+        <MotDeMarque clair={clair} taille={Math.round(taille / 2)} />
+      </span>
+    );
   }
 
   // Le verrouillage suit la même règle de densité que le symbole seul : il se

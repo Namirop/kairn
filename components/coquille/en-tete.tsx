@@ -3,8 +3,9 @@ import { ROUTES } from "@/lib/auth/routes";
 import { Marque } from "./marque";
 
 /**
- * L'en-tête de l'application : la marque, et rien d'autre — la navigation vit
- * dans le rail et la barre basse, donc il peut disparaître sans rien emporter.
+ * L'en-tête de l'application, sur téléphone seulement : la marque, et rien
+ * d'autre. Sur bureau, la marque est en tête du rail, et un en-tête vide
+ * mangerait la hauteur des écrans.
  *
  * Opaque et grainé comme le panneau qu'il coiffe : translucide, le texte
  * défilant se lisait au travers ; sans grain, il formait une troisième valeur.
@@ -18,7 +19,7 @@ export function EnTete() {
   return (
     <header
       data-coquille="en-tete"
-      className="px-pas-4 md:px-pas-8 bg-surface-papier grain sticky top-0 z-30 flex h-14 items-center justify-center md:h-16"
+      className="px-pas-4 bg-surface-papier grain sticky top-0 z-30 flex h-14 items-center justify-center md:hidden"
     >
       {/* Au-dessus du grain, pseudo-élément positionné qui passerait sinon
           par-dessus la marque. */}

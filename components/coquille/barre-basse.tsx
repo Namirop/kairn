@@ -7,8 +7,9 @@ import { destinationsPour, estActive, railInterne } from "./destinations";
 import { cn } from "@/lib/fusion-des-classes";
 
 /**
- * Navigation mobile : une barre basse, dans la zone du pouce. Le rembourrage bas
- * suit l'encoche gestuelle (`safe-area-inset-bottom`).
+ * Navigation mobile : une barre basse de roche, dans la zone du pouce, traitée
+ * comme le rail de bureau. Le rembourrage bas suit l'encoche gestuelle
+ * (`safe-area-inset-bottom`).
  *
  * Sa hauteur totale est reprise par `--barre-basse` dans
  * `app/styles/tokens/echelle.css`, auquel se réfère ce qui se pose au-dessus
@@ -27,9 +28,10 @@ export function BarreBasse({ administrateur }: { administrateur: boolean }) {
   return (
     <nav
       aria-label={t("principale")}
-      className="bg-surface-ombre p-pas-2 fixed inset-x-0 bottom-0 z-30 pb-[calc(env(safe-area-inset-bottom)+var(--pas-2))] md:hidden"
+      data-surface="roche"
+      className="bg-surface-roche grain grain-clair p-pas-2 fixed inset-x-0 bottom-0 z-30 overflow-hidden pb-[calc(env(safe-area-inset-bottom)+var(--pas-2))] text-stone-50 md:hidden"
     >
-      <ul className={cn("gap-pas-1 flex", interne && "overflow-x-auto")}>
+      <ul className={cn("gap-pas-1 relative z-10 flex", interne && "overflow-x-auto")}>
         {destinationsPour(chemin, administrateur).map((destination) => {
           const { href, libelle, icone: Icone } = destination;
           const actif = estActive(destination, chemin);
@@ -41,7 +43,7 @@ export function BarreBasse({ administrateur }: { administrateur: boolean }) {
                 aria-current={actif ? "page" : undefined}
                 className={cn(
                   "gap-pas-1 px-pas-2 rounded-carte flex h-14 flex-col items-center justify-center transition-colors",
-                  actif ? "bg-surface-papier text-stone-900" : "text-stone-500",
+                  actif ? "bg-stone-700 text-stone-50" : "text-stone-300",
                 )}
               >
                 <Icone className="size-5" strokeWidth={1.75} aria-hidden />

@@ -41,13 +41,3 @@ body:has([data-passage]) [data-coquille] {
     padding-left: 0;
   }
 }
-
-/*
-  Le filet du rail, exception assumée à la règle « un changement de fond, pas
-  un filet » : celle-ci sépare deux panneaux d'une même page, alors que le rail
-  est un plan posé devant. Il tombe souvent sur une surface de même valeur que
-  la sienne, et le trait dit lequel est devant.
-*/
-[data-coquille="rail"] {
-  border-right: 1px solid var(--filet-du-rail, transparent);
-}

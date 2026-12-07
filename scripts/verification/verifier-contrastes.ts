@@ -90,6 +90,9 @@ const COMBINAISONS: Combinaison[] = [
   // détacher.
   { texte: "stone-50", fond: "stone-700", role: "encre sur dalle de roche", seuil: AA_TEXTE },
   { texte: "stone-300", fond: "stone-700", role: "texte second sur dalle", seuil: AA_TEXTE },
+  // Le rail et la barre basse : la destination survolée passe sur `stone-800`,
+  // un cran sous la dalle de la destination active.
+  { texte: "stone-50", fond: "stone-800", role: "destination survolée", seuil: AA_TEXTE },
   // L'anneau de focus doit se voir sur ce qu'il entoure, d'où une variante par
   // surface.
   { texte: "accent-clair", fond: "surface-roche", role: "focus sur roche", seuil: AA_LARGE },

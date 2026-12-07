@@ -51,9 +51,6 @@
   /* Le creux du titre se remplit du sol et se trace en blanc. */
   --creux-fond: #47a2cb;
   --creux-trait: #ffffff;
-  /* Le trait qui dit que le rail est devant la page — voir sa règle dans
-     `coquille.css`. */
-  --filet-du-rail: #7fb3c8;
 
   /*
     Sous le cairn, le trait de sol se tait (même raison que les arêtes) : seule

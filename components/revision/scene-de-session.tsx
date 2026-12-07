@@ -46,10 +46,8 @@ export function SceneDeSession({
       <div data-passage className="flex flex-1 flex-col lg:flex-row">
         {rail ? (
           // En bande, elle colle au défilement pour rester visible sur une
-          // question longue. Son ancrage suit l'en-tête : absent sur téléphone,
-          // la bande colle au bord ; présent entre `md` et `lg`, elle se pose
-          // dessous (`top-16`) pour ne pas passer par-dessus lui.
-          <aside className="bg-surface-roche grain grain-clair relative overflow-hidden text-stone-50 max-md:sticky max-md:top-0 max-md:z-20 md:max-lg:sticky md:max-lg:top-16 md:max-lg:z-20 lg:order-2 lg:w-80 lg:shrink-0">
+          // question longue. Elle colle au bord : la coquille s'est retirée.
+          <aside className="bg-surface-roche grain grain-clair relative overflow-hidden text-stone-50 max-lg:sticky max-lg:top-0 max-lg:z-20 lg:order-2 lg:w-80 lg:shrink-0">
             <div className="relative z-10 h-full">{rail}</div>
           </aside>
         ) : null}
