@@ -1,13 +1,45 @@
 import Link from "next/link";
 import { Image as Capture } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { AvancementDuDepot } from "@/components/depots/avancement-du-depot";
+import { PointDeTravail } from "@/components/depots/point-de-travail";
 import { EtatVide } from "@/components/etats/etat-vide";
+import { Badge } from "@/components/ui/badge";
 import { ROUTES } from "@/lib/auth/routes";
 import type { DepotListe } from "@/lib/db/depots";
 import { anciennete } from "@/lib/domain/echeance";
 import { cn } from "@/lib/fusion-des-classes";
 import { TexteTechnique } from "@/components/typographie/texte-technique";
+import { conceptsLisibles, travailEnCours } from "@/lib/domain/etat-depot";
+
+/**
+ * L'avancement d'un dépôt. Un dépôt prêt affiche ce qu'il a produit, pas son
+ * état ; le compte de concepts paraît dès qu'il existe, sans attendre les
+ * questions. L'alerte est réservée à la panne : un texte qui ne portait rien à
+ * retenir n'est pas une avarie.
+ */
+function Avancement({ depot }: { depot: DepotListe }) {
+  const tEtat = useTranslations("etatDepot");
+  const t = useTranslations("tableau.aujourdhui.depots");
+  const concepts = t("concepts", { nombre: depot.nombreAtoms });
+
+  if (depot.etat === "echec") return <Badge variant="alerte">{tEtat(depot.etat)}</Badge>;
+
+  if (depot.etat === "pret") {
+    return <span className="font-mono tabular-nums">{concepts}</span>;
+  }
+
+  return (
+    <>
+      {conceptsLisibles(depot.etat) ? (
+        <span className="font-mono tabular-nums">{concepts}</span>
+      ) : null}
+      <Badge variant="pose">
+        {travailEnCours(depot.etat) ? <PointDeTravail /> : null}
+        {tEtat(depot.etat)}
+      </Badge>
+    </>
+  );
+}
 
 export function ListeDepots({
   depots,
@@ -94,7 +126,7 @@ export function ListeDepots({
                       <TexteTechnique>{depot.apercu || t("captureEnLecture")}</TexteTechnique>
                     </p>
                     <p className="mt-pas-1 gap-pas-3 text-mono flex flex-wrap items-center text-stone-500">
-                      <AvancementDuDepot depot={depot} />
+                      <Avancement depot={depot} />
                       <span aria-hidden>·</span>
                       <span>
                         {tTemps("anciennete", anciennete(depot.createdAt, maintenant, fuseau))}
