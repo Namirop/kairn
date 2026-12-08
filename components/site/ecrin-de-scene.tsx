@@ -4,11 +4,12 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/fusion-des-classes";
 
 /**
- * L'écrin d'une scène du sentier : une démonstration muette, qui ne tourne que
- * dans la vue. Hors de la vue, la boucle s'arrête ; elle repart de son début
- * quand on y revient, pour qu'on la voie toujours commencer.
+ * L'écrin d'une scène du sentier : une démonstration muette, qui joue sous la
+ * main. Avec une souris, elle tourne au survol de sa carte, une seule à la
+ * fois ; sur un écran tactile, qui n'a pas de survol, elle tourne tant qu'elle
+ * est dans la vue. Elle repart de son début à chaque fois.
  *
- * Le mouvement lui-même vit dans `accueil.css`, sous `data-en-vue`.
+ * Le mouvement lui-même vit dans `accueil.css`, sous `data-joue`.
  */
 export function EcrinDeScene({ className, children }: { className?: string; children: ReactNode }) {
   const ecrin = useRef<HTMLDivElement>(null);
@@ -18,10 +19,26 @@ export function EcrinDeScene({ className, children }: { className?: string; chil
 
     if (!element) return;
 
+    const jouer = (oui: boolean) => element.toggleAttribute("data-joue", oui);
+
+    // La carte est celle que `Sentier` compose autour de l'écrin.
+    const carte = element.closest<HTMLElement>(".carte-de-geste");
+
+    if (carte && window.matchMedia("(hover: hover)").matches) {
+      const entrer = () => jouer(true);
+      const sortir = () => jouer(false);
+
+      carte.addEventListener("pointerenter", entrer);
+      carte.addEventListener("pointerleave", sortir);
+
+      return () => {
+        carte.removeEventListener("pointerenter", entrer);
+        carte.removeEventListener("pointerleave", sortir);
+      };
+    }
+
     const observateur = new IntersectionObserver(
-      ([entree]) => {
-        element.toggleAttribute("data-en-vue", entree?.isIntersecting ?? false);
-      },
+      ([entree]) => jouer(entree?.isIntersecting ?? false),
       { threshold: 0.35 },
     );
 

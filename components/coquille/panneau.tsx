@@ -20,6 +20,12 @@ const MESURES = {
   colonne: "max-w-3xl",
   page: "max-w-6xl 2xl:max-w-[84rem]",
   large: "max-w-7xl 2xl:max-w-[96rem]",
+  /**
+   * La page publique : plus serrée que `page`, et sans s'élargir sur grand
+   * écran, pour que chaque feuille se lise d'un regard et tienne dans la
+   * hauteur d'un portable.
+   */
+  vitrine: "max-w-[68rem]",
 } as const;
 
 export type Mesure = keyof typeof MESURES;

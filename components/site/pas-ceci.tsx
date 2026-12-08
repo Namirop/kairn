@@ -15,8 +15,8 @@ import { adressePublique } from "@/lib/i18n/adresses";
  * Ce que le produit n'est pas, et le pied de page qui le prolonge sur la même
  * roche : la page finit sur sa dernière feuille, pas sur une bande de plus.
  *
- * La silhouette du cairn déborde du panneau : une forme entière, posée au
- * milieu, redeviendrait une illustration.
+ * La silhouette du cairn déborde du panneau par le haut, sous la coupe : une
+ * forme entière, posée au milieu, redeviendrait une illustration.
  *
  * Les négations arrivent avant l'affirmation, qui en est la conclusion : lue en
  * même temps, elle deviendrait un élément de plus de la liste. Sur deux
@@ -29,10 +29,11 @@ export function PasCeci({ connecte, langue }: { connecte: boolean; langue: Langu
   return (
     <Panneau
       surface="roche"
+      mesure="vitrine"
       aere
-      className="gap-x-pas-16 gap-y-pas-12 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:grid-rows-[auto_1fr]"
+      className="gap-x-pas-16 gap-y-pas-8 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:grid-rows-[auto_1fr]"
       fond={
-        <SilhouetteDeCairn className="absolute top-[4%] -right-8 h-[min(70%,35rem)] md:right-[1%]" />
+        <SilhouetteDeCairn className="absolute -top-[12%] -right-10 h-[min(66%,32rem)] md:right-[2%]" />
       }
       pied={<PiedDePage langue={langue} />}
     >
@@ -65,7 +66,7 @@ export function PasCeci({ connecte, langue }: { connecte: boolean; langue: Langu
         </Temps>
 
         <Temps>
-          <Button asChild size="lg" variant="lichen" className="mt-pas-6">
+          <Button asChild size="lg" variant="lichen" className="mt-pas-4">
             <Link href={connecte ? ROUTES.aujourdhui : ROUTES.connexion}>
               {connecte ? t("aujourdhui") : t("creerCompte")}
             </Link>
@@ -86,7 +87,7 @@ function PiedDePage({ langue }: { langue: LangueDuProduit }) {
 
   return (
     <footer className="relative z-10">
-      <div className="px-pas-6 md:px-pas-8 mx-auto w-full max-w-6xl 2xl:max-w-[84rem]">
+      <div className="px-pas-6 md:px-pas-8 mx-auto w-full max-w-[68rem]">
         <div className="gap-x-pas-8 gap-y-pas-4 py-pas-6 flex flex-wrap items-baseline justify-between border-t border-stone-50/10">
           <p className="text-petit text-stone-400">{tPied("devise")}</p>
 

@@ -72,7 +72,7 @@ export default async function CoquilleSite({ children }: { children: React.React
         <CapsuleDuSite>
           <Link
             href={ROUTES.accueil}
-            className="lien-de-capsule rounded-galet py-pas-2 pr-pas-4 pl-pas-3 transition-colors"
+            className="lien-de-capsule rounded-galet py-pas-2 pr-pas-4 pl-pas-3 flex items-center transition-colors"
           >
             <Marque taille={26} />
           </Link>

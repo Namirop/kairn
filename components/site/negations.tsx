@@ -20,11 +20,11 @@ export function Negations({ negations }: { negations: readonly Negation[] }) {
     <ul
       ref={liste}
       data-en-vue={enVue ? "" : undefined}
-      className="liste-de-negations gap-pas-8 flex flex-col"
+      className="liste-de-negations gap-pas-6 flex flex-col"
     >
       {negations.map(({ chose, raison }) => (
-        <li key={chose} className="gap-pas-2 flex flex-col">
-          <span className="font-display text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.15] font-semibold tracking-[-0.015em] text-balance">
+        <li key={chose} className="gap-pas-1 flex flex-col">
+          <span className="font-display text-[clamp(1.375rem,2.2vw,1.875rem)] leading-[1.15] font-semibold tracking-[-0.015em] text-balance">
             <s className="rature no-underline">{chose}</s>
           </span>
           {raison ? <span className="max-w-[34em] text-stone-300">{raison}</span> : null}

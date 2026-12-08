@@ -28,8 +28,7 @@ const DERIVE_BASSE = 0.6;
  * `enBord` : la coupe est le bord haut d'une feuille de la page publique (voir
  * `PileDeFeuilles`). La bande se pose alors au-dessus de la feuille, sans fond
  * à elle : c'est la feuille d'avant qu'on voit entre les veines. Elle porte une
- * ombre vers le haut, qui dit que la feuille passe par-dessus. Sa hauteur vient
- * de la feuille, qui en a besoin pour la découper.
+ * ombre large et douce vers le haut, qui dit que la feuille passe par-dessus.
  */
 export function Strates({
   de,
@@ -63,7 +62,7 @@ export function Strates({
       aria-hidden
       className={
         enBord
-          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-(--hauteur-du-bord) w-full"
+          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-10 w-full md:h-16"
           : `relative h-8 w-full md:h-14 ${SURFACES[de].fond}`
       }
     >
@@ -73,7 +72,7 @@ export function Strates({
         className={cn(
           "absolute inset-0 h-full w-full",
           enBord &&
-            "drop-shadow-[0_-6px_14px_color-mix(in_oklab,var(--stone-900)_22%,transparent)]",
+            "drop-shadow-[0_-18px_32px_color-mix(in_oklab,var(--stone-900)_40%,transparent)]",
         )}
       >
         <motion.path

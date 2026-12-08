@@ -17,7 +17,7 @@ export function Essai({
   essaiPrecedent: AvancementDeLEssai | null;
 }) {
   return (
-    <Panneau id="depot" surface="papier" aere>
+    <Panneau id="depot" surface="papier" mesure="vitrine" aere>
       <EssaiDeDepot invite={invite} essaiPrecedent={essaiPrecedent} />
     </Panneau>
   );

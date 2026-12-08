@@ -4,10 +4,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * La capsule de l'en-tête public. Sur une page à ciel, elle reste translucide
- * tant que le ciel occupe l'écran, puis prend l'encre de la nuit : translucide
- * sur une surface claire, elle serait illisible. Sans ciel, la feuille de style
- * la rend pleine d'emblée (`ciel.css`), sans attendre ce script.
+ * La capsule de l'en-tête public. Sur une page à ciel, elle sait quand le ciel
+ * est passé : l'ouverture porte déjà l'essai, la capsule ne le propose
+ * qu'ensuite (`ciel.css`).
  *
  * Elle s'efface quand on descend, pour laisser la page à ce qu'on lit, et
  * revient dès qu'on remonte : remonter, c'est chercher où aller. Jamais pendant
@@ -17,7 +16,7 @@ import { usePathname } from "next/navigation";
  * publiques, et le ciel d'arrivée n'est pas celui du départ.
  */
 
-/** La part du ciel passée ou recouverte au-delà de laquelle la capsule devient pleine. */
+/** La part du ciel passée ou recouverte au-delà de laquelle le ciel compte pour passé. */
 const PART_DU_CIEL = 0.55;
 
 /**
@@ -59,11 +58,11 @@ export function CapsuleDuSite({ children }: { children: ReactNode }) {
 
       if (ciel) {
         element.toggleAttribute(
-          "data-plein",
+          "data-ciel-passe",
           finDuCiel(ciel) < ciel.offsetHeight * (1 - PART_DU_CIEL),
         );
       } else {
-        element.removeAttribute("data-plein");
+        element.removeAttribute("data-ciel-passe");
       }
 
       if (position < HAUT_DE_PAGE_PX || element.contains(document.activeElement)) {

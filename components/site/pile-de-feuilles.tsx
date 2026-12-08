@@ -7,14 +7,12 @@ import { cn } from "@/lib/fusion-des-classes";
 /**
  * La page publique en feuilles posées les unes sur les autres : une feuille
  * colle une fois lue, reste un temps à l'écran (la tenue, une marge avant la
- * suivante), puis la suivante monte et la recouvre. Celle du dessous
- * s'assombrit sans bouger.
+ * suivante), puis la suivante monte et la recouvre, sa coupe de roche en tête.
  *
- * La feuille qui monte part en retrait des bords et s'élargit en montant,
- * jusqu'à prendre toute la largeur : on voit une dalle arriver par-dessus la
- * page, pas la page glisser. Le retrait passe par un `clip-path`, qui ne
- * déforme pas le contenu ; il remonte au-dessus de la feuille pour garder sa
- * coupe de roche (`bord`).
+ * La profondeur vient de l'écart de vitesse : la feuille recouverte remonte
+ * encore un peu pendant qu'on la couvre, bien moins vite que celle qui arrive,
+ * et s'assombrit davantage vers le bas, là où l'autre la recouvre. Rien ne
+ * rétrécit ni ne se découpe : aucun bord de feuille ne paraît à l'écran.
  *
  * Une feuille colle par son bas : son `top` vaut la hauteur de la fenêtre moins
  * la sienne, pour qu'une feuille plus haute que l'écran se lise en entier avant
@@ -25,26 +23,14 @@ import { cn } from "@/lib/fusion-des-classes";
  * place collée de la cible, pas sa place dans le flux.
  *
  * Mouvement réduit : les feuilles se recouvrent toujours au défilement, que la
- * main conduit, mais rien ne s'élargit ni ne s'assombrit.
+ * main conduit, mais celle du dessous ne bouge ni ne s'assombrit.
  */
-
-/** La part de la fenêtre sur laquelle la feuille qui monte s'élargit. */
-const COURSE_DE_LELARGISSEMENT = 0.75;
 
 /**
- * Ce qui dépasse au-dessus de la feuille et doit rester visible : sa coupe,
- * dont la hauteur est posée sur la feuille (voir `Feuille`).
+ * Ce que la feuille recouverte remonte pendant qu'on la couvre, en part de la
+ * fenêtre : la suivante parcourt la fenêtre entière dans le même temps.
  */
-const HAUTEUR_DU_BORD = "var(--hauteur-du-bord)";
-
-/** Le retrait de départ, de chaque côté. */
-const RETRAIT = "min(6vw, 5.5rem)";
-
-/**
- * L'arrondi part du haut de la coupe : plus court que la coupe, il ne
- * mordrait que sur le vide au-dessus des veines et ne se verrait pas.
- */
-const ARRONDI = `calc(${HAUTEUR_DU_BORD} + 2rem)`;
+const DERIVE = 0.16;
 
 export function PileDeFeuilles({ children }: { children: ReactNode }) {
   const pile = useRef<HTMLDivElement>(null);
@@ -73,21 +59,6 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
       const fenetre = window.innerHeight;
 
       feuilles.forEach((feuille, rang) => {
-        const haut = feuille.getBoundingClientRect().top;
-
-        if (rang > 0) {
-          const monte = Math.min(
-            1,
-            Math.max(0, (fenetre - haut) / (fenetre * COURSE_DE_LELARGISSEMENT)),
-          );
-          const reste = (1 - monte).toFixed(3);
-
-          feuille.style.clipPath =
-            monte < 1
-              ? `inset(calc(-1 * ${HAUTEUR_DU_BORD}) calc(${RETRAIT} * ${reste}) 0 round calc(${ARRONDI} * ${reste}) calc(${ARRONDI} * ${reste}) 0 0)`
-              : "";
-        }
-
         const suivante = feuilles[rang + 1];
 
         if (!suivante) return;
@@ -95,9 +66,11 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
         // Collée, la feuille finit au bas de la fenêtre, ou plus haut si elle
         // est plus courte qu'elle : c'est de là que la suivante la recouvre.
         const bas = Math.min(fenetre, feuille.offsetHeight);
-        const part = (bas - suivante.getBoundingClientRect().top) / bas;
+        const part = Math.min(1, Math.max(0, (bas - suivante.getBoundingClientRect().top) / bas));
 
-        feuille.style.setProperty("--recouvrement", Math.min(1, Math.max(0, part)).toFixed(3));
+        feuille.style.transform =
+          part > 0 ? `translateY(${(-part * DERIVE * fenetre).toFixed(1)}px)` : "";
+        feuille.style.setProperty("--recouvrement", part.toFixed(3));
       });
     };
 
@@ -157,7 +130,7 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
       window.removeEventListener("resize", remesurer);
       document.removeEventListener("click", rattraperLAncre);
       feuilles.forEach((feuille) => {
-        feuille.style.removeProperty("clip-path");
+        feuille.style.removeProperty("transform");
         feuille.style.removeProperty("--recouvrement");
       });
     };
@@ -181,7 +154,8 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
  *
  * Une feuille couvre au moins la fenêtre : pendant la tenue, rien ne doit
  * paraître sous elle. Son panneau prend toute sa hauteur et y centre son
- * contenu ; le pied, s'il y en a un, reste en bas.
+ * contenu. La dernière, que rien ne vient recouvrir, garde la sienne : la
+ * page finit sur son pied, pas sur du vide.
  */
 export function Feuille({
   bord,
@@ -196,13 +170,12 @@ export function Feuille({
     <div
       data-feuille
       className={cn(
-        "sticky top-0 isolate flex min-h-svh flex-col last:relative",
-        "[--hauteur-du-bord:--spacing(10)] md:[--hauteur-du-bord:--spacing(16)]",
+        "sticky top-0 isolate flex flex-col not-last:min-h-svh last:relative",
         // La tenue : la feuille d'avant reste seule à l'écran le temps de cette marge.
         "not-first:mt-[30svh] md:not-first:mt-[45svh]",
         "[&>section]:flex [&>section]:grow [&>section]:flex-col [&>section>div:not([aria-hidden])]:my-auto",
-        // Le voile de la feuille recouverte, au-dessus de tout son contenu.
-        "after:pointer-events-none after:absolute after:inset-0 after:z-30 after:bg-stone-900 after:opacity-[calc(var(--recouvrement,0)*0.5)] after:content-['']",
+        // Le voile de la feuille recouverte, plus dense vers le bas, où l'autre arrive.
+        "after:pointer-events-none after:absolute after:inset-0 after:z-30 after:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--stone-900)_30%,transparent),color-mix(in_oklab,var(--stone-900)_75%,transparent))] after:opacity-(--recouvrement,0) after:content-['']",
         className,
       )}
     >
