@@ -11,6 +11,32 @@
 */
 
 @layer components {
+  /* ---------- Le bord des feuilles (voir `Strates`) ----------
+     Les ombres vont sur l'enveloppe, la découpe des coins sur le dessin : sur
+     un même élément, la découpe passe après le filtre et couperait net
+     l'ombre au haut de la bande. */
+
+  .bord-de-feuille {
+    filter: drop-shadow(0 -2px 3px color-mix(in oklab, var(--stone-900) 45%, transparent))
+      drop-shadow(0 -16px 28px color-mix(in oklab, var(--stone-900) 38%, transparent));
+  }
+
+  .coupe-en-bord {
+    clip-path: inset(0 round 1.25rem 1.25rem 0 0);
+  }
+
+  @media (width >= 48rem) {
+    .coupe-en-bord {
+      clip-path: inset(0 round 1.75rem 1.75rem 0 0);
+    }
+  }
+
+  .lisiere-de-coupe {
+    fill: none;
+    stroke: color-mix(in oklab, var(--stone-50) 60%, transparent);
+    stroke-width: 1.5px;
+  }
+
   /* ---------- La fiche de l'essai ---------- */
 
   .fiche-dexemple {

@@ -27,8 +27,15 @@ const DERIVE_BASSE = 0.6;
  *
  * `enBord` : la coupe est le bord haut d'une feuille de la page publique (voir
  * `PileDeFeuilles`). La bande se pose alors au-dessus de la feuille, sans fond
- * à elle : c'est la feuille d'avant qu'on voit entre les veines. Elle porte une
- * ombre large et douce vers le haut, qui dit que la feuille passe par-dessus.
+ * à elle : c'est la feuille d'avant qu'on voit entre les veines. Rangée, elle
+ * dessine l'onglet de la feuille d'avant ; sa première veine en garde la
+ * teinte, et c'est ce qui la lie à elle. Pour qu'elle se lise pourtant comme
+ * le bord de la feuille de devant :
+ * - une lisière claire sur sa crête, la tranche qui prend la lumière ;
+ * - deux ombres vers le haut, une courte et dense au ras de la crête, une
+ *   large et douce, portées sur la feuille d'avant ;
+ * - des coins arrondis, là où la crête rejoint les côtés de la feuille, qui
+ *   paraissent quand les feuilles rangées reculent.
  */
 export function Strates({
   de,
@@ -41,7 +48,7 @@ export function Strates({
   graine: string;
   enBord?: boolean;
 }) {
-  const { coupe, veines } = strates(graine);
+  const { coupe, veines, lisiere } = strates(graine);
   const bande = useRef<HTMLDivElement>(null);
   const immobile = useReducedMotion() ?? false;
 
@@ -62,18 +69,14 @@ export function Strates({
       aria-hidden
       className={
         enBord
-          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-8 w-full md:h-12"
+          ? "bord-de-feuille pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-8 w-full md:h-12"
           : `relative h-8 w-full md:h-14 ${SURFACES[de].fond}`
       }
     >
       <svg
         viewBox={`0 0 ${LARGEUR_STRATES} ${HAUTEUR_STRATES}`}
         preserveAspectRatio="none"
-        className={cn(
-          "absolute inset-0 h-full w-full",
-          enBord &&
-            "drop-shadow-[0_-18px_32px_color-mix(in_oklab,var(--stone-900)_40%,transparent)]",
-        )}
+        className={cn("absolute inset-0 h-full w-full", enBord && "coupe-en-bord")}
       >
         <motion.path
           d={veines[0]}
@@ -86,6 +89,14 @@ export function Strates({
           style={immobile ? undefined : { y: deriveBasse }}
         />
         <path d={coupe} fill={variableDe(vers)} />
+        {enBord ? (
+          <motion.path
+            d={lisiere}
+            className="lisiere-de-coupe"
+            vectorEffect="non-scaling-stroke"
+            style={immobile ? undefined : { y: deriveHaute }}
+          />
+        ) : null}
       </svg>
     </div>
   );
