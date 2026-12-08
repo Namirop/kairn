@@ -15,7 +15,8 @@ import { cn } from "@/lib/fusion-des-classes";
  * c'est un trajet, et y pose son texte à côté de sa scène.
  *
  * Sur bureau, la feuille tient dans la hauteur d'un portable : les scènes
- * sont plates et rognées en bas, des fenêtres sur une interface plus grande.
+ * sont plates et rognées en bas, des fenêtres sur une interface plus grande,
+ * et le rythme est serré, la coupe de roche au-dessus donnant l'air du haut.
  *
  * Les scènes sont des exemples, pas le produit : `aria-hidden`, le texte de
  * chaque carte dit déjà ce qu'elles montrent.
@@ -48,7 +49,7 @@ export function Sentier() {
       surface="lac"
       mesure="vitrine"
       aere
-      className="gap-pas-4 grid lg:grid-cols-12 lg:gap-[1.125rem]"
+      className="gap-pas-4 py-pas-8 grid lg:grid-cols-12 lg:gap-[1.125rem]"
     >
       {/* Sur une ligne sur bureau : sur deux, il prendrait la hauteur d'une
           carte. */}

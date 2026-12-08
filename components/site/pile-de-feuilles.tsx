@@ -15,9 +15,10 @@ import { cn } from "@/lib/fusion-des-classes";
  * rétrécit ni ne se découpe : aucun bord de feuille ne paraît à l'écran.
  *
  * Une feuille colle par son bas : son `top` vaut la hauteur de la fenêtre moins
- * la sienne, pour qu'une feuille plus haute que l'écran se lise en entier avant
- * de s'arrêter. Ce `top` se mesure, et se remesure à chaque changement de
- * taille : l'essai grandit quand ses concepts arrivent.
+ * la sienne. Plus haute que l'écran, elle se lit en entier avant de s'arrêter ;
+ * plus courte, elle s'arrête posée en bas, et le haut de la précédente, voilé,
+ * reste visible au-dessus : la pile se voit. Ce `top` se mesure, et se remesure
+ * à chaque changement de taille : l'essai grandit quand ses concepts arrivent.
  *
  * Un lien vers une ancre de la pile est rattrapé : le navigateur viserait la
  * place collée de la cible, pas sa place dans le flux.
@@ -48,7 +49,7 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
       const fenetre = window.innerHeight;
 
       for (const feuille of feuilles.slice(0, -1)) {
-        feuille.style.top = `${Math.min(0, fenetre - feuille.offsetHeight)}px`;
+        feuille.style.top = `${fenetre - feuille.offsetHeight}px`;
       }
     };
 
@@ -63,10 +64,13 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
         if (!suivante) return;
 
-        // Collée, la feuille finit au bas de la fenêtre, ou plus haut si elle
-        // est plus courte qu'elle : c'est de là que la suivante la recouvre.
-        const bas = Math.min(fenetre, feuille.offsetHeight);
-        const part = Math.min(1, Math.max(0, (bas - suivante.getBoundingClientRect().top) / bas));
+        // Collée, la feuille finit au bas de la fenêtre : la suivante la
+        // recouvre de là, sur ce qu'elle montre de sa hauteur.
+        const visible = Math.min(fenetre, feuille.offsetHeight);
+        const part = Math.min(
+          1,
+          Math.max(0, (fenetre - suivante.getBoundingClientRect().top) / visible),
+        );
 
         feuille.style.transform =
           part > 0 ? `translateY(${(-part * DERIVE * fenetre).toFixed(1)}px)` : "";
@@ -104,13 +108,15 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
       const avant =
         feuilles.slice(0, rang).reduce((somme, f) => somme + marge(f) + f.offsetHeight, 0) +
         marge(feuille);
-      const dedans = cible.offsetTop;
+      const debut = racine.getBoundingClientRect().top + window.scrollY + avant;
+      // Une feuille plus courte que la fenêtre se montre entière, posée là où
+      // elle colle ; une plus haute, depuis la cible, avec sa marge.
+      const colle = window.innerHeight - feuille.offsetHeight;
       const retenue = parseFloat(getComputedStyle(cible).scrollMarginTop) || 0;
-      const debut = racine.getBoundingClientRect().top + window.scrollY;
 
       window.history.pushState(null, "", lien.hash);
       window.scrollTo({
-        top: debut + avant + dedans - retenue,
+        top: colle >= 0 ? debut - colle : debut + cible.offsetTop - retenue,
         behavior: immobile ? "auto" : "smooth",
       });
     };
@@ -152,10 +158,10 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
  * L'isolation fait de chaque feuille un plan à elle : sans elle, un contenu
  * en `z-10` de la feuille du dessous passerait devant celle qui la recouvre.
  *
- * Une feuille couvre au moins la fenêtre : pendant la tenue, rien ne doit
- * paraître sous elle. Son panneau prend toute sa hauteur et y centre son
- * contenu. La dernière, que rien ne vient recouvrir, garde la sienne : la
- * page finit sur son pied, pas sur du vide.
+ * Une feuille a la hauteur de son contenu, sans marge à remplir. La première
+ * couvre la fenêtre, rien n'est encore dessous, et son panneau y centre son
+ * contenu. La dernière ne colle pas : rien ne vient la recouvrir, la page
+ * finit sur son pied.
  */
 export function Feuille({
   bord,
@@ -170,9 +176,10 @@ export function Feuille({
     <div
       data-feuille
       className={cn(
-        "sticky top-0 isolate flex flex-col not-last:min-h-svh last:relative",
-        // La tenue : la feuille d'avant reste seule à l'écran le temps de cette marge.
-        "not-first:mt-[30svh] md:not-first:mt-[45svh]",
+        "sticky top-0 isolate flex flex-col first:min-h-svh last:relative",
+        // La tenue : la feuille d'avant reste posée le temps de cette marge, un
+        // cran de molette ou deux.
+        "not-first:mt-[10svh] md:not-first:mt-[16svh]",
         "[&>section]:flex [&>section]:grow [&>section]:flex-col [&>section>div:not([aria-hidden])]:my-auto",
         // Le voile de la feuille recouverte, plus dense vers le bas, où l'autre arrive.
         "after:pointer-events-none after:absolute after:inset-0 after:z-30 after:bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--stone-900)_30%,transparent),color-mix(in_oklab,var(--stone-900)_75%,transparent))] after:opacity-(--recouvrement,0) after:content-['']",

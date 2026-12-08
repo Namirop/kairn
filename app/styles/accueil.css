@@ -1,6 +1,6 @@
 /*
-  La page publique : le plateau de l'essai, les trois scènes du sentier et le
-  mot du pied de page. Toutes ces pièces sont `aria-hidden` : ce qu'elles
+  La page publique : la fiche de l'essai, les trois scènes du sentier et le
+  mot du pied de page. Les scènes et le mot sont `aria-hidden` : ce qu'ils
   montrent, le texte à côté le dit.
 
   Une scène ne tourne que sous la main, au survol de sa carte, ou dans la vue
@@ -11,76 +11,87 @@
 */
 
 @layer components {
-  /* ---------- Le plateau de l'essai ---------- */
+  /* ---------- La fiche de l'essai ---------- */
 
-  .plateau-de-lessai {
-    position: relative;
-    isolation: isolate;
-    flex: 1;
-    min-height: 25rem;
+  .fiche-dexemple {
+    --filet-de-fiche: color-mix(in oklab, var(--stone-900) 10%, transparent);
+
     margin: 0;
-    overflow: hidden;
-    border-radius: calc(var(--r-carte) * 1.6);
-    background: linear-gradient(180deg, var(--surface-givre), var(--surface-ombre));
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--stone-50) 90%, transparent),
-      inset 0 -1px 0 color-mix(in oklab, var(--stone-900) 5%, transparent);
+    padding: 1.125rem 1.375rem 0.25rem;
+    border: 1px solid var(--filet-de-fiche);
+    border-radius: var(--r-carte);
+    background: var(--surface-givre);
   }
 
-  /* Le flottement passe par `translate`, la parallaxe par `transform` (Motion)
-     et la pose par `scale` : trois propriétés, aucune n'écrase l'autre. */
-  .piece-de-lapercu {
-    position: absolute;
-    animation:
-      piece-qui-se-pose 420ms cubic-bezier(0.16, 1, 0.3, 1) both,
-      piece-qui-flotte var(--flottement) ease-in-out infinite alternate;
+  .fiche-dexemple figcaption {
+    padding-bottom: 0.875rem;
   }
 
-  .piece-concept,
-  .piece-question {
-    padding: 1rem 1.125rem;
-    border-radius: calc(var(--r-carte) * 0.9);
+  .ligne-de-fiche {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--filet-de-fiche);
+  }
+
+  @media (width < 30rem) {
+    .ligne-de-fiche {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+  }
+
+  .option-de-fiche {
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--filet-de-fiche);
+    border-radius: var(--r-champ);
     background: var(--stone-50);
-    box-shadow: var(--profondeur-2);
   }
 
-  .piece-concept {
-    --flottement: 7s;
-    top: 4rem;
-    left: 6%;
-    width: min(68%, 23.75rem);
-    rotate: -2.2deg;
+  /* Huit traits pour huit jours, alignés sur le bas du texte d'à côté. */
+  .regle-du-retour {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 9rem;
+    height: 0.875rem;
   }
 
-  .piece-question {
-    --flottement: 8s;
-    top: 11rem;
-    right: 5%;
-    width: min(68%, 24.5rem);
-    rotate: 1.6deg;
-    box-shadow: var(--profondeur-3);
+  .regle-du-retour i {
+    width: 2px;
+    height: 40%;
+    border-radius: 1px;
+    background: color-mix(in oklab, var(--stone-900) 22%, transparent);
   }
 
-  .piece-retour {
-    --flottement: 6s;
-    bottom: 1.875rem;
-    left: 9%;
-    rotate: -1.4deg;
+  .regle-du-retour i[data-jour="depot"] {
+    height: 100%;
+    background: var(--stone-900);
   }
 
-  @media (width < 48rem) {
-    .plateau-de-lessai {
-      min-height: 26rem;
+  .regle-du-retour i[data-jour="retour"] {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-inline: -0.25rem;
+    border-radius: 45% 55% 40% 50%;
+    background: var(--lichen);
+    box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--stone-900) 18%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ligne-de-fiche {
+      animation: ligne-qui-se-pose 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .piece-concept,
-    .piece-question {
-      width: 84%;
+    .ligne-de-fiche:nth-child(2) {
+      animation-delay: 70ms;
     }
 
-    .piece-question {
-      top: 12rem;
-      right: 4%;
+    .ligne-de-fiche:nth-child(3) {
+      animation-delay: 140ms;
     }
   }
 
@@ -625,16 +636,10 @@
   }
 }
 
-@keyframes piece-qui-se-pose {
+@keyframes ligne-qui-se-pose {
   from {
     opacity: 0;
-    scale: 0.96;
-  }
-}
-
-@keyframes piece-qui-flotte {
-  to {
-    translate: 0 -5px;
+    translate: 0 4px;
   }
 }
 

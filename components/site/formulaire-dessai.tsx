@@ -18,8 +18,8 @@ import { useLangue } from "@/lib/i18n/use-langue";
 /**
  * L'invitation à déposer : le titre, ce qu'on en fait, et le champ.
  *
- * Sous le titre, l'aperçu de ce qu'un dépôt donne, sur l'exemple choisi (le
- * premier tant qu'on n'en a choisi aucun). Sur téléphone, il passe après le
+ * Sous le titre, la fiche de ce qu'un dépôt donne, sur l'exemple choisi (le
+ * premier tant qu'on n'en a choisi aucun). Sur une colonne, elle passe après le
  * champ : le geste d'abord, l'illustration ensuite.
  *
  * Même grille que les sections qui suivent tant qu'il invite ; une fois le
@@ -84,34 +84,36 @@ export function FormulaireDEssai({
   };
 
   return (
-    <div className="gap-pas-8 md:gap-pas-12 grid md:grid-cols-[1fr_minmax(0,36rem)]">
-      <div className="gap-pas-12 flex flex-col max-md:contents">
+    <div className="gap-pas-8 lg:gap-x-pas-12 grid lg:grid-cols-[minmax(min-content,1fr)_minmax(0,32rem)]">
+      <div className="gap-pas-8 flex flex-col max-lg:contents">
+        {/* Deux lignes, jamais trois : la colonne s'élargit à la mesure du titre
+            et le champ prend ce qui reste. */}
         <Apparition ecart={0.26}>
           <h2 className="font-display text-h2-site leading-[1] font-bold tracking-[-0.02em]">
-            <Temps balise="span" pierre className="block">
+            <Temps balise="span" pierre className="block lg:whitespace-nowrap">
               {t("titreHaut")}
             </Temps>
-            <Temps balise="span" pierre className="block">
+            <Temps balise="span" pierre className="block lg:whitespace-nowrap">
               {t("titreBas")}
             </Temps>
           </h2>
         </Apparition>
 
         {exempleMontre ? (
-          <div className="flex flex-1 max-md:order-3">
+          <div className="max-lg:order-3">
             <ApercuDuDepot exemple={exempleMontre} />
           </div>
         ) : null}
       </div>
 
-      <Apparition className="max-md:order-2">
+      <Apparition className="max-lg:order-2">
         <Temps>
           {/* Le mécanisme, pas une liste de ce qu'on peut déposer : l'invite du
               champ et la section « Tu déposes » le disent déjà. */}
           <p className="text-stone-500">{t("mecanisme")}</p>
         </Temps>
 
-        <Temps className="mt-pas-6 md:mt-pas-8">
+        <Temps className="mt-pas-6">
           <form
             action={action}
             onSubmit={verifierAvantDenvoyer}
@@ -148,7 +150,7 @@ export function FormulaireDEssai({
         {/* Sous le geste : une aide pour qui bloque, pas une consigne à
             traverser. Ils remplissent le champ sans l'envoyer — le dépôt reste
             le geste de l'utilisateur. */}
-        <Temps className="mt-pas-6 md:mt-pas-8">
+        <Temps className="mt-pas-6">
           <p className="text-petit text-stone-500">{t("exemples")}</p>
 
           <PucesDExemples

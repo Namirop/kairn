@@ -26,9 +26,14 @@ export type ApercuDExemple = {
   enonce: readonly [string] | readonly [string, string];
   /** Les choix proposés, pour un QCM ou un vrai ou faux. */
   options?: readonly string[];
-  /** Dans combien de jours le concept revient après une première bonne réponse. */
+  /**
+   * Dans combien de jours le concept revient après une première bonne réponse,
+   * jusqu'à `RETOUR_MAXIMUM_DUN_APERCU` : la fiche de l'essai montre une semaine.
+   */
   retour: number;
 };
+
+export const RETOUR_MAXIMUM_DUN_APERCU = 7;
 
 /**
  * Trois natures qui ne se recouvrent pas : deux exemples techniques diraient
