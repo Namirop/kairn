@@ -62,7 +62,7 @@ export function Strates({
       aria-hidden
       className={
         enBord
-          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-10 w-full md:h-16"
+          ? "pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-8 w-full md:h-12"
           : `relative h-8 w-full md:h-14 ${SURFACES[de].fond}`
       }
     >

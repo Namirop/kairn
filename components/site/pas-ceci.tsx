@@ -14,6 +14,8 @@ import { adressePublique } from "@/lib/i18n/adresses";
 /**
  * Ce que le produit n'est pas, et le pied de page qui le prolonge sur la même
  * roche : la page finit sur sa dernière feuille, pas sur une bande de plus.
+ * L'une et l'autre tiennent ensemble sous les trois onglets des feuilles
+ * d'avant : d'où le rythme serré et le mot du pied plus petit qu'ailleurs.
  *
  * La silhouette du cairn déborde du panneau par le haut, sous la coupe : une
  * forme entière, posée au milieu, redeviendrait une illustration.
@@ -31,7 +33,7 @@ export function PasCeci({ connecte, langue }: { connecte: boolean; langue: Langu
       surface="roche"
       mesure="vitrine"
       aere
-      className="gap-x-pas-16 gap-y-pas-8 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:grid-rows-[auto_1fr]"
+      className="gap-x-pas-16 gap-y-pas-8 py-pas-8 grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:grid-rows-[auto_1fr]"
       fond={
         <SilhouetteDeCairn className="absolute -top-[12%] -right-10 h-[min(66%,32rem)] md:right-[2%]" />
       }
