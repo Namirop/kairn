@@ -158,7 +158,7 @@ function CoupDePouce({ trou }: { trou: TexteATrou }) {
           type="button"
           variant="ghost"
           size="sm"
-          className="-ml-pas-4 max-sm:h-11"
+          className="max-sm:h-11"
           onClick={trou.demanderDeLaide}
         >
           <Lightbulb aria-hidden className="size-4" />

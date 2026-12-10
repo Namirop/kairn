@@ -23,7 +23,7 @@ export function SortieDuCycleAction({
   const t = useTranslations("revision.question.maitrise");
 
   return (
-    <div className="gap-pas-3 flex flex-col sm:flex-row sm:items-center">
+    <div className="gap-pas-3 flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center">
       <Button
         type="button"
         variant="outline"
@@ -39,7 +39,7 @@ export function SortieDuCycleAction({
 
       {/* Sans mesure : la phrase tient sur une ligne dès que la colonne a la
           largeur. */}
-      <p className="text-petit text-stone-500">{t("precision")}</p>
+      <p className="text-petit max-w-sm text-stone-500">{t("precision")}</p>
     </div>
   );
 }

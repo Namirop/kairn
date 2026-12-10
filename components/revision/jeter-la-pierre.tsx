@@ -24,7 +24,7 @@ export function JeterLaPierre({ enCours, onJeter }: { enCours: boolean; onJeter:
         /* Discret mais pas petit : 44 px de haut sur téléphone. Le rembourrage
            gauche est repris en marge négative pour aligner le mot sur le bord
            du contenu et sur l'autre sortie. */
-        className="max-sm:px-pas-4 -ml-pas-4 max-sm:h-11"
+        className="max-sm:px-pas-4 max-sm:h-11"
       >
         <Undo2 aria-hidden className="size-4" />
         {t("jeterLaPierre")}

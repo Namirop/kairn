@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { SignalerLaQuestion } from "@/components/revision/signaler-la-question";
+import { CheminDeThemes } from "@/components/typographie/chemin-de-themes";
 
 /**
  * La carte de révision.
@@ -51,20 +52,11 @@ export function CarteQuestion({
       >
         {/* `--pas-dedans` suit la hauteur de fenêtre et serait trop large autour
             de la colonne étroite d'un téléphone : un cran de moins y suffit. */}
-        <div className="carte-du-dessus rounded-carte bg-surface-feuille p-pas-6 md:p-pas-dedans">
+        <div className="carte-du-dessus rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8">
           {/* Le thème situe la question ; l'intervalle tenu depuis le dernier
               passage explique l'effort demandé. Les deux se lisent avant. */}
           <div className="mb-pas-6 gap-x-pas-4 gap-y-pas-2 flex flex-wrap items-center justify-between max-md:justify-center">
-            <p className="gap-pas-2 flex flex-wrap max-md:justify-center">
-              {tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-galet bg-craie-creux px-pas-3 text-petit py-0.5 font-medium text-stone-700"
-                >
-                  {tag.replaceAll("-", " ")}
-                </span>
-              ))}
-            </p>
+            <CheminDeThemes tags={tags} className="max-md:justify-center" />
 
             {chiffree ? (
               <p className="text-petit shrink-0 font-medium text-stone-500 tabular-nums">
@@ -88,7 +80,7 @@ export function CarteQuestion({
       {/* Le pied de la scène : les gestes qui portent sur le concept ou la
           question, en retrait de la réponse. Sur téléphone, un pas de scène
           au-dessus creuserait une centaine de pixels de vide. */}
-      <div className="mt-pas-8 md:mt-pas-scene pt-pas-6 gap-pas-4 flex flex-wrap items-center justify-between border-t border-stone-900/10">
+      <div className="mt-pas-8 md:mt-pas-scene pt-pas-6 gap-pas-4 flex flex-wrap items-center justify-between border-t border-stone-900/10 sm:flex-nowrap">
         {actions}
 
         {/* Le signalement est le plus léger des gestes : un défaut à remonter,

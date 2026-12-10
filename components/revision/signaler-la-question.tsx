@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { signalerAction } from "@/app/(app)/reviser/actions";
-import { Button } from "@/components/ui/button";
+import { Flag } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -69,7 +70,8 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
         if (!etat) setMotif(null);
       }}
     >
-      <DialogTrigger className="text-petit rounded-galet text-stone-500 underline-offset-4 hover:underline focus-visible:underline">
+      <DialogTrigger className={buttonVariants({ variant: "ghost", size: "sm" })}>
+        <Flag aria-hidden />
         {t("declencheur")}
       </DialogTrigger>
 
@@ -128,7 +130,7 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
             maxLength={500}
             disabled={envoi}
             // 16 px sur mobile : en deçà, Safari zoome à la mise au point.
-            className="rounded-champ mt-pas-2 px-pas-3 py-pas-2 md:text-petit focus-visible:border-accent w-full resize-none border border-stone-300 bg-transparent text-base text-stone-900 outline-none disabled:opacity-45"
+            className="rounded-champ mt-pas-2 px-pas-4 py-pas-3 md:text-petit focus-visible:border-accent bg-surface-feuille w-full resize-none border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none hover:border-stone-900/20 disabled:opacity-45"
           />
         </div>
 

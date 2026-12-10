@@ -17,9 +17,10 @@ import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
  * une question dépasse la fenêtre, les marges tombent à zéro, alors qu'un
  * centrage par le conteneur couperait le haut, devenu inatteignable.
  *
- * Sur grand écran, la colonne des questions devient la feuille et la bande se
- * pose à côté, sur le cadre : la coquille rend sa feuille transparente
- * (`app/styles/coquille.css`).
+ * Sur grand écran, la bande devient une carte de roche posée dans la feuille,
+ * à droite, de toute sa hauteur : la même matière que la carte du cairn de
+ * l'accueil, puisqu'elle montre la pile qui monte. Elle colle au haut de la
+ * feuille quand une question longue fait défiler.
  */
 export function SceneDeSession({
   enTete,
@@ -39,16 +40,19 @@ export function SceneDeSession({
     <PileDePanneaux sol="session">
       {/* La déclaration que lit la coquille pour se retirer — voir
           `app/styles/coquille.css`. */}
-      <div data-passage className="flex flex-1 flex-col lg:flex-row">
+      <div data-passage className="lg:gap-pas-6 lg:p-pas-6 flex flex-1 flex-col lg:flex-row">
         {rail ? (
           // En bande, elle colle au défilement pour rester visible sur une
           // question longue. Elle colle au bord : la coquille s'est retirée.
-          <aside className="bg-surface-roche grain grain-clair relative overflow-hidden text-stone-50 max-lg:sticky max-lg:top-0 max-lg:z-20 lg:sticky lg:top-0 lg:order-2 lg:h-[calc(100dvh-2*var(--pas-2))] lg:w-80 lg:shrink-0 lg:bg-transparent lg:after:hidden">
+          <aside
+            data-surface="roche"
+            className="bg-surface-roche grain grain-clair lg:rounded-carte lg:top-pas-6 relative overflow-hidden text-stone-50 max-lg:sticky max-lg:top-0 max-lg:z-20 lg:sticky lg:order-2 lg:h-[calc(100dvh-2*var(--pas-3)-2*var(--pas-6))] lg:w-80 lg:shrink-0 lg:shadow-(--profondeur-carte-haute) xl:w-88"
+          >
             <div className="relative z-10 h-full">{rail}</div>
           </aside>
         ) : null}
 
-        <div className="px-pas-4 md:px-pas-8 py-pas-scene grain lg:rounded-feuille lg:bg-surface-craie @container relative flex flex-1 overflow-hidden lg:order-1 lg:shadow-(--profondeur-feuille)">
+        <div className="px-pas-4 md:px-pas-8 py-pas-scene lg:py-pas-4 @container relative flex flex-1 lg:order-1">
           <div className="relative z-10 m-auto w-full max-w-3xl">
             {enTete ? <div className="mb-pas-8">{enTete}</div> : null}
             {children}
