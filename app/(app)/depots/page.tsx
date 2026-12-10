@@ -32,7 +32,7 @@ export default async function PageDepots() {
 
   return (
     <PileDePanneaux sol="craie">
-      <Panneau surface="craie" remplit className="md:pb-pas-16">
+      <Panneau surface="craie" remplit className="md:pt-pas-16 md:pb-pas-16">
         {/* Même largeur que la grille, pour que le bouton reste près de ce sur
             quoi il agit. Aligné à gauche comme « Aujourd'hui ». */}
         <div className="gap-pas-6 md:gap-pas-4 flex flex-col md:flex-row md:flex-wrap md:items-end md:justify-between">

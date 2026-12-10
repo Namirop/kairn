@@ -2,7 +2,7 @@ import type { VariantFacet, VariantFormat } from "@/lib/db/types";
 
 /** Un concept sur la page de son dépôt, et ce qu'on peut en faire. */
 export const concept = {
-  questionsEcrites: "{nombre, plural, =1 {# question écrite} other {# questions écrites}}",
+  questions: "{nombre, plural, =1 {# question} other {# questions}}",
   reecrire: "Réécrire le concept",
   avertissementReecriture:
     "Les questions écrites sur l'ancienne formulation seront remplacées, et la planification repart de zéro.",

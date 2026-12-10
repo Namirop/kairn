@@ -1,8 +1,9 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { BlocDetache } from "@/components/coquille/bloc-detache";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
+import { cn } from "@/lib/fusion-des-classes";
 import type { ChargeDuJour } from "@/lib/domain/selection-session";
 
 /**
@@ -13,30 +14,46 @@ import type { ChargeDuJour } from "@/lib/domain/selection-session";
  * Le chiffre est celui de la journée entière, pas de ce dépôt : la session ne
  * connaît pas les dépôts, et c'est elle qui servira. La journée pleine se dit
  * aussi : c'est le seul cas où un concept neuf n'entre pas dans la série.
+ *
+ * Une carte de roche, la seule de l'écran : c'est le geste qui fait suite au
+ * dépôt, posé dans l'en-tête à côté du titre.
  */
-export function EntreeDansLaSerie({ charge }: { charge: ChargeDuJour }) {
+export function EntreeDansLaSerie({
+  charge,
+  className,
+}: {
+  charge: ChargeDuJour;
+  className?: string;
+}) {
   const t = useTranslations("depots.depot.serie");
 
   if (charge.aujourdhui === 0 && charge.enAttente === 0) return null;
 
   return (
-    <BlocDetache className="mt-pas-6">
-      {charge.aujourdhui > 0 ? (
-        // Une phrase et son geste sur une ligne dès qu'il y a la place : le
-        // bloc reste un encart, pas une section.
-        <div className="gap-pas-4 flex flex-col md:flex-row md:items-center md:justify-between">
-          <p className="text-corps font-medium text-stone-900">
-            {t("aujourdhui", { nombre: charge.aujourdhui })}
-          </p>
-          <Button asChild className="w-full md:w-auto">
-            <Link href={ROUTES.reviser}>{t("commencer")}</Link>
-          </Button>
-        </div>
-      ) : (
-        <p className="text-corps text-stone-900">
-          {t("journeeFaite", { nombre: charge.enAttente })}
-        </p>
+    <div
+      data-surface="roche"
+      className={cn(
+        "rounded-carte bg-surface-roche grain grain-clair p-pas-6 relative overflow-hidden text-stone-50 shadow-(--profondeur-carte-haute)",
+        className,
       )}
-    </BlocDetache>
+    >
+      <div className="gap-pas-4 relative z-10 flex flex-col">
+        {charge.aujourdhui > 0 ? (
+          <>
+            <p className="text-corps font-medium text-pretty">
+              {t("aujourdhui", { nombre: charge.aujourdhui })}
+            </p>
+            <Button asChild variant="clair" size="lg" className="self-start">
+              <Link href={ROUTES.reviser}>
+                {t("commencer")}
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          </>
+        ) : (
+          <p className="text-corps">{t("journeeFaite", { nombre: charge.enAttente })}</p>
+        )}
+      </div>
+    </div>
   );
 }

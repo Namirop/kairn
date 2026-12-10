@@ -76,7 +76,15 @@ export default async function PageNouveauDepot({
 
   return (
     <PileDePanneaux sol="craie">
-      <Panneau surface="craie" mesure="colonne" remplit className="md:pb-pas-16">
+      <Panneau
+        surface="craie"
+        mesure="colonne"
+        remplit
+        centre
+        // Centrée dans la feuille, dans les deux sens : c'est un seul geste,
+        // pas une page qui commence en haut. Le texte reste au fer à gauche.
+        className="md:py-pas-16 items-stretch text-left"
+      >
         <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
           {t("titre")}
         </h1>

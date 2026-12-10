@@ -73,52 +73,55 @@ export default async function PageDepot({ params }: { params: Promise<{ id: stri
 
   return (
     <PileDePanneaux sol="craie">
-      <Panneau surface="craie" remplit className="md:pb-pas-16">
-        <Link
-          href={ROUTES.depots}
-          className="text-petit rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-500 transition-colors hover:text-stone-900"
-        >
-          <ArrowLeft aria-hidden className="size-4" />
-          {t("retour")}
-        </Link>
+      <Panneau surface="craie" remplit className="md:pt-pas-12 md:pb-pas-16">
+        {/* Le chapeau : ce que le dépôt a donné, en titre, et à sa droite ce
+            que ça change à la journée. Au fer à gauche sur téléphone. */}
+        <div className="gap-pas-6 lg:gap-pas-8 grid lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Link
+              href={ROUTES.depots}
+              className="text-petit rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-500 transition-colors hover:text-stone-900"
+            >
+              <ArrowLeft aria-hidden className="size-4" />
+              {t("retour")}
+            </Link>
 
-        {/* Le chapeau : ce que le dépôt a donné, en titre, et ce que ça change à
-            la journée. Au fer à gauche sur tous les écrans, comme le reste. */}
-        <div className="mt-pas-4 max-w-3xl">
-          <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
-            {t("titre", { nombre: depot.concepts.length })}
-          </h1>
+            <h1 className="mt-pas-6 font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
+              {t("titre", { nombre: depot.concepts.length })}
+            </h1>
 
-          <p className="mt-pas-3 gap-pas-3 text-petit flex flex-wrap items-center text-stone-500">
-            {etat === "pret" ? null : (
-              // Seule une panne prend la couleur d'alerte : un dépôt sans
-              // matière n'a rien cassé.
-              <Badge variant={etat === "echec" ? "alerte" : "pose"}>
-                {/* Le point dit que ça tourne là où le libellé, seul, ne dit que
-                    l'étape — voir `PointDeTravail`. */}
-                {travailEnCours(etat) ? <PointDeTravail /> : null}
-                {tEtat(etat)}
-              </Badge>
-            )}
-            <span>
-              {t("depose", {
-                quand: tTemps("anciennete", anciennete(depot.createdAt, new Date(), fuseau)),
-              })}
-            </span>
-          </p>
+            <p className="mt-pas-3 gap-pas-3 text-petit flex flex-wrap items-center text-stone-500">
+              {etat === "pret" ? null : (
+                // Seule une panne prend la couleur d'alerte : un dépôt sans
+                // matière n'a rien cassé.
+                <Badge variant={etat === "echec" ? "alerte" : "pose"}>
+                  {/* Le point dit que ça tourne là où le libellé, seul, ne dit
+                      que l'étape — voir `PointDeTravail`. */}
+                  {travailEnCours(etat) ? <PointDeTravail /> : null}
+                  {tEtat(etat)}
+                </Badge>
+              )}
+              <span>
+                {t("depose", {
+                  quand: tTemps("anciennete", anciennete(depot.createdAt, new Date(), fuseau)),
+                })}
+              </span>
+            </p>
 
-          <ConceptsAVerifier nombre={aVerifier.length} />
+            <ConceptsAVerifier nombre={aVerifier.length} />
 
-          {/* Monté seulement quand un travail tourne : ailleurs, l'interrogation
-              bouclerait sur une page qui ne bougera plus. Une demande qui
-              attend sa date n'en est pas un — voir `travailEnCours`. */}
-          {travailEnCours(etat) ? (
-            <SuivreLAvancement inputId={depot.id} etat={etat} concepts={depot.concepts.length} />
-          ) : null}
+            {/* Monté seulement quand un travail tourne : ailleurs,
+                l'interrogation bouclerait sur une page qui ne bougera plus. Une
+                demande qui attend sa date n'en est pas un — voir
+                `travailEnCours`. */}
+            {travailEnCours(etat) ? (
+              <SuivreLAvancement inputId={depot.id} etat={etat} concepts={depot.concepts.length} />
+            ) : null}
+          </div>
 
           {/* Seulement quand la chaîne a fini : avant, on compterait des
               concepts qui n'ont pas encore leurs questions. */}
-          {duJour ? <EntreeDansLaSerie charge={duJour.charge} /> : null}
+          {duJour ? <EntreeDansLaSerie charge={duJour.charge} className="lg:col-span-5" /> : null}
         </div>
 
         {/* Deux colonnes sur grand écran : le texte déposé, qui reste sous les
@@ -128,7 +131,7 @@ export default async function PageDepot({ params }: { params: Promise<{ id: stri
           {texte ? (
             <section
               aria-labelledby="titre-texte"
-              className="rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8 lg:top-pas-6 shadow-(--profondeur-carte) lg:sticky lg:col-span-5 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto"
+              className="rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8 lg:top-pas-6 lg:ascenseur-discret shadow-(--profondeur-carte) lg:sticky lg:col-span-5 lg:max-h-[calc(100dvh-4.5rem)] lg:overflow-y-auto"
             >
               <h2 id="titre-texte" className="font-display text-titre-bloc leading-tight font-bold">
                 {t("ceQueTuAsDepose")}
@@ -190,12 +193,11 @@ export default async function PageDepot({ params }: { params: Promise<{ id: stri
                 <VideDuDepot etat={etat} motif={depot.failureReason} graine={depot.id} />
               </div>
             ) : (
-              <ol className="mt-pas-4 gap-pas-3 flex flex-col">
-                {depot.concepts.map((concept, rang) => (
+              <ol className="mt-pas-4 gap-pas-4 flex flex-col">
+                {depot.concepts.map((concept) => (
                   <ConceptCorrigeable
                     key={concept.id}
                     concept={concept}
-                    rang={rang + 1}
                     inputId={depot.id}
                     ancre={concept.id === aVerifier[0]?.id ? ANCRE_A_VERIFIER : undefined}
                   />

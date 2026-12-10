@@ -51,7 +51,7 @@ export function PucesDExemples({
             type="button"
             onClick={() => onChoisir(exemple.texte, rang)}
             aria-pressed={presse === undefined ? undefined : presse === rang}
-            className="rounded-galet px-pas-3 py-pas-2 text-petit hover:border-accent focus-visible:border-accent border border-stone-300 text-stone-500 transition-colors hover:text-stone-900 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:text-stone-50"
+            className="rounded-galet px-pas-3 py-pas-2 text-petit bg-surface-feuille focus-visible:border-accent border border-stone-900/15 text-stone-700 transition-colors hover:border-stone-900/40 hover:text-stone-900 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:text-stone-50"
           >
             {exemple.etiquette}
           </button>

@@ -1,7 +1,7 @@
 import type { Messages } from "../../fr";
 
 export const concept: Messages["depots"]["concept"] = {
-  questionsEcrites: "{nombre, plural, =1 {# question written} other {# questions written}}",
+  questions: "{nombre, plural, =1 {# question} other {# questions}}",
   reecrire: "Rewrite the concept",
   avertissementReecriture:
     "Questions written on the old wording will be replaced, and scheduling starts over.",

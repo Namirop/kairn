@@ -70,7 +70,7 @@ export function ChampDeConsigne({
         onChange={(evenement) => onChange(evenement.target.value)}
         placeholder={t("exemple")}
         // 16 px sur mobile : en deçà, Safari zoome à la mise au point.
-        className="p-pas-3 md:text-petit rounded-champ mt-pas-2 field-sizing-content w-full resize-y border border-stone-300 bg-stone-50 text-base leading-relaxed text-stone-900 placeholder:text-stone-500"
+        className="p-pas-3 md:text-petit rounded-champ mt-pas-2 bg-surface-feuille field-sizing-content w-full resize-y border border-transparent text-base leading-relaxed text-stone-900 shadow-(--profondeur-creux) placeholder:text-stone-500"
       />
 
       {/* Une seule ligne sous le champ : l'aide, puis le compte quand la borne

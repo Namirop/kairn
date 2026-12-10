@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -56,7 +57,8 @@ export function SuppressionEnDeuxTemps({
             </Button>
           </>
         ) : (
-          <Button type="button" size={taille} variant="ghost" onClick={() => setConfirme(true)}>
+          <Button type="button" size={taille} variant="outline" onClick={() => setConfirme(true)}>
+            <Trash2 aria-hidden />
             {declencheur}
           </Button>
         )}
