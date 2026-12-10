@@ -43,6 +43,37 @@ type Combinaison = { texte: string; fond: string; role: string; seuil: number };
  * tient pas sur du sombre.
  */
 const COMBINAISONS: Combinaison[] = [
+  // La craie et la feuille de l'application, et leurs creux.
+  { texte: "stone-900", fond: "surface-craie", role: "encre sur craie", seuil: AA_TEXTE },
+  { texte: "stone-500", fond: "surface-craie", role: "texte second sur craie", seuil: AA_TEXTE },
+  { texte: "stone-900", fond: "surface-feuille", role: "encre sur feuille", seuil: AA_TEXTE },
+  {
+    texte: "stone-500",
+    fond: "surface-feuille",
+    role: "texte second sur feuille",
+    seuil: AA_TEXTE,
+  },
+  { texte: "alerte", fond: "surface-feuille", role: "erreur sur feuille", seuil: AA_TEXTE },
+  { texte: "stone-700", fond: "craie-creux", role: "thème en pastille", seuil: AA_TEXTE },
+  { texte: "stone-700", fond: "craie-creux", role: "barre des retours", seuil: AA_LARGE },
+  {
+    texte: "stone-300",
+    fond: "roche-creux",
+    role: "libellé dans un creux de roche",
+    seuil: AA_TEXTE,
+  },
+  {
+    texte: "stone-50",
+    fond: "roche-creux",
+    role: "mesure dans un creux de roche",
+    seuil: AA_TEXTE,
+  },
+  {
+    texte: "ember-clair",
+    fond: "roche-creux",
+    role: "série dans un creux de roche",
+    seuil: AA_LARGE,
+  },
   { texte: "stone-900", fond: "surface-papier", role: "encre sur papier", seuil: AA_TEXTE },
   { texte: "stone-500", fond: "surface-papier", role: "texte second sur papier", seuil: AA_TEXTE },
   { texte: "stone-900", fond: "surface-ombre", role: "encre sur ombre", seuil: AA_TEXTE },
