@@ -14,20 +14,23 @@ import { cn } from "@/lib/fusion-des-classes";
  * Une feuille couvre la fenêtre depuis sa place, au moins : sous elle, rien ne
  * doit paraître pendant la tenue. Elle colle par son bas, son `top` valant la
  * hauteur de la fenêtre moins la sienne : plus courte que sa place, elle s'y
- * arrête ; plus haute, elle se lit en entier avant de s'arrêter, et recouvre
- * alors un peu des onglets d'au-dessus. Hauteur et `top` se mesurent, et se
- * remesurent à chaque changement de taille : l'essai grandit quand ses
- * concepts arrivent.
+ * arrête ; plus haute, elle se lit en entier avant de s'arrêter. Hauteur et
+ * `top` se mesurent, et se remesurent à chaque changement de taille : l'essai
+ * grandit quand ses concepts arrivent.
  *
- * La profondeur : chaque feuille posée sur une autre la fait reculer, un peu
- * plus petite et un peu plus sombre, et le fond de la pile paraît sur ses
- * côtés. Plus une feuille est ancienne, plus elle est loin.
+ * Sur un écran trop bas pour qu'une feuille tienne sous ses onglets, elle
+ * pousse en arrivant les feuilles rangées vers le haut, et leurs onglets se
+ * partagent la place qui reste au-dessus d'elle : aucun ne disparaît.
+ *
+ * La profondeur : chaque feuille posée sur une autre l'assombrit un peu, et la
+ * crête de la suivante porte son ombre sur elle (voir `Strates`). Rien ne
+ * rétrécit : une feuille garde toute la largeur, sans bord coupé sur les côtés.
  *
  * Un lien vers une ancre de la pile est rattrapé : le navigateur viserait la
  * place collée de la cible, pas sa place dans le flux.
  *
  * Mouvement réduit : les feuilles se rangent toujours au défilement, que la
- * main conduit, mais aucune ne recule ni ne s'assombrit.
+ * main conduit, mais aucune n'est poussée ni ne s'assombrit.
  */
 
 /**
@@ -37,10 +40,9 @@ import { cn } from "@/lib/fusion-des-classes";
  */
 const ONGLET = { part: 0.08, minimum: 40, etroit: 52, large: 72 } as const;
 
-/** Ce qu'une feuille perd de sa taille, puis de sa lumière, par feuille posée sur elle. */
-const RECUL = 0.025;
-const OMBRE = 0.11;
-const OMBRE_MAXIMUM = 0.36;
+/** Ce qu'une feuille perd de sa lumière par feuille posée sur elle. */
+const OMBRE = 0.12;
+const OMBRE_MAXIMUM = 0.4;
 
 function hauteurDOnglet(fenetre: number) {
   const maximum = window.matchMedia("(min-width: 48rem)").matches ? ONGLET.large : ONGLET.etroit;
@@ -59,6 +61,9 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
     const feuilles = Array.from(racine.querySelectorAll<HTMLElement>(":scope > [data-feuille]"));
     const derniere = feuilles.length - 1;
+    // Ce dont chaque feuille est poussée vers le haut, retiré de sa mesure à
+    // l'image suivante : la page la pose, la poussée s'y ajoute.
+    const poussees = feuilles.map(() => 0);
     let attente = 0;
 
     const placer = () => {
@@ -71,23 +76,35 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
       });
     };
 
-    const reculer = () => {
+    const ranger = () => {
       attente = 0;
       if (immobile) return;
 
       const fenetre = window.innerHeight;
 
+      // Tout se lit avant d'écrire : une lecture après une écriture forcerait
+      // la mise en page à chaque feuille.
+      const hauts = feuilles.map(
+        (feuille, rang) => feuille.getBoundingClientRect().top - (poussees[rang] ?? 0),
+      );
       // Chaque feuille, de 0 quand elle entre par le bas à 1 quand elle est à
-      // sa place. Tout se lit avant d'écrire : une lecture après une écriture
-      // forcerait la mise en page à chaque feuille.
-      const poses = feuilles.map((feuille, rang) => {
-        if (rang === 0) return 0;
+      // sa place.
+      const poses = feuilles.map((feuille, rang) =>
+        rang === 0
+          ? 0
+          : Math.min(1, Math.max(0, (fenetre - (hauts[rang] ?? fenetre)) / feuille.offsetHeight)),
+      );
 
-        const parcours = feuille.offsetHeight;
-        const entree = fenetre - feuille.getBoundingClientRect().top;
+      // Chaque feuille rangée garde au moins sa part de la place au-dessus de
+      // la suivante : la feuille de rang n en est aux n / (n + 1), et les
+      // onglets d'au-dessus se partagent le reste. Celle du dessus ne bouge pas.
+      const places = [...hauts];
 
-        return Math.min(1, Math.max(0, entree / parcours));
-      });
+      for (let rang = derniere - 1; rang >= 1; rang -= 1) {
+        const suivante = places[rang + 1] ?? fenetre;
+
+        places[rang] = Math.min(hauts[rang] ?? 0, (rang * suivante) / (rang + 1));
+      }
 
       let dessus = 0;
 
@@ -96,22 +113,21 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
         if (!feuille) continue;
 
-        if (dessus > 0) {
-          const ombre = Math.min(OMBRE_MAXIMUM, dessus * OMBRE);
+        const poussee = (places[rang] ?? 0) - (hauts[rang] ?? 0);
 
-          feuille.style.transform = `scale(${(1 - dessus * RECUL).toFixed(4)})`;
-          feuille.style.filter = `brightness(${(1 - ombre).toFixed(3)})`;
-        } else {
-          feuille.style.removeProperty("transform");
-          feuille.style.removeProperty("filter");
-        }
+        poussees[rang] = poussee;
+        feuille.style.transform = poussee < -0.5 ? `translateY(${poussee.toFixed(1)}px)` : "";
+        feuille.style.filter =
+          dessus > 0
+            ? `brightness(${(1 - Math.min(OMBRE_MAXIMUM, dessus * OMBRE)).toFixed(3)})`
+            : "";
 
         dessus += poses[rang] ?? 0;
       }
     };
 
     const demander = () => {
-      if (!attente) attente = requestAnimationFrame(reculer);
+      if (!attente) attente = requestAnimationFrame(ranger);
     };
 
     const remesurer = () => {
@@ -136,10 +152,10 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
       // La place de la feuille dans le flux : les feuilles d'avant et les
       // tenues qui les séparent, la sienne comprise.
-      const marge = (f: HTMLElement) => parseFloat(getComputedStyle(f).marginTop) || 0;
+      const tenue = (f: HTMLElement) => parseFloat(getComputedStyle(f).marginTop) || 0;
       const avant =
-        feuilles.slice(0, rang).reduce((somme, f) => somme + marge(f) + f.offsetHeight, 0) +
-        marge(feuille);
+        feuilles.slice(0, rang).reduce((somme, f) => somme + tenue(f) + f.offsetHeight, 0) +
+        tenue(feuille);
       const debut = racine.getBoundingClientRect().top + window.scrollY + avant;
       // Une feuille qui tient sous ses onglets se montre entière, posée à sa
       // place ; une plus haute, depuis la cible, avec sa marge.
@@ -163,6 +179,7 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
     return () => {
       cancelAnimationFrame(attente);
+      poussees.fill(0);
       observateur.disconnect();
       window.removeEventListener("scroll", demander);
       window.removeEventListener("resize", remesurer);
@@ -178,13 +195,25 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
   return (
     /* Remonte sous l'en-tête (`h-20` dans la coquille publique) : le ciel de la
-       première feuille passe derrière la capsule. Le fond est celui du tiroir,
-       qui paraît sur les côtés des feuilles qui reculent. */
-    <div ref={pile} className="-mt-20 bg-stone-900">
+       première feuille passe derrière la capsule. */
+    <div ref={pile} className="-mt-20">
       {children}
     </div>
   );
 }
+
+/**
+ * La tenue : le temps qu'une feuille reste seule avant que la suivante monte.
+ * Deux crans de molette, plus la hauteur de la coupe qui arrive avant la
+ * feuille ; plus long pour une feuille qui a plus à regarder.
+ *
+ * Elle se pose en marge haute de la feuille suivante, pas en marge basse de la
+ * feuille tenue : la marge d'une feuille collante compte jusqu'au pied de la
+ * pile, et y soulèverait les feuilles rangées.
+ */
+const TENUE_DE_LA_PRECEDENTE =
+  "[[data-tenue=ordinaire]+&]:mt-[calc(18svh+2rem)] md:[[data-tenue=ordinaire]+&]:mt-[calc(22svh+3rem)] " +
+  "[[data-tenue=longue]+&]:mt-[calc(28svh+2rem)] md:[[data-tenue=longue]+&]:mt-[calc(34svh+3rem)]";
 
 /**
  * Une feuille de la pile. `bord` est la coupe qui la sépare de la précédente :
@@ -201,22 +230,22 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
  */
 export function Feuille({
   bord,
+  tenue = "ordinaire",
   className,
   children,
 }: {
   bord?: ReactNode;
+  tenue?: "ordinaire" | "longue";
   className?: string;
   children: ReactNode;
 }) {
   return (
     <div
       data-feuille
+      data-tenue={tenue}
       className={cn(
-        "sticky top-0 isolate flex origin-top flex-col first:min-h-svh last:relative",
-        // La tenue : la feuille d'avant reste seule le temps de cette marge,
-        // deux crans de molette, plus la hauteur de la coupe qui arrive avant
-        // la feuille.
-        "not-first:mt-[calc(18svh+2rem)] md:not-first:mt-[calc(22svh+3rem)]",
+        "sticky top-0 isolate flex flex-col first:min-h-svh last:relative",
+        TENUE_DE_LA_PRECEDENTE,
         "[&>section]:flex [&>section]:grow [&>section]:flex-col [&>section>div:not([aria-hidden])]:my-auto",
         className,
       )}

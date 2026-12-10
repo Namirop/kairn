@@ -180,11 +180,12 @@
   }
 
   /* Une scène est plate et rognée en bas : une fenêtre sur une interface plus
-     grande qu'elle, pas une illustration entière. */
+     grande qu'elle, pas une illustration entière. Sur un écran bas, la fenêtre
+     se resserre pour que la feuille tienne sous ses onglets. */
   .ecrin-de-scene {
     position: relative;
     flex: 1 0 auto;
-    height: var(--hauteur-de-scene, 12.75rem);
+    height: var(--hauteur-de-scene, clamp(9rem, 40svh - 9rem, 12.75rem));
     overflow: hidden;
     border-radius: calc(var(--r-carte) * 1.1);
     background: var(--lac-creux);
@@ -338,6 +339,8 @@
   /* Scène C : ça revient. `--voie` est la longueur du trajet, en parts de
      l'écrin : la question et les jalons s'y placent par la même règle. */
 
+  /* Sa hauteur ne se resserre pas sur un écran bas : la question doit tenir
+     entière au-dessus de la voie. */
   .scene-retour {
     --voie: 81%;
     --hauteur-de-scene: 9.5rem;
@@ -598,12 +601,12 @@
 
   /* ---------- Le pied de page ---------- */
 
-  /* Le corps est réglé pour que le mot tienne dans la mesure de la page, et
-     la hauteur coupe le bas des lettres : le mot s'enfonce dans le pied au
-     lieu de s'y poser. `nowrap` parce que le i, une boîte à part pour porter
+  /* Le corps est réglé pour que le mot tienne dans la mesure de la page et,
+     sur un écran bas, la dernière feuille sous ses onglets. La hauteur coupe
+     le bas des lettres : le mot s'enfonce dans le pied au lieu de s'y poser. `nowrap` parce que le i, une boîte à part pour porter
      sa pierre, ouvre une coupure de ligne. */
   .mot-geant {
-    --corps-du-mot: min(30vw, 21rem);
+    --corps-du-mot: min(30vw, 21rem, 60svh - 12rem);
     position: relative;
     height: calc(var(--corps-du-mot) * 0.62);
     overflow: hidden;

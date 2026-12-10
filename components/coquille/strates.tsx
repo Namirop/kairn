@@ -34,8 +34,8 @@ const DERIVE_BASSE = 0.6;
  * - une lisière claire sur sa crête, la tranche qui prend la lumière ;
  * - deux ombres vers le haut, une courte et dense au ras de la crête, une
  *   large et douce, portées sur la feuille d'avant ;
- * - des coins arrondis, là où la crête rejoint les côtés de la feuille, qui
- *   paraissent quand les feuilles rangées reculent.
+ * - des coins arrondis aux deux bouts de la crête, qui en font le bord d'une
+ *   feuille posée plutôt qu'une bande.
  */
 export function Strates({
   de,
