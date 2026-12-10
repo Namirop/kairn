@@ -1,19 +1,19 @@
 /*
-  Le tableau de bord, en cases de tailles inégales autour du cairn : la taille
-  dit l'importance. Le jour occupe le plus large, le cairn tient toute la
-  hauteur à droite, ce qui revient et ce qu'on a déposé se partagent le dessous.
+  Le tableau de bord, en cases de tailles inégales : la taille dit l'importance.
+  Le jour occupe le plus large en tête, ce qui revient se range à sa droite ; les
+  dépôts passent dessous en feuilles, et le cairn ferme l'écran sur toute la
+  largeur, comme le sol sur lequel le reste est construit.
 
-  L'ordre du document est celui du téléphone (le jour, ce qui revient, le
-  cairn, les dépôts) : c'est la grille qui recompose à partir de `md`, sans
-  rien changer à ce qu'entend un lecteur d'écran.
+  L'ordre du document est celui du téléphone : c'est la grille qui recompose à
+  partir de `lg`, sans rien changer à ce qu'entend un lecteur d'écran.
 */
 
 @layer components {
   .bento-du-jour {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "jour" "semaine" "cairn" "depots";
-    gap: var(--pas-3);
+    grid-template-areas: "jour" "semaine" "depots" "cairn";
+    gap: var(--pas-6);
   }
 
   .bento-du-jour > [data-zone="jour"] {
@@ -32,31 +32,14 @@
     grid-area: depots;
   }
 
-  /* Le jour reprend un écart plus grand sous lui : il n'est pas une case. */
-  @media (width < 48rem) {
-    .bento-du-jour > [data-zone="jour"] {
-      margin-bottom: var(--pas-6);
-    }
-  }
-
-  @media (width >= 48rem) {
-    .bento-du-jour {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        "jour jour"
-        "semaine cairn"
-        "depots cairn";
-      gap: var(--pas-4);
-    }
-  }
-
   @media (width >= 64rem) {
     .bento-du-jour {
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      grid-template-rows: auto 1fr;
       grid-template-areas:
-        "jour jour jour jour jour jour jour cairn cairn cairn cairn cairn"
-        "semaine semaine semaine depots depots depots depots cairn cairn cairn cairn cairn";
+        "jour jour jour jour jour jour jour semaine semaine semaine semaine semaine"
+        "depots depots depots depots depots depots depots depots depots depots depots depots"
+        "cairn cairn cairn cairn cairn cairn cairn cairn cairn cairn cairn cairn";
+      gap: var(--pas-8) var(--pas-6);
     }
   }
 }

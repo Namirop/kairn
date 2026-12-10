@@ -3,41 +3,42 @@ import { IndiceTactile, Infobulle } from "@/components/ui/infobulle";
 import { avancementDuNiveau } from "@/lib/domain/progression";
 
 /**
- * La progression, en bande sous le cairn. C'est la seule récompense du
- * produit (on ne félicite pas, on montre ce qui est construit), d'où le grand
- * chiffre.
+ * La progression, à côté du cairn. C'est la seule récompense du produit (on ne
+ * félicite pas, on montre ce qui est construit), d'où le grand chiffre.
  *
- * La série porte l'ember, seule occurrence du produit. Le niveau a sa barre de
- * part parcourue, en gris et jamais en accent : sur ce panneau, le lichen
- * appartient au sommet du cairn. Pas de cartes : ce panneau n'a aucun
- * contenant. Les explications passent par `Infobulle`, qui s'ouvre aussi au
- * doigt — un survol seul les cacherait sur téléphone.
+ * Chaque mesure est une tuile creusée dans la roche, au fer à gauche. La série
+ * porte l'ember, seule occurrence du produit. Le niveau a sa barre de part
+ * parcourue, en clair et jamais en accent : sur ce panneau, le lichen
+ * appartient au sommet du cairn. Les explications passent par `Infobulle`, qui
+ * s'ouvre aussi au doigt — un survol seul les cacherait sur téléphone.
  */
 
-const ETIQUETTE = "text-mono font-mono tracking-[0.14em] text-stone-400 uppercase";
-const CHIFFRE = "font-display text-nombre mt-pas-2 leading-none font-medium tabular-nums";
+const TUILE =
+  "rounded-carte bg-roche-creux p-pas-4 md:p-pas-6 flex h-full w-full flex-col items-start justify-start text-left";
+const ETIQUETTE = "text-petit gap-pas-1 inline-flex items-center font-medium text-stone-300";
+const CHIFFRE =
+  "font-display text-nombre mt-pas-2 leading-none font-bold tracking-[-0.03em] tabular-nums";
 
 function Serie({ streak }: { streak: number }) {
   const t = useTranslations("tableau.aujourdhui.progression");
 
   if (streak === 0) {
-    // Centré comme le niveau, pour que les deux mesures restent ensemble.
     return (
-      <div className="text-center">
+      <div className={TUILE}>
         <p className={ETIQUETTE}>{t("serie")}</p>
-        <p className="mt-pas-3 text-corps text-stone-300">{t("serieVide")}</p>
+        <p className="mt-pas-3 text-corps text-stone-50">{t("serieVide")}</p>
       </div>
     );
   }
 
   return (
-    <Infobulle className="rounded-galet block w-full text-center" contenu={t("serieAide")}>
+    <Infobulle className={TUILE} contenu={t("serieAide")}>
       <p className={ETIQUETTE}>
         {t("serie")}
         <IndiceTactile />
       </p>
       <p className={`${CHIFFRE} text-ember-clair`}>{streak}</p>
-      <p className="text-mono text-ember-clair mt-pas-2 font-mono tracking-[0.14em] uppercase">
+      <p className="text-petit text-ember-clair mt-pas-2 font-medium">
         {t("serieUnite", { nombre: streak })}
       </p>
     </Infobulle>
@@ -49,37 +50,36 @@ function Niveau({ xp }: { xp: number }) {
   const t = useTranslations("tableau.aujourdhui.progression");
 
   return (
-    <Infobulle className="rounded-galet block w-full text-center" contenu={t("niveauAide")}>
+    <Infobulle className={TUILE} contenu={t("niveauAide")}>
       <p className={ETIQUETTE}>
         {t("niveau")}
         <IndiceTactile />
       </p>
       <p className={CHIFFRE}>{niveau}</p>
 
-      {/* Angles vifs : une strate qui monte, pas une jauge. Le rail est en
-          `stone-500` et non dans le gris des séparateurs, sinon il ne dirait
-          pas ce qui reste. */}
-      <span aria-hidden className="mt-pas-4 block h-1 w-full overflow-hidden bg-stone-500">
+      {/* Le rail est en `stone-700` et non dans le gris des séparateurs, sinon
+          il ne dirait pas ce qui reste. */}
+      <span
+        aria-hidden
+        className="mt-pas-4 rounded-galet block h-1.5 w-full overflow-hidden bg-stone-700"
+      >
         <span
-          className="block h-full bg-stone-50"
+          className="rounded-galet block h-full bg-stone-50"
           style={{ width: `${Math.round(part * 100)}%` }}
         />
       </span>
 
-      <p className="text-mono mt-pas-2 font-mono text-stone-400 tabular-nums">
+      <p className="text-petit mt-pas-2 text-stone-300 tabular-nums">
         {t("restant", { restant, suivant: niveau + 1 })}
       </p>
     </Infobulle>
   );
 }
 
-/**
- * Au pied de la case du cairn, sur lequel elle s'appuie : les deux mesures se
- * lisent ensemble, séparées du dessin par le filet du sol.
- */
+/** Les deux mesures côte à côte, de même hauteur : elles se lisent ensemble. */
 export function ProgressionDuCairn({ streak, xp }: { streak: number; xp: number }) {
   return (
-    <div className="pt-pas-6 gap-pas-6 grid w-full grid-cols-2 items-start border-t border-stone-700">
+    <div className="gap-pas-3 md:gap-pas-4 grid w-full grid-cols-2 items-stretch">
       <Serie streak={streak} />
       <Niveau xp={xp} />
     </div>

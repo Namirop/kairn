@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
+import { GrilleDepots } from "@/components/depots/grille-depots";
 import { InviteInstallation } from "@/components/pwa/invite-installation";
 import { CaseDuJour } from "@/components/tableau/case-du-jour";
 import { ColonneCairn } from "@/components/tableau/colonne-cairn";
 import { CompteurDu } from "@/components/tableau/compteur-du";
-import { ListeDepots } from "@/components/tableau/liste-depots";
 import { ProgressionDuCairn } from "@/components/tableau/progression-du-cairn";
 import { RetoursDeLaSemaine } from "@/components/tableau/retours-de-la-semaine";
 import { TitreDuCairn } from "@/components/tableau/titre-du-cairn";
@@ -23,9 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Le tableau de bord, en cases autour du cairn : ce qu'il y a à faire
- * aujourd'hui, ce qui revient dans la semaine, ce qu'on a déposé, et le cairn
- * qui tient toute la hauteur. La composition vit dans `app/styles/aujourdhui.css`.
+ * Le tableau de bord : ce qu'il y a à faire aujourd'hui, ce qui revient dans la
+ * semaine, ce qu'on a déposé, et le cairn qui ferme l'écran. La composition vit
+ * dans `app/styles/aujourdhui.css`.
  */
 export default async function PageAujourdhui() {
   const utilisateur = await lireLUtilisateur();
@@ -35,14 +37,15 @@ export default async function PageAujourdhui() {
   const maintenant = new Date();
   const tableau = await lireTableauDeBord(utilisateur.id, maintenant);
   const t = await getTranslations("tableau.aujourdhui.cairn");
+  const tDepots = await getTranslations("tableau.aujourdhui.depots");
   // `atomsConsolidated` compte aussi les archivés, qui posent une pierre : le
   // nom de colonne est resté pour éviter une migration.
   const retenus = tableau.stats?.atomsConsolidated ?? 0;
 
   return (
-    <PileDePanneaux>
-      <Panneau surface="papier" remplit className="md:py-pas-12 bento-du-jour">
-        <CaseDuJour zone="jour" surface="nue">
+    <PileDePanneaux sol="craie">
+      <Panneau surface="craie" remplit className="md:py-pas-12 bento-du-jour">
+        <CaseDuJour zone="jour" surface="nue" className="lg:pr-pas-8 lg:py-pas-4">
           <CompteurDu
             charge={tableau.charge}
             aDesAtoms={tableau.totalAtoms > 0}
@@ -53,7 +56,7 @@ export default async function PageAujourdhui() {
           />
 
           {tableau.arriere.signaler ? (
-            <div className="mt-pas-8">
+            <div className="mt-pas-8 max-w-xl">
               <SignalDeDette
                 enAttente={tableau.charge.enAttente}
                 jours={tableau.arriere.jours}
@@ -72,31 +75,53 @@ export default async function PageAujourdhui() {
           <RetoursDeLaSemaine retours={tableau.retours} />
         </CaseDuJour>
 
-        <CaseDuJour zone="cairn" surface="roche">
-          <div className="gap-pas-8 flex h-full flex-col">
-            <div>
-              <TitreDuCairn retenus={retenus} />
-              <p className="mt-pas-3 text-petit max-w-md leading-relaxed text-stone-300">
-                {t("promesse")}
-              </p>
+        <CaseDuJour zone="depots" surface="nue">
+          <section aria-labelledby="titre-depots">
+            <div className="mb-pas-4 gap-pas-4 flex items-baseline justify-between">
+              <h2
+                id="titre-depots"
+                className="font-display text-titre-bloc leading-tight font-bold"
+              >
+                {tDepots("titre")}
+              </h2>
+              {tableau.depots.length > 0 ? (
+                <Link
+                  href={ROUTES.depots}
+                  className="text-petit rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-700 transition-colors hover:text-stone-900"
+                >
+                  {tDepots("toutVoir")}
+                  <ArrowRight aria-hidden className="size-4" />
+                </Link>
+              ) : null}
             </div>
-
-            <ColonneCairn retenus={retenus} graines={tableau.grainesDuCairn} />
-
-            <ProgressionDuCairn
-              streak={tableau.stats?.currentStreak ?? 0}
-              xp={tableau.stats?.xp ?? 0}
-            />
-          </div>
+            <GrilleDepots depots={tableau.depots} maintenant={maintenant} fuseau={tableau.fuseau} />
+          </section>
         </CaseDuJour>
 
-        <CaseDuJour zone="depots">
-          <ListeDepots
-            depots={tableau.depots}
-            maintenant={maintenant}
-            fuseau={tableau.fuseau}
-            surface="ombre"
-          />
+        <CaseDuJour zone="cairn" surface="roche">
+          {/* Le texte et les mesures à gauche, le dessin à droite dans son
+              creux : la case a la hauteur du cairn, sans vide à combler. */}
+          <div className="gap-pas-4 md:gap-pas-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="gap-pas-6 md:p-pas-2 flex flex-col">
+              <div>
+                <TitreDuCairn retenus={retenus} />
+                <p className="mt-pas-3 text-corps max-w-md leading-relaxed text-stone-300">
+                  {t("promesse")}
+                </p>
+              </div>
+
+              <div className="md:mt-auto">
+                <ProgressionDuCairn
+                  streak={tableau.stats?.currentStreak ?? 0}
+                  xp={tableau.stats?.xp ?? 0}
+                />
+              </div>
+            </div>
+
+            <div className="rounded-carte bg-roche-creux px-pas-6 pt-pas-8 pb-pas-6 flex min-h-56">
+              <ColonneCairn retenus={retenus} graines={tableau.grainesDuCairn} />
+            </div>
+          </div>
         </CaseDuJour>
       </Panneau>
     </PileDePanneaux>

@@ -19,7 +19,7 @@ export function EnTete() {
   return (
     <header
       data-coquille="en-tete"
-      className="px-pas-4 bg-surface-papier grain sticky top-0 z-30 flex h-14 items-center justify-center md:hidden"
+      className="px-pas-4 bg-surface-craie grain sticky top-0 z-30 flex h-14 items-center justify-center md:hidden"
     >
       {/* Au-dessus du grain, pseudo-élément positionné qui passerait sinon
           par-dessus la marque. */}

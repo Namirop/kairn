@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
@@ -6,8 +7,8 @@ import type { ChargeDuJour } from "@/lib/domain/selection-session";
 import { PhraseDuJour, PourquoiCertainsAttendent } from "./phrases-du-compteur";
 
 /**
- * Ce qu'il y a à revoir aujourd'hui : le chiffre, souligné d'un filet d'accent,
- * puis sa phrase.
+ * Ce qu'il y a à revoir aujourd'hui : le chiffre, qui est le titre de l'écran,
+ * puis sa phrase, puis le geste.
  *
  * Le chiffre est celui de la session, pas celui du retard : un retard de 38
  * décourage quand la session en servira 20, et le reste revient demain sans
@@ -44,22 +45,18 @@ export function CompteurDu({
     // Au fer à gauche, comme le texte des cases qui l'entourent : un seul axe
     // de lecture par écran.
     <section aria-labelledby="titre-aujourdhui">
-      <h1
-        id="titre-aujourdhui"
-        className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase"
-      >
+      <h1 id="titre-aujourdhui" className="text-petit font-semibold text-stone-500">
         {t("titre")}
       </h1>
 
       {/* Interlignage sous un : des chiffres n'ont pas de jambage, et une ligne
           pleine éloignerait l'étiquette du nombre qu'elle nomme. Échelle :
           `--t-compteur`. */}
-      <p className="mt-pas-2 font-display text-compteur leading-[0.8] font-bold tabular-nums">
+      <p className="mt-pas-3 font-display text-compteur leading-[0.8] font-extrabold tracking-[-0.045em] tabular-nums">
         {aujourdhui}
       </p>
-      <span aria-hidden className="mt-pas-4 bg-accent block h-1 w-20 md:w-28" />
 
-      <p className="mt-pas-4 text-stone-500">
+      <p className="mt-pas-4 font-display text-titre-bloc max-w-md leading-snug font-semibold text-stone-900">
         {aujourdhui === 0 ? (
           <PhraseDuJour
             aDesAtoms={aDesAtoms}
@@ -86,13 +83,16 @@ export function CompteurDu({
       ) : null}
 
       {aujourdhui > 0 ? (
-        <Button asChild size="lg" className="mt-pas-6 w-full md:w-auto">
-          <Link href={ROUTES.reviser}>{t("compteur.commencer")}</Link>
+        <Button asChild size="lg" className="mt-pas-8 w-full md:w-auto">
+          <Link href={ROUTES.reviser}>
+            {t("compteur.commencer")}
+            <ArrowRight aria-hidden className="size-5" />
+          </Link>
         </Button>
       ) : aDesAtoms && !questionsEnRoute ? (
         // L'entraînement ne se propose que quand la session n'a rien à donner :
         // côte à côte, les deux boutons auraient l'air de se valoir.
-        <div className="mt-pas-6 flex flex-col items-start">
+        <div className="mt-pas-8 flex flex-col items-start">
           <Button asChild size="lg" variant="outline" className="w-full md:w-fit">
             <Link href={ROUTES.entrainement}>{t("compteur.entrainer")}</Link>
           </Button>
@@ -100,7 +100,7 @@ export function CompteurDu({
         </div>
       ) : aDesAtoms ? null : (
         // Rien déposé : le geste qui manque est le dépôt, pas la révision.
-        <Button asChild size="lg" className="mt-pas-6 w-full md:w-auto">
+        <Button asChild size="lg" className="mt-pas-8 w-full md:w-auto">
           <Link href={`${ROUTES.depots}/nouveau`}>{t("compteur.deposer")}</Link>
         </Button>
       )}

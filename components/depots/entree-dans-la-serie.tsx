@@ -20,7 +20,7 @@ export function EntreeDansLaSerie({ charge }: { charge: ChargeDuJour }) {
   if (charge.aujourdhui === 0 && charge.enAttente === 0) return null;
 
   return (
-    <BlocDetache filetCentre className="mt-pas-6 text-center md:text-left">
+    <BlocDetache className="mt-pas-6 text-center md:text-left">
       {charge.aujourdhui > 0 ? (
         <>
           <p className="text-corps text-stone-900">

@@ -5,20 +5,20 @@ import { cn } from "@/lib/fusion-des-classes";
  * Une case du tableau de bord. Sa place dans la composition vient de `zone`,
  * que lit `app/styles/aujourdhui.css` ; sa matière, de `surface`.
  *
- * `nue` est la case du jour : le compteur est le titre de l'écran, il se pose à
- * même le papier plutôt que dans un contenant. Les autres sont des objets
- * posés, et portent leur grain sous le contenu.
+ * `nue` se pose à même la craie : le compteur, qui est le titre de l'écran, et
+ * les dépôts, qui sont déjà des feuilles. `feuille` est un objet posé, détaché
+ * par son ombre. `roche` est le seul panneau sombre de l'écran, celui du cairn.
  */
 export type ZoneDuJour = "jour" | "semaine" | "cairn" | "depots";
 
 export function CaseDuJour({
   zone,
-  surface = "ombre",
+  surface = "feuille",
   className,
   children,
 }: {
   zone: ZoneDuJour;
-  surface?: "nue" | "ombre" | "roche";
+  surface?: "nue" | "feuille" | "roche";
   className?: string;
   children: ReactNode;
 }) {
@@ -31,11 +31,10 @@ export function CaseDuJour({
       data-surface={roche ? "roche" : undefined}
       className={cn(
         "relative",
-        surface === "nue" ? "md:p-pas-8" : "rounded-carte grain p-pas-6 overflow-hidden",
-        // Les cases d'ombre portent des listes, denses ; la roche porte un
-        // dessin, qui veut de l'air autour.
-        surface === "ombre" && "bg-surface-ombre",
-        roche && "bg-surface-roche grain-clair md:p-pas-8 text-stone-50",
+        surface === "feuille" &&
+          "rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8 shadow-(--profondeur-carte)",
+        roche &&
+          "rounded-carte bg-surface-roche grain grain-clair p-pas-4 md:p-pas-6 overflow-hidden text-stone-50 shadow-(--profondeur-carte-haute)",
         className,
       )}
     >

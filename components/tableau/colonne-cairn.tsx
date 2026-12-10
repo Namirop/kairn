@@ -26,12 +26,12 @@ export function ColonneCairn({ retenus, graines }: { retenus: number; graines: s
            `auto` dans cette pile, et le SVG débordait sur la bande de
            progression. Les bornes `max-h` reprennent la main passé une dizaine
            de pierres. */
-        <div className="mx-auto w-full max-w-64 md:max-w-96">
+        <div className="mx-auto w-full max-w-72 md:max-w-[30rem]">
           <Cairn
             nombre={retenus}
             graines={graines}
             clair
-            className="h-auto max-h-64 md:max-h-[24rem]"
+            className="h-auto max-h-64 md:max-h-[22rem]"
           />
         </div>
       )}
