@@ -18,13 +18,13 @@ export function Avancement({ depot }: { depot: DepotListe }) {
   if (depot.etat === "echec") return <Badge variant="alerte">{tEtat(depot.etat)}</Badge>;
 
   if (depot.etat === "pret") {
-    return <span className="font-mono tabular-nums">{concepts}</span>;
+    return <span className="font-semibold text-stone-700 tabular-nums">{concepts}</span>;
   }
 
   return (
     <>
       {conceptsLisibles(depot.etat) ? (
-        <span className="font-mono tabular-nums">{concepts}</span>
+        <span className="font-semibold text-stone-700 tabular-nums">{concepts}</span>
       ) : null}
       <Badge variant="pose">
         {travailEnCours(depot.etat) ? <PointDeTravail /> : null}

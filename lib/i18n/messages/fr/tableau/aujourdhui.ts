@@ -39,6 +39,8 @@ export const aujourdhui = {
     demain: "Demain",
     total:
       "{nombre, plural, one {# concept revient} other {# concepts reviennent}} dans la semaine.",
+    totalUnite:
+      "{nombre, plural, one {concept revient} other {concepts reviennent}} dans la semaine",
     vide: "Rien n'arrive à échéance dans les sept jours qui viennent.",
     /** Lu par un lecteur d'écran à la place de la ligne, qui est muette. */
     retour: "{jour} : {nombre, plural, =0 {rien} one {# concept} other {# concepts}}",

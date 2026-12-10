@@ -36,6 +36,7 @@ export const aujourdhui: Messages["tableau"]["aujourdhui"] = {
     titre: "Coming back",
     demain: "Tomorrow",
     total: "{nombre, plural, one {# concept comes} other {# concepts come}} back this week.",
+    totalUnite: "{nombre, plural, one {concept comes} other {concepts come}} back this week",
     vide: "Nothing falls due in the next seven days.",
     retour: "{jour}: {nombre, plural, =0 {nothing} one {# concept} other {# concepts}}",
   },

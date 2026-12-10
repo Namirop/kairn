@@ -44,7 +44,7 @@ export default async function PageAujourdhui() {
 
   return (
     <PileDePanneaux sol="craie">
-      <Panneau surface="craie" remplit className="md:py-pas-12 bento-du-jour">
+      <Panneau surface="craie" remplit className="md:pt-pas-16 md:pb-pas-12 bento-du-jour">
         <CaseDuJour zone="jour" surface="nue" className="lg:pr-pas-8 lg:py-pas-4">
           <CompteurDu
             charge={tableau.charge}
@@ -99,9 +99,10 @@ export default async function PageAujourdhui() {
         </CaseDuJour>
 
         <CaseDuJour zone="cairn" surface="roche">
-          {/* Le texte et les mesures à gauche, le dessin à droite dans son
-              creux : la case a la hauteur du cairn, sans vide à combler. */}
-          <div className="gap-pas-4 md:gap-pas-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          {/* Le texte et les mesures à gauche, le dessin à droite, posé à même
+              la roche et au bas de la case : un cairn repose sur le sol du
+              panneau, il n'est pas encadré. */}
+          <div className="gap-pas-8 md:gap-pas-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="gap-pas-6 md:p-pas-2 flex flex-col">
               <div>
                 <TitreDuCairn retenus={retenus} />
@@ -118,7 +119,7 @@ export default async function PageAujourdhui() {
               </div>
             </div>
 
-            <div className="rounded-carte bg-roche-creux px-pas-6 pt-pas-8 pb-pas-6 flex min-h-56">
+            <div className="md:pt-pas-6 flex min-h-56">
               <ColonneCairn retenus={retenus} graines={tableau.grainesDuCairn} />
             </div>
           </div>

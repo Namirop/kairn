@@ -49,7 +49,7 @@ export function GrilleDepots({
               capture={depot.sourceType === "IMAGE" ? t("capture") : null}
             />
 
-            <p className="pt-pas-6 gap-x-pas-3 gap-y-pas-2 text-mono mt-auto flex flex-wrap items-center text-stone-500">
+            <p className="pt-pas-6 gap-x-pas-2 gap-y-pas-2 text-petit mt-auto flex flex-wrap items-center text-stone-500">
               {depot.sourceType === "IMAGE" ? (
                 <Capture aria-hidden className="size-4 shrink-0" />
               ) : null}
