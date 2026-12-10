@@ -101,7 +101,7 @@ export function FormulaireDepot({
             setLienSeul(false);
           }}
           placeholder={invite}
-          className="p-pas-4 text-corps field-sizing-content min-h-56 w-full resize-y rounded-xs border border-stone-300 bg-stone-50 leading-relaxed text-stone-900 placeholder:text-stone-500"
+          className="p-pas-6 text-corps rounded-carte bg-surface-feuille field-sizing-content min-h-64 w-full resize-y border border-transparent leading-relaxed text-stone-900 shadow-(--profondeur-carte) placeholder:text-stone-500 hover:border-stone-300"
         />
       </div>
 

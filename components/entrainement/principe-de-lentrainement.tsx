@@ -14,11 +14,9 @@ export function PrincipeDeLentrainement({ onCommencer }: { onCommencer: () => vo
 
   return (
     <section className="mx-auto flex w-full max-w-2xl flex-col">
-      <p className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
-        {t("intitule")}
-      </p>
+      <p className="text-petit font-semibold text-stone-500">{t("intitule")}</p>
 
-      <h1 className="mt-pas-4 text-h1-app leading-tight font-bold text-stone-900">
+      <h1 className="mt-pas-3 font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-stone-900">
         {t("principe.titre")}
       </h1>
 

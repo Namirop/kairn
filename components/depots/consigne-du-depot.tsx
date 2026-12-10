@@ -48,10 +48,7 @@ export function ChampDeConsigne({
   return (
     <div>
       <div className="gap-pas-3 flex items-baseline justify-between">
-        <label
-          htmlFor="consigne"
-          className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase"
-        >
+        <label htmlFor="consigne" className="text-petit font-semibold text-stone-500">
           {t("etiquette")}
         </label>
         <button

@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
-import { Strates } from "@/components/coquille/strates";
 import { FormulaireDepot } from "@/components/depots/formulaire-depot";
 import { PlafondAtteint } from "@/components/depots/plafond-atteint";
 import { ROUTES } from "@/lib/auth/routes";
@@ -76,15 +75,13 @@ export default async function PageNouveauDepot({
   const invite = inviteDeDepot(Math.random(), await langueDeLaRequete());
 
   return (
-    <PileDePanneaux sol="ombre">
-      <Panneau surface="papier" mesure="colonne">
-        <h1 className="text-h1-app leading-tight font-bold">{t("titre")}</h1>
-        <p className="mt-pas-2 text-petit max-w-xl text-stone-500">{t("chapeau")}</p>
-      </Panneau>
+    <PileDePanneaux sol="craie">
+      <Panneau surface="craie" mesure="colonne" remplit className="md:pb-pas-16">
+        <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
+          {t("titre")}
+        </h1>
+        <p className="mt-pas-3 mb-pas-12 text-corps max-w-xl text-stone-500">{t("chapeau")}</p>
 
-      <Strates de="papier" vers="ombre" graine="depot-formulaire" />
-
-      <Panneau surface="ombre" mesure="colonne" remplit className="md:pb-pas-16">
         {plein ? (
           <PlafondAtteint
             remiseAZero={remiseAZero}

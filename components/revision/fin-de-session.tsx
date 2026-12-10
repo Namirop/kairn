@@ -129,9 +129,7 @@ export function FinDeSession({
           l'écran qui vient de l'utilisateur. */}
       {carte ? (
         <div className="mt-pas-12 p-pas-4 md:p-pas-6 rounded-carte bg-surface-feuille max-w-lg text-left shadow-(--profondeur-carte)">
-          <p className="text-mono font-mono tracking-[0.12em] text-stone-500 uppercase">
-            {t("fin.maitrise")}
-          </p>
+          <p className="text-petit font-semibold text-stone-500">{t("fin.maitrise")}</p>
           <p className="mt-pas-2 text-corps leading-relaxed text-stone-900">{carte.concept}</p>
           <p className="mt-pas-2 text-petit text-stone-500">{t("fin.maitrisePourquoi")}</p>
         </div>
