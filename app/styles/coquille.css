@@ -51,18 +51,15 @@ body:has([data-passage]) [data-coquille] {
 
 @media (min-width: 48rem) {
   body:has([data-passage]) [data-colonne] {
-    padding-left: var(--pas-2);
+    padding-left: var(--pas-3);
   }
 }
 
 /*
-  Sur grand écran, une session pose sa propre feuille, la colonne des questions,
-  et l'état du jour à côté, sur le cadre : la feuille de la coquille s'efface.
+  Dans la feuille, un panneau rogne sans devenir un conteneur de défilement :
+  `hidden` en ferait un, et ce qui y colle (`sticky`) resterait immobile au lieu
+  de suivre la feuille qui défile.
 */
-@media (min-width: 64rem) {
-  body:has([data-passage]) [data-feuille] {
-    --surface-session: transparent;
-    overflow: visible;
-    box-shadow: none;
-  }
+[data-feuille] section[data-surface] {
+  overflow: clip;
 }

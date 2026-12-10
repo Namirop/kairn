@@ -36,7 +36,7 @@ export function Rail({ administrateur }: { administrateur: boolean }) {
     >
       {/* Au-dessus du grain et de la lumière, pseudo-éléments positionnés qui
           passeraient sinon par-dessus. */}
-      <div className="px-pas-2 py-pas-6 relative z-10 flex h-full flex-col items-center">
+      <div className="px-pas-3 py-pas-6 relative z-10 flex h-full flex-col items-center">
         <Link href={ROUTES.aujourdhui} className="rounded-carte p-pas-2 mb-pas-12">
           <Marque variante="pile" ton="papier" taille={TAILLE_DE_LA_MARQUE} />
         </Link>
@@ -52,16 +52,17 @@ export function Rail({ administrateur }: { administrateur: boolean }) {
                   href={href}
                   aria-current={actif ? "page" : undefined}
                   className={cn(
-                    "gap-pas-1 py-pas-3 rounded-carte flex w-full flex-col items-center transition-colors",
+                    "gap-pas-2 px-pas-3 py-pas-4 rounded-carte flex w-full flex-col items-center transition-colors",
                     actif
                       ? "bg-stone-700 text-stone-50"
                       : "text-stone-300 hover:bg-stone-800 hover:text-stone-50",
                   )}
                 >
                   <Icone className="size-5" strokeWidth={1.75} aria-hidden />
-                  {/* Le libellé tient sur une ligne, sans toucher les bords :
-                      c'est « Aujourd'hui » qui commande la largeur du rail. */}
-                  <span className="text-mono px-pas-2 font-mono tracking-normal">{t(libelle)}</span>
+                  {/* Le libellé tient sur une ligne avec de l'air de chaque
+                      côté : c'est « Aujourd'hui » qui commande la largeur du
+                      rail. */}
+                  <span className="text-petit font-medium whitespace-nowrap">{t(libelle)}</span>
                 </Link>
               </li>
             );

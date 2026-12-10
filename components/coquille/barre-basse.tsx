@@ -47,9 +47,7 @@ export function BarreBasse({ administrateur }: { administrateur: boolean }) {
                 )}
               >
                 <Icone className="size-5" strokeWidth={1.75} aria-hidden />
-                <span className="text-mono font-mono tracking-normal whitespace-nowrap">
-                  {t(libelle)}
-                </span>
+                <span className="text-mono font-medium whitespace-nowrap">{t(libelle)}</span>
               </Link>
             </li>
           );
