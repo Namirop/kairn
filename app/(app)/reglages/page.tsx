@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Archive, BookOpen, Gem, Globe, MessageSquareText, Repeat, UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { BoutonDeconnexion } from "@/components/compte/bouton-deconnexion";
@@ -11,6 +12,7 @@ import { FormulaireDeReglages } from "@/components/reglages/formulaire-de-reglag
 import { ThemeDeReglages } from "@/components/reglages/theme-de-reglages";
 import { TonOffre } from "@/components/reglages/ton-offre";
 import { UnRetour } from "@/components/reglages/un-retour";
+import { Button } from "@/components/ui/button";
 import { estAdministrateur } from "@/lib/auth/admin";
 import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
@@ -36,13 +38,16 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 /**
- * La boîte des réglages. Sur grand écran, deux colonnes qui s'empilent chacune
- * à sa hauteur : les grands thèmes (les révisions, le signalement) à gauche,
- * les petits à droite. Sur téléphone, les colonnes s'effacent (`contents`) et
- * l'ordre des thèmes se lit par `order`.
+ * La page des réglages : le titre, puis un sommaire collant à gauche et une
+ * seule colonne de cartes à droite, dans l'ordre où l'on vient les chercher —
+ * les révisions, l'offre, la langue, le compte, les données, et la porte de
+ * service. Une colonne plutôt qu'une mosaïque : chaque carte a la même largeur
+ * et ses rangées s'alignent d'une carte à l'autre. Sur téléphone, le sommaire
+ * s'efface.
  */
-const BOITE = "mx-auto w-full max-w-6xl";
-const COLONNE = "max-lg:contents lg:flex lg:flex-col lg:gap-pas-6";
+const BOITE = "mx-auto w-full max-w-5xl";
+/** Les rangées d'une carte, séparées d'un filet d'encre diluée. */
+const RANGEES = "divide-y divide-stone-900/8";
 
 /**
  * Une donnée du compte qu'on ne change pas ici, et pourquoi : une valeur
@@ -50,10 +55,10 @@ const COLONNE = "max-lg:contents lg:flex lg:flex-col lg:gap-pas-6";
  */
 function Ligne({ intitule, valeur, raison }: { intitule: string; valeur: string; raison: string }) {
   return (
-    <div className="p-pas-4 rounded-champ bg-surface-craie">
+    <div>
       <div className="gap-pas-4 flex flex-wrap items-baseline justify-between">
         <dt className="text-corps font-semibold text-stone-900">{intitule}</dt>
-        <dd className="text-petit font-mono text-stone-700 tabular-nums">{valeur}</dd>
+        <dd className="text-petit font-medium text-stone-700 tabular-nums">{valeur}</dd>
       </div>
       <p className="mt-pas-1 text-petit text-stone-500">{raison}</p>
     </div>
@@ -87,9 +92,18 @@ export default async function PageReglages({ searchParams }: Parametres) {
   const tDonnees = await getTranslations("compte.donnees");
   const tOffre = await getTranslations("compte.offre");
 
+  const sections = [
+    { id: "theme-revisions", titre: t("themes.revisions"), icone: Repeat },
+    { id: "theme-offre", titre: tOffre("titre"), icone: Gem },
+    { id: "theme-langue", titre: t("themes.langue"), icone: Globe },
+    { id: "theme-compte", titre: t("themes.compte"), icone: UserRound },
+    ...(administrateur ? [] : [{ id: "theme-donnees", titre: tDonnees("titre"), icone: Archive }]),
+    { id: "theme-probleme", titre: t("probleme.titre"), icone: MessageSquareText },
+  ];
+
   return (
     <PileDePanneaux sol="craie">
-      <Panneau surface="craie" remplit className="md:pb-pas-16">
+      <Panneau surface="craie" remplit className="md:pt-pas-16 md:pb-pas-16">
         <div className={BOITE}>
           <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
             {t("titre")}
@@ -98,14 +112,28 @@ export default async function PageReglages({ searchParams }: Parametres) {
         </div>
 
         <div
-          className={`${BOITE} mt-pas-12 gap-pas-4 md:gap-pas-6 grid lg:grid-cols-12 lg:items-start`}
+          className={`${BOITE} mt-pas-12 gap-pas-12 grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start`}
         >
-          <div className={`${COLONNE} lg:col-span-7`}>
-            <ThemeDeReglages
-              id="theme-revisions"
-              titre={t("themes.revisions")}
-              className="max-lg:order-1"
-            >
+          {/* Le sommaire suit la lecture : il colle au haut de la feuille
+              pendant que les cartes défilent. */}
+          <nav aria-label={t("sommaire")} className="lg:top-pas-8 hidden lg:sticky lg:block">
+            <ul className="gap-pas-1 flex flex-col">
+              {sections.map(({ id, titre, icone: Icone }) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="gap-pas-3 px-pas-3 py-pas-2 rounded-champ text-petit flex items-center font-medium text-stone-700 transition-colors hover:bg-stone-900/6 hover:text-stone-900"
+                  >
+                    <Icone aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
+                    {titre}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="gap-pas-6 flex min-w-0 flex-col">
+            <ThemeDeReglages id="theme-revisions" titre={t("themes.revisions")}>
               <FormulaireDeReglages
                 plafond={reglages.sessionCap}
                 rappelActif={reglages.dailyReminderEnabled}
@@ -115,44 +143,9 @@ export default async function PageReglages({ searchParams }: Parametres) {
               />
             </ThemeDeReglages>
 
-            {/* Le seul endroit où signaler autre chose qu'une question. Ici et pas
-                dans la navigation : c'est une porte de service, trouvable sans
-                occuper le devant. */}
-            <ThemeDeReglages
-              id="theme-probleme"
-              titre={t("probleme.titre")}
-              className="max-lg:order-4"
-            >
-              <p className="text-petit text-stone-500">{t("probleme.texte")}</p>
-
-              <div className="mt-pas-6">
-                <UnRetour />
-              </div>
-
-              {/* Pas de lien vers l'administration : il est dans le rail, et un
-                  raccourci en double finit par mentir. */}
-              {administrateur ? null : (
-                <p className="mt-pas-6">
-                  <Link
-                    href={ROUTES.commentCaMarche}
-                    className="rounded-galet text-petit text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
-                  >
-                    {t("commentCaMarche")}
-                  </Link>
-                </p>
-              )}
-            </ThemeDeReglages>
-          </div>
-
-          <div className={`${COLONNE} lg:col-span-5`}>
             {/* Le geste d'achat est ici et pas sur la page de tarifs : là-bas on
                 décide, ici on paie. */}
-            <ThemeDeReglages
-              id="theme-offre"
-              titre={tOffre("titre")}
-              ton="roche"
-              className="max-lg:order-2"
-            >
+            <ThemeDeReglages id="theme-offre" titre={tOffre("titre")} ton="roche">
               <TonOffre
                 plan={offre.plan}
                 plafond={offre.plafond}
@@ -174,14 +167,10 @@ export default async function PageReglages({ searchParams }: Parametres) {
 
             {/* La langue s'enregistre au clic, hors du formulaire : elle vit avec
                 le fuseau, l'autre donnée qui dit où et quand tu lis. */}
-            <ThemeDeReglages
-              id="theme-langue"
-              titre={t("themes.langue")}
-              className="max-lg:order-3"
-            >
-              <div className="gap-pas-2 flex flex-col">
+            <ThemeDeReglages id="theme-langue" titre={t("themes.langue")}>
+              <div className={RANGEES}>
                 <ChoixDeLaLangue langue={reglages.langue} />
-                <dl>
+                <dl className="py-pas-6 last:pb-0">
                   <Ligne
                     intitule={t("fuseau.intitule")}
                     valeur={reglages.timezone}
@@ -191,33 +180,50 @@ export default async function PageReglages({ searchParams }: Parametres) {
               </div>
             </ThemeDeReglages>
 
-            <ThemeDeReglages
-              id="theme-compte"
-              titre={t("themes.compte")}
-              className="max-lg:order-5"
-            >
-              <div className="gap-pas-6 flex flex-col items-start">
-                <dl className="w-full">
+            <ThemeDeReglages id="theme-compte" titre={t("themes.compte")}>
+              <div className={RANGEES}>
+                <dl className="pb-pas-6">
                   <Ligne
                     intitule={t("adresse.intitule")}
                     valeur={utilisateur.email}
                     raison={t("adresse.raison")}
                   />
                 </dl>
-
-                <BoutonDeconnexion />
+                <div className="pt-pas-6">
+                  <BoutonDeconnexion />
+                </div>
               </div>
             </ThemeDeReglages>
 
             {administrateur ? null : (
-              <ThemeDeReglages
-                id="theme-donnees"
-                titre={tDonnees("titre")}
-                className="max-lg:order-6"
-              >
+              <ThemeDeReglages id="theme-donnees" titre={tDonnees("titre")}>
                 <MesDonnees />
               </ThemeDeReglages>
             )}
+
+            {/* Le seul endroit où signaler autre chose qu'une question. Ici et pas
+                dans la navigation : c'est une porte de service, trouvable sans
+                occuper le devant. */}
+            <ThemeDeReglages id="theme-probleme" titre={t("probleme.titre")}>
+              <p className="text-petit text-stone-500">{t("probleme.texte")}</p>
+
+              <div className="mt-pas-6">
+                <UnRetour />
+              </div>
+
+              {/* Pas de lien vers l'administration : il est dans le rail, et un
+                  raccourci en double finit par mentir. */}
+              {administrateur ? null : (
+                <div className="mt-pas-8 pt-pas-6 border-t border-stone-900/8">
+                  <Button asChild variant="outline" size="sm">
+                    <Link href={ROUTES.commentCaMarche}>
+                      <BookOpen aria-hidden />
+                      {t("commentCaMarche")}
+                    </Link>
+                  </Button>
+                </div>
+              )}
+            </ThemeDeReglages>
           </div>
         </div>
       </Panneau>

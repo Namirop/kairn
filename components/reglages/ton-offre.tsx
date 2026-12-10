@@ -53,7 +53,9 @@ export function TonOffre({
   const portail = dossier && ouvert && (vend || paye);
 
   return (
-    <section>
+    // Deux feuilles côte à côte dès qu'il y a la place : l'offre en cours et
+    // celle qu'on peut prendre se comparent d'un coup d'œil.
+    <section className="gap-pas-3 grid md:grid-cols-2">
       {/* Le nom de la section est porté par la carte du thème qui la pose. */}
       <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-feuille">
         <p className="font-display text-titre-page leading-none font-extrabold tracking-[-0.035em] text-stone-900">

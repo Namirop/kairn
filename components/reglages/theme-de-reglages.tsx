@@ -3,8 +3,8 @@ import { cn } from "@/lib/fusion-des-classes";
 
 /**
  * Un thème de la page des réglages : une carte, son nom en tête, et ce qu'on y
- * décide. Les cartes se rangent en mosaïque sur grand écran (la page leur donne
- * leur place), l'une sous l'autre sur téléphone.
+ * décide. Le sommaire de la page vise son titre, qui garde de l'air au-dessus
+ * de lui à l'arrivée.
  *
  * La roche est pour l'offre : une carte sombre qui porte des feuilles claires,
  * pour qu'elle se distingue des réglages sans parler plus fort qu'eux.
@@ -37,7 +37,7 @@ export function ThemeDeReglages({
       <h2
         id={id}
         className={cn(
-          "font-display text-titre-bloc relative z-10 leading-tight font-bold",
+          "font-display text-titre-bloc scroll-mt-pas-16 relative z-10 leading-tight font-bold",
           ton === "roche" ? "text-stone-50" : "text-stone-900",
         )}
       >

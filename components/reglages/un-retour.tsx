@@ -90,7 +90,7 @@ export function UnRetour() {
           disabled={enCours}
           placeholder={t("messageExemple")}
           // 16 px sur mobile : en deçà, Safari zoome à la mise au point.
-          className="rounded-champ mt-pas-2 px-pas-3 py-pas-2 md:text-petit focus-visible:border-accent w-full resize-none border border-stone-300 bg-transparent text-base text-stone-900 outline-none disabled:opacity-45"
+          className="rounded-champ mt-pas-2 px-pas-4 py-pas-3 md:text-petit focus-visible:border-accent bg-surface-feuille w-full resize-none border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none hover:border-stone-900/20 disabled:opacity-45"
         />
       </div>
 

@@ -21,6 +21,8 @@ import { useLangue } from "@/lib/i18n/use-langue";
  */
 
 const GROUPE = "text-petit font-semibold text-stone-500";
+/** Les rangées d'un groupe, séparées d'un filet d'encre diluée. */
+const RANGEES = "divide-y divide-stone-900/8";
 
 export function FormulaireDeReglages({
   plafond,
@@ -64,8 +66,8 @@ export function FormulaireDeReglages({
   // remonte jusqu'ici, d'où leur `setModifie` explicite.
   return (
     <form action={envoyer} onInput={() => setModifie(true)} className="gap-pas-8 flex flex-col">
-      <fieldset className="gap-pas-2 flex flex-col border-0 p-0">
-        <legend className={`${GROUPE} mb-pas-3`}>{t("session")}</legend>
+      <fieldset className="border-0 p-0">
+        <legend className={`${GROUPE} mb-pas-4`}>{t("session")}</legend>
 
         <Reglage
           nom="plafond"
@@ -88,82 +90,84 @@ export function FormulaireDeReglages({
         />
       </fieldset>
 
-      <fieldset className="gap-pas-2 flex flex-col border-0 p-0">
-        <legend className={`${GROUPE} mb-pas-3`}>{t("envois")}</legend>
+      <fieldset className="border-0 p-0">
+        <legend className={`${GROUPE} mb-pas-4`}>{t("envois")}</legend>
 
-        <Reglage
-          nom="rappel"
-          intitule={t("rappel.intitule")}
-          explication={t("rappel.explication")}
-          controle={
-            <Switch
-              id="rappel"
-              name="rappel"
-              checked={rappel && emails}
-              onCheckedChange={(pose) => {
-                setRappel(pose);
-                setModifie(true);
-              }}
-              disabled={!emails}
-            />
-          }
-        >
-          {rappel && emails ? (
-            <div className="gap-pas-3 mt-pas-3 flex flex-wrap items-center">
-              <Label htmlFor="heure" className="text-petit">
-                {t("rappel.a")}
-              </Label>
-              <Input
-                id="heure"
-                name="heure"
-                defaultValue={etat.heure ?? heureEcrite}
-                key={etat.heure ?? "heure"}
-                inputMode="numeric"
-                autoComplete="off"
-                className="max-w-24"
-                aria-invalid={etat.heure ? true : undefined}
+        <div className={RANGEES}>
+          <Reglage
+            nom="rappel"
+            intitule={t("rappel.intitule")}
+            explication={t("rappel.explication")}
+            controle={
+              <Switch
+                id="rappel"
+                name="rappel"
+                checked={rappel && emails}
+                onCheckedChange={(pose) => {
+                  setRappel(pose);
+                  setModifie(true);
+                }}
+                disabled={!emails}
               />
-              <p className="text-petit text-stone-500">{t("rappel.fuseau")}</p>
-            </div>
-          ) : (
-            <input type="hidden" name="heure" value={heureEcrite} />
-          )}
-        </Reglage>
+            }
+          >
+            {rappel && emails ? (
+              <div className="gap-pas-3 mt-pas-3 flex flex-wrap items-center">
+                <Label htmlFor="heure" className="text-petit">
+                  {t("rappel.a")}
+                </Label>
+                <Input
+                  id="heure"
+                  name="heure"
+                  defaultValue={etat.heure ?? heureEcrite}
+                  key={etat.heure ?? "heure"}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  className="max-w-24"
+                  aria-invalid={etat.heure ? true : undefined}
+                />
+                <p className="text-petit text-stone-500">{t("rappel.fuseau")}</p>
+              </div>
+            ) : (
+              <input type="hidden" name="heure" value={heureEcrite} />
+            )}
+          </Reglage>
 
-        <Reglage
-          nom="alerte"
-          intitule={t("alerte.intitule")}
-          explication={t("alerte.explication")}
-          controle={
-            <Switch
-              id="alerte"
-              name="alerte"
-              checked={alerte && emails}
-              onCheckedChange={(pose) => {
-                setAlerte(pose);
-                setModifie(true);
-              }}
-              disabled={!emails}
-            />
-          }
-        />
+          <Reglage
+            nom="alerte"
+            intitule={t("alerte.intitule")}
+            explication={t("alerte.explication")}
+            controle={
+              <Switch
+                id="alerte"
+                name="alerte"
+                checked={alerte && emails}
+                onCheckedChange={(pose) => {
+                  setAlerte(pose);
+                  setModifie(true);
+                }}
+                disabled={!emails}
+              />
+            }
+          />
 
-        <Reglage
-          nom="emails"
-          intitule={t("emails.intitule")}
-          explication={t("emails.explication")}
-          controle={
-            <Switch
-              id="emails"
-              name="emails"
-              checked={emails}
-              onCheckedChange={(pose) => {
-                setEmails(pose);
-                setModifie(true);
-              }}
-            />
-          }
-        />
+          <Reglage
+            nom="emails"
+            intitule={t("emails.intitule")}
+            explication={t("emails.explication")}
+            controle={
+              <Switch
+                id="emails"
+                name="emails"
+                checked={emails}
+                onCheckedChange={(pose) => {
+                  setEmails(pose);
+                  setModifie(true);
+                }}
+              />
+            }
+          />
+        </div>
       </fieldset>
 
       <BarreDEnregistrement

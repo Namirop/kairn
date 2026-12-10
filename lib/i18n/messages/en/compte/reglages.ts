@@ -4,6 +4,7 @@ export const reglages: Messages["compte"]["reglages"] = {
   metaTitre: "Settings",
   titre: "Settings",
   chapo: "What you do in Kairn, and what Kairn does without you.",
+  sommaire: "Settings sections",
   themes: {
     revisions: "Your reviews",
     langue: "Language and time zone",

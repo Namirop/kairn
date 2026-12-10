@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import { signOut } from "@/lib/auth/client";
@@ -39,6 +40,7 @@ export function BoutonDeconnexion() {
           );
         }}
       >
+        <LogOut aria-hidden />
         {enCours ? t("enCours") : t("bouton")}
       </Button>
     </div>
