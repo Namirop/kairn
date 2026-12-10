@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ArrowRight, Lightbulb } from "lucide-react";
 import { SuiteDeLaQuestion } from "@/components/revision/suite-de-la-question";
 import { useVenirEnVue } from "@/components/revision/use-venir-en-vue";
 import { Button } from "@/components/ui/button";
@@ -41,13 +42,16 @@ export function ReponseCloze({
     return (
       <SuiteDeLaQuestion>
         {/* Un constat, pas un compliment. */}
-        <p className="text-corps text-stone-900">{t("cloze.termeAttendu")}</p>
+        <p className="text-titre-bloc font-display font-bold text-stone-900">
+          {t("cloze.termeAttendu")}
+        </p>
 
         {trou.aide ? <p className="mt-pas-2 text-petit text-stone-500">{t("cloze.aide")}</p> : null}
 
         <div className="mt-pas-6">
-          <Button type="button" disabled={enCours} onClick={() => trou.juger("GOOD")}>
+          <Button type="button" size="lg" disabled={enCours} onClick={() => trou.juger("GOOD")}>
             {dernier ? t("terminer") : t("continuer")}
+            <ArrowRight aria-hidden className="size-5" />
           </Button>
         </div>
       </SuiteDeLaQuestion>
@@ -69,13 +73,14 @@ export function ReponseCloze({
         <div className="gap-pas-2 mt-pas-6 flex flex-wrap">
           <Button
             type="button"
+            size="lg"
             variant="outline"
             disabled={enCours}
             onClick={() => trou.juger("HARD")}
           >
             {t("cloze.jeLAvais")}
           </Button>
-          <Button type="button" disabled={enCours} onClick={() => trou.juger("AGAIN")}>
+          <Button type="button" size="lg" disabled={enCours} onClick={() => trou.juger("AGAIN")}>
             {t("cloze.jeNeLAvaisPas")}
           </Button>
         </div>
@@ -93,11 +98,11 @@ export function ReponseCloze({
     >
       {/* La consigne au poids du corps, comme sur les autres formats : c'est ce
           qu'on demande, pas une légende du champ. */}
-      <label htmlFor="trou" className="text-corps block text-stone-900">
+      <label htmlFor="trou" className="text-corps block font-semibold text-stone-900">
         {t("cloze.consigne")}
       </label>
 
-      <div className="gap-pas-3 mt-pas-3 flex max-w-xl flex-col sm:flex-row sm:items-center">
+      <div className="gap-pas-3 mt-pas-3 flex max-w-2xl flex-col sm:flex-row sm:items-center">
         <Input
           id="trou"
           autoComplete="off"
@@ -107,13 +112,19 @@ export function ReponseCloze({
           /* Pas de `flex-1` sous `sm` : la rangée y passe en colonne, où
              `flex-1` gouverne la hauteur et écrase le champ. 48 px sur
              téléphone, comme le bouton qui le suit. */
-          className="w-full max-sm:h-12 sm:flex-1"
+          className="md:text-titre-bloc h-14 w-full font-medium sm:flex-1"
           value={trou.saisie}
           onChange={(evenement) => trou.saisir(evenement.target.value)}
         />
 
-        <Button type="submit" disabled={enCours || propre.length === 0} className="max-sm:h-12">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={enCours || propre.length === 0}
+          className="px-pas-8 h-14"
+        >
           {t("cloze.verifier")}
+          <ArrowRight aria-hidden className="size-5" />
         </Button>
       </div>
 
@@ -150,6 +161,7 @@ function CoupDePouce({ trou }: { trou: TexteATrou }) {
           className="-ml-pas-4 max-sm:h-11"
           onClick={trou.demanderDeLaide}
         >
+          <Lightbulb aria-hidden className="size-4" />
           {t("jeSeche")}
         </Button>
       </div>
@@ -161,12 +173,10 @@ function CoupDePouce({ trou }: { trou: TexteATrou }) {
        geste, et ces termes ne se cliquent pas. */
     <div
       ref={pistes}
-      className="rounded-carte bg-surface-papier px-pas-4 py-pas-3 mt-pas-4 max-w-xl"
+      className="rounded-carte bg-surface-feuille px-pas-6 py-pas-4 mt-pas-6 max-w-2xl shadow-(--profondeur-carte)"
       role="status"
     >
-      <p className="text-mono font-mono tracking-[0.12em] text-stone-500 uppercase">
-        {t("pistes")}
-      </p>
+      <p className="text-petit font-semibold text-stone-900">{t("pistes")}</p>
 
       {/* Le jeton est en `em` : la taille se pose sur la liste, jamais sur le
           jeton (deux `font-size` sur un élément, le gagnant ne se lit pas). */}

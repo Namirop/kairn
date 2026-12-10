@@ -37,7 +37,7 @@ export function SortiDuCycle({
     // ce qui se lit comme un défaut de chargement.
     <div
       role="status"
-      className="rounded-champ bg-surface-papier mb-pas-8 px-pas-4 py-pas-3 md:px-pas-6 bande-qui-se-pose w-full"
+      className="rounded-carte bg-surface-feuille mb-pas-8 px-pas-4 py-pas-3 md:px-pas-6 bande-qui-se-pose w-full shadow-(--profondeur-carte)"
     >
       {/* Sur téléphone, le geste se pose au bout de la première ligne : seul à
           la ligne, il ne se rattachait plus à sa phrase. Dès `md`, il revient

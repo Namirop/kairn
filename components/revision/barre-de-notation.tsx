@@ -80,7 +80,7 @@ export function BarreDeNotation({
 
   return (
     <div>
-      <p className="text-corps text-stone-900">{t("question")}</p>
+      <p className="text-corps font-semibold text-stone-900">{t("question")}</p>
 
       <div className="gap-pas-2 mt-pas-3 grid grid-cols-2 sm:grid-cols-4">
         {NIVEAUX.map((note, rang) => (
@@ -91,7 +91,7 @@ export function BarreDeNotation({
             disabled={enCours}
             onClick={() => onNoter(note)}
             aria-keyshortcuts={TOUCHES[rang]}
-            className="py-pas-3 px-pas-3 h-auto w-full text-center font-normal whitespace-normal"
+            className="py-pas-4 px-pas-3 h-auto w-full text-center whitespace-normal"
           >
             {/* Le lecteur d'écran a la touche par `aria-keyshortcuts`. */}
             <kbd aria-hidden className="touche-de-note">
@@ -105,7 +105,7 @@ export function BarreDeNotation({
       {/* Masqué au lecteur d'écran, qui a déjà les libellés dans l'ordre. */}
       <div
         aria-hidden
-        className="mt-pas-2 text-mono hidden justify-between font-mono text-stone-500 sm:flex"
+        className="mt-pas-2 text-petit hidden justify-between text-stone-500 sm:flex"
       >
         <span>{t("oublie")}</span>
         <span>{t("immediat")}</span>

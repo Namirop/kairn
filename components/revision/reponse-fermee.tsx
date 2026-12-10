@@ -72,23 +72,25 @@ export function ReponseFermee({
                 // La pierre, pas la pilule : une option tient plusieurs lignes,
                 // et le rayon d'une pilule y mangerait le premier et le dernier
                 // mot.
-                "rounded-pierre gap-pas-3 py-pas-3 h-auto w-full justify-start text-left font-normal whitespace-normal disabled:opacity-100",
-                // Le papier de la carte, sinon l'option prend la couleur du sol
-                // de la session et ne se voit plus. Une fois la réponse donnée,
-                // les options hors jeu le rendent et redescendent dans le sol.
+                "rounded-pierre gap-pas-4 py-pas-4 px-pas-4 h-auto w-full justify-start border-2 border-transparent text-left font-medium whitespace-normal disabled:opacity-100",
+                // En relief comme tout bouton tant qu'on choisit. Une fois la
+                // réponse donnée, les options hors jeu redescendent dans le sol.
                 // Un seul `bg-*` par état : deux laisseraient l'ordre de la
                 // feuille décider.
-                !repondu ? "bg-surface-papier" : "",
-                repondu && estBonne ? "border-lichen-deep bg-surface-papier text-stone-900" : "",
-                repondu && estChoisie && !estBonne ? "border-alerte bg-alerte-surface" : "",
-                repondu && !estBonne && !estChoisie ? "text-stone-500" : "",
+                repondu && estBonne ? "border-lichen-deep text-stone-900" : "",
+                repondu && estChoisie && !estBonne
+                  ? "border-alerte bg-alerte-surface shadow-none"
+                  : "",
+                repondu && !estBonne && !estChoisie
+                  ? "bg-transparent text-stone-500 shadow-none"
+                  : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
             >
-              <span aria-hidden className="text-mono font-mono text-stone-500">
+              <kbd aria-hidden className="touche-de-note shrink-0">
                 {TOUCHES[rang]}
-              </span>
+              </kbd>
               <span className="text-corps">
                 <TexteTechnique>{option}</TexteTechnique>
               </span>

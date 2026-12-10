@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -32,6 +33,7 @@ export function SortieDuCycleAction({
         /* 44 px sur téléphone : à la hauteur `sm`, il se ratait au doigt. */
         className="max-sm:px-pas-6 self-start max-sm:h-11 sm:self-auto"
       >
+        <Check aria-hidden className="size-4" />
         {t("geste")}
       </Button>
 

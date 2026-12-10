@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import { BlocReponse } from "@/components/revision/bloc-reponse";
 import { SuiteDeLaQuestion } from "@/components/revision/suite-de-la-question";
 import { etalonUtile } from "@/lib/domain/etalon-utile";
@@ -55,8 +56,9 @@ export function CorrectionFermee({
       ) : null}
 
       <div className="gap-pas-4 flex flex-wrap items-center">
-        <Button type="button" disabled={enCours || !lu} onClick={onSuite}>
+        <Button type="button" size="lg" disabled={enCours || !lu} onClick={onSuite}>
           {dernier ? t("terminer") : t("continuer")}
+          <ArrowRight aria-hidden className="size-5" />
         </Button>
 
         {/* La place est tenue : la ligne s'efface sans faire remonter la carte. */}

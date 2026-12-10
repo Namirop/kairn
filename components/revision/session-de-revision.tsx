@@ -132,14 +132,11 @@ export function SessionDeRevision({
   if (liste.length === 0) return vide;
 
   return (
-    // « Session » va en marge (il nomme le mode, constant), la date reste dans
-    // l'en-tête : ce qui change se lit là où l'on lit.
     <SceneDeSession
       enTete={
         <EnTeteDeScene
           intitule={t("intitule")}
           precision={jour}
-          intituleEnMarge
           sortie={{
             titre: t("arreterTitre"),
             /*
@@ -155,7 +152,6 @@ export function SessionDeRevision({
           }}
         />
       }
-      mention={t("intitule")}
       rail={<EtatDeSession faites={faites} total={liste.length} serie={serie} rappel={rappel} />}
     >
       {sorti ? <SortiDuCycle concept={sorti} onAnnule={() => setSorti(null)} /> : null}

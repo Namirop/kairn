@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -25,6 +26,7 @@ export function JeterLaPierre({ enCours, onJeter }: { enCours: boolean; onJeter:
            du contenu et sur l'autre sortie. */
         className="max-sm:px-pas-4 -ml-pas-4 max-sm:h-11"
       >
+        <Undo2 aria-hidden className="size-4" />
         {t("jeterLaPierre")}
       </Button>
     </div>

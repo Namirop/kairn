@@ -54,3 +54,15 @@ body:has([data-passage]) [data-coquille] {
     padding-left: var(--pas-2);
   }
 }
+
+/*
+  Sur grand écran, une session pose sa propre feuille, la colonne des questions,
+  et l'état du jour à côté, sur le cadre : la feuille de la coquille s'efface.
+*/
+@media (min-width: 64rem) {
+  body:has([data-passage]) [data-feuille] {
+    --surface-session: transparent;
+    overflow: visible;
+    box-shadow: none;
+  }
+}

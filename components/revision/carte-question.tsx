@@ -42,57 +42,58 @@ export function CarteQuestion({
 
   return (
     <section className="flex w-full flex-col">
-      <div className="gap-pas-4 flex items-baseline justify-between">
-        {/* L'interlettrage se resserre sur téléphone : trois tags courants
-            (une quarantaine de caractères) n'y tiendraient pas sur une ligne. */}
-        <p className="text-mono font-mono tracking-[0.06em] text-stone-500 uppercase sm:tracking-[0.12em]">
-          {tags.join(" · ")}
-        </p>
-
-        {chiffree ? (
-          <p className="text-mono shrink-0 font-mono text-stone-500 tabular-nums">
-            {rang + 1} / {total}
-          </p>
-        ) : null}
-      </div>
-
       {/* Une carte par question, posée sur celles qui restent : la clé la fait
           monter de la pile à chaque question. Voir `app/styles/revision.css`. */}
       <div
         key={rang}
-        className="carte-en-pile mt-pas-3"
+        className="carte-en-pile"
         data-reste={Math.min(2, Math.max(0, total - rang - 1))}
       >
         {/* `--pas-dedans` suit la hauteur de fenêtre et serait trop large autour
             de la colonne étroite d'un téléphone : un cran de moins y suffit. */}
-        <div className="carte-du-dessus rounded-carte bg-surface-papier p-pas-4 md:p-pas-dedans">
+        <div className="carte-du-dessus rounded-carte bg-surface-feuille p-pas-6 md:p-pas-dedans">
+          {/* Le thème situe la question ; l'intervalle tenu depuis le dernier
+              passage explique l'effort demandé. Les deux se lisent avant. */}
+          <div className="mb-pas-6 gap-x-pas-4 gap-y-pas-2 flex flex-wrap items-center justify-between max-md:justify-center">
+            <p className="gap-pas-2 flex flex-wrap max-md:justify-center">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-galet bg-craie-creux px-pas-3 text-petit py-0.5 font-medium text-stone-700"
+                >
+                  {tag.replaceAll("-", " ")}
+                </span>
+              ))}
+            </p>
+
+            {chiffree ? (
+              <p className="text-petit shrink-0 font-medium text-stone-500 tabular-nums">
+                {rang + 1} / {total}
+              </p>
+            ) : vuIlYaJours === null ? null : (
+              <p className="text-petit text-stone-500">
+                {t("dernierPassage", { jours: vuIlYaJours })}
+              </p>
+            )}
+          </div>
+
           {/* L'énoncé porte son propre titre, et parfois un extrait de code en
               bloc qui ne peut pas vivre dans un `h1`. Voir `EnonceDeQuestion`. */}
           {enonce}
-
-          {/* L'intervalle qu'on vient de tenir explique l'effort demandé. */}
-          {vuIlYaJours === null ? null : (
-            <p className="mt-pas-6 text-petit text-stone-500 max-md:text-center">
-              {t("dernierPassage", { jours: vuIlYaJours })}
-            </p>
-          )}
         </div>
       </div>
 
       {children}
 
-      {/* Sur téléphone, un pas de scène au-dessus du trait creuserait une
-          centaine de pixels de vide : un écart plus court y suffit. */}
-      <div className="mt-pas-8 md:mt-pas-scene pt-pas-6 border-t border-stone-300">
+      {/* Le pied de la scène : les gestes qui portent sur le concept ou la
+          question, en retrait de la réponse. Sur téléphone, un pas de scène
+          au-dessus creuserait une centaine de pixels de vide. */}
+      <div className="mt-pas-8 md:mt-pas-scene pt-pas-6 gap-pas-4 flex flex-wrap items-center justify-between border-t border-stone-900/10">
         {actions}
 
         {/* Le signalement est le plus léger des gestes : un défaut à remonter,
             pas une décision sur la mémoire. */}
-        {variantId ? (
-          <div className={actions ? "mt-pas-8" : undefined}>
-            <SignalerLaQuestion key={variantId} variantId={variantId} />
-          </div>
-        ) : null}
+        {variantId ? <SignalerLaQuestion key={variantId} variantId={variantId} /> : null}
       </div>
     </section>
   );

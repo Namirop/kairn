@@ -25,7 +25,7 @@ import { TROU } from "@/lib/domain/reponse-cloze";
 export type FondDuTrou = "papier" | "ombre" | "roche";
 
 const CREUX: Record<FondDuTrou, string> = {
-  papier: "bg-surface-ombre",
+  papier: "bg-craie-creux",
   ombre: "bg-stone-300",
   roche: "bg-stone-900",
 };

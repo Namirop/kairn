@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
-import { MotDeMarge } from "@/components/revision/mot-de-marge";
 
 /**
  * La scène d'un passage de questions : la colonne où l'on répond, et la bande
@@ -17,21 +16,18 @@ import { MotDeMarge } from "@/components/revision/mot-de-marge";
  * Le contenu est centré en hauteur par `m-auto` et non `justify-center` : quand
  * une question dépasse la fenêtre, les marges tombent à zéro, alors qu'un
  * centrage par le conteneur couperait le haut, devenu inatteignable.
+ *
+ * Sur grand écran, la colonne des questions devient la feuille et la bande se
+ * pose à côté, sur le cadre : la coquille rend sa feuille transparente
+ * (`app/styles/coquille.css`).
  */
 export function SceneDeSession({
   enTete,
-  mention,
   rail,
   children,
 }: {
   /** Ce qui nomme le passage en cours et permet de s'en aller. Facultatif. */
   enTete?: ReactNode;
-  /**
-   * Le nom du passage, repris en grand dans la marge gauche quand la colonne est
-   * assez large. L'en-tête efface alors le sien : la même requête de conteneur
-   * décide des deux, donc exactement l'un des deux est visible.
-   */
-  mention?: string;
   /**
    * L'état à montrer à côté des questions. Absent, la scène n'a qu'une colonne :
    * c'est le cas de l'entraînement, qui n'a pas de fin à situer.
@@ -47,15 +43,13 @@ export function SceneDeSession({
         {rail ? (
           // En bande, elle colle au défilement pour rester visible sur une
           // question longue. Elle colle au bord : la coquille s'est retirée.
-          <aside className="bg-surface-roche grain grain-clair relative overflow-hidden text-stone-50 max-lg:sticky max-lg:top-0 max-lg:z-20 lg:order-2 lg:w-80 lg:shrink-0">
+          <aside className="bg-surface-roche grain grain-clair relative overflow-hidden text-stone-50 max-lg:sticky max-lg:top-0 max-lg:z-20 lg:sticky lg:top-0 lg:order-2 lg:h-[calc(100dvh-2*var(--pas-2))] lg:w-80 lg:shrink-0 lg:bg-transparent lg:after:hidden">
             <div className="relative z-10 h-full">{rail}</div>
           </aside>
         ) : null}
 
-        <div className="px-pas-4 md:px-pas-8 py-pas-scene grain @container relative flex flex-1 overflow-hidden lg:order-1">
+        <div className="px-pas-4 md:px-pas-8 py-pas-scene grain lg:rounded-feuille lg:bg-surface-craie @container relative flex flex-1 overflow-hidden lg:order-1 lg:shadow-(--profondeur-feuille)">
           <div className="relative z-10 m-auto w-full max-w-3xl">
-            {mention ? <MotDeMarge mot={mention} /> : null}
-
             {enTete ? <div className="mb-pas-8">{enTete}</div> : null}
             {children}
           </div>

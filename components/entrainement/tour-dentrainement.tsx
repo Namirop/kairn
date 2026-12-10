@@ -116,14 +116,12 @@ export function TourDentrainement({
         <EnTeteDeScene
           intitule={t("intitule")}
           precision={t("precision")}
-          intituleEnMarge
           sortie={{
             titre: t("arreterTitre"),
             consequence: t("consequence"),
           }}
         />
       }
-      mention={t("intitule")}
     >
       <DerouleQuestions
         key={questions.map((question) => question.variantId).join()}

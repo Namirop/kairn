@@ -13,7 +13,7 @@
   }
 
   .carte-en-pile > .carte-du-dessus {
-    box-shadow: var(--profondeur-2);
+    box-shadow: var(--profondeur-carte-haute);
   }
 
   .carte-en-pile::before,
@@ -23,20 +23,21 @@
     z-index: -1;
     height: 3rem;
     border-radius: var(--r-carte);
-    background: var(--surface-papier);
+    background: var(--surface-feuille);
   }
 
   .carte-en-pile::before {
     inset-inline: var(--pas-4);
     bottom: calc(var(--pas-2) * -1);
-    opacity: 0.7;
-    box-shadow: var(--profondeur-1);
+    opacity: 0.8;
+    box-shadow: var(--profondeur-carte);
   }
 
   .carte-en-pile::after {
     inset-inline: var(--pas-8);
     bottom: calc(var(--pas-2) * -2);
-    opacity: 0.4;
+    opacity: 0.5;
+    box-shadow: var(--profondeur-carte);
   }
 
   .carte-en-pile[data-reste="0"]::before,
@@ -70,7 +71,7 @@
     height: 1.375rem;
     padding: 0 0.3125rem;
     border-radius: var(--r-pierre);
-    background: var(--surface-ombre);
+    background: var(--craie-creux);
     box-shadow: 0 2px 0 var(--stone-300);
     color: var(--stone-500);
     font: 500 0.75rem var(--police-donnees);

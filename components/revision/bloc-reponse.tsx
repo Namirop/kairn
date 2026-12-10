@@ -22,7 +22,7 @@ export function BlocReponse({
   const t = useTranslations("revision.question");
 
   return (
-    <div className="rounded-carte bg-surface-roche grain grain-clair p-pas-6 md:p-pas-8 relative overflow-hidden">
+    <div className="rounded-carte bg-surface-roche grain grain-clair p-pas-6 md:p-pas-8 relative overflow-hidden shadow-(--profondeur-carte-haute)">
       {/* Les jetons de code s'inversent ici, et seulement ici : de l'encre diluée
           sur la roche est plus sombre que la roche, donc invisible. */}
       {/* À partir de `sm`, l'intitulé passe dans une colonne de marge, comme
@@ -30,7 +30,7 @@ export function BlocReponse({
           En dessous, il repasse au-dessus, la marge mangerait la moitié de la
           ligne. */}
       <div className="[&_code]:bg-jeton-clair [&_code]:border-jeton-bord-clair gap-pas-3 sm:gap-pas-8 relative z-10 flex flex-col sm:grid sm:grid-cols-[8.5rem_1fr] sm:items-start">
-        <p className="text-mono font-mono tracking-[0.12em] text-stone-400 uppercase sm:pt-[0.3em]">
+        <p className="text-petit font-semibold text-stone-300 sm:pt-[0.2em]">
           {intitule ?? t("laReponse")}
         </p>
 

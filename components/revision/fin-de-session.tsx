@@ -128,7 +128,7 @@ export function FinDeSession({
       {/* Le concept est cité, donc aligné à gauche : c'est le seul texte de
           l'écran qui vient de l'utilisateur. */}
       {carte ? (
-        <div className="mt-pas-12 p-pas-4 md:p-pas-6 rounded-carte bg-surface-ombre max-w-lg text-left">
+        <div className="mt-pas-12 p-pas-4 md:p-pas-6 rounded-carte bg-surface-feuille max-w-lg text-left shadow-(--profondeur-carte)">
           <p className="text-mono font-mono tracking-[0.12em] text-stone-500 uppercase">
             {t("fin.maitrise")}
           </p>
