@@ -30,19 +30,27 @@ function Questions({ nombre }: { nombre: number }) {
 
   if (nombre === 0) return null;
 
+  return <p className="text-petit text-stone-500">{t("questionsEcrites", { nombre })}</p>;
+}
+
+/** Un thème lu comme des mots : les traits d'union du découpage n'y disent rien. */
+function Theme({ tag }: { tag: string }) {
   return (
-    <p className="mt-pas-3 text-mono font-mono tracking-[0.12em] text-stone-500 uppercase">
-      {t("questionsEcrites", { nombre })}
-    </p>
+    <span className="rounded-galet bg-craie-creux px-pas-3 text-petit py-0.5 font-medium text-stone-700">
+      {tag.replaceAll("-", " ")}
+    </span>
   );
 }
 
 export function ConceptCorrigeable({
   concept,
+  rang,
   inputId,
   ancre,
 }: {
   concept: ConceptLu;
+  /** Sa place dans le dépôt, dans l'ordre du texte : un repère, pas un rang. */
+  rang: number;
   inputId: string;
   /** L'ancre du premier concept douteux, visée depuis le chapeau du dépôt. */
   ancre?: string;
@@ -54,7 +62,10 @@ export function ConceptCorrigeable({
   return (
     // Le dégagement de l'ancre vaut la barre collante du haut, qui sinon
     // recouvrirait le concept visé.
-    <li id={ancre} className="p-pas-6 rounded-carte bg-surface-papier scroll-mt-20 md:scroll-mt-24">
+    <li
+      id={ancre}
+      className="p-pas-6 md:p-pas-8 rounded-carte bg-surface-feuille scroll-mt-20 shadow-(--profondeur-carte) md:scroll-mt-24"
+    >
       {edition ? (
         <form action={modifierConceptAction} className="gap-pas-3 flex flex-col">
           <input type="hidden" name="atomId" value={concept.id} />
@@ -69,7 +80,7 @@ export function ConceptCorrigeable({
             value={texte}
             onChange={(evenement) => setTexte(evenement.target.value)}
             // 16 px sur mobile : en deçà, Safari zoome à la mise au point.
-            className="p-pas-3 md:text-petit rounded-champ bg-surface-ombre w-full resize-y border border-stone-300 text-base leading-relaxed"
+            className="p-pas-3 md:text-petit rounded-champ bg-surface-feuille w-full resize-y border border-transparent text-base leading-relaxed shadow-(--profondeur-creux)"
           />
           <p className="text-petit text-stone-500">{t("avertissementReecriture")}</p>
           <div className="gap-pas-2 flex">
@@ -83,27 +94,31 @@ export function ConceptCorrigeable({
         </form>
       ) : (
         <>
-          <div className="gap-pas-3 flex flex-wrap items-baseline">
+          <div className="gap-pas-2 flex flex-wrap items-center">
+            <span
+              aria-hidden
+              className="text-petit mr-pas-1 font-mono font-medium text-stone-500 tabular-nums"
+            >
+              {String(rang).padStart(2, "0")}
+            </span>
             {concept.tags.map((tag) => (
-              <Badge key={tag}>{tag}</Badge>
+              <Theme key={tag} tag={tag} />
             ))}
             {concept.uncertain ? <Badge variant="alerte">{t("aVerifier")}</Badge> : null}
-            {concept.archivedByUser ? <Badge>{t("sortiDuCycle")}</Badge> : null}
+            {concept.archivedByUser ? <Badge variant="pose">{t("sortiDuCycle")}</Badge> : null}
           </div>
 
           {/* `TexteRiche` pour lire le concept comme le dépôt dont il sort, si
               un extrait de plusieurs lignes y apparaît un jour. */}
-          <div className="mt-pas-2 text-corps text-stone-900">
+          <div className="mt-pas-4 text-corps leading-relaxed font-medium text-stone-900">
             <TexteRiche>{concept.concept}</TexteRiche>
           </div>
 
           {concept.uncertain ? (
-            <BlocDetache ton="alerte" className="mt-pas-3">
-              <p className="text-petit text-stone-500">{t("douteux")}</p>
+            <BlocDetache ton="alerte" className="mt-pas-4">
+              <p className="text-petit text-stone-700">{t("douteux")}</p>
             </BlocDetache>
-          ) : (
-            <Questions nombre={concept.questions} />
-          )}
+          ) : null}
 
           {/* L'archivage se défait ici, sinon « je maîtrise ça » serait un aller
               sans retour. */}
@@ -120,9 +135,12 @@ export function ConceptCorrigeable({
             </div>
           ) : null}
 
-          {/* Confirmation en deux temps, comme pour un dépôt : la suppression
-              emporte les questions du concept et tous leurs passages. */}
-          <div className="mt-pas-4">
+          {/* Le pied de la carte : le nombre de questions à gauche, les gestes à
+              droite. Confirmation en deux temps, comme pour un dépôt : la
+              suppression emporte les questions du concept et tous leurs
+              passages. */}
+          <div className="mt-pas-6 pt-pas-4 gap-pas-3 flex flex-wrap items-center justify-between border-t border-stone-900/8">
+            {concept.uncertain ? <span /> : <Questions nombre={concept.questions} />}
             <SuppressionEnDeuxTemps
               action={supprimerConceptAction}
               champs={{ atomId: concept.id, inputId }}

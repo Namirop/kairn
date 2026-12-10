@@ -37,3 +37,13 @@ export function apercuDeProse(texte: string, longueur: number): string {
 
   return sansGras(morceaux.join(SEPARATEUR)).replace(/\s+/g, " ").trim().slice(0, longueur).trim();
 }
+
+/**
+ * La tête d'un aperçu, son premier bloc, qu'une feuille de dépôt affiche comme
+ * un titre, et la suite. Un aperçu d'un seul bloc n'a pas de suite.
+ */
+export function teteDApercu(apercu: string): { tete: string; suite: string } {
+  const [tete = "", ...suite] = apercu.split(SEPARATEUR);
+
+  return { tete: tete.trim(), suite: suite.join(SEPARATEUR).trim() };
+}

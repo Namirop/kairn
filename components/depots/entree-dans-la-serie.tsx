@@ -20,16 +20,18 @@ export function EntreeDansLaSerie({ charge }: { charge: ChargeDuJour }) {
   if (charge.aujourdhui === 0 && charge.enAttente === 0) return null;
 
   return (
-    <BlocDetache className="mt-pas-6 text-center md:text-left">
+    <BlocDetache className="mt-pas-6">
       {charge.aujourdhui > 0 ? (
-        <>
-          <p className="text-corps text-stone-900">
+        // Une phrase et son geste sur une ligne dès qu'il y a la place : le
+        // bloc reste un encart, pas une section.
+        <div className="gap-pas-4 flex flex-col md:flex-row md:items-center md:justify-between">
+          <p className="text-corps font-medium text-stone-900">
             {t("aujourdhui", { nombre: charge.aujourdhui })}
           </p>
-          <Button asChild className="mt-pas-4 w-full md:w-auto">
+          <Button asChild className="w-full md:w-auto">
             <Link href={ROUTES.reviser}>{t("commencer")}</Link>
           </Button>
-        </>
+        </div>
       ) : (
         <p className="text-corps text-stone-900">
           {t("journeeFaite", { nombre: charge.enAttente })}

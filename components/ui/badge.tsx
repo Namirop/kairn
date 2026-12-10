@@ -16,7 +16,7 @@ const badgeVariants = cva(
         du: "text-accent-profond",
         streak: "text-ember-deep",
         alerte: "bg-alerte-surface px-pas-2 py-0.5 text-alerte",
-        pose: "bg-surface-ombre px-pas-2 py-0.5 text-stone-500",
+        pose: "bg-stone-900/6 px-pas-2 py-0.5 text-stone-500",
       },
     },
     defaultVariants: { variant: "default" },
