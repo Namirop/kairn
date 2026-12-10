@@ -14,10 +14,10 @@ export function OffreComplete() {
   const t = useTranslations("compte.offre");
 
   return (
-    <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-givre mt-pas-3">
+    <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-feuille mt-pas-3">
       <div className="gap-pas-3 flex flex-wrap items-baseline justify-between">
         <p className="text-corps font-semibold text-stone-900">{t("complete.titre")}</p>
-        <p className="text-petit font-mono text-stone-700 tabular-nums">
+        <p className="text-petit font-medium text-stone-700 tabular-nums">
           {t("parMois", { plafond: PLAFOND_PAYANT })}
         </p>
       </div>

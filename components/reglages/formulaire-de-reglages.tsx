@@ -20,7 +20,7 @@ import { useLangue } from "@/lib/i18n/use-langue";
  * « quelque chose a-t-il bougé ».
  */
 
-const GROUPE = "text-mono font-mono tracking-[0.14em] text-stone-500 uppercase";
+const GROUPE = "text-petit font-semibold text-stone-500";
 
 export function FormulaireDeReglages({
   plafond,

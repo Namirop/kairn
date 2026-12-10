@@ -54,21 +54,16 @@ export function TonOffre({
 
   return (
     <section>
-      {/* Un sous-groupe du thème « Ton compte », nommé comme les groupes du
-          formulaire de réglages. */}
-      <h3 className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
-        {t("titre")}
-      </h3>
-
-      <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-papier mt-pas-3">
-        <p className="text-h2-app leading-none font-semibold text-stone-900">
+      {/* Le nom de la section est porté par la carte du thème qui la pose. */}
+      <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-feuille">
+        <p className="font-display text-titre-page leading-none font-extrabold tracking-[-0.035em] text-stone-900">
           {paye ? t("complet") : t("gratuit")}
         </p>
-        <p className="mt-pas-2 text-petit font-mono text-stone-500 tabular-nums">
+        <p className="mt-pas-2 text-petit font-medium text-stone-500 tabular-nums">
           {t("parMois", { plafond })}
         </p>
 
-        <p className="mt-pas-4 pt-pas-4 text-petit max-w-prose border-t border-stone-300/70 text-stone-500">
+        <p className="mt-pas-4 pt-pas-4 text-petit max-w-prose border-t border-stone-900/10 text-stone-500">
           <Etat
             paye={paye}
             terme={terme}
@@ -108,7 +103,7 @@ export function TonOffre({
         ) : null}
       </div>
 
-      {/* Une carte sœur et non un bloc dans la première : emboîtées, les deux
+      {/* Une feuille sœur et non un bloc dans la première : emboîtées, les deux
           surfaces sont trop proches en luminance pour se séparer. */}
       {!paye && ouvert && vend ? <OffreComplete /> : null}
     </section>
