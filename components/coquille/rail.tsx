@@ -32,7 +32,7 @@ export function Rail({ administrateur }: { administrateur: boolean }) {
          la lumière de la roche. */
       data-coquille="rail"
       data-surface="roche"
-      className="bg-surface-roche grain grain-clair w-rail fixed inset-y-0 left-0 z-30 hidden overflow-hidden text-stone-50 md:block"
+      className="w-rail fixed inset-y-0 left-0 z-30 hidden overflow-hidden text-stone-50 before:hidden md:block"
     >
       {/* Au-dessus du grain et de la lumière, pseudo-éléments positionnés qui
           passeraient sinon par-dessus. */}

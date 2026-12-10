@@ -27,6 +27,19 @@ form:has(> .sortie-de-secours) + .sortie-de-secours,
 }
 
 /*
+  La feuille de l'application : sous connexion, le papier devient la craie et
+  l'ombre la feuille. Les écrans qui n'ont pas encore leur composition propre
+  quittent ainsi le bleu ciel avec les autres, sans qu'aucun composant ne change
+  de nom de surface. La session pose sa carte sur la craie, comme le reste.
+*/
+[data-feuille] {
+  --surface-papier: var(--surface-craie);
+  --surface-ombre: var(--surface-feuille);
+  --surface-givre: var(--surface-feuille);
+  --surface-session: var(--surface-craie);
+}
+
+/*
   Une session prend l'écran, et la coquille (rail et en-tête) se retire : c'est
   le seul moment où l'on ne navigue pas. La sortie est « Arrêter là », dans la
   scène. Sur téléphone, la barre basse reste : c'est la seule navigation de
@@ -38,6 +51,6 @@ body:has([data-passage]) [data-coquille] {
 
 @media (min-width: 48rem) {
   body:has([data-passage]) [data-colonne] {
-    padding-left: 0;
+    padding-left: var(--pas-2);
   }
 }

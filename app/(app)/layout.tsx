@@ -30,15 +30,29 @@ export default async function CoquilleApplication({ children }: { children: Reac
       {/* La hauteur descend par le flux, sans soustraire celle de l'en-tête :
           un écran peut s'en passer (la session), et la pile doit alors remplir
           la fenêtre. */}
-      <div className="bg-surface-papier flex min-h-dvh flex-col">
+      <div className="bg-surface-craie md:bg-surface-roche flex min-h-dvh flex-col">
+        {/* Le cadre de roche, sur bureau : le rail s'y pose sans fond propre, et
+            la page est une feuille posée dedans. Fixe, il ne défile pas avec
+            elle ; `data-surface` lui donne la lumière de la roche. */}
+        <div
+          aria-hidden
+          data-surface="roche"
+          className="bg-surface-roche grain grain-clair fixed inset-0 hidden overflow-hidden md:block"
+        />
         <Rail administrateur={administrateur} />
         {/* Le décalage du rail vit ici, et la règle de passage le reprend à
-            zéro quand le rail s'efface — voir `app/styles/coquille.css`. */}
-        <div data-colonne className="md:pl-rail flex flex-1 flex-col">
+            zéro quand le rail s'efface — voir `app/styles/coquille.css`.
+            Positionnée, la colonne passe au-dessus du cadre. */}
+        <div data-colonne className="md:pl-rail md:p-pas-2 relative flex flex-1 flex-col">
           <EnTete />
           {/* Ni mesure ni rembourrage : chaque écran est une pile de panneaux
-              qui porte les siens, et leurs fonds vont d'un bord à l'autre. */}
-          <main className="flex flex-1 flex-col">{children}</main>
+              qui porte les siens. La feuille les coupe à son arrondi. */}
+          <main
+            data-feuille
+            className="md:rounded-feuille flex flex-1 flex-col md:overflow-clip md:shadow-(--profondeur-feuille)"
+          >
+            {children}
+          </main>
         </div>
         <BarreBasse administrateur={administrateur} />
         <AccordFuseau enregistre={fuseau} />

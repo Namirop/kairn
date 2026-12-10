@@ -11,7 +11,8 @@
  * panneau sombre qui hériterait des gris du papier serait illisible.
  */
 
-export type Surface = "papier" | "ombre" | "givre" | "roche" | "lac" | "session";
+export type Surface =
+  "papier" | "ombre" | "givre" | "roche" | "lac" | "session" | "craie" | "feuille";
 
 type Habillage = {
   fond: string;
@@ -39,6 +40,26 @@ export const SURFACES: Record<Surface, Habillage> = {
     second: "text-stone-500",
     grain: "grain",
     objet: "bg-surface-papier",
+    sombre: false,
+  },
+  /*
+    Le sol de l'application sous connexion. Ses objets sont des feuilles,
+    détachées par leur ombre (`--profondeur-carte`) plutôt que par une teinte.
+  */
+  craie: {
+    fond: "bg-surface-craie",
+    encre: "text-stone-900",
+    second: "text-stone-500",
+    grain: "grain",
+    objet: "bg-surface-feuille",
+    sombre: false,
+  },
+  feuille: {
+    fond: "bg-surface-feuille",
+    encre: "text-stone-900",
+    second: "text-stone-500",
+    grain: "grain",
+    objet: "bg-surface-craie",
     sombre: false,
   },
   givre: {

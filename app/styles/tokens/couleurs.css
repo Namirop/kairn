@@ -39,6 +39,21 @@
   */
   --surface-session: #b3cfda;
 
+  /*
+    Les deux surfaces de l'application sous connexion. La craie est le sol, un
+    blanc cassé chaud : le bleu y reste aux objets (la roche, l'encre, l'accent)
+    au lieu de teinter tout l'écran, où il aplatissait tout. La feuille est ce
+    qu'on pose dessus, plus claire, détachée par son ombre et non par une
+    teinte.
+
+    Le creux de la craie est le fond d'un champ ou d'un puits dans une feuille ;
+    celui de la roche, le puits où se pose un dessin sur un panneau sombre.
+  */
+  --surface-craie: #f1efea;
+  --surface-feuille: #fdfcfa;
+  --craie-creux: #e8e5de;
+  --roche-creux: #152131;
+
   /* Pierre : peint aussi les cairns, les arêtes du relief, l'encre et le pied
      de page, d'où sa teinte bleu de nuit. */
   --stone-50: #f4f9fb;

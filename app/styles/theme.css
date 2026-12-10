@@ -61,6 +61,14 @@
   --color-surface-session: var(--surface-session);
   --color-surface-roche: var(--surface-roche);
   --color-surface-lac: var(--surface-lac);
+  --color-surface-craie: var(--surface-craie);
+  --color-surface-feuille: var(--surface-feuille);
+  --color-craie-creux: var(--craie-creux);
+  --color-roche-creux: var(--roche-creux);
+
+  --text-titre-page: var(--t-titre-page);
+  --text-titre-bloc: var(--t-titre-bloc);
+  --radius-feuille: var(--r-feuille);
 
   --radius-plein: var(--r-plein);
   --radius-pierre: var(--r-pierre);
