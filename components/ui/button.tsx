@@ -24,7 +24,9 @@ const buttonVariants = cva(
           "bg-stone-900 text-stone-50 shadow-(--profondeur-bouton) hover:-translate-y-px hover:bg-stone-800",
         outline:
           "bg-surface-feuille text-stone-900 shadow-(--profondeur-carte) hover:-translate-y-px hover:shadow-(--profondeur-carte-haute)",
-        ghost: "text-stone-500 hover:bg-craie-creux hover:text-stone-900",
+        /* Le geste secondaire se voit au repos : une teinte d'encre diluée, pas
+           seulement un survol — un libellé nu ne se lit pas comme un bouton. */
+        ghost: "bg-stone-900/6 text-stone-800 hover:bg-stone-900/11 hover:text-stone-900",
         link: "text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900",
         destructive: "bg-alerte-surface text-alerte hover:bg-alerte-surface/70",
         /*

@@ -15,7 +15,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       data-slot="input"
       className={cn(
         "px-pas-4 rounded-champ bg-surface-feuille h-11 w-full min-w-0 border border-transparent text-base shadow-(--profondeur-creux) transition-colors",
-        "placeholder:text-stone-500 hover:border-stone-300",
+        "placeholder:text-stone-500 hover:border-stone-900/20",
         "aria-invalid:border-alerte",
         "disabled:cursor-not-allowed disabled:opacity-45",
         "md:text-corps",

@@ -33,13 +33,13 @@
 */
 :root {
   --profondeur-carte:
-    0 0 0 1px color-mix(in oklab, var(--stone-900) 6%, transparent),
-    0 1px 2px color-mix(in oklab, var(--stone-900) 6%, transparent),
-    0 6px 18px -6px color-mix(in oklab, var(--stone-900) 12%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 1px 2px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 10px 24px -10px color-mix(in oklab, var(--stone-900) 22%, transparent);
   --profondeur-carte-haute:
-    0 0 0 1px color-mix(in oklab, var(--stone-900) 7%, transparent),
-    0 2px 4px color-mix(in oklab, var(--stone-900) 6%, transparent),
-    0 18px 40px -14px color-mix(in oklab, var(--stone-900) 24%, transparent);
+    0 0 0 1px color-mix(in oklab, var(--stone-900) 9%, transparent),
+    0 2px 4px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 22px 44px -16px color-mix(in oklab, var(--stone-900) 30%, transparent);
   --profondeur-bouton:
     inset 0 1px 0 color-mix(in oklab, var(--stone-50) 16%, transparent),
     0 1px 2px color-mix(in oklab, var(--stone-900) 18%, transparent),

@@ -49,9 +49,9 @@
     Le creux de la craie est le fond d'un champ ou d'un puits dans une feuille ;
     celui de la roche, le puits où se pose un dessin sur un panneau sombre.
   */
-  --surface-craie: #f1efea;
-  --surface-feuille: #fdfcfa;
-  --craie-creux: #e8e5de;
+  --surface-craie: #ebe8e1;
+  --surface-feuille: #fffefc;
+  --craie-creux: #e9e6df;
   --roche-creux: #152131;
 
   /* Pierre : peint aussi les cairns, les arêtes du relief, l'encre et le pied
