@@ -37,7 +37,9 @@ export default async function PageConnexion({
     <div className="gap-pas-6 md:gap-pas-8 flex flex-col">
       {/* Pas de chapeau : le mécanisme du code est expliqué une fois, sous le
           champ, dans le formulaire. */}
-      <h1 className="text-h1-app leading-tight font-bold">{t("titre")}</h1>
+      <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance text-stone-900">
+        {t("titre")}
+      </h1>
 
       <FormulaireConnexion suite={suite} />
 

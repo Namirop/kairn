@@ -1,27 +1,10 @@
-import Link from "next/link";
-import { Marque } from "@/components/coquille/marque";
-import { ROUTES } from "@/lib/auth/routes";
+import { CoquilleSansNavigation } from "@/components/coquille/coquille-sans-navigation";
 
 /**
- * Coquille des écrans d'entrée.
- *
- * Sur téléphone, le rythme descend d'un cran pour que tout tienne sans
- * défilement ; les écarts de bureau reviennent dès `md`. La marque est centrée
- * au-dessus de la carte et non en coin : l'écran n'a pas d'en-tête
- * d'application. Elle ramène à la page publique.
+ * Coquille des écrans d'entrée : celle de l'application, sans navigation. On
+ * entre dans le même lieu que celui qu'on trouvera une fois connecté. Pas de
+ * carte autour du formulaire : il se tient seul au milieu de la craie.
  */
 export default function CoquilleAuth({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="bg-surface-ombre grain px-pas-4 py-pas-4 md:px-pas-8 md:py-pas-8 relative flex min-h-dvh w-full flex-col">
-      <div className="gap-pas-4 md:gap-pas-8 relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center">
-        <Link href={ROUTES.accueil} className="rounded-galet">
-          <Marque taille={40} />
-        </Link>
-
-        {/* La carte prend le `max-w-lg` du conteneur : plus étroite, « Entrer
-            dans Kairn » se casserait sur deux lignes. */}
-        <div className="p-pas-6 md:p-pas-12 rounded-carte bg-surface-papier w-full">{children}</div>
-      </div>
-    </div>
-  );
+  return <CoquilleSansNavigation>{children}</CoquilleSansNavigation>;
 }
