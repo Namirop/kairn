@@ -21,7 +21,6 @@ export function BarreDEnregistrement({
   message,
   erreur,
 }: {
-  /** Une valeur a changé et n'est pas encore écrite. */
   modifie: boolean;
   enCours: boolean;
   message?: string;

@@ -29,13 +29,12 @@ export function SuppressionEnDeuxTemps({
   className,
 }: {
   action: (donnees: FormData) => void | Promise<void>;
-  /** Ce que le formulaire porte, en champs cachés. */
+  /** En champs cachés. */
   champs: Record<string, string>;
-  /** Le libellé au repos. Il nomme l'objet : « Supprimer ce dépôt ». */
+  /** Nomme l'objet : « Supprimer ce dépôt ». */
   declencheur: string;
-  /** Le libellé qui engage. Il nomme ce qui part avec. */
+  /** Nomme ce qui part avec. */
   confirmation: string;
-  /** La phrase qui détaille l'irréversible, montrée pendant la confirmation. */
   consequence: string;
   taille?: "sm" | "default";
   /**

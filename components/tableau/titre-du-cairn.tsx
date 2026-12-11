@@ -7,11 +7,7 @@ import { IndiceTactile, Infobulle } from "@/components/ui/infobulle";
  * nombre de pierres par son `aria-label`.
  */
 
-/**
- * « Retenu » et non « consolidé » : le cairn compte deux états, la
- * consolidation que le produit constate et l'archivage que l'utilisateur
- * déclare. Voir `ETATS_QUI_POSENT_UNE_PIERRE`.
- */
+/** « Retenu » et non « consolidé » : voir `ETATS_QUI_POSENT_UNE_PIERRE`. */
 export function TitreDuCairn({ retenus }: { retenus: number }) {
   const t = useTranslations("tableau.aujourdhui.cairn");
 

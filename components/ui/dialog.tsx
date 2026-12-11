@@ -7,10 +7,7 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@/lib/fusion-des-classes";
 
-/**
- * Dialogue retokenisé. Voile de pierre plutôt que noir pur, angles taillés,
- * aucune ombre portée : le panneau se détache par le contraste de surface.
- */
+/** Aucune ombre portée : le panneau se détache par le contraste de surface. */
 
 const Dialog = DialogPrimitive.Root;
 const DialogTrigger = DialogPrimitive.Trigger;

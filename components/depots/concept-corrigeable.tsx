@@ -18,13 +18,9 @@ import { Button } from "@/components/ui/button";
 import type { ConceptLu } from "@/lib/db/depot-detaille";
 
 /**
- * Un concept, son état, et ce qu'on peut en faire.
- *
- * Ses questions ne sont pas affichées, seulement leur nombre : une question lue
- * hors session ne mesure plus rien.
- *
- * Un concept douteux dit pourquoi il est signalé sans donner de version
- * « juste » : elle n'est pas vérifiée, et affirmer serait pire que douter.
+ * Le nombre de questions, pas les questions : lue hors session, une question ne
+ * mesure plus rien. Un concept douteux n'a pas de version « juste » affichée :
+ * non vérifiée, l'affirmer serait pire que douter.
  */
 
 /**
@@ -58,7 +54,7 @@ export function ConceptCorrigeable({
 }: {
   concept: ConceptLu;
   inputId: string;
-  /** L'ancre du premier concept douteux, visée depuis le chapeau du dépôt. */
+  /** Sur le premier concept douteux, visé depuis le chapeau du dépôt. */
   ancre?: string;
 }) {
   const t = useTranslations("depots.concept");
@@ -122,8 +118,7 @@ export function ConceptCorrigeable({
             </BlocDetache>
           ) : null}
 
-          {/* L'archivage se défait ici, sinon « je maîtrise ça » serait un aller
-              sans retour. */}
+          {/* Sinon « je maîtrise ça » serait sans retour. */}
           {concept.archivedByUser ? (
             <div className="mt-pas-4 gap-pas-3 flex flex-wrap items-center">
               <p className="text-petit text-stone-500">{t("declareSu")}</p>

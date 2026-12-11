@@ -26,15 +26,10 @@ export function CompteurDu({
 }: {
   charge: ChargeDuJour;
   aDesAtoms: boolean;
-  /** Combien de concepts n'ont pas encore une seule question écrite. */
   conceptsSansQuestions: number;
-  /** Le plafond de session du compte, et ce qu'il en reste consommé aujourd'hui. */
   plafond: number;
   faitsAujourdhui: number;
-  /**
-   * Le signal de dette est affiché juste en dessous : il dit déjà ce qui attend,
-   * en mieux, et la phrase d'attente ferait doublon.
-   */
+  /** Affiché juste dessous, il dit mieux ce qui attend : la phrase d'attente se tait. */
   detteSignalee: boolean;
 }) {
   const { aujourdhui, enAttente } = charge;
@@ -75,8 +70,7 @@ export function CompteurDu({
         </p>
       ) : null}
 
-      {/* Des concepts encore sans question : sans cette phrase, ils
-          manqueraient à la session sans explication. */}
+      {/* Sinon ces concepts manqueraient à la session sans explication. */}
       {questionsEnRoute && aujourdhui > 0 ? (
         <p className="mt-pas-2 text-petit max-w-prose text-stone-500 max-md:mx-auto">
           {t("compteur.sansQuestions", { nombre: conceptsSansQuestions })}

@@ -56,7 +56,7 @@ export function MesDonnees() {
               className="rounded-champ mt-pas-2 px-pas-4 md:text-petit focus-visible:border-alerte bg-surface-feuille h-11 w-full max-w-64 border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none"
             />
 
-            {/* L'espace du message est réservé : l'erreur ne décale pas les boutons. */}
+            {/* Place réservée : l'erreur ne décale pas les boutons. */}
             <p className="mt-pas-2 text-petit min-h-5" role="status" aria-live="polite">
               {etat.erreur ? <span className="text-alerte">{etat.erreur}</span> : null}
             </p>

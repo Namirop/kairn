@@ -14,7 +14,7 @@ export function BlocDetache({
   className,
   children,
 }: {
-  /** `alerte` pour ce qui prévient d'un défaut. `pierre` partout ailleurs. */
+  /** `alerte` pour ce qui prévient d'un défaut. */
   ton?: "pierre" | "alerte";
   className?: string;
   children: React.ReactNode;

@@ -5,10 +5,8 @@ import type { DepotListe } from "@/lib/db/depots";
 import { conceptsLisibles, travailEnCours } from "@/lib/domain/etat-depot";
 
 /**
- * L'avancement d'un dépôt. Un dépôt prêt affiche ce qu'il a produit, pas son
- * état ; le compte de concepts paraît dès qu'il existe, sans attendre les
- * questions. L'alerte est réservée à la panne : un texte qui ne portait rien à
- * retenir n'est pas une avarie.
+ * Prêt, un dépôt affiche ce qu'il a produit, pas son état. L'alerte est pour la
+ * panne : un texte sans rien à retenir n'est pas une avarie.
  */
 export function Avancement({ depot }: { depot: DepotListe }) {
   const tEtat = useTranslations("etatDepot");

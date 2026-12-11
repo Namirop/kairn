@@ -29,11 +29,8 @@ const buttonVariants = cva(
         ghost: "bg-stone-900/6 text-stone-800 hover:bg-stone-900/11 hover:text-stone-900",
         link: "text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900",
         destructive: "bg-alerte-surface text-alerte hover:bg-alerte-surface/70",
-        /*
-          Les variantes pour la roche, où un bouton plein `stone-900` disparaît
-          dans le fond. `clair` dit la couleur de l'objet, pas celle du fond,
-          comme pour les pierres du cairn.
-        */
+        // Pour la roche, où `stone-900` disparaît. `clair` dit la couleur de
+        // l'objet, pas du fond, comme pour les pierres du cairn.
         clair: "bg-stone-50 text-stone-900 hover:bg-stone-100",
         outlineClair: "border-stone-700 text-stone-50 hover:border-stone-500 hover:bg-stone-700",
         linkClair:
