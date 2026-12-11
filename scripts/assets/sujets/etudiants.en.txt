@@ -1,0 +1,14 @@
+Intro to Psychology — Week 5 lecture notes: learning
+
+Classical conditioning (Pavlov): a neutral stimulus is paired with one that already triggers a response, until the neutral one triggers it on its own. Pavlov's dogs salivated at the sound that came before food.
+- Unconditioned stimulus (US): food. Unconditioned response (UR): salivation.
+- Conditioned stimulus (CS): the sound, after pairing. Conditioned response (CR): salivation to the sound.
+- Extinction: if the CS keeps coming without the US, the response fades.
+
+Operant conditioning (Skinner): behaviour changes because of its consequences.
+- Reinforcement makes a behaviour more likely, punishment makes it less likely.
+- Positive means something is added, negative means something is taken away. Negative reinforcement is not punishment: removing an unpleasant noise when you buckle your seatbelt makes buckling more likely.
+
+Schedules of reinforcement: rewarding every time (continuous) builds a behaviour fastest, but a variable-ratio schedule, rewarding after an unpredictable number of responses, makes it the hardest to extinguish. Slot machines work this way.
+
+Exam tip: classical conditioning links two stimuli; operant conditioning links a behaviour to its consequence.

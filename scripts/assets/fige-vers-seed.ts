@@ -22,25 +22,20 @@ import { langueDuDepot } from "@/scripts/evaluation/corpus";
  */
 
 type Famille = "CONSOLIDE" | "REVISION" | "APPRENTISSAGE";
-type ProfilSujet = { famille: Famille; anchor: number; recents: number[]; archiver?: number };
+/** Les familles tournent d'un concept au suivant ; `recents[i]` est son dernier passage, en jours. */
+type ProfilSujet = { familles: Famille[]; anchor: number; recents: number[]; archiver?: number };
 
-/** Un profil par sujet : plus le dépôt est vieux, plus ses concepts sont mûrs. */
-const PROFILS: Record<string, ProfilSujet> = {
-  "vocabulaire-anglais": { famille: "CONSOLIDE", anchor: 62, recents: [8, 10, 12, 9, 11, 13] },
-  "repliques-series": { famille: "CONSOLIDE", anchor: 52, recents: [7, 9, 11, 8, 10, 12] },
-  "cours-histoire": {
-    famille: "CONSOLIDE",
-    anchor: 44,
-    recents: [8, 9, 10, 11, 12, 13, 14, 15, 6, 5],
-    archiver: 2,
-  },
-  "article-presse": { famille: "REVISION", anchor: 30, recents: [2, 4, 6, 3, 5, 7, 1, 8] },
-  "notes-lecture": { famille: "REVISION", anchor: 18, recents: [0, 1, 2, 3, 4] },
-  "reponse-assistant": { famille: "APPRENTISSAGE", anchor: 9, recents: [1, 2, 3, 4, 5, 6, 0] },
-  "capture-assistant": { famille: "APPRENTISSAGE", anchor: 4, recents: [1, 2, 3, 0] },
+/**
+ * Chaque série de captures sème un seul dépôt : ses concepts mêlent les trois
+ * familles, pour que le même dépôt pose des pierres au cairn et remplisse la
+ * session du jour. Les passages récents couvrent chaque jour des deux
+ * dernières semaines, d'où une série continue.
+ */
+const PROFIL: ProfilSujet = {
+  familles: ["CONSOLIDE", "APPRENTISSAGE", "REVISION"],
+  anchor: 48,
+  recents: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
 };
-
-const DEFAUT: ProfilSujet = { famille: "REVISION", anchor: 20, recents: [1, 2, 3, 4] };
 
 function jour(joursEcoules: number, note: ReviewRating): ReviewDuCorpus {
   return [Math.max(0, Math.round(joursEcoules)), note];
@@ -107,13 +102,14 @@ function etatDe(passages: ReviewDuCorpus[], archive: boolean, maintenant: Date):
 
 export function construireLeCorpus(depots: DepotDAssets[], maintenant: Date): InputDuCorpus[] {
   return depots.map((depot) => {
-    const profil = PROFILS[depot.cle] ?? DEFAUT;
+    const profil = PROFIL;
     const concepts = depot.concepts.filter((concept) => concept.variants.length > 0);
     let maxJour = 0;
 
     const atoms: AtomDuCorpus[] = concepts.map((concept, index) => {
       const recent = profil.recents[index % profil.recents.length] ?? 0;
-      const passages = historique(profil.famille, profil.anchor, recent);
+      const famille = profil.familles[index % profil.familles.length] ?? "REVISION";
+      const passages = historique(famille, profil.anchor, recent);
       const archive = profil.archiver !== undefined && index < profil.archiver;
 
       for (const [joursEcoules] of passages) maxJour = Math.max(maxJour, joursEcoules);

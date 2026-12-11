@@ -22,13 +22,28 @@ import { statsDeDemo } from "@/scripts/assets/stats-de-demo";
  * compte `ID_DE_DEMONSTRATION`. Rejouable : on efface, on recrée, on réécrit.
  *
  *   npm run assets:seed
+ *   npm run assets:seed -- --sujets langues-fr     # un seul dépôt : une série de captures
  */
+
+/** Les clés passées à `--sujets`, ou null pour tout le figé. */
+function sujetsDemandes(): Set<string> | null {
+  const rang = process.argv.indexOf("--sujets");
+  const valeur = rang === -1 ? undefined : process.argv[rang + 1];
+
+  return valeur ? new Set(valeur.split(",").map((cle) => cle.trim())) : null;
+}
+
 async function main(): Promise<void> {
   const maintenant = new Date();
-  const depots = lireFigeDAssets();
+  const demandes = sujetsDemandes();
+  const depots = lireFigeDAssets().filter((depot) => demandes === null || demandes.has(depot.cle));
 
   if (depots.length === 0) {
-    console.error("Aucun figé d'assets. Lance d'abord : npm run assets:figer -- --emettre");
+    console.error(
+      demandes === null
+        ? "Aucun figé d'assets. Lance d'abord : npm run assets:figer -- --emettre"
+        : `Aucun dépôt figé pour : ${[...demandes].join(", ")}.`,
+    );
     process.exit(1);
   }
 

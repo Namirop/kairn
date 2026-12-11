@@ -1,0 +1,19 @@
+Post enregistré — 6 commandes git que j'aurais aimé connaître plus tôt
+
+1. git switch -c nom-de-branche
+Crée une branche et s'y place. Plus clair que git checkout -b, qui fait trop de choses à la fois.
+
+2. git restore fichier
+Annule les modifications non commitées d'un fichier. Avec --staged, ça le retire seulement de l'index, sans toucher à ton travail.
+
+3. git commit --amend
+Corrige le dernier commit : son message, ou un fichier oublié. À éviter sur un commit déjà poussé et partagé, parce que ça réécrit l'historique.
+
+4. git stash push -m "description"
+Met ton travail en cours de côté avec un nom. git stash list les affiche, git stash apply en remet un sans l'effacer de la pile.
+
+5. git reflog
+Le filet de sécurité. Il garde la trace de tous les endroits où HEAD est passé, même après un reset raté. On retrouve le commit perdu, puis git reset --hard sur son identifiant.
+
+6. git bisect
+Trouve le commit qui a cassé quelque chose par recherche dichotomique. Tu marques un commit good, un commit bad, et git te fait tester le milieu jusqu'à tomber sur le coupable.

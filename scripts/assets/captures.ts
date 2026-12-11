@@ -1,166 +1,128 @@
 import "dotenv/config";
-import { tmpdir } from "node:os";
-import path from "node:path";
 import type { Browser, Page } from "@playwright/test";
+import { DELAI_DE_LECTURE_MS } from "@/components/revision/use-delai-de-lecture";
 import type { Langue } from "@/lib/db/types";
 import type { CibleDeFormat, DepotDeDemo } from "@/scripts/assets/cibles-de-capture";
-import type { Viewport } from "@/scripts/assets/config";
-import { aller, contexte, tirer, type OptionsDeTir } from "@/scripts/assets/navigateur";
+import { SANS_CIBLE, type Viewport } from "@/scripts/assets/config";
 import {
-  deroulerLaSession,
-  ecrireEmailDeRappel,
-  joindreUneCapture,
-  remplirLeDepot,
-} from "@/scripts/assets/scenarios";
-
-/** Les écrans capturés, par famille. L'orchestrateur boucle sur les viewports. */
-
-const IMAGE_CAPTURE = path.join(
-  process.cwd(),
-  "scripts",
-  "evaluation",
-  "corpus",
-  "07-capture-assistant.png",
-);
-const CARTE = "main section";
-const CAIRN = "[data-cairn]";
-const HAUTEURS = [1, 5, 20];
+  aller,
+  attendreLeRepos,
+  contexte,
+  tirer,
+  type OptionsDeTir,
+} from "@/scripts/assets/navigateur";
+import { remplirLeDepot } from "@/scripts/assets/scenarios";
+import type { Sujet } from "@/scripts/assets/sujets";
 
 /**
- * Ce qu'on capture : la langue de l'interface, et un filtre sur les fichiers,
- * nommés `<viewport>/<ecran>/<sujet ou ecran>` sans extension ni suffixe de
- * langue. Sans filtre, tout passe.
+ * Les écrans capturés. Une série suit un seul sujet, du dépôt collé au retour
+ * sur la question, puis la session et la progression du même compte : tout ce
+ * qu'on y lit vient du même texte.
  */
-export type Selection = { langue: Langue; garde: (cible: string) => boolean };
 
-export type DonneesDeCapture = {
-  depots: DepotDeDemo[];
-  formats: CibleDeFormat[];
-  texteDuSujet: (cle: string) => string;
-  email: { due: number; streak: number };
-  selection: Selection;
+/** Le nom d'écran d'un format de question, dans les noms de fichiers. */
+const NOM_DU_FORMAT: Record<string, string> = {
+  MCQ: "qcm",
+  CLOZE: "trou",
+  TRUE_FALSE: "vrai-faux",
+  SHORT_ANSWER: "reponse-courte",
+  EXPLAIN: "explication",
+  CODE: "code",
 };
 
-function garde(selection: Selection, options: Pick<OptionsDeTir, "viewport" | "ecran" | "sujet">) {
-  return selection.garde(`${options.viewport}/${options.ecran}/${options.sujet ?? options.ecran}`);
-}
+/** Un filtre sur les noms d'écran (`depot`, `question-qcm-faux`…) ; sans filtre, tout passe. */
+export type Garde = (ecran: string) => boolean;
 
-/** Va à une page et la tire, si la sélection la garde. */
-async function allerEtTirer(
-  page: Page,
-  chemin: string,
-  options: OptionsDeTir,
-  selection: Selection,
-): Promise<void> {
-  if (!garde(selection, options)) return;
+/** Va à une page et la tire, si le filtre garde l'écran. */
+async function allerEtTirer(page: Page, chemin: string, options: OptionsDeTir, garde: Garde) {
+  if (!garde(options.ecran)) return;
 
   await aller(page, chemin);
-  await tirer(page, { ...options, langue: selection.langue });
+  await tirer(page, options);
 }
 
-/** Un format fermé se montre juste et faux ; un format ouvert, révélé. */
+/** Un format fermé se montre posé, puis répondu juste et faux ; un format ouvert, posé puis révélé. */
 function etatsPourFormat(format: string): string[] {
   return format === "MCQ" || format === "TRUE_FALSE" || format === "CLOZE"
-    ? ["juste", "faux"]
-    : ["revele"];
+    ? ["question", "juste", "faux"]
+    : ["question", "revele"];
 }
 
-export async function capturerPubliques(
-  navigateur: Browser,
-  viewport: Viewport,
-  selection: Selection,
-): Promise<void> {
-  const ctx = await contexte(navigateur, viewport, false);
-  const page = await ctx.newPage();
+/** La landing, au téléphone et au bureau. */
+export async function capturerLaLanding(navigateur: Browser, langue: Langue, garde: Garde) {
+  for (const viewport of ["mobile", "bureau"] as const satisfies Viewport[]) {
+    const ctx = await contexte(navigateur, viewport, false);
+    const page = await ctx.newPage();
+    const options = { cible: SANS_CIBLE, langue, ecran: "landing", viewport };
 
-  await allerEtTirer(page, "/", { viewport, ecran: "landing" }, selection);
-  await allerEtTirer(page, "/tarifs", { viewport, ecran: "offres" }, selection);
-
-  await ctx.close();
-}
-
-/** Le dépôt rempli, juste avant l'envoi : un texte collé ou une capture jointe. */
-async function capturerLesDepots(
-  page: Page,
-  viewport: Viewport,
-  donnees: DonneesDeCapture,
-): Promise<void> {
-  const { selection } = donnees;
-
-  for (const depot of donnees.depots) {
-    const ecran = depot.estImage ? "depot-capture" : "depot-colle";
-    const options = { viewport, ecran, sujet: depot.cle, depotSource: depot.cle };
-
-    if (!garde(selection, options)) continue;
-
-    if (depot.estImage) await joindreUneCapture(page, IMAGE_CAPTURE);
-    else await remplirLeDepot(page, donnees.texteDuSujet(depot.cle));
-
-    await tirer(page, { ...options, langue: selection.langue });
+    await allerEtTirer(page, langue === "EN" ? "/en" : "/fr", options, garde);
+    await ctx.close();
   }
 }
 
-export async function capturerConnectees(
-  navigateur: Browser,
-  viewport: Viewport,
-  donnees: DonneesDeCapture,
-): Promise<void> {
-  const { selection } = donnees;
-  const ctx = await contexte(navigateur, viewport, true);
+export type Serie = {
+  sujet: Sujet;
+  depot: DepotDeDemo;
+  formats: CibleDeFormat[];
+};
+
+/** La série mobile d'un sujet : le compte de démo ne porte que son dépôt. */
+export async function capturerLaSerie(navigateur: Browser, serie: Serie, garde: Garde) {
+  const { sujet, depot } = serie;
+  const ctx = await contexte(navigateur, "mobile", true);
   const page = await ctx.newPage();
+  const base = {
+    cible: sujet.cible,
+    langue: sujet.langue,
+    viewport: "mobile" as const,
+    depotSource: sujet.cle,
+  };
 
-  await allerEtTirer(page, "/aujourdhui", { viewport, ecran: "tableau-aujourdhui" }, selection);
-  await allerEtTirer(page, "/reviser", { viewport, ecran: "session-en-cours" }, selection);
-  await allerEtTirer(page, "/depots", { viewport, ecran: "ce-que-tu-as-depose" }, selection);
-
-  for (const depot of donnees.depots) {
-    const options = { viewport, ecran: "concepts", sujet: depot.cle, depotSource: depot.cle };
-    await allerEtTirer(page, `/depots/${depot.id}`, options, selection);
+  if (garde("depot")) {
+    await remplirLeDepot(page, sujet.depot.texte);
+    await tirer(page, { ...base, ecran: "depot" });
   }
 
-  await allerEtTirer(page, "/depots/nouveau", { viewport, ecran: "depot-vide" }, selection);
-  await capturerLesDepots(page, viewport, donnees);
+  await allerEtTirer(page, `/depots/${depot.id}`, { ...base, ecran: "concepts" }, garde);
 
-  // Au téléphone, la carte tient déjà toute la largeur : on tire l'écran
-  // entier, tel qu'on le voit. Au bureau, on recadre sur la carte.
-  const selecteur = viewport === "mobile" ? undefined : CARTE;
+  for (const cible of serie.formats) {
+    const nom = NOM_DU_FORMAT[cible.format] ?? cible.format.toLowerCase();
 
-  for (const cible of donnees.formats) {
     for (const etat of etatsPourFormat(cible.format)) {
-      const sujet = `${cible.format.toLowerCase()}-${etat}`;
-      const options = { viewport, ecran: "question", sujet, format: cible.format, selecteur };
-      await allerEtTirer(
-        page,
-        `/apercu/question/${cible.variantId}?etat=${etat}`,
-        options,
-        selection,
-      );
+      const ecran = etat === "question" ? `question-${nom}` : `question-${nom}-${etat}`;
+      if (!garde(ecran)) continue;
+
+      await aller(page, `/apercu/question/${cible.variantId}?etat=${etat}`);
+      // Après un échec, la suite reste grisée le temps de lire la correction.
+      if (etat === "faux") await page.waitForTimeout(DELAI_DE_LECTURE_MS + 300);
+      // La réponse fait défiler vers la correction : on revient à l'énoncé.
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await tirer(page, { ...base, ecran, format: cible.format });
     }
   }
 
-  for (const hauteur of HAUTEURS) {
-    const options = { viewport, ecran: "cairn", sujet: `${hauteur}-pierres`, selecteur: CAIRN };
-    await allerEtTirer(page, `/apercu/cairn/${hauteur}`, options, selection);
+  await allerEtTirer(page, "/reviser", { ...base, ecran: "session" }, garde);
+  await allerEtTirer(page, "/aujourdhui", { ...base, ecran: "aujourdhui" }, garde);
+
+  // La case du cairn, posée juste au-dessus de la barre basse : la progression du compte.
+  if (garde("progression")) {
+    await aller(page, "/aujourdhui");
+    // Les pierres tombent d'abord : le cairn n'a sa hauteur qu'au repos.
+    await attendreLeRepos(page);
+    await page.locator('[data-zone="cairn"]').evaluate((zone) => {
+      // La barre basse : la plus haute des barres fixes (le rail, masqué au téléphone, n'a pas de hauteur).
+      const barre = Math.max(
+        0,
+        ...[...document.querySelectorAll("nav")]
+          .filter((nav) => getComputedStyle(nav).position === "fixed")
+          .map((nav) => nav.getBoundingClientRect().height),
+      );
+      const bas = window.innerHeight - barre - 16;
+      // Sans animation : `scroll-behavior: smooth` tirerait l'écran en plein défilement.
+      window.scrollBy({ top: zone.getBoundingClientRect().bottom - bas, behavior: "instant" });
+    });
+    await tirer(page, { ...base, ecran: "progression" });
   }
-
-  if (garde(selection, { viewport, ecran: "email-rappel" })) {
-    const { due, streak } = donnees.email;
-    const url = ecrireEmailDeRappel(due, streak, tmpdir(), selection.langue);
-    await allerEtTirer(page, url, { viewport, ecran: "email-rappel" }, selection);
-  }
-
-  await ctx.close();
-}
-
-export async function capturerFinDeSession(navigateur: Browser, viewport: Viewport): Promise<void> {
-  const ctx = await contexte(navigateur, viewport, true);
-  const page = await ctx.newPage();
-
-  await deroulerLaSession(page);
-  await tirer(page, { viewport, ecran: "fin-de-session" });
-
-  await aller(page, "/aujourdhui");
-  await tirer(page, { viewport, ecran: "tableau-journee-faite" });
 
   await ctx.close();
 }

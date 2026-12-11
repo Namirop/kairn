@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { readFileSync } from "node:fs";
 import { chromium, type Browser, type BrowserContext, type Page } from "@playwright/test";
 import type { Langue } from "@/lib/db/types";
 import {
@@ -6,6 +7,7 @@ import {
   URL_DE_L_APPLICATION,
   cheminDeSortie,
   cheminRelatif,
+  codeDeLangue,
   VIEWPORTS,
   type Viewport,
 } from "@/scripts/assets/config";
@@ -52,48 +54,69 @@ export async function attendrePolices(page: Page): Promise<void> {
   });
 }
 
+/**
+ * Une interface au repos : polices chargées, animations finies (les boucles
+ * infinies sont ignorées), sans le curseur de saisie ni la pastille de
+ * l'outillage de dev de Next, qui reste affichée quand une alerte court.
+ */
+export async function attendreLeRepos(page: Page): Promise<void> {
+  await attendrePolices(page);
+  await page.addStyleTag({
+    content: "*{caret-color:transparent !important} nextjs-portal{display:none !important}",
+  });
+  await page.evaluate(async () => {
+    const finies = document
+      .getAnimations()
+      .filter((animation) => animation.effect?.getComputedTiming().iterations !== Infinity)
+      .map((animation) => animation.finished.catch(() => undefined));
+    await Promise.race([Promise.all(finies), new Promise((ok) => setTimeout(ok, 4000))]);
+  });
+  // Une image de plus : le dernier état peint avant la capture.
+  await page.waitForTimeout(250);
+}
+
 export type OptionsDeTir = {
-  viewport: Viewport;
+  /** La cible de contenu du dépôt montré, ou `SANS_CIBLE`. */
+  cible: string;
+  langue: Langue;
   ecran: string;
-  sujet?: string;
+  viewport: Viewport;
   format?: string;
   depotSource?: string;
-  /** La langue de l'interface ; le français par défaut. */
-  langue?: Langue;
   /** Un sélecteur CSS pour ne tirer qu'un élément (recadrage serré). */
   selecteur?: string;
-  /** Toute la page plutôt que la seule fenêtre visible. */
-  pleinePage?: boolean;
 };
 
-/** Tire une capture, l'écrit sur disque, et pose son entrée au manifeste. */
-export async function tirer(page: Page, options: OptionsDeTir): Promise<string> {
-  await attendrePolices(page);
+/** Largeur et hauteur d'un PNG, lues dans son en-tête IHDR. */
+function dimensionsDuPng(fichier: string): { largeur: number; hauteur: number } {
+  const entete = readFileSync(fichier).subarray(16, 24);
 
-  const fichier = cheminDeSortie({
-    viewport: options.viewport,
-    ecran: options.ecran,
-    sujet: options.sujet,
-    langue: options.langue,
-    ext: "png",
-  });
+  return { largeur: entete.readUInt32BE(0), hauteur: entete.readUInt32BE(4) };
+}
+
+/** Tire une capture de la fenêtre, l'écrit sur disque, et pose son entrée au manifeste. */
+export async function tirer(page: Page, options: OptionsDeTir): Promise<string> {
+  await attendreLeRepos(page);
+
+  const fichier = cheminDeSortie({ ...options, ext: "png" });
   assurerLeDossier(fichier);
 
   if (options.selecteur) {
     await page.locator(options.selecteur).first().screenshot({ path: fichier });
   } else {
-    await page.screenshot({ path: fichier, fullPage: options.pleinePage ?? false });
+    await page.screenshot({ path: fichier });
   }
 
   ajouterAuManifeste({
     fichier: cheminRelatif(fichier),
     type: "capture",
+    cible: options.cible,
+    langue: codeDeLangue(options.langue),
     ecran: options.ecran,
-    sujet: options.sujet ?? null,
-    viewport: options.viewport,
+    appareil: options.viewport,
+    ...dimensionsDuPng(fichier),
     format: options.format ?? null,
     depotSource: options.depotSource ?? null,
-    langue: options.langue ?? "FR",
     date: new Date().toISOString(),
   });
 
