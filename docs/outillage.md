@@ -146,8 +146,10 @@ Deux commandes portent `verifier:` sans en suivre toute la règle : `verifier:op
 le catalogue d'OpenRouter avec la clé du banc, sans rien dépenser, et `verifier:depot-anonyme`,
 à sec par défaut, appelle le modèle quand on lui passe `--emettre`.
 
-Quatre commandes restent hors de ces registres parce qu'elles n'en forment pas un à elles seules :
-`lire:cache`, `depot:code`, `regenerer:questions` et `reparer:affirmations`.
+Cinq commandes restent hors de ces registres parce qu'elles n'en forment pas un à elles seules :
+`lire:cache`, `depot:code`, `regenerer:questions`, `reparer:affirmations` et `rouvrir:journee`.
+Cette dernière rouvre la journée d'un compte de développement pour revoir l'écran de session :
+simulation sans `--pour-de-vrai`, refusée en production.
 
 ---
 
