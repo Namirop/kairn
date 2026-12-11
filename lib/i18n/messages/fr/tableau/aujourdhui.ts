@@ -50,7 +50,7 @@ export const aujourdhui = {
     toutVoir: "Tout voir",
     videConstat: "Tu n'as encore rien déposé.",
     videContexte: "Une phrase, un pavé collé, une capture d'écran — tout fait un point de départ.",
-    /** Lu par un lecteur d'écran en tête d'un dépôt d'image ; l'icône, elle, est muette. */
+    /** Lu en tête d'un dépôt d'image ; l'icône est muette. */
     capture: "Capture.",
     captureEnLecture: "Capture en cours de lecture",
     concepts: "{nombre, plural, one {# concept} other {# concepts}}",
