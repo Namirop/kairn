@@ -11,7 +11,29 @@ export type ExempleDeDepot = {
   etiquette: string;
   /** Du vrai contenu, pas un texte de démonstration. */
   texte: string;
+  apercu: ApercuDExemple;
 };
+
+/**
+ * Ce que l'exemple pourrait donner, montré à côté du champ de l'essai public
+ * avant tout dépôt : un concept, une question, son retour. Écrit à la main et
+ * présenté comme un exemple ; le vrai découpage reste celui du dépôt.
+ */
+export type ApercuDExemple = {
+  concept: string;
+  format: "CLOZE" | "MCQ" | "TRUE_FALSE";
+  /** L'énoncé. Celui d'un texte à trou est coupé en deux à l'endroit du trou. */
+  enonce: readonly [string] | readonly [string, string];
+  /** Les choix proposés, pour un QCM ou un vrai ou faux. */
+  options?: readonly string[];
+  /**
+   * Dans combien de jours le concept revient après une première bonne réponse,
+   * jusqu'à `RETOUR_MAXIMUM_DUN_APERCU` : la fiche de l'essai montre une semaine.
+   */
+  retour: number;
+};
+
+export const RETOUR_MAXIMUM_DUN_APERCU = 7;
 
 /**
  * Trois natures qui ne se recouvrent pas : deux exemples techniques diraient
@@ -23,16 +45,37 @@ const EXEMPLES_FR: readonly ExempleDeDepot[] = [
     etiquette: "Une astuce de cuisine",
     texte:
       "Pour qu'une pâte à crêpes ne fasse pas de grumeaux, verser le lait froid en une fois sur la farine et fouetter depuis le centre. Le repos d'une heure n'a rien à voir avec les grumeaux : il détend le gluten, ce qui rend les crêpes souples plutôt que caoutchouteuses.",
+    apercu: {
+      concept:
+        "Verser tout le lait froid d'un coup sur la farine, puis fouetter depuis le centre : pas de grumeaux.",
+      format: "CLOZE",
+      enonce: ["Le repos d'une heure détend le", ": les crêpes restent souples."],
+      retour: 3,
+    },
   },
   {
     etiquette: "Un mot étranger",
     texte:
       "« Doch », en allemand, sert à contredire une phrase négative. À « Du kommst nicht mit? », on répond « Doch » pour dire « si, je viens ». Le français n'a que « si » pour ça, et l'anglais n'a rien.",
+    apercu: {
+      concept: "« Doch » contredit une phrase négative, comme « si » en français.",
+      format: "MCQ",
+      enonce: ["« Du kommst nicht mit? » Tu viens quand même. Tu réponds :"],
+      options: ["Ja", "Doch", "Nein"],
+      retour: 1,
+    },
   },
   {
     etiquette: "Une ligne de documentation",
     texte:
       "Un index PostgreSQL sur `(a, b)` sert une requête qui filtre sur `a`, ou sur `a` et `b`. Il ne sert pas une requête qui ne filtre que sur `b` : l'ordre des colonnes d'un index composite décide de ce qu'il peut couvrir.",
+    apercu: {
+      concept: "Un index sur (a, b) sert un filtre sur a, ou sur a et b. Jamais sur b seul.",
+      format: "TRUE_FALSE",
+      enonce: ["Un index sur (a, b) accélère une requête qui ne filtre que sur b."],
+      options: ["Vrai", "Faux"],
+      retour: 6,
+    },
   },
 ];
 
@@ -54,16 +97,37 @@ const EXEMPLES_EN: readonly ExempleDeDepot[] = [
     etiquette: "A cooking tip",
     texte:
       "To keep crêpe batter from going lumpy, pour all the cold milk onto the flour at once and whisk from the center outward. Resting the batter for an hour has nothing to do with lumps: it relaxes the gluten, which makes the crêpes supple rather than rubbery.",
+    apercu: {
+      concept:
+        "Pour all the cold milk onto the flour at once, then whisk from the center: no lumps.",
+      format: "CLOZE",
+      enonce: ["Resting the batter for an hour relaxes the", ": the crêpes stay supple."],
+      retour: 3,
+    },
   },
   {
     etiquette: "A foreign word",
     texte:
       "In German, “doch” contradicts a negative statement. To “Du kommst nicht mit?” (“You're not coming?”), you answer “Doch” to mean “yes, I am”. French has “si” for this; English has no word at all.",
+    apercu: {
+      concept: "“Doch” contradicts a negative statement, like the French “si”.",
+      format: "MCQ",
+      enonce: ["“Du kommst nicht mit?” You're coming after all. You answer:"],
+      options: ["Ja", "Doch", "Nein"],
+      retour: 1,
+    },
   },
   {
     etiquette: "A line of docs",
     texte:
       "A PostgreSQL index on `(a, b)` serves a query that filters on `a`, or on `a` and `b`. It does not serve a query that filters on `b` alone: the column order of a composite index decides what it can cover.",
+    apercu: {
+      concept: "An index on (a, b) serves a filter on a, or on a and b. Never on b alone.",
+      format: "TRUE_FALSE",
+      enonce: ["An index on (a, b) speeds up a query that only filters on b."],
+      options: ["True", "False"],
+      retour: 6,
+    },
   },
 ];
 

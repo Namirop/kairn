@@ -12,7 +12,7 @@ export const CORPS_MINIMAL_DE_LA_PIERRE = 40;
 const LARGEUR_EM = 0.14;
 const BASE_EM = 0.63;
 
-function PierreDuPoint() {
+export function PierreDuPoint() {
   const cote = COTE_DU_POINT;
 
   return (

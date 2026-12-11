@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { FormulaireDesinscription } from "@/components/compte/formulaire-desinscription";
+import { PierreAVenir } from "@/components/cairn/pierre-a-venir";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
 import { Button } from "@/components/ui/button";
@@ -25,17 +26,30 @@ export default async function PageDesinscription({
   const t = await getTranslations("site.desinscription");
 
   return (
-    <PileDePanneaux sol="papier">
-      <Panneau surface="papier" mesure="texte" remplit centre>
-        <h1 className="font-display text-h2-site leading-[1.05] font-bold tracking-[-0.02em] text-balance text-stone-900">
+    // Un palier sur la craie, comme l'écran d'erreur : l'emplacement vide d'une
+    // pierre, puis ce qui se passe. `-mt-20` : la pile remonte sous la capsule
+    // de l'en-tête, pour que la craie passe derrière.
+    <PileDePanneaux sol="craie" className="-mt-20">
+      <Panneau
+        surface="craie"
+        mesure="texte"
+        remplit
+        centre
+        className="pb-pas-16 pt-[calc(var(--pas-8)+5rem)]"
+      >
+        <div aria-hidden className="h-28 w-72">
+          <PierreAVenir />
+        </div>
+
+        <h1 className="mt-pas-6 font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance text-stone-900">
           {valide ? t("titre") : t("expireTitre")}
         </h1>
 
-        <p className="mt-pas-4 md:mt-pas-6 text-corps max-w-lg leading-relaxed text-pretty text-stone-500">
+        <p className="mt-pas-4 text-corps max-w-md leading-relaxed text-pretty text-stone-500">
           {valide ? t("texte") : t("expireTexte")}
         </p>
 
-        <div className="mt-pas-8 md:mt-pas-12">
+        <div className="mt-pas-8">
           {valide && jeton !== undefined ? (
             <FormulaireDesinscription jeton={jeton} />
           ) : (

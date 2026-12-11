@@ -18,6 +18,8 @@ export type Strates = {
   coupe: string;
   /** Du haut vers le bas. */
   veines: [string, string];
+  /** Le haut de la première veine, ouvert : la crête de la bande, à tracer seule. */
+  lisiere: string;
 };
 
 function arrondi(valeur: number): number {
@@ -58,5 +60,6 @@ export function strates(graine: string): Strates {
   return {
     veines: [jusquenBas(premiere), jusquenBas(seconde)],
     coupe: jusquenBas(troisieme),
+    lisiere: premiere,
   };
 }

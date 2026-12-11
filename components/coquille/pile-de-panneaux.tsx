@@ -10,9 +10,17 @@ import { SURFACES, type Surface } from "./surfaces";
  */
 export function PileDePanneaux({
   sol = "papier",
+  graine = true,
+  className,
   children,
 }: {
   sol?: Surface;
+  /**
+   * Le grain du dégagement suit celui des panneaux. Un écran sans panneau (la
+   * session) n'en a pas : grainé, le dégagement s'y lirait en bande plus sombre.
+   */
+  graine?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   return (
@@ -21,17 +29,21 @@ export function PileDePanneaux({
         // Prend ce qui reste sous l'en-tête, sans connaître sa hauteur.
         "flex flex-1 flex-col",
         SURFACES[sol].fond,
+        className,
       )}
     >
       {children}
 
-      {/* Dans la pile : sur la coquille, il prendrait la couleur du corps. */}
+      {/* Le dégagement de la barre basse appartient à la pile : sur la
+          coquille, il prendrait la couleur du corps. Il a la hauteur exacte de
+          la barre, qui flotte dessus : plus haut, il laissait un vide au bas
+          de chaque page. */}
       <div
         aria-hidden
         className={cn(
-          "relative h-28 shrink-0 overflow-hidden md:hidden",
+          "relative h-(--barre-basse) shrink-0 overflow-hidden md:hidden",
           SURFACES[sol].fond,
-          SURFACES[sol].grain,
+          graine && SURFACES[sol].grain,
         )}
       />
     </div>

@@ -41,6 +41,7 @@
     "evaluer:rejet": "tsx scripts/evaluation/valider-le-rejet-et-le-ton.ts",
     "lire:cache": "tsx scripts/maintenance/lire-taux-de-cache.ts",
     "depot:code": "tsx scripts/maintenance/ajouter-depot-de-code.ts",
+    "rouvrir:journee": "tsx scripts/maintenance/rouvrir-la-journee.ts",
     "exporter:assets": "tsx scripts/brand/exporter-les-assets.ts",
     "exporter:marque": "tsx scripts/brand/exporter-la-marque.tsx",
     "prepare": "husky",

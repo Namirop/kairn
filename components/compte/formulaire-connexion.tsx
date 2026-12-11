@@ -45,13 +45,15 @@ export function FormulaireConnexion({ suite }: { suite: string }) {
       <div className="gap-pas-4 flex flex-col">
         <SaisieDuCode adresse={envoyeA} suite={suite} />
 
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="sm"
           onClick={() => setEnvoyeA(null)}
-          className="rounded-galet text-petit self-start text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
+          className="self-start"
         >
           {t("changerDAdresse")}
-        </button>
+        </Button>
       </div>
     );
   }

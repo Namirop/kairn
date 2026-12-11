@@ -1,21 +1,21 @@
-import Link from "next/link";
-import { getTranslations } from "next-intl/server";
-import { Panneau } from "@/components/coquille/panneau";
 import { Strates } from "@/components/coquille/strates";
 import { Essai } from "@/components/site/essai";
 import { Ouverture } from "@/components/site/ouverture";
-import { LienDeLangue } from "@/components/site/lien-de-langue";
 import { PasCeci } from "@/components/site/pas-ceci";
+import { Feuille, PileDeFeuilles } from "@/components/site/pile-de-feuilles";
 import { Sentier } from "@/components/site/sentier";
-import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { lireLEssaiEnCours } from "@/lib/depots/essai-en-cours";
 import { inviteDeDepot } from "@/lib/domain/invites-de-depot";
-import { adressePublique } from "@/lib/i18n/adresses";
 import { langueDeLaRequete } from "@/lib/i18n/langue-de-la-requete";
 
-/** Chaque coupe a sa graine, pour qu'aucune ne ressemble à un séparateur de gabarit. */
-/** L'invite du champ change à chaque chargement. */
+/**
+ * La page publique : une pile de feuilles qui se recouvrent au défilement,
+ * chacune bordée d'une coupe de roche (voir `PileDeFeuilles`). Chaque coupe a
+ * sa propre graine, pour qu'aucune ne ressemble à un séparateur de gabarit. Le
+ * pied de page vit dans la dernière feuille, celle de la roche.
+ */
+/** Rendue à la demande : l'invite du champ change à chaque chargement. */
 export const dynamic = "force-dynamic";
 
 export default async function PageAccueil() {
@@ -23,59 +23,38 @@ export default async function PageAccueil() {
   // Ici : qui revient retrouve ses concepts au premier rendu, sans aller-retour.
   const essaiPrecedent = await lireLEssaiEnCours();
   const connecte = (await lireLUtilisateur()) !== null;
-  const t = await getTranslations("site.accueil.pied");
-  // Voulu : un Server Component se rend une fois par requête, la règle de pureté
-  // vise les composants client.
+  // L'invite change à chaque visite, et c'est voulu. Un Server Component se rend
+  // une fois par requête : la règle de pureté, qui ne le distingue pas d'un
+  // composant client, ne s'applique pas ici.
   // eslint-disable-next-line react-hooks/purity
   const invite = inviteDeDepot(Math.random(), langue);
 
   return (
-    <>
-      <Ouverture connecte={connecte} />
+    <PileDeFeuilles>
+      {/* Le hero porte le même titre et le même cairn pour tout le monde ; son
+          geste mène à l'essai ou à la journée selon l'état. */}
+      <Feuille>
+        <Ouverture connecte={connecte} />
+      </Feuille>
 
-      {/* Sans essai, la coupe ombre vers ombre reste : sinon le sentier aurait
-          l'air de continuer l'ouverture. */}
+      {/* L'essai n'existe que pour un visiteur. */}
       {connecte ? null : (
-        <>
-          <Strates de="ombre" vers="papier" graine="accueil-essai" />
+        <Feuille bord={<Strates de="ombre" vers="papier" graine="accueil-essai" enBord />}>
           <Essai invite={invite} essaiPrecedent={essaiPrecedent} />
-        </>
+        </Feuille>
       )}
 
-      <Strates de={connecte ? "ombre" : "papier"} vers="ombre" graine="accueil-sentier" />
-      <Sentier />
-      <Strates de="ombre" vers="roche" graine="accueil-pas-ceci" />
-      <PasCeci connecte={connecte} />
-      <Strates de="roche" vers="papier" graine="accueil-pied" />
+      {/* Trois scènes à regarder jouer : la tenue est plus longue. */}
+      <Feuille
+        tenue="longue"
+        bord={<Strates de="papier" vers="lac" graine="accueil-sentier" enBord />}
+      >
+        <Sentier />
+      </Feuille>
 
-      <Panneau surface="papier">
-        <div className="gap-pas-4 flex flex-wrap items-baseline justify-between">
-          <p className="text-mono text-stone-500">{t("devise")}</p>
-
-          {/* Sans compte : tarifs et confidentialité se lisent avant de s'engager. */}
-          <nav className="gap-pas-4 text-mono flex flex-wrap">
-            <Link
-              href={adressePublique(ROUTES.tarifs, langue)}
-              className="rounded-galet text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
-            >
-              {t("tarifs")}
-            </Link>
-            <Link
-              href={adressePublique(ROUTES.mentionsLegales, langue)}
-              className="rounded-galet text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
-            >
-              {t("mentionsLegales")}
-            </Link>
-            <Link
-              href={adressePublique(ROUTES.confidentialite, langue)}
-              className="rounded-galet text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
-            >
-              {t("confidentialite")}
-            </Link>
-            <LienDeLangue />
-          </nav>
-        </div>
-      </Panneau>
-    </>
+      <Feuille bord={<Strates de="lac" vers="roche" graine="accueil-pas-ceci" enBord />}>
+        <PasCeci connecte={connecte} langue={langue} />
+      </Feuille>
+    </PileDeFeuilles>
   );
 }

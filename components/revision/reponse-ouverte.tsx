@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Eye } from "lucide-react";
 import { BarreDeNotation } from "@/components/revision/barre-de-notation";
 import { BlocReponse } from "@/components/revision/bloc-reponse";
 import { SuiteDeLaQuestion } from "@/components/revision/suite-de-la-question";
@@ -31,10 +32,11 @@ export function ReponseOuverte({
   if (!revelee) {
     return (
       <div className="mt-pas-scene">
-        <p className="text-corps text-stone-900">{t("consigne")}</p>
+        <p className="text-corps font-semibold text-stone-900">{t("consigne")}</p>
 
-        <div className="gap-pas-4 mt-pas-3 flex flex-col sm:flex-row sm:items-center">
-          <Button type="button" onClick={onReveler} className="w-full shrink-0 sm:w-auto">
+        <div className="gap-pas-4 mt-pas-4 flex flex-col sm:flex-row sm:items-center">
+          <Button type="button" size="lg" onClick={onReveler} className="w-full shrink-0 sm:w-auto">
+            <Eye aria-hidden className="size-5" />
             {t("voir")}
           </Button>
 

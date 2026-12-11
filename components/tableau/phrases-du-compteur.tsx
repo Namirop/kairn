@@ -53,7 +53,7 @@ function Lien({ children }: { children: React.ReactNode }) {
   return (
     <Link
       href={ROUTES.reglages}
-      className="rounded-galet underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
+      className="rounded-galet text-stone-700 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-stone-900 hover:decoration-stone-900"
     >
       {children}
     </Link>

@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { signalerAction } from "@/app/(app)/reviser/actions";
-import { Button } from "@/components/ui/button";
+import { Flag } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -65,8 +66,18 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
         if (!etat) setMotif(null);
       }}
     >
-      <DialogTrigger className="text-petit rounded-galet text-stone-500 underline-offset-4 hover:underline focus-visible:underline">
-        {t("declencheur")}
+      {/* Un drapeau dans le coin de la carte : le nom se lit au survol et
+          s'entend au lecteur d'écran. */}
+      <DialogTrigger
+        aria-label={t("declencheur")}
+        title={t("declencheur")}
+        className={buttonVariants({
+          variant: "ghost",
+          size: "icon",
+          className: "bg-transparent text-stone-500 hover:text-stone-900",
+        })}
+      >
+        <Flag aria-hidden />
       </DialogTrigger>
 
       <DialogContent className="max-w-lg">
@@ -75,19 +86,23 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
           <DialogDescription>{t("description")}</DialogDescription>
         </DialogHeader>
 
-        {/* Radios natifs, dessinés : les flèches circulent, et le focus du
-            champ masqué se voit sur l'étiquette. Arrondi de carte : une pilule
-            mordrait sur un motif de deux lignes. Pas de marge propre, la grille
-            du dialogue espace déjà : tout doit tenir dans le pli d'un
-            téléphone, « Envoyer » compris. */}
-        <ul className="gap-pas-1 flex flex-col">
+        {/* Des boutons radio natifs, dessinés : les flèches du clavier
+            circulent, et le focus du champ masqué se voit sur son étiquette.
+
+            Arrondi de carte et non pilule : sur un motif de deux lignes, la
+            pilule rentrerait là où passe le texte. Pas de marge propre aux
+            blocs, la grille du dialogue les espace déjà : la fenêtre doit tenir
+            dans le pli d'un téléphone, bouton « Envoyer » compris. */}
+        <ul className="gap-pas-2 flex flex-col">
           {MOTIFS.map((choix) => (
             <li key={choix}>
+              {/* Le motif retenu prend l'encre pleine, comme la langue choisie
+                  dans les réglages ; les autres sont des feuilles posées. */}
               <label
-                className={`rounded-carte px-pas-4 py-pas-3 has-[:focus-visible]:border-accent block cursor-pointer border transition-colors ${
+                className={`rounded-champ px-pas-4 py-pas-3 gap-pas-3 has-[:focus-visible]:outline-accent flex cursor-pointer items-center border transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${
                   motif === choix
-                    ? "border-accent bg-accent/10"
-                    : "border-transparent hover:bg-stone-100"
+                    ? "border-stone-900 bg-stone-900"
+                    : "bg-surface-feuille border-stone-900/12 shadow-(--profondeur-carte) hover:border-stone-900/30"
                 }`}
               >
                 <input
@@ -99,11 +114,27 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
                   disabled={envoi}
                   className="sr-only"
                 />
-                <span className="text-corps block text-stone-900">
-                  {t(`motifs.${choix}.libelle`)}
+                <span className="min-w-0 flex-1">
+                  <span
+                    className={`text-corps block font-semibold ${motif === choix ? "text-stone-50" : "text-stone-900"}`}
+                  >
+                    {t(`motifs.${choix}.libelle`)}
+                  </span>
+                  <span
+                    className={`text-petit block ${motif === choix ? "text-stone-300" : "text-stone-500"}`}
+                  >
+                    {t(`motifs.${choix}.aide`)}
+                  </span>
                 </span>
-                <span className="mt-pas-1 text-petit block text-stone-500">
-                  {t(`motifs.${choix}.aide`)}
+
+                {/* Le repère du choix : un rond vide, plein une fois retenu. */}
+                <span
+                  aria-hidden
+                  className={`rounded-galet grid size-5 shrink-0 place-items-center border-2 ${
+                    motif === choix ? "border-stone-50" : "border-stone-900/25"
+                  }`}
+                >
+                  {motif === choix ? <span className="rounded-galet size-2 bg-stone-50" /> : null}
                 </span>
               </label>
             </li>
@@ -122,7 +153,7 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
             maxLength={500}
             disabled={envoi}
             // 16 px sur mobile : en deçà, Safari zoome à la mise au point.
-            className="rounded-champ mt-pas-2 px-pas-3 py-pas-2 md:text-petit focus-visible:border-accent w-full resize-none border border-stone-300 bg-transparent text-base text-stone-900 outline-none disabled:opacity-45"
+            className="rounded-champ mt-pas-2 px-pas-4 py-pas-3 md:text-petit focus-visible:border-accent bg-craie-creux w-full resize-none border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none hover:border-stone-900/20 disabled:opacity-45"
           />
         </div>
 

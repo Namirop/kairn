@@ -5,10 +5,6 @@
     Le ciel de l'ouverture, un lavis d'une seule teinte : c'est un ciel, pas un
     dégradé décoratif entre deux couleurs, qui reste interdit. De gauche à
     droite, le versant d'ombre pose le plus sombre à gauche.
-
-    L'ombre est un jeton parce que l'en-tête porte la même fonction de x : deux
-    dégradés à 90° sur deux éléments pleine largeur se rejoignent exactement à
-    chaque colonne, et la couture reste invisible.
   */
   --ombre-du-versant: linear-gradient(
     90deg,
@@ -46,25 +42,15 @@
     Les arêtes se taisent : sur un aplat coloré, un trait de relief coupe la
     couleur au lieu de la dessiner ; c'est le changement de valeur entre deux
     terrasses qui fait la crête.
-
-    L'en-tête est le haut du ciel — sa couleur de départ sous le même versant
-    d'ombre —, donc il n'a rien à savoir de la hauteur du hero. Son filet se
-    tait pour la même raison : un trait entre deux surfaces continues serait
-    une couture.
   */
   --arete-loin: transparent;
   --arete-proche: transparent;
-  --entete: var(--ombre-du-versant), linear-gradient(90deg, #163f96 0%, #163f96 100%);
-  --entete-filet: transparent;
   /* Le geste de l'ouverture : l'encre de la nuit sur le ciel. */
   --geste-ciel: #14202e;
   --geste-ciel-encre: #f4f9fb;
   /* Le creux du titre se remplit du sol et se trace en blanc. */
   --creux-fond: #47a2cb;
   --creux-trait: #ffffff;
-  /* Le trait qui dit que le rail est devant la page — voir sa règle dans
-     `coquille.css`. */
-  --filet-du-rail: #7fb3c8;
 
   /*
     Sous le cairn, le trait de sol se tait (même raison que les arêtes) : seule

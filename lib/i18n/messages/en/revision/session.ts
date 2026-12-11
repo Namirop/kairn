@@ -14,6 +14,7 @@ export const session: Messages["revision"]["session"] = {
   etat: {
     aujourdhui: "Today",
     serie: "{serie, plural, one {session} other {sessions in a row}}",
+    serieIntitule: "Streak",
     concepts: "concepts",
     prochainRappel: "Next reminder",
     quandLeRappelTombe: "{jour, select, aujourdhui {today} other {tomorrow}}, {heureLue}",

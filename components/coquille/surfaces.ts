@@ -5,7 +5,8 @@
  * illisible.
  */
 
-export type Surface = "papier" | "ombre" | "givre" | "roche" | "session";
+export type Surface =
+  "papier" | "ombre" | "givre" | "roche" | "lac" | "session" | "craie" | "feuille";
 
 type Habillage = {
   fond: string;
@@ -35,6 +36,26 @@ export const SURFACES: Record<Surface, Habillage> = {
     objet: "bg-surface-papier",
     sombre: false,
   },
+  /*
+    Le sol de l'application sous connexion. Ses objets sont des feuilles,
+    détachées par leur ombre (`--profondeur-carte`) plutôt que par une teinte.
+  */
+  craie: {
+    fond: "bg-surface-craie",
+    encre: "text-stone-900",
+    second: "text-stone-500",
+    grain: "grain",
+    objet: "bg-surface-feuille",
+    sombre: false,
+  },
+  feuille: {
+    fond: "bg-surface-feuille",
+    encre: "text-stone-900",
+    second: "text-stone-500",
+    grain: "grain",
+    objet: "bg-surface-craie",
+    sombre: false,
+  },
   givre: {
     fond: "bg-surface-givre",
     encre: "text-stone-900",
@@ -58,6 +79,18 @@ export const SURFACES: Record<Surface, Habillage> = {
     second: "text-stone-300",
     grain: "grain grain-clair",
     // Plus clair : sur du sombre, un objet posé capte la lumière, il ne creuse pas.
+    objet: "bg-stone-700",
+    sombre: true,
+  },
+  /*
+    Le panneau des trois gestes, sur la page publique. Ses objets sont des
+    vitres plus claires que lui, comme sur la roche : voir `accueil.css`.
+  */
+  lac: {
+    fond: "bg-surface-lac",
+    encre: "text-stone-50",
+    second: "text-stone-100",
+    grain: "grain grain-clair",
     objet: "bg-stone-700",
     sombre: true,
   },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { apercuDeProse } from "./apercu-de-prose";
+import { apercuDeProse, teteDApercu } from "./apercu-de-prose";
 
 describe("apercuDeProse", () => {
   it("laisse un texte ordinaire intact", () => {
@@ -66,6 +66,33 @@ describe("apercuDeProse", () => {
         expect(apercu).not.toContain("\n");
       }),
       { numRuns: 400 },
+    );
+  });
+});
+
+describe("teteDApercu", () => {
+  it("sépare le premier bloc de la suite", () => {
+    expect(teteDApercu("Notes de lecture · Une habitude · Le signal")).toEqual({
+      tete: "Notes de lecture",
+      suite: "Une habitude · Le signal",
+    });
+  });
+
+  it("laisse la suite vide pour un aperçu d'un seul bloc", () => {
+    expect(teteDApercu("Le vinaigre dissout le calcaire.")).toEqual({
+      tete: "Le vinaigre dissout le calcaire.",
+      suite: "",
+    });
+  });
+
+  it("recompose l'aperçu à l'identique", () => {
+    fc.assert(
+      fc.property(fc.array(fc.stringMatching(/^[a-z]+( [a-z]+)*$/), { minLength: 1 }), (blocs) => {
+        const apercu = blocs.join(" · ");
+        const { tete, suite } = teteDApercu(apercu);
+
+        expect(suite ? `${tete} · ${suite}` : tete).toBe(apercu);
+      }),
     );
   });
 });

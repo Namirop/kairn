@@ -64,23 +64,30 @@ export function ReponseFermee({
               onClick={() => onChoisir(rang)}
               // La bonne réponse se montre même non choisie : sans elle, l'échec n'apprend rien.
               className={[
-                // La pierre, pas la pilule : sur plusieurs lignes, son rayon
-                // mangerait le premier et le dernier mot.
-                "rounded-pierre gap-pas-3 py-pas-3 h-auto w-full justify-start text-left font-normal whitespace-normal disabled:opacity-100",
-                // Le papier, sinon l'option se fond dans le sol de la session ;
-                // après réponse, les options hors jeu y redescendent. Un seul
-                // `bg-*` par état : deux laisseraient l'ordre de la feuille décider.
-                !repondu ? "bg-surface-papier" : "",
-                repondu && estBonne ? "border-lichen-deep bg-surface-papier text-stone-900" : "",
-                repondu && estChoisie && !estBonne ? "border-alerte bg-alerte-surface" : "",
-                repondu && !estBonne && !estChoisie ? "text-stone-500" : "",
+                // La pierre, pas la pilule : une option tient plusieurs lignes,
+                // et le rayon d'une pilule y mangerait le premier et le dernier
+                // mot.
+                // `pointer-coarse:h-auto` défait la hauteur tactile du bouton : une
+                // option tient plusieurs lignes, elle prend la hauteur de son texte.
+                "rounded-pierre gap-pas-4 py-pas-4 px-pas-4 h-auto w-full justify-start border-2 border-transparent text-left font-medium whitespace-normal disabled:opacity-100 pointer-coarse:h-auto pointer-coarse:min-h-14",
+                // En relief comme tout bouton tant qu'on choisit. Une fois la
+                // réponse donnée, les options hors jeu redescendent dans le sol.
+                // Un seul `bg-*` par état : deux laisseraient l'ordre de la
+                // feuille décider.
+                repondu && estBonne ? "border-lichen-deep text-stone-900" : "",
+                repondu && estChoisie && !estBonne
+                  ? "border-alerte bg-alerte-surface shadow-none"
+                  : "",
+                repondu && !estBonne && !estChoisie
+                  ? "bg-transparent text-stone-500 shadow-none"
+                  : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
             >
-              <span aria-hidden className="text-mono font-mono text-stone-500">
+              <kbd aria-hidden className="touche-de-note shrink-0">
                 {TOUCHES[rang]}
-              </span>
+              </kbd>
               <span className="text-corps">
                 <TexteTechnique>{option}</TexteTechnique>
               </span>

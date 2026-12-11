@@ -32,6 +32,14 @@ export const aujourdhui: Messages["tableau"]["aujourdhui"] = {
     deuxFacons:
       "Two ways to clear it: ease off on drops for a few days, or <lien>raise your session cap</lien>, currently {plafond} concepts a day.",
   },
+  semaine: {
+    titre: "Coming back",
+    demain: "Tomorrow",
+    total: "{nombre, plural, one {# concept comes} other {# concepts come}} back this week.",
+    totalUnite: "{nombre, plural, one {concept comes} other {concepts come}} back this week",
+    vide: "Nothing falls due in the next seven days.",
+    retour: "{jour}: {nombre, plural, =0 {nothing} one {# concept} other {# concepts}}",
+  },
   depots: {
     titre: "What you dropped in",
     toutVoir: "See all",
@@ -49,7 +57,6 @@ export const aujourdhui: Messages["tableau"]["aujourdhui"] = {
       "{nombre, plural, one {# concept kept for good} other {# concepts kept for good}}. One stone each.",
     promesse:
       "One stone per concept you keep for good: when it comes back from far off and you get it three times in a row, or when you say you know it. Not when you've read it.",
-    forme: "Each stone's shape comes from the concept it stands for. No one stacks the same ones.",
   },
   progression: {
     serie: "Streak",

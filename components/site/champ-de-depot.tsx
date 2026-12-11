@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { Maximize2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ChampEnGrand } from "@/components/site/champ-en-grand";
@@ -13,10 +13,19 @@ import { VoileDeFin } from "@/components/site/voile-de-fin";
  * boîte ; ce trait impose des angles du bas vifs, sinon il s'interromprait à la
  * courbe. L'invite reste en `stone-500` : `stone-400` tombe sous AA sur ce creux.
  *
- * Hauteur fixe, le champ défile : un article collé repousserait sinon le bouton
- * hors de l'écran. Le rembourrage est sur le creux pour que la ligne coupée ait
- * de l'air. L'ascenseur masqué, `VoileDeFin` dit la suite.
+ * L'invite est en `stone-500` : c'est la seule phrase qui dise quoi écrire, et
+ * `stone-400` tombe sous le seuil AA sur ce creux.
+ *
+ * La hauteur est fixe et c'est le champ qui défile, sinon un article collé
+ * repousserait le bouton hors de l'écran. Le rembourrage est donc sur le creux,
+ * pas sur le champ, pour que la ligne coupée ait de l'air en dessous d'elle.
+ * L'ascenseur est masqué ; la suite se dit par `VoileDeFin`, et la relecture
+ * d'un long texte passe par `ChampEnGrand`. Au retour de la fenêtre, le creux
+ * s'éclaire un instant et dit qu'il a repris le texte.
  */
+
+/** Le temps où le creux dit qu'il a repris le texte de la fenêtre. */
+const DUREE_DU_REPRIS_MS = 1600;
 export function ChampDeDepot({
   champ,
   invite,
@@ -32,6 +41,16 @@ export function ChampDeDepot({
 }) {
   const t = useTranslations("site.essai.champ");
   const [enGrand, setEnGrand] = useState(false);
+  const [repris, setRepris] = useState(false);
+  const creux = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!repris) return;
+
+    const fin = window.setTimeout(() => setRepris(false), DUREE_DU_REPRIS_MS);
+
+    return () => window.clearTimeout(fin);
+  }, [repris]);
 
   return (
     <div>
@@ -45,6 +64,14 @@ export function ChampDeDepot({
           {t("intitule")}
         </label>
 
+        <span
+          role="status"
+          aria-live="polite"
+          className={`text-petit text-accent-profond mr-auto transition-opacity ${repris ? "opacity-100" : "opacity-0"}`}
+        >
+          {repris ? t("repris") : null}
+        </span>
+
         <button
           type="button"
           onClick={() => setEnGrand(true)}
@@ -55,7 +82,11 @@ export function ChampDeDepot({
         </button>
       </div>
 
-      <div className="mt-pas-2 rounded-t-champ bg-surface-ombre p-pas-4 md:p-pas-6 focus-within:border-accent-profond relative border-b-2 border-stone-300 transition-colors">
+      <div
+        ref={creux}
+        data-repris={repris || undefined}
+        className="mt-pas-2 rounded-t-champ bg-surface-ombre p-pas-4 md:p-pas-6 focus-within:border-accent-profond data-repris:border-accent-profond data-repris:ring-accent/25 relative border-b-2 border-stone-300 transition-[border-color,box-shadow] duration-300 data-repris:ring-[3px]"
+      >
         <textarea
           ref={champ}
           id="essai"
@@ -73,10 +104,14 @@ export function ChampDeDepot({
 
       <ChampEnGrand
         ouvert={enGrand}
-        surFermeture={() => setEnGrand(false)}
+        surFermeture={() => {
+          setEnGrand(false);
+          setRepris(texte.length > 0);
+        }}
         invite={invite}
         texte={texte}
         surTexte={surTexte}
+        origine={creux}
       />
     </div>
   );

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
-import { Strates } from "@/components/coquille/strates";
 import { Offres } from "@/components/site/offres";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
@@ -25,51 +25,70 @@ export default async function PageTarifs() {
   const vendable = (await langueDeLaRequete()) === "FR";
 
   return (
-    <PileDePanneaux sol="papier">
-      <Panneau surface="papier" aere mesure="colonne">
-        <h1 className="font-display text-h1-site leading-[1] font-bold tracking-[-0.02em]">
-          {t("titre")}
-        </h1>
-        <p className="mt-pas-6 text-corps max-w-prose text-stone-500">
-          {t("chapeau", { plafond: PLAFOND_GRATUIT })}
-        </p>
-      </Panneau>
+    // La composition des écrans connectés : la craie, un titre au corps d'un
+    // titre de page, des cartes posées. Une page qu'on lit pour décider, pas
+    // une page qu'on parcourt. `-mt-20` : la pile remonte sous la capsule de
+    // l'en-tête, dont elle reprend la hauteur, pour que la craie passe derrière.
+    <PileDePanneaux sol="craie" className="-mt-20">
+      <Panneau
+        surface="craie"
+        mesure="page"
+        remplit
+        className="md:pb-pas-16 pt-[calc(var(--pas-8)+5rem)] md:pt-[calc(var(--pas-12)+5rem)]"
+      >
+        <header className="max-md:text-center">
+          <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
+            {t("titre")}
+          </h1>
+          <p className="mt-pas-4 text-corps max-w-prose leading-relaxed text-pretty text-stone-500 max-md:mx-auto">
+            {t("chapeau", { plafond: PLAFOND_GRATUIT })}
+          </p>
+        </header>
 
-      <Strates de="papier" vers="ombre" graine="tarifs-offres" />
+        <div className="mt-pas-8 md:mt-pas-12 gap-pas-6 lg:gap-pas-8 grid lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7">
+            <Offres />
+          </div>
 
-      <Panneau surface="ombre" aere mesure="colonne">
-        <Offres />
-      </Panneau>
+          {/* Ce que le prix ne change pas, en liste encadrée comme les
+              réglages. Ce qui suit doit rester vrai du code : chaque phrase se
+              vérifie dans le produit. */}
+          <section
+            aria-labelledby="titre-precisions"
+            className="rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8 shadow-(--profondeur-carte) lg:col-span-5"
+          >
+            <h2
+              id="titre-precisions"
+              className="font-display text-titre-bloc leading-tight font-bold max-md:text-center"
+            >
+              {t("precisions.titre")}
+            </h2>
 
-      <Strates de="ombre" vers="papier" graine="tarifs-precisions" />
-
-      <Panneau surface="papier" aere mesure="colonne" remplit>
-        <h2 className="font-display text-h2-site leading-[1] font-bold tracking-[-0.02em]">
-          {t("precisions.titre")}
-        </h2>
-
-        {/* Chaque phrase doit rester vraie du code. */}
-        <div className="mt-pas-8 gap-pas-6 grid">
-          <Precision titre={t("precisions.identique.titre")}>
-            {t("precisions.identique.texte")}
-          </Precision>
-
-          <Precision titre={t("precisions.mois.titre")}>{t("precisions.mois.texte")}</Precision>
-
-          {vendable ? (
-            <>
-              <Precision titre={t("precisions.arreter.titre")}>
-                {t("precisions.arreter.texte", { plafond: PLAFOND_GRATUIT })}
+            <div className="mt-pas-4 divide-y divide-stone-900/8">
+              <Precision titre={t("precisions.identique.titre")}>
+                {t("precisions.identique.texte")}
               </Precision>
 
-              <Precision titre={t("precisions.quand.titre")}>
-                {t("precisions.quand.texte")}
-              </Precision>
-            </>
-          ) : null}
+              <Precision titre={t("precisions.mois.titre")}>{t("precisions.mois.texte")}</Precision>
+
+              {vendable ? (
+                <>
+                  <Precision titre={t("precisions.arreter.titre")}>
+                    {t("precisions.arreter.texte", { plafond: PLAFOND_GRATUIT })}
+                  </Precision>
+
+                  <Precision titre={t("precisions.quand.titre")}>
+                    {t("precisions.quand.texte")}
+                  </Precision>
+                </>
+              ) : null}
+            </div>
+          </section>
         </div>
 
-        <div className="mt-pas-12 gap-pas-4 flex flex-wrap items-center">
+        <div className="mt-pas-8 md:mt-pas-12 gap-pas-4 flex flex-wrap items-center max-md:flex-col max-md:text-center">
+          {/* Sans compte, on commence par essayer ; connecté, on va là où l'on
+              paie. */}
           <Button asChild size="lg">
             <Link href={destination(connecte, vendable)}>
               {connecte
@@ -77,6 +96,7 @@ export default async function PageTarifs() {
                   ? t("geste.choisir")
                   : t("geste.aujourdhui")
                 : t("geste.commencer")}
+              <ArrowRight aria-hidden className="size-5" />
             </Link>
           </Button>
           {connecte ? null : <p className="text-petit text-stone-500">{t("geste.sansCarte")}</p>}
@@ -93,11 +113,12 @@ function destination(connecte: boolean, vendable: boolean): string {
   return vendable ? ROUTES.reglages : ROUTES.aujourdhui;
 }
 
+/** Une précision : une rangée de la liste. */
 function Precision({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className="py-pas-4 last:pb-0">
       <h3 className="text-corps font-semibold text-stone-900">{titre}</h3>
-      <p className="mt-pas-1 text-petit max-w-prose text-stone-500">{children}</p>
+      <p className="mt-pas-1 text-petit text-pretty text-stone-500">{children}</p>
     </div>
   );
 }

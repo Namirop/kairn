@@ -1,12 +1,17 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
- * « Je maîtrise ça » : sort le concept du cycle, donc session seulement,
- * l'entraînement ne touche pas à la mémoire. Geste le plus lourd de l'écran, sa
- * conséquence collée à lui pour ne se rapporter à aucune autre action.
+ * « Je maîtrise ça », sous la question de la session du jour.
+ *
+ * Le geste appartient à la session : il repousse l'échéance et sort le concept
+ * du cycle. L'entraînement ne le propose pas, il ne touche pas à la mémoire.
+ *
+ * Le geste du pied : un bouton dessiné, et sa conséquence, qui le suit sur la
+ * même ligne (le pied, `CarteQuestion`, qui colle en bas sur téléphone).
  */
 export function SortieDuCycleAction({
   enCours,
@@ -18,21 +23,21 @@ export function SortieDuCycleAction({
   const t = useTranslations("revision.question.maitrise");
 
   return (
-    <div className="gap-pas-3 flex flex-col sm:flex-row sm:items-center">
+    <>
       <Button
         type="button"
         variant="outline"
         size="sm"
         disabled={enCours}
         onClick={onSortir}
-        /* 44 px sur téléphone : à la hauteur `sm`, il se rate au doigt. */
-        className="max-sm:px-pas-6 self-start max-sm:h-11 sm:self-auto"
+        /* 44 px sur téléphone : à la hauteur `sm`, il se ratait au doigt. */
+        className="max-sm:px-pas-6 shrink-0 max-sm:h-11"
       >
+        <Check aria-hidden className="size-4" />
         {t("geste")}
       </Button>
 
-      {/* Sans mesure : la phrase tient sur une ligne dès que la colonne le permet. */}
-      <p className="text-petit text-stone-500">{t("precision")}</p>
-    </div>
+      <p className="text-petit min-w-0 leading-snug text-pretty text-stone-500">{t("precision")}</p>
+    </>
   );
 }

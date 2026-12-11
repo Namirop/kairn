@@ -5,10 +5,18 @@ import { useLangue } from "@/lib/i18n/use-langue";
 import { cn } from "@/lib/fusion-des-classes";
 
 /**
- * Les deux offres, de forme identique pour que saute aux yeux la seule
- * différence que le produit lit du plan : le nombre de concepts, en display.
- * Même rembourrage des deux côtés, pour que les colonnes s'alignent.
+ * Les deux offres, côte à côte, de forme identique pour que la seule
+ * différence saute aux yeux : le nombre de concepts, seule chose que le produit
+ * lit du plan. C'est lui qui porte la display, le prix passe dessous.
+ *
+ * Les cartes des écrans connectés : la gratuite est une feuille posée sur la
+ * craie, la payante une carte de roche, comme « Ton offre » dans les réglages.
+ * Le rembourrage est le même des deux côtés : sans quoi les deux colonnes ne
+ * se liraient plus sur les mêmes lignes.
  */
+
+/** La carte, feuille ou roche. */
+const CARTE = "p-pas-6 md:p-pas-8 rounded-carte relative overflow-hidden max-md:text-center";
 
 export function Offres() {
   const t = useTranslations("site.tarifs.offres");
@@ -16,7 +24,7 @@ export function Offres() {
   const vendable = useLangue() === "FR";
 
   return (
-    <div className="gap-pas-4 md:gap-pas-6 grid items-start md:grid-cols-2">
+    <div className="gap-pas-4 md:gap-pas-6 grid items-stretch md:grid-cols-2">
       <Offre
         nom={t("gratuit.nom")}
         prix={t("gratuit.prix")}
@@ -43,17 +51,18 @@ export function Offres() {
 }
 
 /**
- * La colonne payante là où elle ne se vend pas : elle garde sa place pour que
- * le manque se dise, sans nombre en display pour ce qu'on ne peut offrir.
+ * La colonne payante, là où elle ne se vend pas.
+ *
+ * Elle garde sa place, en feuille comme la gratuite : la comparaison reste
+ * lisible, et ce qui manque se dit au lieu de disparaître. Pas de nombre en
+ * display — on ne met pas en avant ce qu'on ne peut pas offrir.
  */
 function PremiumIndisponible() {
   const t = useTranslations("site.tarifs.offres");
 
   return (
-    <div className="p-pas-6 md:p-pas-8 rounded-carte bg-surface-papier">
-      <p className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
-        {t("indisponible.nom")}
-      </p>
+    <div className={cn(CARTE, "bg-surface-feuille shadow-(--profondeur-carte)")}>
+      <p className="text-petit font-semibold text-stone-500">{t("indisponible.nom")}</p>
       <p className="mt-pas-4 text-h2-app font-semibold text-stone-900">{t("indisponible.titre")}</p>
       <p className="mt-pas-3 text-petit text-stone-500">
         {t("indisponible.texte", { concepts: PLAFOND_PAYANT })}
@@ -81,30 +90,48 @@ function Offre({
   vendue?: boolean;
 }) {
   const t = useTranslations("site.tarifs.offres");
+  // Sur la roche, les clairs ; sur la feuille, l'encre.
+  const encre = vendue ? "text-stone-50" : "text-stone-900";
+  const second_ = vendue ? "text-stone-300" : "text-stone-500";
 
   return (
-    <div className={cn("p-pas-6 md:p-pas-8", vendue && "rounded-carte bg-surface-papier")}>
-      <p className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">{nom}</p>
+    <div
+      className={cn(
+        CARTE,
+        "flex flex-col",
+        vendue
+          ? "bg-surface-roche grain grain-clair shadow-(--profondeur-carte-haute)"
+          : "bg-surface-feuille shadow-(--profondeur-carte)",
+      )}
+    >
+      <p className={cn("text-petit relative z-10 font-semibold", second_)}>{nom}</p>
 
       <p
         className={cn(
-          "mt-pas-4 font-display text-nombre leading-none font-medium tabular-nums",
-          vendue ? "text-stone-900" : "text-stone-500",
+          "mt-pas-4 font-display text-nombre relative z-10 leading-none font-extrabold tracking-[-0.04em] tabular-nums",
+          encre,
         )}
       >
         {concepts}
       </p>
-      <p className="mt-pas-2 text-corps text-stone-900">{t("conceptsParMois")}</p>
+      <p className={cn("mt-pas-2 text-corps relative z-10 font-medium", encre)}>
+        {t("conceptsParMois")}
+      </p>
 
-      <div className="mt-pas-6 pt-pas-6 border-t border-stone-300/70">
-        <p className="gap-pas-2 flex flex-wrap items-baseline">
-          <span className="text-h2-app font-semibold tabular-nums">{prix}</span>
-          <span className="text-petit text-stone-500">{cadence}</span>
+      <div
+        className={cn(
+          "mt-pas-6 pt-pas-6 relative z-10 flex-1 border-t",
+          vendue ? "border-stone-50/12" : "border-stone-900/10",
+        )}
+      >
+        <p className="gap-pas-2 flex flex-wrap items-baseline max-md:justify-center">
+          <span className={cn("text-h2-app font-bold tabular-nums", encre)}>{prix}</span>
+          <span className={cn("text-petit", second_)}>{cadence}</span>
         </p>
 
-        {second ? <p className="mt-pas-1 text-mono font-mono text-stone-500">{second}</p> : null}
+        {second ? <p className={cn("mt-pas-1 text-petit", second_)}>{second}</p> : null}
 
-        <p className="mt-pas-3 text-petit text-stone-500">{raison}</p>
+        <p className={cn("mt-pas-3 text-petit text-pretty", second_)}>{raison}</p>
       </div>
     </div>
   );

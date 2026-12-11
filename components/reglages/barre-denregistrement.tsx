@@ -3,9 +3,17 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/fusion-des-classes";
 
 /**
- * Quitte le flux dès qu'une valeur change : sur téléphone le bouton est deux
- * écrans plus bas, la modification partirait sans être écrite. `fixed` et non
- * `sticky` : un panneau rogne ce qui dépasse, un élément collant y reste immobile.
+ * Le bouton qui écrit les réglages, et l'état de ce qui ne l'est pas encore.
+ *
+ * Dès qu'une valeur change, il devient une barre de roche qui colle au bas de
+ * l'écran tant que le formulaire est en vue : sur un téléphone, le bouton est
+ * deux écrans sous le premier réglage, et une modification partirait sans être
+ * écrite. `sticky` et non `fixed` : la barre garde la largeur du formulaire
+ * qu'elle enregistre, et le quitte avec lui au lieu de couvrir les sections
+ * suivantes. Elle se range au-dessus de la navigation basse.
+ *
+ * Elle doit rester l'enfant direct du formulaire : c'est lui qui borne la
+ * course d'un élément collant.
  */
 export function BarreDEnregistrement({
   modifie,
@@ -21,52 +29,56 @@ export function BarreDEnregistrement({
   const t = useTranslations("compte.reglages.formulaire");
 
   return (
-    // Place gardée quand le bouton s'en va : la page ne saute pas.
-    <div className="min-h-10">
+    <div
+      className={cn(
+        modifie && "md:bottom-pas-6 sticky bottom-[calc(var(--barre-basse)+var(--pas-2))] z-20",
+      )}
+    >
+      {/* Le rembourrage est là au repos aussi, rattrapé par la marge négative :
+          le bouton reste au bord des réglages, et rien ne saute quand la barre
+          prend sa roche. */}
       <div
         className={cn(
+          "px-pas-4 py-pas-3 rounded-carte -mx-pas-4 relative flex items-center overflow-hidden transition-colors duration-150",
           modifie &&
-            "md:bottom-pas-6 md:pl-rail fixed inset-x-0 bottom-[calc(var(--barre-basse)+var(--pas-2))] z-20",
+            "gap-pas-4 bg-surface-roche grain grain-clair justify-between text-stone-50 shadow-(--profondeur-carte-haute)",
         )}
       >
-        {/* Mesure et gouttière de la colonne du panneau : dans l'axe des réglages. */}
-        <div className={cn(modifie && "px-pas-6 md:px-pas-8 mx-auto w-full max-w-3xl")}>
-          <div
-            className={cn(
-              "gap-pas-4 flex flex-wrap items-center",
-              modifie &&
-                "px-pas-4 py-pas-3 rounded-carte bg-surface-roche grain grain-clair relative justify-between overflow-hidden text-stone-50",
-            )}
-          >
-            {/* Le refus ici : sous le formulaire, hors de vue sur téléphone.
-                Teinte de surface : un rouge sombre ne se lit pas sur la roche. */}
-            <p
-              className={cn(
-                "text-petit relative z-10",
-                modifie ? (erreur ? "text-alerte-surface" : "text-stone-300") : "sr-only",
-              )}
-            >
-              {erreur ?? t("modifie")}
-            </p>
+        {/* Le refus se dit dans la barre, à côté du bouton, et remplace
+            « modifié » : sous le formulaire, il serait hors de vue sur un
+            téléphone. Teinte de la surface d'alerte et non de l'encre : sur
+            la roche, un rouge sombre ne se lit pas. */}
+        <p
+          className={cn(
+            "text-petit relative z-10 min-w-0",
+            modifie ? (erreur ? "text-alerte-surface" : "text-stone-300") : "sr-only",
+          )}
+        >
+          {erreur ?? t("modifie")}
+        </p>
 
-            <Button
-              type="submit"
-              disabled={enCours}
-              className={cn(
-                "relative z-10",
-                modifie && "bg-stone-50 text-stone-900 hover:bg-stone-300",
-              )}
-            >
-              {enCours ? t("unInstant") : t("enregistrer")}
-            </Button>
-          </div>
-        </div>
+        <Button
+          type="submit"
+          disabled={enCours}
+          className={cn(
+            "relative z-10",
+            modifie && "bg-stone-50 text-stone-900 hover:bg-stone-300",
+          )}
+        >
+          {enCours ? t("unInstant") : t("enregistrer")}
+        </Button>
       </div>
 
-      {/* Place réservée à la réussite. Le refus va dans la barre : il laisse le
-          formulaire modifié, et `!modifie` le tairait ici. */}
-      <p className="mt-pas-3 text-petit min-h-5" role="status" aria-live="polite">
-        {/* Répété ici pour le lecteur d'écran : c'est cette région qui est vivante. */}
+      {/* L'espace de la réussite est réservé : elle ne fait pas sauter la page.
+          Le refus, lui, est dans la barre — un refus laisse le formulaire
+          modifié, et la condition `!modifie` le tairait ici. */}
+      <p
+        className={cn("text-petit min-h-5", modifie && "sr-only")}
+        role="status"
+        aria-live="polite"
+      >
+        {/* Le refus est en vue dans la barre, mais c'est cette région-ci qui est
+            vivante : il y est répété pour les lecteurs d'écran, hors de la vue. */}
         {erreur ? <span className="sr-only">{erreur}</span> : null}
         {!erreur && !modifie && message ? <span className="text-stone-500">{message}</span> : null}
       </p>

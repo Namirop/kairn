@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { AttenteDuPaiement } from "@/components/reglages/attente-du-paiement";
 import { Portail, Renouvellement } from "@/components/reglages/gestes-de-loffre";
 import { OffreComplete } from "@/components/reglages/offre-complete";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import { type Plan } from "@/lib/domain/plafond-du-plan";
 import { useLangue } from "@/lib/i18n/use-langue";
@@ -44,20 +45,19 @@ export function TonOffre({
   const portail = dossier && ouvert && (vend || paye);
 
   return (
-    <section className="mt-pas-12">
-      <h2 className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
-        {t("titre")}
-      </h2>
-
-      <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-papier mt-pas-3">
-        <p className="text-h2-app leading-none font-semibold text-stone-900">
+    // Deux feuilles côte à côte dès qu'il y a la place : l'offre en cours et
+    // celle qu'on peut prendre se comparent d'un coup d'œil.
+    <section className="gap-pas-3 grid md:grid-cols-2">
+      {/* Le nom de la section est porté par la carte du thème qui la pose. */}
+      <div className="p-pas-4 md:p-pas-6 rounded-champ bg-surface-feuille">
+        <p className="font-display text-titre-page leading-none font-extrabold tracking-[-0.035em] text-stone-900">
           {paye ? t("complet") : t("gratuit")}
         </p>
-        <p className="mt-pas-2 text-petit font-mono text-stone-500 tabular-nums">
+        <p className="mt-pas-2 text-petit font-medium text-stone-500 tabular-nums">
           {t("parMois", { plafond })}
         </p>
 
-        <p className="mt-pas-4 pt-pas-4 text-petit max-w-prose border-t border-stone-300/70 text-stone-500">
+        <p className="mt-pas-4 pt-pas-4 text-petit max-w-prose border-t border-stone-900/10 text-stone-500">
           <Etat
             paye={paye}
             terme={terme}
@@ -80,12 +80,9 @@ export function TonOffre({
 
         {!paye && !ouvert && vend ? (
           <p className="mt-pas-4">
-            <Link
-              href={ROUTES.tarifs}
-              className="rounded-galet text-petit text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
-            >
-              {t("voirTarifs")}
-            </Link>
+            <Button asChild variant="ghost" size="sm">
+              <Link href={ROUTES.tarifs}>{t("voirTarifs")}</Link>
+            </Button>
           </p>
         ) : null}
 
@@ -97,7 +94,8 @@ export function TonOffre({
         ) : null}
       </div>
 
-      {/* Carte sœur : emboîtées, les deux surfaces sont trop proches en luminance. */}
+      {/* Une feuille sœur et non un bloc dans la première : emboîtées, les deux
+          surfaces sont trop proches en luminance pour se séparer. */}
       {!paye && ouvert && vend ? <OffreComplete /> : null}
     </section>
   );

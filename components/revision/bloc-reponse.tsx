@@ -19,19 +19,19 @@ export function BlocReponse({
   const t = useTranslations("revision.question");
 
   return (
-    <div className="rounded-carte bg-surface-roche grain grain-clair p-pas-6 md:p-pas-8 relative overflow-hidden">
-      {/* Jetons inversés, ici seulement : l'encre diluée disparaît sur la roche.
-          Dès `sm`, l'intitulé passe en marge comme une glose ; en dessous, la
-          marge mangerait la moitié de la ligne. */}
-      <div className="[&_code]:bg-jeton-clair [&_code]:border-jeton-bord-clair gap-pas-3 sm:gap-pas-8 relative z-10 flex flex-col sm:grid sm:grid-cols-[8.5rem_1fr] sm:items-start">
-        <p className="text-mono font-mono tracking-[0.12em] text-stone-400 uppercase sm:pt-[0.3em]">
-          {intitule ?? t("laReponse")}
-        </p>
-
-        <div className="text-corps leading-relaxed whitespace-pre-wrap text-stone-50">
-          {children}
-        </div>
-      </div>
+    <div className="rounded-carte bg-surface-roche grain grain-clair px-pas-6 py-pas-4 md:px-pas-8 md:py-pas-6 relative overflow-hidden shadow-(--profondeur-carte)">
+      {/* Les jetons de code s'inversent ici, et seulement ici : de l'encre diluée
+          sur la roche est plus sombre que la roche, donc invisible. */}
+      {/* L'intitulé est un titre en tête de ligne : il ouvre le texte au lieu
+          de lui prendre une rangée ou une colonne, et le bloc reste serré. */}
+      <p className="[&_code]:bg-jeton-clair [&_code]:border-jeton-bord-clair text-corps relative z-10 leading-relaxed text-stone-50">
+        <span className="font-semibold">{intitule ?? t("laReponse")}</span>
+        <span aria-hidden className="text-stone-400">
+          {" "}
+          —{" "}
+        </span>
+        <span className="whitespace-pre-wrap">{children}</span>
+      </p>
     </div>
   );
 }

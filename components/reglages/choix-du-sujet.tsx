@@ -28,10 +28,10 @@ export function ChoixDuSujet({
         {ORDRE.map((sujet) => (
           <label
             key={sujet}
-            className={`rounded-champ px-pas-3 py-pas-2 text-petit has-[:focus-visible]:border-accent cursor-pointer border transition-colors ${
+            className={`rounded-champ px-pas-3 py-pas-2 text-petit has-[:focus-visible]:outline-accent cursor-pointer border transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${
               choisi === sujet
-                ? "border-accent bg-accent/10 text-stone-900"
-                : "border-stone-300 text-stone-500 hover:border-stone-500 hover:text-stone-900"
+                ? "border-stone-900 bg-stone-900 font-semibold text-stone-50"
+                : "bg-surface-feuille border-stone-900/15 text-stone-700 hover:border-stone-900/40 hover:text-stone-900"
             }`}
           >
             <input

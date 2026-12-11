@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
-import { Strates } from "@/components/coquille/strates";
+import { GrilleDepots } from "@/components/depots/grille-depots";
 import { InviteInstallation } from "@/components/pwa/invite-installation";
+import { CaseDuJour } from "@/components/tableau/case-du-jour";
 import { ColonneCairn } from "@/components/tableau/colonne-cairn";
 import { CompteurDu } from "@/components/tableau/compteur-du";
-import { ListeDepots } from "@/components/tableau/liste-depots";
 import { ProgressionDuCairn } from "@/components/tableau/progression-du-cairn";
+import { RetoursDeLaSemaine } from "@/components/tableau/retours-de-la-semaine";
 import { TitreDuCairn } from "@/components/tableau/titre-du-cairn";
 import { SignalDeDette } from "@/components/tableau/signal-de-dette";
 import { ROUTES } from "@/lib/auth/routes";
@@ -21,7 +24,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("titre") };
 }
 
-/** Sol de roche, pour que la pile se prolonge jusqu'en bas de la fenêtre. */
+/**
+ * Le tableau de bord : ce qu'il y a à faire aujourd'hui, ce qui revient dans la
+ * semaine, ce qu'on a déposé, et le cairn qui ferme l'écran. La composition vit
+ * dans `app/styles/aujourdhui.css`.
+ */
 export default async function PageAujourdhui() {
   const utilisateur = await lireLUtilisateur();
 
@@ -30,17 +37,15 @@ export default async function PageAujourdhui() {
   const maintenant = new Date();
   const tableau = await lireTableauDeBord(utilisateur.id, maintenant);
   const t = await getTranslations("tableau.aujourdhui.cairn");
+  const tDepots = await getTranslations("tableau.aujourdhui.depots");
+  // `atomsConsolidated` compte aussi les archivés, qui posent une pierre : le
+  // nom de colonne est resté pour éviter une migration.
+  const retenus = tableau.stats?.atomsConsolidated ?? 0;
 
   return (
-    <PileDePanneaux sol="roche">
-      {/* `md:z-20` pour l'invite d'installation, flottante dès `md` : le panneau
-          est un contexte d'empilement, son `z-30` n'y vaut qu'à l'intérieur et
-          la roche suivante passerait dessus. On lève le panneau, pas l'invite. */}
-      <Panneau
-        surface="papier"
-        className="md:py-pas-16 gap-pas-12 md:gap-pas-16 grid md:z-20 md:grid-cols-[0.8fr_1.2fr]"
-      >
-        <div>
+    <PileDePanneaux sol="craie">
+      <Panneau surface="craie" remplit className="md:pt-pas-16 md:pb-pas-12 bento-du-jour">
+        <CaseDuJour zone="jour" surface="nue" className="lg:pr-pas-8 lg:py-pas-4">
           <CompteurDu
             charge={tableau.charge}
             aDesAtoms={tableau.totalAtoms > 0}
@@ -51,7 +56,7 @@ export default async function PageAujourdhui() {
           />
 
           {tableau.arriere.signaler ? (
-            <div className="mt-pas-8">
+            <div className="mt-pas-8 max-w-xl">
               <SignalDeDette
                 enAttente={tableau.charge.enAttente}
                 jours={tableau.arriere.jours}
@@ -63,41 +68,63 @@ export default async function PageAujourdhui() {
           {/* Sous le compteur, encore dans le premier écran d'un téléphone. Ici
               seulement : à l'entrée, proposer d'installer ne coupe rien. */}
           <InviteInstallation />
-        </div>
+        </CaseDuJour>
 
-        <ListeDepots depots={tableau.depots} maintenant={maintenant} fuseau={tableau.fuseau} />
-      </Panneau>
+        <CaseDuJour zone="semaine">
+          <RetoursDeLaSemaine retours={tableau.retours} />
+        </CaseDuJour>
 
-      <Strates de="papier" vers="roche" graine="aujourdhui-cairn" />
+        <CaseDuJour zone="depots" surface="nue">
+          <section aria-labelledby="titre-depots">
+            <div className="mb-pas-4 gap-pas-4 flex items-baseline justify-between">
+              <h2
+                id="titre-depots"
+                className="font-display text-titre-bloc leading-tight font-bold"
+              >
+                {tDepots("titre")}
+              </h2>
+              {tableau.depots.length > 0 ? (
+                <Link
+                  href={ROUTES.depots}
+                  className="text-petit rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-700 transition-colors hover:text-stone-900"
+                >
+                  {tDepots("toutVoir")}
+                  <ArrowRight aria-hidden className="size-4" />
+                </Link>
+              ) : null}
+            </div>
+            <GrilleDepots depots={tableau.depots} maintenant={maintenant} fuseau={tableau.fuseau} />
+          </section>
+        </CaseDuJour>
 
-      {/* Marges amples : collé à la coupe, un titre semble déborder de la
-          jointure. L'écart avant le filet dépasse celui d'après, sinon il flotte. */}
-      <Panneau
-        surface="roche"
-        remplit
-        className="py-pas-12 md:py-pas-24 gap-pas-12 md:gap-pas-24 flex flex-col justify-center"
-      >
-        <div className="gap-pas-8 md:gap-pas-12 grid items-center md:grid-cols-[1fr_auto]">
-          <div className="max-w-lg">
-            <TitreDuCairn retenus={tableau.stats?.atomsConsolidated ?? 0} />
-            <p className="mt-pas-4 md:mt-pas-6 text-corps md:text-h2-app leading-relaxed">
-              {t("promesse")}
-            </p>
-            <p className="mt-pas-4 text-petit text-stone-300">{t("forme")}</p>
+        <CaseDuJour zone="cairn" surface="roche">
+          {/* Le texte et les mesures à gauche, le dessin à droite, posé à même
+              la roche et au bas de la case : un cairn repose sur le sol du
+              panneau, il n'est pas encadré. */}
+          <div className="gap-pas-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="gap-pas-6 md:p-pas-2 flex flex-col">
+              <div>
+                <TitreDuCairn retenus={retenus} />
+                <p className="mt-pas-3 text-corps max-w-md leading-relaxed text-stone-300">
+                  {t("promesse")}
+                </p>
+              </div>
+
+              <div className="md:mt-auto">
+                <ProgressionDuCairn
+                  streak={tableau.stats?.currentStreak ?? 0}
+                  xp={tableau.stats?.xp ?? 0}
+                />
+              </div>
+            </div>
+
+            {/* Sur téléphone, la boîte prend la hauteur du dessin : une hauteur
+                minimale laissait un vide entre la progression et le cairn. */}
+            <div className="md:pt-pas-6 flex md:min-h-56">
+              <ColonneCairn retenus={retenus} graines={tableau.grainesDuCairn} />
+            </div>
           </div>
-
-          {/* `atomsConsolidated` compte aussi les archivés, qui posent une
-              pierre ; le nom évite une migration. */}
-          <ColonneCairn
-            retenus={tableau.stats?.atomsConsolidated ?? 0}
-            graines={tableau.grainesDuCairn}
-          />
-        </div>
-
-        <ProgressionDuCairn
-          streak={tableau.stats?.currentStreak ?? 0}
-          xp={tableau.stats?.xp ?? 0}
-        />
+        </CaseDuJour>
       </Panneau>
     </PileDePanneaux>
   );

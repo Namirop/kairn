@@ -2,12 +2,21 @@
 
 import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
+import { Download, Trash2 } from "lucide-react";
 import { supprimerMonCompteAction, type EtatSuppression } from "@/app/(app)/reglages/actions";
+import { GroupeDeReglages, RANGEE } from "@/components/reglages/reglage";
 import { Button } from "@/components/ui/button";
 import { MOT_DE_CONFIRMATION } from "@/lib/domain/confirmation-de-suppression";
 import { useLangue } from "@/lib/i18n/use-langue";
 
-/** La suppression fait recopier un mot : une case se coche sans lire. */
+/**
+ * Emporter ses données, ou les effacer. La suppression, irréversible, demande
+ * de recopier un mot (une case se coche sans lire), et son formulaire ne se
+ * déplie qu'au clic.
+ *
+ * Sans titre : c'est le thème de la page des réglages qui le porte. Deux
+ * rangées séparées d'un filet, chacune avec son bouton : emporter, puis effacer.
+ */
 export function MesDonnees() {
   const [ouvert, setOuvert] = useState(false);
   const [etat, action, enCours] = useActionState<EtatSuppression, FormData>(
@@ -18,24 +27,20 @@ export function MesDonnees() {
   const mot = MOT_DE_CONFIRMATION[useLangue()];
 
   return (
-    <section className="mt-pas-12">
-      <h2 className="text-mono font-mono tracking-[0.14em] text-stone-500 uppercase">
-        {t("titre")}
-      </h2>
-
-      <p className="mt-pas-4 text-petit max-w-prose text-stone-500">{t("texte")}</p>
-
-      <div className="mt-pas-4">
-        <a
-          href="/api/mon-compte/export"
-          download
-          className="rounded-galet text-petit text-stone-900 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900"
-        >
-          {t("telecharger")}
-        </a>
+    <GroupeDeReglages>
+      <div
+        className={`${RANGEE} gap-x-pas-6 gap-y-pas-3 flex flex-col sm:flex-row sm:items-center sm:justify-between`}
+      >
+        <p className="text-petit max-w-prose text-stone-500">{t("texte")}</p>
+        <Button asChild variant="outline" size="sm" className="shrink-0 self-start sm:self-auto">
+          <a href="/api/mon-compte/export" download>
+            <Download aria-hidden />
+            {t("telecharger")}
+          </a>
+        </Button>
       </div>
 
-      <div className="mt-pas-8 pt-pas-6 border-t border-stone-300">
+      <div className={RANGEE}>
         {ouvert ? (
           <form action={action} noValidate className="max-w-prose">
             <p className="text-petit text-stone-500">{t("avertissement")}</p>
@@ -48,7 +53,7 @@ export function MesDonnees() {
               name="confirmation"
               autoComplete="off"
               // 16 px sur mobile : en deçà, Safari zoome à la mise au point.
-              className="rounded-galet mt-pas-2 px-pas-3 py-pas-2 md:text-petit focus-visible:border-alerte w-full max-w-64 border border-stone-300 bg-transparent text-base text-stone-900 outline-none"
+              className="rounded-champ mt-pas-2 px-pas-4 md:text-petit focus-visible:border-alerte bg-surface-feuille h-11 w-full max-w-64 border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none"
             />
 
             {/* Place réservée : l'erreur ne décale pas les boutons. */}
@@ -66,15 +71,18 @@ export function MesDonnees() {
             </div>
           </form>
         ) : (
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={() => setOuvert(true)}
-            className="rounded-galet text-petit text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
+            className="text-alerte"
           >
+            <Trash2 aria-hidden />
             {t("ouvrir")}
-          </button>
+          </Button>
         )}
       </div>
-    </section>
+    </GroupeDeReglages>
   );
 }

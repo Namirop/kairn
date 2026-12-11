@@ -1,0 +1,93 @@
+/*
+  La carte de révision, posée sur celles qui restent : une feuille dépasse
+  dessous par carte à venir, deux au plus. La dernière arrive seule, et cela se
+  voit avant d'avoir lu le compte.
+
+  Les feuilles sont dessous (`z-index: -1`) sans passer sous le sol de la scène :
+  `isolation` borne leur empilement à la carte.
+*/
+@layer components {
+  .carte-en-pile {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .carte-en-pile > .carte-du-dessus {
+    box-shadow: var(--profondeur-carte-haute);
+  }
+
+  .carte-en-pile::before,
+  .carte-en-pile::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    height: 3rem;
+    border-radius: var(--r-carte);
+    background: var(--surface-feuille);
+  }
+
+  .carte-en-pile::before {
+    inset-inline: var(--pas-4);
+    bottom: calc(var(--pas-2) * -1);
+    opacity: 0.8;
+    box-shadow: var(--profondeur-carte);
+  }
+
+  .carte-en-pile::after {
+    inset-inline: var(--pas-8);
+    bottom: calc(var(--pas-2) * -2);
+    opacity: 0.5;
+    box-shadow: var(--profondeur-carte);
+  }
+
+  .carte-en-pile[data-reste="0"]::before,
+  .carte-en-pile[data-reste="0"]::after,
+  .carte-en-pile[data-reste="1"]::after {
+    display: none;
+  }
+
+  /*
+    La carte suivante monte de la pile : un trajet court, qui dit qu'on a changé
+    de question sans retarder la lecture. Écrit en propriétés séparées : la
+    minification réécrit en « none » un raccourci dont le nom n'est pas en tête.
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .carte-en-pile {
+      animation-name: carte-qui-monte;
+      animation-duration: 260ms;
+      animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      animation-fill-mode: both;
+    }
+  }
+
+  /*
+    La touche qui note, dans un bouton de la graduation : un repère pour qui a
+    un clavier. Sous un doigt, elle reste le numéro de l'option, mais perd son
+    relief de touche : rien ne s'y enfonce.
+  */
+  .touche-de-note {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.3125rem;
+    border-radius: var(--r-pierre);
+    background: var(--craie-creux);
+    box-shadow: 0 2px 0 var(--stone-300);
+    color: var(--stone-500);
+    font: 500 0.75rem var(--police-donnees);
+  }
+
+  @media (pointer: coarse) {
+    .touche-de-note {
+      box-shadow: none;
+    }
+  }
+}
+
+@keyframes carte-qui-monte {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

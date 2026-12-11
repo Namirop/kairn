@@ -1,23 +1,4 @@
 /*
-  Le pied rejoint la dalle qui le précède : sur la page publique, la dernière
-  section est un panneau sombre et le pied de page en prend la surface, sans
-  strate entre les deux. Ciblé par la structure plutôt que par une classe : la
-  page publique est la seule à finir ainsi.
-*/
-main > div:has(+ section[data-surface="papier"]:last-of-type) {
-  display: none;
-}
-
-main > section[data-surface="papier"]:last-of-type {
-  background: var(--surface-roche);
-  color: var(--stone-300);
-}
-
-main > section[data-surface="papier"]:last-of-type .text-stone-500 {
-  color: var(--stone-300);
-}
-
-/*
   La lumière des panneaux de roche, venue de la droite comme sur le ciel.
   Seulement sur la roche : sur une surface de lecture, une variation lente sous
   un paragraphe est du bruit. Sous le contenu, qui vit à `z-10` dans `Panneau`.
@@ -34,15 +15,18 @@ main > section[data-surface="papier"]:last-of-type .text-stone-500 {
 }
 
 /*
-  Deux sorties de secours qui se suivent forment un groupe, et se serrent.
-  Elles ne sont pas sœurs dans le balisage — « Je sèche » est dans le
-  formulaire, « Je jette la pierre » dans le déroulé —, d'où le crochet par le
-  parent. Sans la première (un QCM n'a pas de coup de pouce), la seconde garde
-  son écart plein.
+  La feuille de l'application : sous connexion, le papier devient la craie et
+  l'ombre la feuille. Les écrans qui n'ont pas encore leur composition propre
+  quittent ainsi le bleu ciel avec les autres, sans qu'aucun composant ne change
+  de nom de surface. La session pose sa carte sur la craie, comme le reste.
+  `data-ecran` et non `data-feuille` : ce nom est celui des feuilles de la page
+  publique (`PileDeFeuilles`), qui prendraient alors la craie elles aussi.
 */
-form:has(> .sortie-de-secours) + .sortie-de-secours,
-.sortie-de-secours + .sortie-de-secours {
-  margin-top: var(--pas-2);
+[data-ecran] {
+  --surface-papier: var(--surface-craie);
+  --surface-ombre: var(--surface-feuille);
+  --surface-givre: var(--surface-feuille);
+  --surface-session: var(--surface-craie);
 }
 
 /*
@@ -57,16 +41,15 @@ body:has([data-passage]) [data-coquille] {
 
 @media (min-width: 48rem) {
   body:has([data-passage]) [data-colonne] {
-    padding-left: 0;
+    padding-left: var(--pas-3);
   }
 }
 
 /*
-  Le filet du rail, exception assumée à la règle « un changement de fond, pas
-  un filet » : celle-ci sépare deux panneaux d'une même page, alors que le rail
-  est un plan posé devant. Il tombe souvent sur une surface de même valeur que
-  la sienne, et le trait dit lequel est devant.
+  Dans la feuille, un panneau rogne sans devenir un conteneur de défilement :
+  `hidden` en ferait un, et ce qui y colle (`sticky`) resterait immobile au lieu
+  de suivre la feuille qui défile.
 */
-[data-coquille="rail"] {
-  border-right: 1px solid var(--filet-du-rail, transparent);
+[data-ecran] section[data-surface] {
+  overflow: clip;
 }

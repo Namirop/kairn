@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { X } from "lucide-react";
 import { relireLeTableauAction } from "@/app/(app)/reviser/actions";
 import { Button } from "@/components/ui/button";
 import {
@@ -59,8 +60,10 @@ export function ArreterLa({
 
   return (
     <Dialog open={ouvert} onOpenChange={setOuvert}>
-      {/* Rembourrage pour la cible tactile, marge négative pour l'alignement. */}
-      <DialogTrigger className="text-petit rounded-galet px-pas-2 py-pas-2 -mr-pas-2 -my-pas-2 shrink-0 text-stone-900 underline-offset-4 hover:underline focus-visible:underline">
+      {/* Un bouton fantôme : il se voit sans appeler. La marge négative ramène
+          le mot sur l'alignement de la colonne. */}
+      <DialogTrigger className="text-petit rounded-galet gap-pas-1 px-pas-3 -mr-pas-3 hover:bg-craie-creux inline-flex h-10 shrink-0 items-center font-semibold text-stone-700 transition-colors hover:text-stone-900">
+        <X aria-hidden className="size-4" />
         {t("arreterLa")}
       </DialogTrigger>
 

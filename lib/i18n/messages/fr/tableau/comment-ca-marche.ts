@@ -4,6 +4,8 @@ export const commentCaMarche = {
   intro:
     "Tu n'as pas besoin de cette page pour te servir de Kairn. Elle est là pour ceux qui préfèrent savoir ce qui se passe derrière.",
   retour: "Retour aux réglages",
+  sommaire: "Les six principes",
+  suivant: "Principe suivant",
   sections: {
     oubli: {
       titre: "On revoit juste avant d'oublier",

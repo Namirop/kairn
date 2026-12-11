@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Panneau } from "@/components/coquille/panneau";
+import { Principes } from "@/components/aide/principes";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import type { Messages } from "@/lib/i18n/messages";
 
@@ -27,42 +30,32 @@ const SECTIONS: (keyof Messages["tableau"]["commentCaMarche"]["sections"])[] = [
   "compte",
 ];
 
-const PARAGRAPHES = ["un", "deux"] as const;
-
 export default async function PageCommentCaMarche() {
   const t = await getTranslations("tableau.commentCaMarche");
 
   return (
-    <PileDePanneaux sol="papier">
-      <Panneau surface="papier" mesure="texte" remplit className="md:py-pas-16">
-        <h1 className="text-h1-app leading-tight font-bold text-stone-900">{t("titre")}</h1>
-        <p className="mt-pas-4 text-corps max-w-prose leading-relaxed text-stone-500">
-          {t("intro")}
-        </p>
+    <PileDePanneaux sol="craie">
+      <Panneau surface="craie" mesure="page" remplit className="md:pt-pas-12 md:pb-pas-16">
+        <header className="max-md:text-center">
+          <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
+            {t("titre")}
+          </h1>
+          <p className="mt-pas-4 text-corps max-w-prose leading-relaxed text-pretty text-stone-500 max-md:mx-auto">
+            {t("intro")}
+          </p>
+        </header>
 
-        {SECTIONS.map((section) => (
-          <section key={section} className="mt-pas-12">
-            <h2 className="text-h2-app leading-snug font-bold text-stone-900">
-              {t(`sections.${section}.titre`)}
-            </h2>
-            {PARAGRAPHES.map((paragraphe) => (
-              <p
-                key={paragraphe}
-                className="mt-pas-3 text-corps max-w-prose leading-relaxed text-stone-800"
-              >
-                {t(`sections.${section}.${paragraphe}`)}
-              </p>
-            ))}
-          </section>
-        ))}
+        <div className="mt-pas-8 md:mt-pas-12">
+          <Principes sections={SECTIONS} />
+        </div>
 
-        <div className="mt-pas-16">
-          <Link
-            href={ROUTES.reglages}
-            className="rounded-galet text-petit text-stone-500 underline-offset-4 hover:underline focus-visible:underline"
-          >
-            {t("retour")}
-          </Link>
+        <div className="mt-pas-8 flex max-md:justify-center">
+          <Button asChild variant="ghost" size="sm">
+            <Link href={ROUTES.reglages}>
+              <ArrowLeft aria-hidden />
+              {t("retour")}
+            </Link>
+          </Button>
         </div>
       </Panneau>
     </PileDePanneaux>

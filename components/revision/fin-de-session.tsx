@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -9,6 +10,7 @@ import { heureLue } from "@/components/revision/heure-lue";
 import { Palier } from "@/components/revision/palier";
 import { PileDeSession } from "@/components/revision/pile-de-session";
 import { PrincipeDeLEspacement } from "@/components/revision/principe-de-lespacement";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import { useLangue } from "@/lib/i18n/use-langue";
 
@@ -100,12 +102,14 @@ export function FinDeSession({
         precision: t(ENTRAINEMENT_LIBRE),
       }}
       pied={
-        <Link
-          href={ROUTES.aujourdhui}
-          className="text-petit text-stone-500 underline-offset-4 hover:underline focus-visible:underline"
-        >
-          {t("retourAujourdhui")}
-        </Link>
+        // La sortie se dessine en galet discret, comme les autres gestes
+        // secondaires : un lien nu ne se lisait qu'au survol.
+        <Button asChild variant="ghost" size="sm">
+          <Link href={ROUTES.aujourdhui}>
+            <ArrowLeft aria-hidden />
+            {t("retourAujourdhui")}
+          </Link>
+        </Button>
       }
     >
       {expliquerLEspacement ? (
@@ -116,10 +120,8 @@ export function FinDeSession({
 
       {/* Aligné à gauche : seul texte de l'écran qui vient de l'utilisateur. */}
       {carte ? (
-        <div className="mt-pas-12 p-pas-4 md:p-pas-6 rounded-carte bg-surface-ombre max-w-lg text-left">
-          <p className="text-mono font-mono tracking-[0.12em] text-stone-500 uppercase">
-            {t("fin.maitrise")}
-          </p>
+        <div className="mt-pas-12 p-pas-4 md:p-pas-6 rounded-carte bg-surface-feuille max-w-lg text-left shadow-(--profondeur-carte)">
+          <p className="text-petit font-semibold text-stone-500">{t("fin.maitrise")}</p>
           <p className="mt-pas-2 text-corps leading-relaxed text-stone-900">{carte.concept}</p>
           <p className="mt-pas-2 text-petit text-stone-500">{t("fin.maitrisePourquoi")}</p>
         </div>

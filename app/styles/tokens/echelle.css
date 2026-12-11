@@ -12,6 +12,8 @@
   --r-champ: 10px;
   --r-carte: 20px;
   --r-galet: 999px;
+  /* La feuille de l'application, posée dans le cadre de roche sur bureau. */
+  --r-feuille: 28px;
 
   /* Rythme vertical. Le contraste entre paliers fait la structure. */
   --pas-1: 0.25rem;
@@ -37,7 +39,7 @@
     La largeur du rail de navigation sur bureau, que la colonne et les barres
     fixées réservent à gauche : les trois se lisent ici pour ne pas diverger.
   */
-  --rail: 7rem;
+  --rail: 8.5rem;
 
   /*
     Le rythme d'un panneau de campagne. Fixe sur mobile ; à partir de `md` il
@@ -63,11 +65,19 @@
   --t-h2-app: 1.125rem;
   --t-h1-app: 1.625rem;
   /*
+    Le titre d'un écran de l'application, et celui d'un bloc dans l'écran. Plus
+    grands que `h1-app` et `h2-app`, qui servent aussi les dialogues et
+    l'administration : c'est le titre qui porte la page, pas un filet ni une
+    étiquette.
+  */
+  --t-titre-page: 2.25rem;
+  --t-titre-bloc: 1.25rem;
+  /*
     L'énoncé d'une question, et lui seul : un cran sous `h1-app`, pour qu'une
     question de quinze mots tienne sur deux lignes et qu'un extrait de code ne
     se coupe pas.
   */
-  --t-enonce: 1.5rem;
+  --t-enonce: 1.375rem;
   --t-nombre: 3.5rem;
   /*
     Le compteur du jour, et lui seul. Plus grand que `nombre` (un chiffre dans

@@ -22,15 +22,38 @@ export default async function CoquilleApplication({ children }: { children: Reac
 
   return (
     <TooltipProvider delayDuration={200}>
-      {/* Hauteur par le flux, sans soustraire l'en-tête : la session s'en passe
-          et doit remplir la fenêtre. */}
-      <div className="bg-surface-papier flex min-h-dvh flex-col">
+      {/* Sur téléphone, la page défile avec la fenêtre. Sur bureau, l'écran
+          entier est un cadre fixe : la feuille garde ses quatre coins en vue,
+          comme un écran dans son boîtier, et c'est son contenu qui défile. */}
+      <div className="bg-surface-craie md:bg-surface-roche flex min-h-dvh flex-col md:h-dvh md:overflow-hidden">
+        {/* Le cadre de roche : le rail s'y pose sans fond propre. `data-surface`
+            lui donne la lumière de la roche. */}
+        <div
+          aria-hidden
+          data-surface="roche"
+          className="bg-surface-roche grain grain-clair fixed inset-0 hidden overflow-hidden md:block"
+        />
         <Rail administrateur={administrateur} />
-        {/* Remis à zéro quand le rail s'efface : voir `app/styles/coquille.css`. */}
-        <div data-colonne className="md:pl-rail flex flex-1 flex-col">
+        {/* Le décalage du rail vit ici, et la règle de passage le reprend à
+            zéro quand le rail s'efface — voir `app/styles/coquille.css`.
+            Positionnée, la colonne passe au-dessus du cadre. */}
+        <div
+          data-colonne
+          className="md:pl-rail md:p-pas-3 relative flex flex-1 flex-col md:min-h-0"
+        >
           <EnTete />
-          {/* Ni mesure ni rembourrage : chaque panneau porte les siens. */}
-          <main className="flex flex-1 flex-col">{children}</main>
+          {/* Ni mesure ni rembourrage : chaque écran est une pile de panneaux
+              qui porte les siens. Sur bureau, la feuille est le conteneur qui
+              défile : ce qui colle (`sticky`) colle à son bord, pas à la
+              fenêtre. Sur téléphone, un cran d'air sous l'en-tête collant :
+              sans lui, le titre de la page s'y tasse. La session n'a pas
+              d'en-tête, et n'en prend pas. */}
+          <main
+            data-ecran
+            className="pt-pas-4 md:rounded-feuille md:ascenseur-feuille md:bg-surface-craie flex flex-1 flex-col has-[[data-passage]]:pt-0 md:min-h-0 md:overflow-y-auto md:overscroll-contain md:pt-0 md:shadow-(--profondeur-feuille)"
+          >
+            {children}
+          </main>
         </div>
         <BarreBasse administrateur={administrateur} />
         <AccordFuseau enregistre={fuseau} />

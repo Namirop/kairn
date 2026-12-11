@@ -32,7 +32,7 @@ export function SortiDuCycle({
     // simple décalage du contenu se lirait comme un défaut de chargement.
     <div
       role="status"
-      className="rounded-champ bg-surface-papier mb-pas-8 px-pas-4 py-pas-3 md:px-pas-6 bande-qui-se-pose w-full"
+      className="rounded-carte bg-surface-feuille mb-pas-8 px-pas-4 py-pas-3 md:px-pas-6 bande-qui-se-pose w-full shadow-(--profondeur-carte)"
     >
       {/* Sur téléphone, au bout de la première ligne : seul à la ligne, le geste
           se détacherait de sa phrase. */}

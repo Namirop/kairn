@@ -15,6 +15,7 @@ export const session = {
     aujourdhui: "Aujourd'hui",
     /** Le nombre s'écrit à part, dans sa propre chasse. */
     serie: "{serie, plural, one {session} other {sessions d'affilée}}",
+    serieIntitule: "Série",
     concepts: "concepts",
     prochainRappel: "Prochain rappel",
     /** Reçoit `heure` (nombre seul, lu ici) et `heureLue` (formatée, lue en anglais). */

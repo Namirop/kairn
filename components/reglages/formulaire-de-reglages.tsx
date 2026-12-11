@@ -1,10 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { enregistrerLesReglagesAction, type EtatDesReglages } from "@/app/(app)/reglages/actions";
 import { BarreDEnregistrement } from "@/components/reglages/barre-denregistrement";
-import { Reglage } from "@/components/reglages/reglage";
+import { GroupeDeReglages, Reglage } from "@/components/reglages/reglage";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -17,8 +17,6 @@ import { useLangue } from "@/lib/i18n/use-langue";
  * illisible. `BarreDEnregistrement` rattrape la distance au bouton ; ici on ne
  * tient que « quelque chose a bougé ».
  */
-
-const GROUPE = "text-mono font-mono tracking-[0.14em] text-stone-500 uppercase";
 
 export function FormulaireDeReglages({
   plafond,
@@ -55,12 +53,23 @@ export function FormulaireDeReglages({
     if (etat.message) setModifie(false);
   }
 
-  // Les interrupteurs n'émettent pas d'`input` : d'où leur `setModifie`.
+  // `input` remonte des champs de texte ; les interrupteurs n'émettent rien qui
+  // remonte jusqu'ici, d'où leur `setModifie` explicite.
+  //
+  // L'envoi passe par `onSubmit` et non par `action` : une action de formulaire
+  // remet les champs à leur valeur initiale une fois finie, et l'écran
+  // affichait l'ancien plafond alors que le nouveau était écrit.
   return (
-    <form action={envoyer} onInput={() => setModifie(true)} className="gap-pas-8 flex flex-col">
-      <fieldset className="gap-pas-2 flex flex-col border-0 p-0">
-        <legend className={`${GROUPE} mb-pas-3`}>{t("session")}</legend>
-
+    <form
+      onSubmit={(evenement) => {
+        evenement.preventDefault();
+        const donnees = new FormData(evenement.currentTarget);
+        startTransition(() => envoyer(donnees));
+      }}
+      onInput={() => setModifie(true)}
+      className="gap-pas-6 flex flex-col"
+    >
+      <GroupeDeReglages nom={t("session")}>
         <Reglage
           nom="plafond"
           intitule={t("plafond.intitule")}
@@ -79,11 +88,9 @@ export function FormulaireDeReglages({
             />
           }
         />
-      </fieldset>
+      </GroupeDeReglages>
 
-      <fieldset className="gap-pas-2 flex flex-col border-0 p-0">
-        <legend className={`${GROUPE} mb-pas-3`}>{t("envois")}</legend>
-
+      <GroupeDeReglages nom={t("envois")}>
         <Reglage
           nom="rappel"
           intitule={t("rappel.intitule")}
@@ -157,7 +164,7 @@ export function FormulaireDeReglages({
             />
           }
         />
-      </fieldset>
+      </GroupeDeReglages>
 
       <BarreDEnregistrement
         modifie={modifie}

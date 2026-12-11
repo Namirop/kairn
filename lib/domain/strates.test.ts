@@ -37,6 +37,13 @@ describe("strates", () => {
     }
   });
 
+  it("trace la lisière sur le haut de la première veine, sans la fermer", () => {
+    const { lisiere, veines } = strates("lisiere");
+
+    expect(veines[0].startsWith(lisiere)).toBe(true);
+    expect(lisiere).not.toContain("Z");
+  });
+
   it("empile les veines au-dessus de la coupe", () => {
     const { coupe, veines } = strates("empilement");
     const profondeur = (chemin: string) => {

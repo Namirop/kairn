@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { PucesDExemples } from "@/components/depots/exemples-de-depot";
+import { ApercuDuDepot } from "@/components/site/apercu-du-depot";
 import { Apparition, Temps } from "@/components/site/apparition";
 import { ChampDeDepot } from "@/components/site/champ-de-depot";
 import { ActionDuDepot } from "@/components/site/action-du-depot";
@@ -11,8 +12,19 @@ import {
   defautDeLongueur,
   motifDeDefaut,
 } from "@/lib/depots/bornes-du-depot";
+import { EXEMPLES_DE_DEPOT } from "@/lib/domain/invites-de-depot";
+import { useLangue } from "@/lib/i18n/use-langue";
 
-/** L'invitation à déposer, sur la grille des sections qui suivent. */
+/**
+ * L'invitation à déposer : le titre, ce qu'on en fait, et le champ.
+ *
+ * Sous le titre, la fiche de ce qu'un dépôt donne, sur l'exemple choisi (le
+ * premier tant qu'on n'en a choisi aucun). Sur une colonne, elle passe après le
+ * champ : le geste d'abord, l'illustration ensuite.
+ *
+ * Même grille que les sections qui suivent tant qu'il invite ; une fois le
+ * résultat là, c'est `ResultatDeLEssai` qui compose, en pleine largeur.
+ */
 
 export function FormulaireDEssai({
   invite,
@@ -42,6 +54,12 @@ export function FormulaireDEssai({
   const champ = useRef<HTMLTextAreaElement>(null);
   const [texte, setTexte] = useState("");
   const [erreurLocale, setErreurLocale] = useState<string | null>(null);
+  const exemples = EXEMPLES_DE_DEPOT[useLangue()];
+  // L'exemple montré reste après qu'on a retouché le texte ; la puce, elle,
+  // ne se dit plus choisie.
+  const [montre, setMontre] = useState(0);
+  const [presse, setPresse] = useState<number | null>(null);
+  const exempleMontre = exemples[montre] ?? exemples[0];
   const trop = texte.length > CARACTERES_MAXIMUM_ANONYME;
 
   /*
@@ -63,24 +81,34 @@ export function FormulaireDEssai({
   };
 
   return (
-    <div className="gap-pas-8 md:gap-pas-12 grid md:grid-cols-[1fr_minmax(0,36rem)]">
-      <Apparition ecart={0.26}>
-        <h2 className="font-display text-h2-site leading-[1] font-bold tracking-[-0.02em]">
-          <Temps balise="span" pierre className="block">
-            {t("titreHaut")}
-          </Temps>
-          <Temps balise="span" pierre className="block">
-            {t("titreBas")}
-          </Temps>
-        </h2>
-      </Apparition>
+    <div className="gap-pas-8 lg:gap-x-pas-12 grid lg:grid-cols-[minmax(min-content,1fr)_minmax(0,32rem)]">
+      <div className="gap-pas-8 flex flex-col max-lg:contents">
+        {/* Deux lignes, jamais trois : la colonne s'élargit à la mesure du titre
+            et le champ prend ce qui reste. */}
+        <Apparition ecart={0.26}>
+          <h2 className="font-display text-h2-site leading-[1] font-bold tracking-[-0.02em]">
+            <Temps balise="span" pierre className="block lg:whitespace-nowrap">
+              {t("titreHaut")}
+            </Temps>
+            <Temps balise="span" pierre className="block lg:whitespace-nowrap">
+              {t("titreBas")}
+            </Temps>
+          </h2>
+        </Apparition>
 
-      <Apparition>
+        {exempleMontre ? (
+          <div className="max-lg:order-3">
+            <ApercuDuDepot exemple={exempleMontre} />
+          </div>
+        ) : null}
+      </div>
+
+      <Apparition className="max-lg:order-2">
         <Temps>
           <p className="text-stone-500">{t("mecanisme")}</p>
         </Temps>
 
-        <Temps className="mt-pas-6 md:mt-pas-8">
+        <Temps className="mt-pas-6">
           <form
             action={action}
             onSubmit={verifierAvantDenvoyer}
@@ -93,8 +121,10 @@ export function FormulaireDEssai({
               texte={texte}
               surTexte={(valeur) => {
                 setTexte(valeur);
-                // Le message ne revient qu'au prochain envoi : recalculé à chaque
-                // frappe, il dirait « trop court » d'un texte en train de s'écrire.
+                setPresse(null);
+                // Le message tombe dès qu'on répare et ne revient qu'au prochain
+                // envoi : recalculé à chaque frappe, il passerait de « il n'y a
+                // rien » à « c'est trop court » sur un texte en train de s'écrire.
                 if (erreurLocale) setErreurLocale(null);
               }}
               enErreur={erreurLocale !== null}
@@ -111,17 +141,21 @@ export function FormulaireDEssai({
           </form>
         </Temps>
 
-        {/* Sous le geste, une aide pour qui bloque. Les exemples remplissent le
-            champ sans l'envoyer : le dépôt reste le geste de l'utilisateur. */}
-        <Temps className="mt-pas-6 md:mt-pas-8">
+        {/* Sous le geste : une aide pour qui bloque, pas une consigne à
+            traverser. Ils remplissent le champ sans l'envoyer — le dépôt reste
+            le geste de l'utilisateur. */}
+        <Temps className="mt-pas-6">
           <p className="text-petit text-stone-500">{t("exemples")}</p>
 
           <PucesDExemples
-            onChoisir={(exemple) => {
+            onChoisir={(exemple, rang) => {
               setTexte(exemple);
+              setMontre(rang);
+              setPresse(rang);
               setErreurLocale(null);
               champ.current?.focus();
             }}
+            presse={presse}
             className="mt-pas-2"
           />
         </Temps>

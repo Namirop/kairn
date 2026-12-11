@@ -1,7 +1,7 @@
 import type { Messages } from "../../fr";
 
 export const concept: Messages["depots"]["concept"] = {
-  questionsEcrites: "{nombre, plural, =1 {# question written} other {# questions written}}",
+  questions: "{nombre, plural, =1 {# question} other {# questions}}",
   reecrire: "Rewrite the concept",
   avertissementReecriture:
     "Questions written on the old wording will be replaced, and scheduling starts over.",
@@ -15,7 +15,7 @@ export const concept: Messages["depots"]["concept"] = {
   remettreEnRevision: "Put back in review",
   supprimer: "Delete",
   supprimerCeConcept: "Delete this concept",
-  consequence: "Its questions and your answers on it go with it. This can't be undone.",
+  consequence: "Its questions and your answers go with it, for good.",
   garderTelQuel: "Keep it as is",
   modifier: "Edit",
 };

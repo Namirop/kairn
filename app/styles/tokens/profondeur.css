@@ -1,0 +1,61 @@
+/*
+  La profondeur des objets posés sur la page publique : des ombres courtes,
+  teintées de l'encre bleu de nuit, jamais grises. Trois hauteurs, du jeton
+  posé à plat à la carte qui flotte au-dessus des autres.
+
+  Le filet clair du haut (`inset`) fait l'arête qui prend la lumière : sans
+  lui, une carte claire sur un fond clair ne se lit que par son ombre et
+  paraît décollée.
+*/
+
+:root {
+  --profondeur-1:
+    inset 0 1px 0 color-mix(in oklab, var(--stone-50) 70%, transparent),
+    0 1px 2px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 4px 12px -4px color-mix(in oklab, var(--stone-900) 10%, transparent);
+  --profondeur-2:
+    inset 0 1px 0 color-mix(in oklab, var(--stone-50) 80%, transparent),
+    0 2px 4px color-mix(in oklab, var(--stone-900) 7%, transparent),
+    0 14px 30px -10px color-mix(in oklab, var(--stone-900) 22%, transparent);
+  --profondeur-3:
+    0 3px 6px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 22px 44px -14px color-mix(in oklab, var(--stone-900) 32%, transparent);
+}
+
+/*
+  Les mêmes hauteurs pour l'application, où la feuille est blanche sur la
+  craie : un cerne d'encre très dilué dessine le bord que la teinte ne dessine
+  plus, puis une ombre courte et une ombre longue. Teintées d'encre, jamais
+  grises.
+
+  `bouton` donne au galet plein une arête claire en haut et une ombre portée :
+  il se lit comme un objet qu'on enfonce, pas comme un aplat.
+*/
+:root {
+  --profondeur-carte:
+    0 0 0 1px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 1px 2px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 10px 24px -10px color-mix(in oklab, var(--stone-900) 22%, transparent);
+  --profondeur-carte-haute:
+    0 0 0 1px color-mix(in oklab, var(--stone-900) 9%, transparent),
+    0 2px 4px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    0 22px 44px -16px color-mix(in oklab, var(--stone-900) 30%, transparent);
+  --profondeur-bouton:
+    inset 0 1px 0 color-mix(in oklab, var(--stone-50) 16%, transparent),
+    0 1px 2px color-mix(in oklab, var(--stone-900) 18%, transparent),
+    0 6px 14px -6px color-mix(in oklab, var(--stone-900) 40%, transparent);
+  /* La feuille dans son cadre de roche : l'ombre ne se voit pas sur du sombre,
+     c'est l'arête claire du bord qui la détache. */
+  --profondeur-feuille:
+    inset 0 0 0 1px color-mix(in oklab, var(--stone-50) 30%, transparent),
+    0 10px 30px -10px rgb(4 12 26 / 0.6);
+  /* L'en-tête du téléphone, une feuille posée sur le haut de la craie : un
+     filet au bord, et une ombre courte qui tombe sur la page qui défile. */
+  --profondeur-en-tete:
+    0 1px 0 color-mix(in oklab, var(--stone-900) 7%, transparent),
+    0 12px 24px -16px color-mix(in oklab, var(--stone-900) 38%, transparent);
+  /* Le creux d'un champ : l'ombre tombe du bord haut vers l'intérieur. */
+  --profondeur-creux:
+    inset 0 1px 2px color-mix(in oklab, var(--stone-900) 8%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--stone-900) 7%, transparent);
+}

@@ -12,6 +12,16 @@ export const essai: Messages["site"]["essai"] = {
     intitule: "What you want to remember",
     enGrand: "Open a larger field",
     descriptionEnGrand: "The same field, larger. What you write here goes into the form.",
+    garder: "Keep this text",
+    repris: "Text kept",
+    caracteres: "{nombre, plural, one {# character} other {# characters}}",
+  },
+  apercu: {
+    titre: "What a drop-in can give",
+    legende: "Example · {etiquette}",
+    concept: "Concept",
+    revient: "Comes back",
+    retour: "{jours, plural, =1 {tomorrow} other {in # days}}",
   },
   action: {
     envoyer: "See what comes out",

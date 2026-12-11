@@ -3,9 +3,15 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
 /**
- * L'écran quand il n'y a pas de question à poser. Le titre porte le vide. Une
- * halte, pas une récompense : rien pour faire nombre, et l'emblème n'est admis
- * que s'il est l'information elle-même.
+ * Un palier : l'écran sur lequel on tombe quand il n'y a pas de question à
+ * poser (journée faite, rien à revoir, session ou tour d'entraînement fini).
+ *
+ * Centré et titré au corps d'un titre de campagne : c'est le titre qui porte le
+ * vide. Il tient dans la fenêtre d'un téléphone sans défiler : l'emblème se
+ * borne à une part de la hauteur, et les deux actions se tiennent sur une
+ * rangée tant qu'elles y entrent. Une halte, pas une récompense — rien n'y est ajouté pour faire nombre,
+ * et l'emblème n'est admis que s'il est l'information elle-même (la pile qu'on
+ * a montée).
  */
 
 export type Lien = {
@@ -56,12 +62,10 @@ export function Palier({
 
   return (
     <section className="flex w-full flex-col items-center text-center">
-      {embleme ? <div className="mb-pas-6 md:mb-pas-8">{embleme}</div> : null}
+      {embleme ? <div className="mb-pas-6 md:mb-pas-8 [&_svg]:max-h-[22dvh]">{embleme}</div> : null}
 
       {intitule ? (
-        <p className="text-mono mb-pas-4 font-mono tracking-[0.14em] text-stone-500 uppercase">
-          {intitule}
-        </p>
+        <p className="text-petit mb-pas-3 font-semibold text-stone-500">{intitule}</p>
       ) : null}
 
       <h1 className="font-display text-h2-site leading-[1.05] font-bold tracking-[-0.02em] text-balance text-stone-900">
@@ -77,8 +81,9 @@ export function Palier({
       {children}
 
       {action || bouton ? (
-        /* Une paire alignée : une précision sous un seul bouton la décentrerait. */
-        <div className="gap-pas-3 sm:gap-pas-4 mt-pas-8 md:mt-pas-12 flex flex-col items-center sm:flex-row">
+        /* Les actions forment une paire : mêmes dimensions, même ligne de base.
+           Une précision sous un seul bouton décentrait optiquement la rangée. */
+        <div className="gap-pas-3 sm:gap-pas-4 mt-pas-8 md:mt-pas-12 flex flex-wrap items-center justify-center">
           {bouton}
 
           {action ? <ActionDePalier lien={action} /> : null}

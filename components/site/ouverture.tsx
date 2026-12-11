@@ -25,9 +25,12 @@ export function Ouverture({ connecte }: { connecte: boolean }) {
       ciel
       aere
       mesure="large"
-      /* Rembourrage haut réduit sur téléphone : le cairn et son geste tiennent
-         au-dessus du pli. `--hauteur-cairn` vit sur le parent commun. */
-      className="max-md:pt-pas-8 gap-pas-12 grid items-center [--hauteur-cairn:clamp(20rem,52vh,36rem)] md:min-h-[calc(100svh-5rem-2rem)] md:grid-cols-[1.7fr_1fr] md:items-end"
+      /* Le panneau passe sous la capsule de l'en-tête : son rembourrage haut
+         lui ajoute les 5 rem de l'en-tête, et sur bureau il prend tout l'écran.
+         Sur téléphone, un rembourrage haut réduit : le cairn et son geste
+         doivent tenir au-dessus du pli. `--hauteur-cairn` vit ici parce
+         qu'aucune des deux colonnes ne peut la lire chez l'autre. */
+      className="gap-pas-12 grid items-center pt-[calc(var(--pas-campagne)+5rem)] [--hauteur-cairn:clamp(20rem,52vh,36rem)] max-md:pt-[calc(var(--pas-8)+5rem)] md:min-h-svh md:grid-cols-[1.7fr_1fr] md:items-end"
       fond={<PaysageDeCairns />}
     >
       {/* `z-10` : renversé, le cairn (après dans le balisage) traverse l'écran

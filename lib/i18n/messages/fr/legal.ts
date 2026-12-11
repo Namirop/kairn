@@ -6,6 +6,7 @@ export const legal = {
   gabarit: {
     aCompleter: "À compléter — {manque}",
     retourAccueil: "Retour à l'accueil",
+    sommaire: "Sur cette page",
   },
   confidentialite,
   mentionsLegales,

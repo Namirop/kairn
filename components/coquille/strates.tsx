@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { HAUTEUR_STRATES, LARGEUR_STRATES, strates } from "@/lib/domain/strates";
+import { cn } from "@/lib/fusion-des-classes";
 import { SURFACES, variableDe, type Surface } from "./surfaces";
 
 /**
@@ -15,9 +16,34 @@ import { SURFACES, variableDe, type Surface } from "./surfaces";
 const DERIVE_HAUTE = 1.3;
 const DERIVE_BASSE = 0.6;
 
-/** La coupe ne bouge pas : décalée, elle découvrirait une couture d'un pixel. */
-export function Strates({ de, vers, graine }: { de: Surface; vers: Surface; graine: string }) {
-  const { coupe, veines } = strates(graine);
+/**
+ * La coupe, elle, ne bouge pas : elle porte la surface du dessous jusqu'en bas
+ * de la bande, et la décaler découvrirait une couture d'un pixel.
+ *
+ * `enBord` : la coupe est le bord haut d'une feuille de la page publique (voir
+ * `PileDeFeuilles`). La bande se pose alors au-dessus de la feuille, sans fond
+ * à elle : c'est la feuille d'avant qu'on voit entre les veines. Rangée, elle
+ * dessine l'onglet de la feuille d'avant ; sa première veine en garde la
+ * teinte, et c'est ce qui la lie à elle. Pour qu'elle se lise pourtant comme
+ * le bord de la feuille de devant :
+ * - une lisière claire sur sa crête, la tranche qui prend la lumière ;
+ * - deux ombres vers le haut, une courte et dense au ras de la crête, une
+ *   large et douce, portées sur la feuille d'avant ;
+ * - des coins arrondis aux deux bouts de la crête, qui en font le bord d'une
+ *   feuille posée plutôt qu'une bande.
+ */
+export function Strates({
+  de,
+  vers,
+  graine,
+  enBord = false,
+}: {
+  de: Surface;
+  vers: Surface;
+  graine: string;
+  enBord?: boolean;
+}) {
+  const { coupe, veines, lisiere } = strates(graine);
   const bande = useRef<HTMLDivElement>(null);
   const immobile = useReducedMotion() ?? false;
 
@@ -33,11 +59,19 @@ export function Strates({ de, vers, graine }: { de: Surface; vers: Surface; grai
     `color-mix(in oklab, ${variableDe(surface)} ${part}%, var(--stone-500))`;
 
   return (
-    <div ref={bande} aria-hidden className={`relative h-8 w-full md:h-14 ${SURFACES[de].fond}`}>
+    <div
+      ref={bande}
+      aria-hidden
+      className={
+        enBord
+          ? "bord-de-feuille pointer-events-none absolute bottom-[calc(100%-1px)] left-0 z-20 h-8 w-full md:h-12"
+          : `relative h-8 w-full md:h-14 ${SURFACES[de].fond}`
+      }
+    >
       <svg
         viewBox={`0 0 ${LARGEUR_STRATES} ${HAUTEUR_STRATES}`}
         preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full"
+        className={cn("absolute inset-0 h-full w-full", enBord && "coupe-en-bord")}
       >
         <motion.path
           d={veines[0]}
@@ -50,6 +84,14 @@ export function Strates({ de, vers, graine }: { de: Surface; vers: Surface; grai
           style={immobile ? undefined : { y: deriveBasse }}
         />
         <path d={coupe} fill={variableDe(vers)} />
+        {enBord ? (
+          <motion.path
+            d={lisiere}
+            className="lisiere-de-coupe"
+            vectorEffect="non-scaling-stroke"
+            style={immobile ? undefined : { y: deriveHaute }}
+          />
+        ) : null}
       </svg>
     </div>
   );

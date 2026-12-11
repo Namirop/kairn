@@ -12,7 +12,7 @@ function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimi
       data-slot="switch"
       className={cn(
         "rounded-galet peer inline-flex h-6 w-11 shrink-0 items-center border transition-colors",
-        "data-[state=unchecked]:bg-surface-ombre data-[state=unchecked]:border-stone-300",
+        "data-[state=unchecked]:bg-surface-ombre data-[state=unchecked]:border-stone-900/20",
         "data-[state=checked]:bg-accent data-[state=checked]:border-accent-profond",
         "disabled:cursor-not-allowed disabled:opacity-45",
         className,

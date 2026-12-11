@@ -1,0 +1,45 @@
+/*
+  Le tableau de bord, en cases de tailles inégales : la taille dit l'importance.
+  Le jour occupe le plus large en tête, ce qui revient se range à sa droite ; les
+  dépôts passent dessous en feuilles, et le cairn ferme l'écran sur toute la
+  largeur, comme le sol sur lequel le reste est construit.
+
+  L'ordre du document est celui du téléphone : c'est la grille qui recompose à
+  partir de `lg`, sans rien changer à ce qu'entend un lecteur d'écran.
+*/
+
+@layer components {
+  .bento-du-jour {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "jour" "semaine" "depots" "cairn";
+    gap: var(--pas-6);
+  }
+
+  .bento-du-jour > [data-zone="jour"] {
+    grid-area: jour;
+  }
+
+  .bento-du-jour > [data-zone="semaine"] {
+    grid-area: semaine;
+  }
+
+  .bento-du-jour > [data-zone="cairn"] {
+    grid-area: cairn;
+  }
+
+  .bento-du-jour > [data-zone="depots"] {
+    grid-area: depots;
+  }
+
+  @media (width >= 64rem) {
+    .bento-du-jour {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas:
+        "jour jour jour jour jour jour jour semaine semaine semaine semaine semaine"
+        "depots depots depots depots depots depots depots depots depots depots depots depots"
+        "cairn cairn cairn cairn cairn cairn cairn cairn cairn cairn cairn cairn";
+      gap: var(--pas-8) var(--pas-6);
+    }
+  }
+}

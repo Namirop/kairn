@@ -3,6 +3,12 @@ export const reglages = {
   metaTitre: "Réglages",
   titre: "Réglages",
   chapo: "Ce que tu fais dans Kairn, et ce que Kairn fait sans toi.",
+  sommaire: "Les sections des réglages",
+  themes: {
+    revisions: "Tes révisions",
+    langue: "Langue et fuseau",
+    compte: "Ton compte",
+  },
   adresse: {
     intitule: "Adresse",
     raison:

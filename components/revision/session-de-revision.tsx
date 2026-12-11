@@ -117,13 +117,11 @@ export function SessionDeRevision({
   if (liste.length === 0) return vide;
 
   return (
-    // Le mode, constant, va en marge ; la date, qui change, reste dans l'en-tête.
     <SceneDeSession
       enTete={
         <EnTeteDeScene
           intitule={t("intitule")}
           precision={jour}
-          intituleEnMarge
           sortie={{
             titre: t("arreterTitre"),
             // Partir sans se noter après avoir lu la réponse compte comme un
@@ -136,7 +134,6 @@ export function SessionDeRevision({
           }}
         />
       }
-      mention={t("intitule")}
       rail={<EtatDeSession faites={faites} total={liste.length} serie={serie} rappel={rappel} />}
     >
       {sorti ? <SortiDuCycle concept={sorti} onAnnule={() => setSorti(null)} /> : null}

@@ -7,8 +7,8 @@ import { conclure, noter } from "./cases/journal";
  * `app/styles/tokens/`, des combinaisons que le produit pose réellement. Deux
  * gris passables sur un écran calibré deviennent illisibles au soleil.
  *
- * Piège de nommage : la surface « ombre » est claire, seule « roche » est
- * sombre.
+ * Piège de nommage : la surface « ombre » est claire ; « roche » et « lac »
+ * sont les sombres.
  *
  *   npm run verifier:contrastes
  */
@@ -38,15 +38,48 @@ function contraste(texte: string, fond: string): number {
 type Combinaison = { texte: string; fond: string; role: string; seuil: number };
 
 /**
- * Ce que le produit pose, surface par surface. La roche, seule surface sombre,
- * porte ses propres variantes éclaircies : un accent réglé pour du clair ne
+ * Ce que le produit pose, surface par surface. Les surfaces sombres, roche et
+ * lac, portent leurs propres variantes éclaircies : un accent réglé pour du clair ne
  * tient pas sur du sombre.
  */
 const COMBINAISONS: Combinaison[] = [
+  // La craie et la feuille de l'application, et leurs creux.
+  { texte: "stone-900", fond: "surface-craie", role: "encre sur craie", seuil: AA_TEXTE },
+  { texte: "stone-500", fond: "surface-craie", role: "texte second sur craie", seuil: AA_TEXTE },
+  { texte: "stone-900", fond: "surface-feuille", role: "encre sur feuille", seuil: AA_TEXTE },
+  {
+    texte: "stone-500",
+    fond: "surface-feuille",
+    role: "texte second sur feuille",
+    seuil: AA_TEXTE,
+  },
+  { texte: "alerte", fond: "surface-feuille", role: "erreur sur feuille", seuil: AA_TEXTE },
+  { texte: "stone-700", fond: "craie-creux", role: "thème en pastille", seuil: AA_TEXTE },
+  { texte: "stone-700", fond: "craie-creux", role: "barre des retours", seuil: AA_LARGE },
+  {
+    texte: "stone-300",
+    fond: "roche-creux",
+    role: "libellé dans un creux de roche",
+    seuil: AA_TEXTE,
+  },
+  {
+    texte: "stone-50",
+    fond: "roche-creux",
+    role: "mesure dans un creux de roche",
+    seuil: AA_TEXTE,
+  },
+  {
+    texte: "ember-clair",
+    fond: "roche-creux",
+    role: "série dans un creux de roche",
+    seuil: AA_LARGE,
+  },
   { texte: "stone-900", fond: "surface-papier", role: "encre sur papier", seuil: AA_TEXTE },
   { texte: "stone-500", fond: "surface-papier", role: "texte second sur papier", seuil: AA_TEXTE },
   { texte: "stone-900", fond: "surface-ombre", role: "encre sur ombre", seuil: AA_TEXTE },
   { texte: "stone-500", fond: "surface-ombre", role: "texte second sur ombre", seuil: AA_TEXTE },
+  // Une barre se lit comme un élément graphique : 3:1 lui suffit.
+  { texte: "stone-700", fond: "surface-ombre", role: "barre des retours", seuil: AA_LARGE },
   // Sur le sol de la session, le texte second (tags, consigne de réponse) est
   // en `stone-700` : le `stone-500` du papier y passe sous le seuil.
   {
@@ -67,6 +100,12 @@ const COMBINAISONS: Combinaison[] = [
   { texte: "stone-300", fond: "surface-roche", role: "texte second sur roche", seuil: AA_TEXTE },
   { texte: "stone-400", fond: "surface-roche", role: "niveau et XP sur roche", seuil: AA_TEXTE },
   { texte: "ember-clair", fond: "surface-roche", role: "série sur roche", seuil: AA_TEXTE },
+  { texte: "stone-50", fond: "surface-lac", role: "encre sur lac", seuil: AA_TEXTE },
+  { texte: "stone-100", fond: "surface-lac", role: "texte second sur lac", seuil: AA_TEXTE },
+  { texte: "accent-clair", fond: "surface-lac", role: "focus sur lac", seuil: AA_LARGE },
+  // Le geste principal des surfaces sombres (capsule, lac, roche) est un galet
+  // de lichen à l'encre de nuit.
+  { texte: "stone-900", fond: "lichen", role: "geste sur lichen", seuil: AA_TEXTE },
   { texte: "alerte", fond: "surface-papier", role: "erreur sur papier", seuil: AA_TEXTE },
   { texte: "alerte", fond: "surface-ombre", role: "erreur sur ombre", seuil: AA_TEXTE },
   // L'aplat d'alerte porte son propre texte : badge, bouton destructif, énoncé
@@ -84,6 +123,9 @@ const COMBINAISONS: Combinaison[] = [
   // détacher.
   { texte: "stone-50", fond: "stone-700", role: "encre sur dalle de roche", seuil: AA_TEXTE },
   { texte: "stone-300", fond: "stone-700", role: "texte second sur dalle", seuil: AA_TEXTE },
+  // Le rail et la barre basse : la destination survolée passe sur `stone-800`,
+  // un cran sous la dalle de la destination active.
+  { texte: "stone-50", fond: "stone-800", role: "destination survolée", seuil: AA_TEXTE },
   // L'anneau de focus doit se voir sur ce qu'il entoure, d'où une variante par
   // surface.
   { texte: "accent-clair", fond: "surface-roche", role: "focus sur roche", seuil: AA_LARGE },

@@ -78,3 +78,41 @@
     background: var(--stone-400);
   }
 }
+
+/* L'ascenseur de la feuille de l'application, sur bureau : une tige d'encre
+   diluée, sans rail, rentrée de l'arrondi en haut et en bas pour ne pas être
+   rognée par les coins. Plus marquée au survol, quand on la cherche. */
+@utility ascenseur-feuille {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--stone-900) 22%, transparent) transparent;
+
+  /* Même retour en `auto` que ci-dessus, pour la même raison. */
+  @supports selector(::-webkit-scrollbar) {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  &::-webkit-scrollbar {
+    width: 14px;
+  }
+
+  &::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  &::-webkit-scrollbar-track {
+    margin-block: var(--r-feuille);
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border: 5px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+    background-color: color-mix(in oklab, var(--stone-900) 18%, transparent);
+  }
+
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--stone-900) 34%, transparent);
+  }
+}

@@ -13,6 +13,12 @@ const MESURES = {
   colonne: "max-w-3xl",
   page: "max-w-6xl 2xl:max-w-[84rem]",
   large: "max-w-7xl 2xl:max-w-[96rem]",
+  /**
+   * La page publique : plus serrée que `page`, et sans s'élargir sur grand
+   * écran, pour que chaque feuille se lise d'un regard et tienne dans la
+   * hauteur d'un portable.
+   */
+  vitrine: "max-w-[68rem]",
 } as const;
 
 export type Mesure = keyof typeof MESURES;
@@ -25,6 +31,7 @@ export function Panneau({
   centre = false,
   remplit = false,
   fond: matiere,
+  pied,
   ciel = false,
   className,
   children,
@@ -42,6 +49,13 @@ export function Panneau({
   remplit?: boolean;
   /** Sous le grain. Une texture, jamais un texte. */
   fond?: ReactNode;
+  /**
+   * Ce qui ferme le panneau sous son contenu, hors de son rythme : le pied de la
+   * page publique. Dans la même section, pour en partager la lumière et le
+   * grain ; posé à côté, il recommencerait l'une et l'autre, et la couture se
+   * verrait. Il porte sa propre mesure.
+   */
+  pied?: ReactNode;
   className?: string;
   children: ReactNode;
 }) {
@@ -80,6 +94,8 @@ export function Panneau({
       >
         {children}
       </div>
+
+      {pied}
     </section>
   );
 }

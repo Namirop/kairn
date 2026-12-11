@@ -1,73 +1,44 @@
 /*
-  La peinture d'un aplat coloré (ciel, en-tête) : le lavis de `--ciel`, puis un
-  grain plus fort que celui de `.grain`, qui disparaîtrait sur une couleur
-  saturée. En `overlay` : il éclaircit et assombrit, là où `multiply` ne fait
-  que salir.
+  L'en-tête public : une capsule de verre dépoli qui flotte au-dessus de la
+  page et la suit. Claire et presque opaque, à encre sombre : elle se détache
+  du ciel, du lac et de la roche, et reste lisible sur le papier, où son ombre
+  et son liseré la tiennent.
 */
-.entete-du-site {
-  background: var(--entete);
-  /* Éteint par défaut (`--entete-filet`) : l'en-tête et le ciel sont la même
-     couleur à la même colonne. */
-  border-bottom: 1px solid var(--entete-filet, transparent);
+.capsule-du-site {
+  color: var(--stone-900);
+  background-color: color-mix(in oklab, var(--stone-50) 80%, transparent);
+  border: 1px solid color-mix(in oklab, var(--stone-50) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 70%, transparent),
+    0 14px 34px -14px color-mix(in oklab, var(--stone-900) 55%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
 }
 
-/*
-  Encre claire sur le ciel. La marque est peinte par des utilitaires Tailwind,
-  repeints ici : c'est la surface qui décide de l'encre, la marque ne sait pas
-  sur quoi elle est posée.
-*/
-.ciel,
-.entete-du-site {
-  color: var(--stone-50);
+/* Effacée en descendant : elle remonte hors de l'écran, ombre comprise. */
+.capsule-du-site {
+  transition: translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.entete-du-site {
-  position: relative;
-  isolation: isolate;
+.capsule-du-site[data-cache] {
+  translate: 0 calc(-100% - 2rem);
 }
 
-/* Le grain du ciel : sans lui, l'en-tête serait le seul aplat lisse et la
-   couture se verrait. */
-.entete-du-site::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.72;
-  mix-blend-mode: overlay;
-  background-size: 128px 128px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Mouvement réduit : elle s'efface et revient sans glisser. */
+@media (prefers-reduced-motion: reduce) {
+  .capsule-du-site {
+    transition: none;
+  }
 }
 
-.entete-du-site a {
-  color: var(--stone-50);
+/* Sur le ciel, l'ouverture propose déjà l'essai : la capsule ne le répète
+   qu'une fois le ciel passé (`data-ciel-passe`, posé par `CapsuleDuSite`). */
+body:has(.ciel) .capsule-du-site:not([data-ciel-passe]) .essai-de-capsule {
+  display: none;
 }
 
-/*
-  Sur le ciel, le survol est un voile clair et non `surface-ombre` : celle-ci
-  y ferait une pastille presque blanche sous un mot en encre claire, donc
-  illisible.
-*/
-.entete-du-site a:hover {
-  background-color: rgb(255 255 255 / 0.12);
-  color: var(--stone-50);
-}
-
-.entete-du-site .fill-stone-900 {
-  fill: var(--stone-50);
-}
-
-.entete-du-site .fill-stone-800 {
-  fill: var(--stone-100);
-}
-
-.entete-du-site .fill-stone-700 {
-  fill: var(--stone-300);
-}
-
-.entete-du-site .text-stone-900 {
-  color: var(--stone-50);
+.capsule-du-site .lien-de-capsule:hover {
+  background-color: color-mix(in oklab, var(--stone-900) 7%, transparent);
 }
 
 /* La prise du cairn sur le ciel : le gris du papier y tombe à 1,5 pour 1,
@@ -86,7 +57,13 @@
   border-color: transparent;
 }
 
+/*
+  La peinture du ciel : le lavis de `--ciel`, puis un grain plus fort que
+  celui de `.grain`, qui disparaîtrait sur une couleur saturée. En `overlay` :
+  il éclaircit et assombrit, là où `multiply` ne fait que salir.
+*/
 .ciel {
+  color: var(--stone-50);
   background: var(--ciel);
   position: relative;
   isolation: isolate;
@@ -107,8 +84,8 @@
   l'ouverture, pour que la strate ne porte pas seule l'écart entre un sol
   saturé et une surface de lecture.
 
-  Pas de lavis radial par-dessus : il éclaircirait le coin haut-gauche, qui
-  doit se fondre dans l'en-tête.
+  Pas de lavis radial par-dessus : il éclaircirait le coin haut-gauche, là où
+  le versant d'ombre porte la marque.
 */
 .ciel::before {
   z-index: 1;

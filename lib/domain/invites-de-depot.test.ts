@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { EXEMPLES_DE_DEPOT, INVITES_DE_DEPOT, inviteDeDepot } from "./invites-de-depot";
+import {
+  EXEMPLES_DE_DEPOT,
+  INVITES_DE_DEPOT,
+  inviteDeDepot,
+  RETOUR_MAXIMUM_DUN_APERCU,
+} from "./invites-de-depot";
 import type { LangueDuProduit } from "./langue-du-produit";
 
 const LANGUES: LangueDuProduit[] = ["FR", "EN"];
@@ -53,6 +58,22 @@ describe.each(LANGUES)("EXEMPLES_DE_DEPOT, en %s", (langue) => {
       expect(exemple.texte.length).toBeGreaterThan(80);
       expect(exemple.etiquette.length).toBeLessThan(40);
     }
+  });
+
+  /** L'aperçu se rend tel quel : un trou sans coupe, ou un choix sans options, serait faux à l'écran. */
+  it("donne à chaque aperçu la forme de son format", () => {
+    for (const { apercu } of exemples) {
+      expect(apercu.concept.length).toBeGreaterThan(20);
+      expect(apercu.enonce).toHaveLength(apercu.format === "CLOZE" ? 2 : 1);
+      if (apercu.format === "CLOZE") expect(apercu.options).toBeUndefined();
+      else expect(apercu.options?.length).toBeGreaterThanOrEqual(2);
+      expect(apercu.retour).toBeGreaterThanOrEqual(1);
+      expect(apercu.retour).toBeLessThanOrEqual(RETOUR_MAXIMUM_DUN_APERCU);
+    }
+  });
+
+  it("montre trois formats différents", () => {
+    expect(new Set(exemples.map((exemple) => exemple.apercu.format)).size).toBe(3);
   });
 });
 
