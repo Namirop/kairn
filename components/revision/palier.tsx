@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
  * poser (journée faite, rien à revoir, session ou tour d'entraînement fini).
  *
  * Centré et titré au corps d'un titre de campagne : c'est le titre qui porte le
- * vide. Une halte, pas une récompense — rien n'y est ajouté pour faire nombre,
+ * vide. Il tient dans la fenêtre d'un téléphone sans défiler : l'emblème se
+ * borne à une part de la hauteur, et les deux actions se tiennent sur une
+ * rangée tant qu'elles y entrent. Une halte, pas une récompense — rien n'y est ajouté pour faire nombre,
  * et l'emblème n'est admis que s'il est l'information elle-même (la pile qu'on
  * a montée).
  */
@@ -66,7 +68,7 @@ export function Palier({
 
   return (
     <section className="flex w-full flex-col items-center text-center">
-      {embleme ? <div className="mb-pas-6 md:mb-pas-8">{embleme}</div> : null}
+      {embleme ? <div className="mb-pas-6 md:mb-pas-8 [&_svg]:max-h-[22dvh]">{embleme}</div> : null}
 
       {intitule ? (
         <p className="text-petit mb-pas-3 font-semibold text-stone-500">{intitule}</p>
@@ -87,7 +89,7 @@ export function Palier({
       {action || bouton ? (
         /* Les actions forment une paire : mêmes dimensions, même ligne de base.
            Une précision sous un seul bouton décentrait optiquement la rangée. */
-        <div className="gap-pas-3 sm:gap-pas-4 mt-pas-8 md:mt-pas-12 flex flex-col items-center sm:flex-row">
+        <div className="gap-pas-3 sm:gap-pas-4 mt-pas-8 md:mt-pas-12 flex flex-wrap items-center justify-center">
           {bouton}
 
           {action ? <ActionDePalier lien={action} /> : null}

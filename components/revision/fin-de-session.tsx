@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -9,6 +10,7 @@ import { heureLue } from "@/components/revision/heure-lue";
 import { Palier } from "@/components/revision/palier";
 import { PileDeSession } from "@/components/revision/pile-de-session";
 import { PrincipeDeLEspacement } from "@/components/revision/principe-de-lespacement";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import { useLangue } from "@/lib/i18n/use-langue";
 
@@ -111,12 +113,14 @@ export function FinDeSession({
         precision: t(ENTRAINEMENT_LIBRE),
       }}
       pied={
-        <Link
-          href={ROUTES.aujourdhui}
-          className="text-petit text-stone-500 underline-offset-4 hover:underline focus-visible:underline"
-        >
-          {t("retourAujourdhui")}
-        </Link>
+        // La sortie se dessine en galet discret, comme les autres gestes
+        // secondaires : un lien nu ne se lisait qu'au survol.
+        <Button asChild variant="ghost" size="sm">
+          <Link href={ROUTES.aujourdhui}>
+            <ArrowLeft aria-hidden />
+            {t("retourAujourdhui")}
+          </Link>
+        </Button>
       }
     >
       {expliquerLEspacement ? (

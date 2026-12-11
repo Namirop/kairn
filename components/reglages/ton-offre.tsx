@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { AttenteDuPaiement } from "@/components/reglages/attente-du-paiement";
 import { Portail, Renouvellement } from "@/components/reglages/gestes-de-loffre";
 import { OffreComplete } from "@/components/reglages/offre-complete";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import { type Plan } from "@/lib/domain/plafond-du-plan";
 import { useLangue } from "@/lib/i18n/use-langue";
@@ -88,12 +89,9 @@ export function TonOffre({
 
         {!paye && !ouvert && vend ? (
           <p className="mt-pas-4">
-            <Link
-              href={ROUTES.tarifs}
-              className="rounded-galet text-petit text-stone-500 underline-offset-4 hover:text-stone-900 hover:underline focus-visible:underline"
-            >
-              {t("voirTarifs")}
-            </Link>
+            <Button asChild variant="ghost" size="sm">
+              <Link href={ROUTES.tarifs}>{t("voirTarifs")}</Link>
+            </Button>
           </p>
         ) : null}
 
