@@ -141,40 +141,34 @@ export function ConceptCorrigeable({
               droite. Confirmation en deux temps, comme pour un dépôt : la
               suppression emporte les questions du concept et tous leurs
               passages. */}
-          <div className="mt-pas-6 pt-pas-4 gap-pas-3 flex flex-wrap items-center justify-between border-t border-stone-900/8">
-            {concept.uncertain ? <span /> : <Questions nombre={concept.questions} />}
-            <SuppressionEnDeuxTemps
-              action={supprimerConceptAction}
-              champs={{ atomId: concept.id, inputId }}
-              declencheur={t("supprimer")}
-              confirmation={t("supprimerCeConcept")}
-              consequence={t("consequence")}
-              taille="sm"
-              avant={
-                <>
-                  {concept.uncertain ? (
-                    <form action={confirmerConceptAction}>
-                      <input type="hidden" name="atomId" value={concept.id} />
-                      <input type="hidden" name="inputId" value={inputId} />
-                      <Button type="submit" size="sm" variant="outline">
-                        {t("garderTelQuel")}
-                      </Button>
-                    </form>
-                  ) : null}
+          <SuppressionEnDeuxTemps
+            className="mt-pas-6 pt-pas-4 border-t border-stone-900/8"
+            gauche={concept.uncertain ? null : <Questions nombre={concept.questions} />}
+            action={supprimerConceptAction}
+            champs={{ atomId: concept.id, inputId }}
+            declencheur={t("supprimer")}
+            confirmation={t("supprimerCeConcept")}
+            consequence={t("consequence")}
+            taille="sm"
+            avant={
+              <>
+                {concept.uncertain ? (
+                  <form action={confirmerConceptAction}>
+                    <input type="hidden" name="atomId" value={concept.id} />
+                    <input type="hidden" name="inputId" value={inputId} />
+                    <Button type="submit" size="sm" variant="outline">
+                      {t("garderTelQuel")}
+                    </Button>
+                  </form>
+                ) : null}
 
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    onClick={() => setEdition(true)}
-                  >
-                    <Pencil aria-hidden />
-                    {t("modifier")}
-                  </Button>
-                </>
-              }
-            />
-          </div>
+                <Button type="button" size="sm" variant="outline" onClick={() => setEdition(true)}>
+                  <Pencil aria-hidden />
+                  {t("modifier")}
+                </Button>
+              </>
+            }
+          />
         </>
       )}
     </li>

@@ -16,8 +16,7 @@ export const concept = {
   remettreEnRevision: "Remettre en révision",
   supprimer: "Supprimer",
   supprimerCeConcept: "Supprimer ce concept",
-  consequence:
-    "Ses questions et les passages que tu as faits dessus partent avec. Ça ne se défait pas.",
+  consequence: "Ses questions et tes passages partent avec, pour de bon.",
   garderTelQuel: "Le garder tel quel",
   modifier: "Modifier",
 };

@@ -15,7 +15,7 @@ export const concept: Messages["depots"]["concept"] = {
   remettreEnRevision: "Put back in review",
   supprimer: "Delete",
   supprimerCeConcept: "Delete this concept",
-  consequence: "Its questions and your answers on it go with it. This can't be undone.",
+  consequence: "Its questions and your answers go with it, for good.",
   garderTelQuel: "Keep it as is",
   modifier: "Edit",
 };
