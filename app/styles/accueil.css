@@ -1,86 +1,123 @@
 /*
-  La page publique : le plateau de l'essai, les trois scènes du sentier et le
-  mot du pied de page. Toutes ces pièces sont `aria-hidden` : ce qu'elles
+  La page publique : la fiche de l'essai, les trois scènes du sentier et le
+  mot du pied de page. Les scènes et le mot sont `aria-hidden` : ce qu'ils
   montrent, le texte à côté le dit.
 
-  Les scènes ne tournent que dans la vue (`data-en-vue`, posé par
-  `ScenesDuSentier`) et repartent de leur début quand on y revient. Leur style
-  de base est l'image finale de la scène : c'est elle que montre un mouvement
-  refusé. La coupure générale de `mouvement.css` ne suffirait pas : elle
+  Une scène ne tourne que sous la main, au survol de sa carte, ou dans la vue
+  sur un écran sans survol (`data-joue`, posé par `EcrinDeScene`), et repart
+  de son début à chaque fois. Son style de base est son image finale : c'est
+  elle qu'on voit au repos, et elle que montre un mouvement refusé. La coupure générale de `mouvement.css` ne suffirait pas : elle
   arrêterait chaque boucle sur sa dernière image, où la scène s'est vidée.
 */
 
 @layer components {
-  /* ---------- Le plateau de l'essai ---------- */
+  /* ---------- Le bord des feuilles (voir `Strates`) ----------
+     Les ombres vont sur l'enveloppe, la découpe des coins sur le dessin : sur
+     un même élément, la découpe passe après le filtre et couperait net
+     l'ombre au haut de la bande. */
 
-  .plateau-de-lessai {
-    position: relative;
-    isolation: isolate;
-    flex: 1;
-    min-height: 25rem;
+  .bord-de-feuille {
+    filter: drop-shadow(0 -2px 3px color-mix(in oklab, var(--stone-900) 45%, transparent))
+      drop-shadow(0 -16px 28px color-mix(in oklab, var(--stone-900) 38%, transparent));
+  }
+
+  .coupe-en-bord {
+    clip-path: inset(0 round 1.25rem 1.25rem 0 0);
+  }
+
+  @media (width >= 48rem) {
+    .coupe-en-bord {
+      clip-path: inset(0 round 1.75rem 1.75rem 0 0);
+    }
+  }
+
+  .lisiere-de-coupe {
+    fill: none;
+    stroke: color-mix(in oklab, var(--stone-50) 60%, transparent);
+    stroke-width: 1.5px;
+  }
+
+  /* ---------- La fiche de l'essai ---------- */
+
+  .fiche-dexemple {
+    --filet-de-fiche: color-mix(in oklab, var(--stone-900) 10%, transparent);
+
     margin: 0;
-    overflow: hidden;
-    border-radius: calc(var(--r-carte) * 1.6);
-    background: linear-gradient(180deg, var(--surface-givre), var(--surface-ombre));
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--stone-50) 90%, transparent),
-      inset 0 -1px 0 color-mix(in oklab, var(--stone-900) 5%, transparent);
+    padding: 1.125rem 1.375rem 0.25rem;
+    border: 1px solid var(--filet-de-fiche);
+    border-radius: var(--r-carte);
+    background: var(--surface-givre);
   }
 
-  /* Le flottement passe par `translate`, la parallaxe par `transform` (Motion)
-     et la pose par `scale` : trois propriétés, aucune n'écrase l'autre. */
-  .piece-de-lapercu {
-    position: absolute;
-    animation:
-      piece-qui-se-pose 420ms cubic-bezier(0.16, 1, 0.3, 1) both,
-      piece-qui-flotte var(--flottement) ease-in-out infinite alternate;
+  .fiche-dexemple figcaption {
+    padding-bottom: 0.875rem;
   }
 
-  .piece-concept,
-  .piece-question {
-    padding: 1rem 1.125rem;
-    border-radius: calc(var(--r-carte) * 0.9);
+  .ligne-de-fiche {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--filet-de-fiche);
+  }
+
+  @media (width < 30rem) {
+    .ligne-de-fiche {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+  }
+
+  .option-de-fiche {
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--filet-de-fiche);
+    border-radius: var(--r-champ);
     background: var(--stone-50);
-    box-shadow: var(--profondeur-2);
   }
 
-  .piece-concept {
-    --flottement: 7s;
-    top: 4rem;
-    left: 6%;
-    width: min(68%, 23.75rem);
-    rotate: -2.2deg;
+  /* Huit traits pour huit jours, alignés sur le bas du texte d'à côté. */
+  .regle-du-retour {
+    display: flex;
+    flex: 1;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 9rem;
+    height: 0.875rem;
   }
 
-  .piece-question {
-    --flottement: 8s;
-    top: 11rem;
-    right: 5%;
-    width: min(68%, 24.5rem);
-    rotate: 1.6deg;
-    box-shadow: var(--profondeur-3);
+  .regle-du-retour i {
+    width: 2px;
+    height: 40%;
+    border-radius: 1px;
+    background: color-mix(in oklab, var(--stone-900) 22%, transparent);
   }
 
-  .piece-retour {
-    --flottement: 6s;
-    bottom: 1.875rem;
-    left: 9%;
-    rotate: -1.4deg;
+  .regle-du-retour i[data-jour="depot"] {
+    height: 100%;
+    background: var(--stone-900);
   }
 
-  @media (width < 48rem) {
-    .plateau-de-lessai {
-      min-height: 26rem;
+  .regle-du-retour i[data-jour="retour"] {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-inline: -0.25rem;
+    border-radius: 45% 55% 40% 50%;
+    background: var(--lichen);
+    box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--stone-900) 18%, transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ligne-de-fiche {
+      animation: ligne-qui-se-pose 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .piece-concept,
-    .piece-question {
-      width: 84%;
+    .ligne-de-fiche:nth-child(2) {
+      animation-delay: 70ms;
     }
 
-    .piece-question {
-      top: 12rem;
-      right: 4%;
+    .ligne-de-fiche:nth-child(3) {
+      animation-delay: 140ms;
     }
   }
 
@@ -100,27 +137,55 @@
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
-    padding: 1.625rem;
+    padding: 1.25rem;
     border: 1px solid color-mix(in oklab, var(--stone-50) 12%, transparent);
     border-radius: calc(var(--r-carte) * 1.5);
     background: color-mix(in oklab, var(--stone-50) 7%, transparent);
     box-shadow: inset 0 1px 0 color-mix(in oklab, var(--stone-50) 12%, transparent);
   }
 
-  .carte-de-geste > .ecrin-de-scene {
-    margin-top: 0.5rem;
+  /* La carte toute en largeur pose son texte à côté de sa scène : empilés,
+     ils doubleraient la hauteur d'un trajet qui se lit en largeur. */
+  @media (width >= 64rem) {
+    .carte-en-ligne {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+      align-items: center;
+      gap: 1.5rem;
+    }
   }
 
   @media (width < 37.5rem) {
     .carte-de-geste {
-      padding: 1.25rem;
+      padding: 1rem;
     }
   }
 
+  /* La carte sous la main s'éclaire : c'est elle qui joue sa scène. */
+  @media (hover: hover) {
+    .carte-de-geste {
+      transition:
+        background-color 220ms,
+        border-color 220ms,
+        box-shadow 220ms;
+    }
+
+    .carte-de-geste:hover {
+      border-color: color-mix(in oklab, var(--stone-50) 26%, transparent);
+      background-color: color-mix(in oklab, var(--stone-50) 11%, transparent);
+      box-shadow:
+        inset 0 1px 0 color-mix(in oklab, var(--stone-50) 24%, transparent),
+        0 18px 40px -22px color-mix(in oklab, var(--stone-900) 70%, transparent);
+    }
+  }
+
+  /* Une scène est plate et rognée en bas : une fenêtre sur une interface plus
+     grande qu'elle, pas une illustration entière. Sur un écran bas, la fenêtre
+     se resserre pour que la feuille tienne sous ses onglets. */
   .ecrin-de-scene {
     position: relative;
-    flex: 1;
-    min-height: 15rem;
+    flex: 1 0 auto;
+    height: var(--hauteur-de-scene, clamp(9rem, 40svh - 9rem, 12.75rem));
     overflow: hidden;
     border-radius: calc(var(--r-carte) * 1.1);
     background: var(--lac-creux);
@@ -207,19 +272,17 @@
   .scene-decoupe {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1.25rem;
-    min-height: 20.5rem;
-    padding: 1.375rem;
+    gap: 0.875rem;
+    padding: 1.125rem;
   }
 
   .paragraphe-de-scene {
-    padding: 1.125rem 1.25rem;
+    padding: 0.875rem 1rem;
     border-radius: calc(var(--r-carte) * 0.8);
     background: var(--stone-50);
     box-shadow: var(--profondeur-2);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 0.9375rem;
+    line-height: 1.55;
   }
 
   .paragraphe-de-scene mark {
@@ -276,9 +339,11 @@
   /* Scène C : ça revient. `--voie` est la longueur du trajet, en parts de
      l'écrin : la question et les jalons s'y placent par la même règle. */
 
+  /* Sa hauteur ne se resserre pas sur un écran bas : la question doit tenir
+     entière au-dessus de la voie. */
   .scene-retour {
     --voie: 81%;
-    min-height: 14.5rem;
+    --hauteur-de-scene: 9.5rem;
   }
 
   .voie-de-scene {
@@ -380,7 +445,7 @@
 
   @media (width < 37.5rem) {
     .scene-decoupe {
-      min-height: 22.5rem;
+      --hauteur-de-scene: 15rem;
       padding: 1rem;
     }
 
@@ -399,118 +464,149 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    [data-en-vue] .touches-de-scene {
+    [data-joue] .touches-de-scene {
       animation: scene-appui 7s infinite;
     }
 
-    [data-en-vue] .page-collee:not([data-dessous]) {
+    [data-joue] .page-collee:not([data-dessous]) {
       animation: scene-page 7s infinite;
     }
 
-    [data-en-vue] .ligne-collee {
+    [data-joue] .ligne-collee {
       animation: scene-tape 7s infinite both;
     }
 
-    [data-en-vue] .ligne-collee:nth-child(2) {
+    [data-joue] .ligne-collee:nth-child(2) {
       animation-name: scene-tape-2;
     }
 
-    [data-en-vue] .ligne-collee:nth-child(3) {
+    [data-joue] .ligne-collee:nth-child(3) {
       animation-name: scene-tape-3;
     }
 
-    [data-en-vue] .ligne-collee:nth-child(4) {
+    [data-joue] .ligne-collee:nth-child(4) {
       animation-name: scene-tape-4;
     }
 
-    [data-en-vue] .tampon-de-scene {
+    [data-joue] .tampon-de-scene {
       animation: scene-tampon 7s infinite both;
     }
 
-    [data-en-vue] .avancee-de-scene > i > i {
+    [data-joue] .avancee-de-scene > i > i {
       animation: scene-avancee 9s infinite both;
     }
 
-    [data-en-vue] .avancee-de-scene > span,
-    [data-en-vue] .concept-de-scene {
+    [data-joue] .avancee-de-scene > span,
+    [data-joue] .concept-de-scene {
       animation: scene-sortie 9s infinite both;
     }
 
-    [data-en-vue] .concept-de-scene:nth-child(2) {
+    [data-joue] .concept-de-scene:nth-child(2) {
       animation-delay: 0.45s;
     }
 
-    [data-en-vue] .concept-de-scene:nth-child(3) {
+    [data-joue] .concept-de-scene:nth-child(3) {
       animation-delay: 0.9s;
     }
 
-    [data-en-vue] .paragraphe-de-scene mark {
+    [data-joue] .paragraphe-de-scene mark {
       animation: scene-surligne 9s infinite both;
     }
 
-    [data-en-vue] .paragraphe-de-scene mark:nth-of-type(2) {
+    [data-joue] .paragraphe-de-scene mark:nth-of-type(2) {
       animation-delay: 0.7s;
     }
 
-    [data-en-vue] .paragraphe-de-scene mark:nth-of-type(3) {
+    [data-joue] .paragraphe-de-scene mark:nth-of-type(3) {
       animation-delay: 1.4s;
     }
 
     /* En propriétés détaillées : un raccourci sans nom d'animation ne passe
        pas la minification, qui le réécrit en « aucune ». */
-    [data-en-vue] .jalon-de-scene {
+    [data-joue] .jalon-de-scene {
       animation-duration: 10s;
       animation-iteration-count: infinite;
       animation-fill-mode: both;
     }
 
-    [data-en-vue] .jalon-de-scene:nth-child(1) {
+    [data-joue] .jalon-de-scene:nth-child(1) {
       animation-name: scene-jalon-1;
     }
 
-    [data-en-vue] .jalon-de-scene:nth-child(2) {
+    [data-joue] .jalon-de-scene:nth-child(2) {
       animation-name: scene-jalon-2;
     }
 
-    [data-en-vue] .jalon-de-scene:nth-child(3) {
+    [data-joue] .jalon-de-scene:nth-child(3) {
       animation-name: scene-jalon-3;
     }
 
-    [data-en-vue] .jalon-de-scene:nth-child(4) {
+    [data-joue] .jalon-de-scene:nth-child(4) {
       animation-name: scene-jalon-4;
     }
 
-    [data-en-vue] .jalon-de-scene:nth-child(5) {
+    [data-joue] .jalon-de-scene:nth-child(5) {
       animation-name: scene-jalon-5;
     }
 
-    [data-en-vue] .question-en-voyage {
+    [data-joue] .question-en-voyage {
       animation: scene-voyage 10s infinite both;
     }
 
-    [data-en-vue] .pierre-qui-arrive {
+    [data-joue] .pierre-qui-arrive {
       animation: scene-pose 10s infinite both;
     }
   }
 
   /* ---------- Ce que ce n'est pas ---------- */
 
-  /* Le trait de la rature, à la hauteur du milieu des minuscules. Sa
-     longueur (`background-size`) est animée par `Negations`. */
+  /* La rature : un trait plein à mi-hauteur des minuscules, et la chose qui
+     s'éteint sous lui. Sans mouvement, c'est l'état rayé ; le trait porte le
+     sens de la liste. Le trait est un fond, pas une ligne posée dessus : sur
+     une chose qui passe à la ligne, il court d'une ligne à l'autre au lieu
+     de tomber entre les deux. */
   .rature {
-    --trait-de-rature: color-mix(in oklab, var(--stone-50) 75%, transparent);
-    background: linear-gradient(var(--trait-de-rature), var(--trait-de-rature)) no-repeat 0 58% /
-      100% 2px;
+    --epaisseur-de-rature: max(2px, 0.09em);
+    color: var(--stone-400);
+    background: linear-gradient(var(--stone-50), var(--stone-50)) no-repeat 0% 60% / 100%
+      var(--epaisseur-de-rature);
+  }
+
+  /* Rayée une chose après l'autre à l'arrivée dans la vue, puis gommée et
+     rayée de nouveau, dans le même ordre, tant que la liste reste à l'écran.
+     Les écarts entre les trois tiennent le rythme d'une main : ensemble, elles
+     se liraient comme un style de texte, pas comme un refus. */
+  @media (prefers-reduced-motion: no-preference) {
+    .liste-de-negations .rature {
+      color: var(--stone-100);
+      background-size: 0% var(--epaisseur-de-rature);
+    }
+
+    .liste-de-negations[data-en-vue] .rature {
+      animation-name: rature;
+      animation-duration: 9s;
+      animation-iteration-count: infinite;
+      animation-fill-mode: both;
+      animation-delay: 0.3s;
+    }
+
+    .liste-de-negations[data-en-vue] li:nth-child(2) .rature {
+      animation-delay: 0.9s;
+    }
+
+    .liste-de-negations[data-en-vue] li:nth-child(3) .rature {
+      animation-delay: 1.5s;
+    }
   }
 
   /* ---------- Le pied de page ---------- */
 
-  /* Le corps est réglé pour que le mot tienne dans la mesure de la page, et
-     la hauteur coupe le bas des lettres : le mot s'enfonce dans le pied au
-     lieu de s'y poser. `nowrap` parce que le i, une boîte à part pour porter
+  /* Le corps est réglé pour que le mot tienne dans la mesure de la page et,
+     sur un écran bas, la dernière feuille sous ses onglets. La hauteur coupe
+     le bas des lettres : le mot s'enfonce dans le pied au lieu de s'y poser. `nowrap` parce que le i, une boîte à part pour porter
      sa pierre, ouvre une coupure de ligne. */
   .mot-geant {
-    --corps-du-mot: min(30vw, 28rem);
+    --corps-du-mot: min(30vw, 21rem, 60svh - 12rem);
     position: relative;
     height: calc(var(--corps-du-mot) * 0.62);
     overflow: hidden;
@@ -569,16 +665,10 @@
   }
 }
 
-@keyframes piece-qui-se-pose {
+@keyframes ligne-qui-se-pose {
   from {
     opacity: 0;
-    scale: 0.96;
-  }
-}
-
-@keyframes piece-qui-flotte {
-  to {
-    translate: 0 -5px;
+    translate: 0 4px;
   }
 }
 
@@ -930,5 +1020,36 @@
 
   to {
     background-position: 100% 0;
+  }
+}
+
+/* Le trait part de la gauche, accélère et se pose ; gommé, il repart par la
+   droite. Il passe à droite quand il est entier, où le saut ne se voit pas. */
+@keyframes rature {
+  0% {
+    color: var(--stone-100);
+    background-position: 0% 60%;
+    background-size: 0% var(--epaisseur-de-rature);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+
+  9% {
+    color: var(--stone-400);
+    background-position: 0% 60%;
+    background-size: 100% var(--epaisseur-de-rature);
+  }
+
+  86% {
+    color: var(--stone-400);
+    background-position: 100% 60%;
+    background-size: 100% var(--epaisseur-de-rature);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+
+  92%,
+  100% {
+    color: var(--stone-100);
+    background-position: 100% 60%;
+    background-size: 0% var(--epaisseur-de-rature);
   }
 }

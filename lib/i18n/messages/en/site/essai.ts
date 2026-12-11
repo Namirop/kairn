@@ -20,7 +20,8 @@ export const essai: Messages["site"]["essai"] = {
     titre: "What a drop-in can give",
     legende: "Example · {etiquette}",
     concept: "Concept",
-    retour: "{jours, plural, =1 {Comes back tomorrow} other {Comes back in # days}}",
+    revient: "Comes back",
+    retour: "{jours, plural, =1 {tomorrow} other {in # days}}",
   },
   action: {
     envoyer: "See what comes out",

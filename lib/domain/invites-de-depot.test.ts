@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
-import { EXEMPLES_DE_DEPOT, INVITES_DE_DEPOT, inviteDeDepot } from "./invites-de-depot";
+import {
+  EXEMPLES_DE_DEPOT,
+  INVITES_DE_DEPOT,
+  inviteDeDepot,
+  RETOUR_MAXIMUM_DUN_APERCU,
+} from "./invites-de-depot";
 import type { LangueDuProduit } from "./langue-du-produit";
 
 const LANGUES: LangueDuProduit[] = ["FR", "EN"];
@@ -63,6 +68,7 @@ describe.each(LANGUES)("EXEMPLES_DE_DEPOT, en %s", (langue) => {
       if (apercu.format === "CLOZE") expect(apercu.options).toBeUndefined();
       else expect(apercu.options?.length).toBeGreaterThanOrEqual(2);
       expect(apercu.retour).toBeGreaterThanOrEqual(1);
+      expect(apercu.retour).toBeLessThanOrEqual(RETOUR_MAXIMUM_DUN_APERCU);
     }
   });
 

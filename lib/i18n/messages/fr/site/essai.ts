@@ -28,7 +28,8 @@ export const essai = {
     titre: "Ce qu'un dépôt peut donner",
     legende: "Exemple · {etiquette}",
     concept: "Concept",
-    retour: "{jours, plural, =1 {Revient demain} other {Revient dans # jours}}",
+    revient: "Revient",
+    retour: "{jours, plural, =1 {demain} other {dans # jours}}",
   },
   action: {
     envoyer: "Voir ce que ça donne",

@@ -10,8 +10,13 @@ import { cn } from "@/lib/fusion-des-classes";
 /**
  * Le sentier : trois gestes, chacun montré par une scène muette plutôt que
  * décrit. Une séquence réelle, mais pas une rangée de trois cartes égales :
- * la découpe, le geste que personne ne fait à la main, prend la hauteur des
- * deux autres ; le retour prend toute la largeur, parce que c'est un trajet.
+ * la découpe, le geste que personne ne fait à la main, prend la plus large
+ * des deux premières places ; le retour prend toute la largeur, parce que
+ * c'est un trajet, et y pose son texte à côté de sa scène.
+ *
+ * Sur bureau, la feuille tient dans la hauteur d'un portable : les scènes
+ * sont plates et rognées en bas, des fenêtres sur une interface plus grande,
+ * et le rythme est serré, la coupe de roche au-dessus donnant l'air du haut.
  *
  * Les scènes sont des exemples, pas le produit : `aria-hidden`, le texte de
  * chaque carte dit déjà ce qu'elles montrent.
@@ -40,23 +45,26 @@ export function Sentier() {
   const t = useTranslations("site.accueil.sentier");
 
   return (
-    <Panneau surface="lac" aere className="gap-pas-4 grid lg:grid-cols-12 lg:gap-[1.125rem]">
-      <Apparition ecart={0.26} className="lg:pb-pas-4 lg:col-span-5 lg:row-start-1 lg:self-end">
+    <Panneau
+      surface="lac"
+      mesure="vitrine"
+      aere
+      className="gap-pas-4 py-pas-8 grid lg:grid-cols-12 lg:gap-[1.125rem]"
+    >
+      {/* Sur une ligne sur bureau : sur deux, il prendrait la hauteur d'une
+          carte. */}
+      <Apparition ecart={0.26} className="lg:pb-pas-2 lg:col-span-12">
         <h2 className="font-display text-h2-site leading-[1] font-bold tracking-[-0.02em]">
-          <Temps balise="span" pierre className="block">
+          <Temps balise="span" pierre className="block lg:inline-block">
             {t("titreHaut")}
-          </Temps>
-          <Temps balise="span" pierre className="block">
+          </Temps>{" "}
+          <Temps balise="span" pierre className="block lg:inline-block">
             {t("titreBas")}
           </Temps>
         </h2>
       </Apparition>
 
-      <CarteDeGeste
-        titre={t("deposer.titre")}
-        texte={t("deposer.texte")}
-        className="lg:col-span-5 lg:row-start-2"
-      >
+      <CarteDeGeste titre={t("deposer.titre")} texte={t("deposer.texte")} className="lg:col-span-5">
         <EcrinDeScene>
           <div className="touches-de-scene">
             {TOUCHES.map((touche) => (
@@ -79,7 +87,7 @@ export function Sentier() {
       <CarteDeGeste
         titre={t("decouper.titre")}
         texte={t("decouper.texte")}
-        className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1"
+        className="lg:col-span-7"
       >
         <EcrinDeScene className="scene-decoupe">
           <p className="paragraphe-de-scene">
@@ -107,7 +115,8 @@ export function Sentier() {
       <CarteDeGeste
         titre={t("revenir.titre")}
         texte={t("revenir.texte")}
-        className="lg:col-span-12 lg:row-start-3"
+        enLigne
+        className="lg:col-span-12"
       >
         <EcrinDeScene className="scene-retour">
           <div className="voie-de-scene">
@@ -134,19 +143,24 @@ export function Sentier() {
 function CarteDeGeste({
   titre,
   texte,
+  enLigne = false,
   className,
   children,
 }: {
   titre: string;
   texte: string;
+  /** Le texte à côté de la scène sur bureau, pour une carte toute en largeur. */
+  enLigne?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <Apparition className={cn("flex", className)}>
-      <Temps className="carte-de-geste flex-1">
-        <h3 className="font-display text-[1.625rem] leading-[1.1] font-bold">{titre}</h3>
-        <p className="max-w-[40em] text-stone-100">{texte}</p>
+      <Temps className={cn("carte-de-geste flex-1", enLigne && "carte-en-ligne")}>
+        <div className="gap-pas-2 flex flex-col">
+          <h3 className="font-display text-[1.375rem] leading-[1.1] font-bold">{titre}</h3>
+          <p className="max-w-[40em] text-[0.9375rem] leading-[1.5] text-stone-100">{texte}</p>
+        </div>
         {children}
       </Temps>
     </Apparition>

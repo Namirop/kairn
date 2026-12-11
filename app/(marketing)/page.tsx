@@ -45,7 +45,11 @@ export default async function PageAccueil() {
         </Feuille>
       )}
 
-      <Feuille bord={<Strates de="papier" vers="lac" graine="accueil-sentier" enBord />}>
+      {/* Trois scènes à regarder jouer : la tenue est plus longue. */}
+      <Feuille
+        tenue="longue"
+        bord={<Strates de="papier" vers="lac" graine="accueil-sentier" enBord />}
+      >
         <Sentier />
       </Feuille>
 

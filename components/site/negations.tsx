@@ -1,41 +1,33 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { useInView } from "motion/react";
 
 export type Negation = { chose: string; raison?: string };
 
 /**
- * Ce que le produit n'est pas, rayé une chose après l'autre quand la liste
- * arrive dans la vue. Le trait est celui qu'on tire à la main : il part de la
- * gauche, accélère, se pose. Rayées ensemble, les trois se liraient comme un
- * style de texte, pas comme un refus.
+ * Ce que le produit n'est pas, rayé une chose après l'autre tant que la liste
+ * est à l'écran. Le mouvement vit dans `accueil.css`, sous `data-en-vue` ;
+ * mouvement réduit, les choses sont rayées d'emblée.
  *
- * Le trait est un fond de la rature, pas une ligne posée dessus : sur une
- * chose qui passe à la ligne, il court d'une ligne à l'autre au lieu de
- * tomber entre les deux.
- *
- * Mouvement réduit : rayées d'emblée. Le trait n'est pas une décoration, il
- * porte le sens de la liste.
+ * La raison reste claire sous la chose rayée : c'est elle qu'on retient.
  */
 export function Negations({ negations }: { negations: readonly Negation[] }) {
-  const immobile = useReducedMotion() ?? false;
+  const liste = useRef<HTMLUListElement>(null);
+  const enVue = useInView(liste, { amount: 0.6 });
 
   return (
-    <ul className="gap-pas-6 flex flex-col">
-      {negations.map(({ chose, raison }, rang) => (
+    <ul
+      ref={liste}
+      data-en-vue={enVue ? "" : undefined}
+      className="liste-de-negations gap-pas-6 flex flex-col"
+    >
+      {negations.map(({ chose, raison }) => (
         <li key={chose} className="gap-pas-1 flex flex-col">
-          <span className="text-[clamp(1.25rem,2vw,1.5rem)] font-medium text-stone-300">
-            <motion.s
-              className="rature no-underline"
-              initial={immobile ? false : { backgroundSize: "0% 2px" }}
-              whileInView={{ backgroundSize: "100% 2px" }}
-              viewport={{ once: true, amount: 1 }}
-              transition={{ duration: 0.7, ease: [0.6, 0, 0.3, 1], delay: 0.2 + rang * 0.5 }}
-            >
-              {chose}
-            </motion.s>
+          <span className="font-display text-[clamp(1.375rem,2.2vw,1.875rem)] leading-[1.15] font-semibold tracking-[-0.015em] text-balance">
+            <s className="rature no-underline">{chose}</s>
           </span>
-          {raison ? <span className="text-stone-400">{raison}</span> : null}
+          {raison ? <span className="max-w-[34em] text-stone-300">{raison}</span> : null}
         </li>
       ))}
     </ul>
