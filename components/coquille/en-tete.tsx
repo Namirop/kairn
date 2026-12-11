@@ -7,8 +7,9 @@ import { Marque } from "./marque";
  * d'autre. Sur bureau, la marque est en tête du rail, et un en-tête vide
  * mangerait la hauteur des écrans.
  *
- * Opaque et grainé comme le panneau qu'il coiffe : translucide, le texte
- * défilant se lisait au travers ; sans grain, il formait une troisième valeur.
+ * En roche, comme la barre basse : les deux bandes encadrent la craie, comme
+ * le cadre de roche encadre la feuille sur bureau, et la marque s'y détache
+ * en clair. Opaque : translucide, le texte défilant se lisait au travers.
  * `z-30`, le rang de la coquille : une page ne monte jamais au-dessus de
  * `z-20`, et à égalité le dernier dans le balisage gagne. Pendant une session,
  * c'est `app/styles/coquille.css` qui le retire, ce qui le garde composant serveur.
@@ -19,12 +20,13 @@ export function EnTete() {
   return (
     <header
       data-coquille="en-tete"
-      className="px-pas-4 bg-surface-craie grain sticky top-0 z-30 flex h-14 items-center justify-center md:hidden"
+      data-surface="roche"
+      className="px-pas-4 bg-surface-roche grain grain-clair sticky top-0 z-30 flex h-14 items-center justify-center overflow-hidden md:hidden"
     >
       {/* Au-dessus du grain, pseudo-élément positionné qui passerait sinon
           par-dessus la marque. */}
       <Link href={ROUTES.aujourdhui} className="rounded-galet relative z-10">
-        <Marque taille={TAILLE_DE_LA_MARQUE} />
+        <Marque ton="papier" taille={TAILLE_DE_LA_MARQUE} />
       </Link>
     </header>
   );

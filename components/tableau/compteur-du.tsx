@@ -42,9 +42,10 @@ export function CompteurDu({
   const t = useTranslations("tableau.aujourdhui");
 
   return (
-    // Au fer à gauche, comme le texte des cases qui l'entourent : un seul axe
-    // de lecture par écran.
-    <section aria-labelledby="titre-aujourdhui">
+    // Sur téléphone, le compteur est seul dans la largeur : centré, comme le
+    // chiffre d'un écran d'accueil. Sur grand écran, il partage la rangée
+    // avec « Ce qui revient » et se tient au fer à gauche, sur leur axe.
+    <section aria-labelledby="titre-aujourdhui" className="max-md:text-center">
       <h1 id="titre-aujourdhui" className="text-petit font-semibold text-stone-500">
         {t("titre")}
       </h1>
@@ -56,7 +57,7 @@ export function CompteurDu({
         {aujourdhui}
       </p>
 
-      <p className="mt-pas-4 font-display text-titre-bloc max-w-md leading-snug font-semibold text-stone-900">
+      <p className="mt-pas-4 font-display text-titre-bloc max-w-md leading-snug font-semibold text-stone-900 max-md:mx-auto">
         {aujourdhui === 0 ? (
           <PhraseDuJour
             aDesAtoms={aDesAtoms}
@@ -69,7 +70,7 @@ export function CompteurDu({
       </p>
 
       {enAttente > 0 && !detteSignalee ? (
-        <p className="mt-pas-2 text-petit max-w-prose text-stone-500">
+        <p className="mt-pas-2 text-petit max-w-prose text-stone-500 max-md:mx-auto">
           <PourquoiCertainsAttendent enAttente={enAttente} plafond={plafond} />
         </p>
       ) : null}
@@ -77,7 +78,7 @@ export function CompteurDu({
       {/* Des concepts encore sans question : sans cette phrase, ils
           manqueraient à la session sans explication. */}
       {questionsEnRoute && aujourdhui > 0 ? (
-        <p className="mt-pas-2 text-petit max-w-prose text-stone-500">
+        <p className="mt-pas-2 text-petit max-w-prose text-stone-500 max-md:mx-auto">
           {t("compteur.sansQuestions", { nombre: conceptsSansQuestions })}
         </p>
       ) : null}
@@ -92,7 +93,7 @@ export function CompteurDu({
       ) : aDesAtoms && !questionsEnRoute ? (
         // L'entraînement ne se propose que quand la session n'a rien à donner :
         // côte à côte, les deux boutons auraient l'air de se valoir.
-        <div className="mt-pas-8 flex flex-col items-start">
+        <div className="mt-pas-8 flex flex-col items-center md:items-start">
           <Button asChild size="lg" variant="outline" className="w-full md:w-fit">
             <Link href={ROUTES.entrainement}>{t("compteur.entrainer")}</Link>
           </Button>

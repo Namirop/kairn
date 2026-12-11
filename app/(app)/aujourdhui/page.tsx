@@ -102,7 +102,7 @@ export default async function PageAujourdhui() {
           {/* Le texte et les mesures à gauche, le dessin à droite, posé à même
               la roche et au bas de la case : un cairn repose sur le sol du
               panneau, il n'est pas encadré. */}
-          <div className="gap-pas-8 md:gap-pas-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="gap-pas-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="gap-pas-6 md:p-pas-2 flex flex-col">
               <div>
                 <TitreDuCairn retenus={retenus} />
@@ -119,7 +119,9 @@ export default async function PageAujourdhui() {
               </div>
             </div>
 
-            <div className="md:pt-pas-6 flex min-h-56">
+            {/* Sur téléphone, la boîte prend la hauteur du dessin : une hauteur
+                minimale laissait un vide entre la progression et le cairn. */}
+            <div className="md:pt-pas-6 flex md:min-h-56">
               <ColonneCairn retenus={retenus} graines={tableau.grainesDuCairn} />
             </div>
           </div>
