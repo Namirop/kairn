@@ -24,13 +24,20 @@ import type { QuestionServie } from "@/lib/db/question-servie";
  */
 
 /**
- * Ce qui encadre les écrans hors tour (le principe, la fin) : un panneau
- * ordinaire. La fin, un palier, se centre ; le principe se lit de haut en bas.
+ * Ce qui encadre les écrans hors tour (le principe, la fin) : un panneau posé
+ * au milieu de la feuille, dans les deux sens. La fin, un palier, centre aussi
+ * son texte ; le principe se lit au fer à gauche, comme le nouveau dépôt.
  */
 function Cadre({ centre = false, children }: { centre?: boolean; children: ReactNode }) {
   return (
     <PileDePanneaux>
-      <Panneau surface="papier" mesure="texte" remplit centre={centre} className="md:py-pas-16">
+      <Panneau
+        surface="papier"
+        mesure="texte"
+        remplit
+        centre
+        className={centre ? "md:py-pas-16" : "md:py-pas-16 items-stretch text-left"}
+      >
         <div className="flex w-full flex-col">{children}</div>
       </Panneau>
     </PileDePanneaux>
