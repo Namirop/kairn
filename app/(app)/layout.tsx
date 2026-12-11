@@ -52,7 +52,7 @@ export default async function CoquilleApplication({ children }: { children: Reac
               défile : ce qui colle (`sticky`) colle à son bord, pas à la
               fenêtre. */}
           <main
-            data-feuille
+            data-ecran
             className="md:rounded-feuille md:ascenseur-feuille md:bg-surface-craie flex flex-1 flex-col md:min-h-0 md:overflow-y-auto md:overscroll-contain md:shadow-(--profondeur-feuille)"
           >
             {children}

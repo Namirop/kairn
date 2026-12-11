@@ -37,7 +37,7 @@ export function SommaireDesReglages({
 
       // Au bas de la page, le dernier thème n'atteint jamais la ligne : il est
       // pourtant celui qu'on lit.
-      const feuille = titres[0]?.closest("[data-feuille]");
+      const feuille = titres[0]?.closest("[data-ecran]");
       const defilant =
         feuille && feuille.scrollHeight > feuille.clientHeight
           ? feuille
