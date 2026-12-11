@@ -1,13 +1,15 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { ArrowLeft } from "lucide-react";
 import { BlocDetache } from "@/components/coquille/bloc-detache";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 
 /**
- * Le gabarit des deux pages légales : registre sobre, une colonne de lecture.
+ * Le gabarit des deux pages légales : registre sobre, un sommaire et le texte.
  *
  * Les rubriques à compléter sont marquées visiblement plutôt que remplies d'un
  * texte plausible : une fausse adresse dans des mentions légales a l'air d'un
@@ -28,6 +30,16 @@ export type RubriqueLegale = {
   aRemplir?: string[];
 };
 
+/** L'ancre d'une rubrique, tirée de son titre : sans accents ni espaces. */
+function ancre(titre: string): string {
+  return titre
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export function PageLegale({
   titre,
   chapeau,
@@ -42,60 +54,107 @@ export function PageLegale({
   const t = useTranslations("legal.gabarit");
 
   return (
-    <PileDePanneaux sol="papier">
-      <Panneau surface="papier" mesure="texte" remplit className="md:py-pas-16">
-        <h1 className="text-h1-app leading-tight font-bold text-stone-900">{titre}</h1>
-        <p className="mt-pas-4 text-corps max-w-prose leading-relaxed text-stone-500">{chapeau}</p>
+    // La composition des écrans connectés, comme les réglages : un sommaire à
+    // gauche, le texte posé sur une feuille. `-mt-20` : la pile remonte sous la
+    // capsule de l'en-tête, pour que la craie passe derrière.
+    <PileDePanneaux sol="craie" className="-mt-20">
+      <Panneau
+        surface="craie"
+        mesure="page"
+        remplit
+        className="md:pb-pas-16 pt-[calc(var(--pas-8)+5rem)] md:pt-[calc(var(--pas-12)+5rem)]"
+      >
+        <header className="max-w-3xl">
+          <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance text-stone-900">
+            {titre}
+          </h1>
+          <p className="mt-pas-4 text-corps max-w-prose leading-relaxed text-pretty text-stone-500">
+            {chapeau}
+          </p>
+        </header>
 
-        {rubriques.map((rubrique) => (
-          <section key={rubrique.titre} className="mt-pas-12">
-            <h2 className="text-h2-app leading-snug font-bold text-stone-900">{rubrique.titre}</h2>
-
-            {rubrique.corps?.map((paragraphe) => (
-              <p
-                key={paragraphe}
-                className="mt-pas-3 text-corps max-w-prose leading-relaxed text-stone-800"
-              >
-                {paragraphe}
-              </p>
-            ))}
-
-            {rubrique.couples ? (
-              <dl className="mt-pas-4 gap-pas-4 grid max-w-prose sm:grid-cols-[1fr_auto]">
-                {rubrique.couples.map((couple) => (
-                  <Fragment key={couple.terme}>
-                    <dt className="text-corps leading-relaxed text-stone-800">{couple.terme}</dt>
-                    <dd className="text-mono border-t-0 font-mono text-stone-500 sm:text-right">
-                      {couple.valeur}
-                    </dd>
-                  </Fragment>
-                ))}
-              </dl>
-            ) : null}
-
-            {rubrique.aRemplir ? (
-              <BlocDetache ton="alerte" className="mt-pas-4">
-                <ul className="gap-pas-2 flex flex-col">
-                  {rubrique.aRemplir.map((manque) => (
-                    <li key={manque} className="text-petit text-stone-500">
-                      {t("aCompleter", { manque })}
-                    </li>
-                  ))}
-                </ul>
-              </BlocDetache>
-            ) : null}
-          </section>
-        ))}
-
-        <p className="mt-pas-16 text-petit text-stone-500">{misAJour}</p>
-
-        <div className="mt-pas-4">
-          <Link
-            href={ROUTES.accueil}
-            className="rounded-galet text-petit text-stone-500 underline-offset-4 hover:underline focus-visible:underline"
+        <div className="mt-pas-8 md:mt-pas-12 gap-pas-8 grid lg:grid-cols-12 lg:items-start">
+          {/* Le sommaire reste sous la main pendant la lecture ; sur téléphone,
+              le texte suffit, il se lit d'un trait. */}
+          <nav
+            aria-label={t("sommaire")}
+            className="top-pas-24 sticky hidden lg:col-span-4 lg:block"
           >
-            {t("retourAccueil")}
-          </Link>
+            <p className="text-petit font-semibold text-stone-500">{t("sommaire")}</p>
+            <ol className="mt-pas-3 gap-pas-1 flex flex-col">
+              {rubriques.map((rubrique) => (
+                <li key={rubrique.titre}>
+                  <a
+                    href={`#${ancre(rubrique.titre)}`}
+                    className="rounded-champ px-pas-3 py-pas-2 -mx-pas-3 text-corps block text-stone-700 transition-colors hover:bg-stone-900/5 hover:text-stone-900"
+                  >
+                    {rubrique.titre}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <article className="rounded-carte bg-surface-feuille p-pas-6 md:p-pas-12 divide-y divide-stone-900/8 shadow-(--profondeur-carte) lg:col-span-8">
+            {rubriques.map((rubrique) => (
+              <section
+                key={rubrique.titre}
+                id={ancre(rubrique.titre)}
+                className="py-pas-8 scroll-mt-pas-24 first:pt-0 last:pb-0"
+              >
+                <h2 className="font-display text-titre-bloc leading-tight font-bold text-stone-900">
+                  {rubrique.titre}
+                </h2>
+
+                {rubrique.corps?.map((paragraphe) => (
+                  <p
+                    key={paragraphe}
+                    className="mt-pas-3 text-corps max-w-prose leading-relaxed text-pretty text-stone-700"
+                  >
+                    {paragraphe}
+                  </p>
+                ))}
+
+                {rubrique.couples ? (
+                  <dl className="mt-pas-4 rounded-champ bg-craie-creux divide-y divide-stone-900/8 shadow-(--profondeur-creux)">
+                    {rubrique.couples.map((couple) => (
+                      <div
+                        key={couple.terme}
+                        className="px-pas-4 py-pas-3 gap-x-pas-4 gap-y-pas-1 flex flex-col sm:flex-row sm:items-baseline sm:justify-between"
+                      >
+                        <dt className="text-corps text-stone-800">{couple.terme}</dt>
+                        <dd className="text-mono font-mono text-stone-500 sm:text-right">
+                          {couple.valeur}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+
+                {rubrique.aRemplir ? (
+                  <BlocDetache ton="alerte" className="mt-pas-4">
+                    <ul className="gap-pas-2 flex flex-col">
+                      {rubrique.aRemplir.map((manque) => (
+                        <li key={manque} className="text-petit text-stone-500">
+                          {t("aCompleter", { manque })}
+                        </li>
+                      ))}
+                    </ul>
+                  </BlocDetache>
+                ) : null}
+              </section>
+            ))}
+          </article>
+        </div>
+
+        <div className="mt-pas-8 gap-pas-4 flex flex-wrap items-center justify-between lg:ml-[calc(100%/3)]">
+          <p className="text-petit text-stone-500">{misAJour}</p>
+          <Button asChild variant="ghost" size="sm">
+            <Link href={ROUTES.accueil}>
+              <ArrowLeft aria-hidden />
+              {t("retourAccueil")}
+            </Link>
+          </Button>
         </div>
       </Panneau>
     </PileDePanneaux>
