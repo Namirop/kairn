@@ -32,7 +32,6 @@ export const CARTE_DES_DOCS: CarteDesDocs = {
     "components/typographie/",
     "lib/design/",
   ],
-  "PRODUCT.md": ["app/(marketing)/", "lib/paiement/catalogue.ts"],
   "docs/architecture.md": [
     "lib/ai/client.ts",
     "lib/ai/config.ts",

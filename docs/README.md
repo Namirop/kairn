@@ -13,8 +13,7 @@ ces documents en sont la suite, un sujet chacun.
 | [campagne-modeles.md](campagne-modeles.md)   | Le protocole de comparaison des modèles, que le banc exécute                        |
 | [glossaire-anglais.md](glossaire-anglais.md) | Les mots du produit en anglais, contractuels comme le vocabulaire français          |
 
-À la racine, [CONTRIBUTING.md](../CONTRIBUTING.md) décrit la façon de travailler sur le dépôt, [DESIGN.md](../DESIGN.md) le système visuel et [PRODUCT.md](../PRODUCT.md)
-le produit et son public.
+À la racine, [CONTRIBUTING.md](../CONTRIBUTING.md) décrit la façon de travailler sur le dépôt et [DESIGN.md](../DESIGN.md) le système visuel.
 
 Une doc décrit ce qui **est**. `scripts/docs/carte-des-docs.ts` dit quelle doc couvre quel code, et
 `npm run docs:check` nomme celles à relire quand ce code change.
