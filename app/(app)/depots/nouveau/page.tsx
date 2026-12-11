@@ -85,10 +85,12 @@ export default async function PageNouveauDepot({
         // pas une page qui commence en haut. Le texte reste au fer à gauche.
         className="md:py-pas-16 items-stretch text-left"
       >
-        <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
+        <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance max-md:text-center">
           {t("titre")}
         </h1>
-        <p className="mt-pas-3 mb-pas-12 text-corps max-w-xl text-stone-500">{t("chapeau")}</p>
+        <p className="mt-pas-3 mb-pas-8 md:mb-pas-12 text-corps max-w-xl text-pretty text-stone-500 max-md:mx-auto max-md:text-center">
+          {t("chapeau")}
+        </p>
 
         {plein ? (
           <PlafondAtteint

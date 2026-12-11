@@ -50,10 +50,12 @@ export default async function CoquilleApplication({ children }: { children: Reac
           {/* Ni mesure ni rembourrage : chaque écran est une pile de panneaux
               qui porte les siens. Sur bureau, la feuille est le conteneur qui
               défile : ce qui colle (`sticky`) colle à son bord, pas à la
-              fenêtre. */}
+              fenêtre. Sur téléphone, un cran d'air sous l'en-tête collant :
+              sans lui, le titre de la page s'y tasse. La session n'a pas
+              d'en-tête, et n'en prend pas. */}
           <main
             data-ecran
-            className="md:rounded-feuille md:ascenseur-feuille md:bg-surface-craie flex flex-1 flex-col md:min-h-0 md:overflow-y-auto md:overscroll-contain md:shadow-(--profondeur-feuille)"
+            className="pt-pas-4 md:rounded-feuille md:ascenseur-feuille md:bg-surface-craie flex flex-1 flex-col has-[[data-passage]]:pt-0 md:min-h-0 md:overflow-y-auto md:overscroll-contain md:pt-0 md:shadow-(--profondeur-feuille)"
           >
             {children}
           </main>

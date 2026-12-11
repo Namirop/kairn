@@ -34,13 +34,14 @@ export default async function PageDepots() {
     <PileDePanneaux sol="craie">
       <Panneau surface="craie" remplit className="md:pt-pas-16 md:pb-pas-16">
         {/* Même largeur que la grille, pour que le bouton reste près de ce sur
-            quoi il agit. Aligné à gauche comme « Aujourd'hui ». */}
-        <div className="gap-pas-6 md:gap-pas-4 flex flex-col md:flex-row md:flex-wrap md:items-end md:justify-between">
+            quoi il agit. Sur téléphone, centré comme les autres en-têtes, et à
+            égale distance du titre et de la liste. */}
+        <div className="gap-pas-8 md:gap-pas-4 flex flex-col max-md:text-center md:flex-row md:flex-wrap md:items-end md:justify-between">
           <div>
-            <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
+            <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
               {t("titre")}
             </h1>
-            <p className="mt-pas-3 text-corps text-stone-500">{t("chapeau")}</p>
+            <p className="mt-pas-3 text-corps text-pretty text-stone-500">{t("chapeau")}</p>
           </div>
           <Button asChild size="lg" className="w-full md:w-auto">
             <Link href={`${ROUTES.depots}/nouveau`}>
@@ -50,7 +51,7 @@ export default async function PageDepots() {
           </Button>
         </div>
 
-        <div className="mt-pas-12">
+        <div className="mt-pas-8 md:mt-pas-12">
           <GrilleDepots depots={depots} maintenant={maintenant} fuseau={fuseau} />
         </div>
       </Panneau>

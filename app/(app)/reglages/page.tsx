@@ -1,3 +1,4 @@
+import { cn } from "@/lib/fusion-des-classes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Archive, BookOpen, Gem, Globe, MessageSquareText, Repeat, UserRound } from "lucide-react";
@@ -115,11 +116,11 @@ export default async function PageReglages({ searchParams }: Parametres) {
   return (
     <PileDePanneaux sol="craie">
       <Panneau surface="craie" remplit className="md:pt-pas-16 md:pb-pas-16">
-        <div className={BOITE}>
-          <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em]">
+        <div className={cn(BOITE, "max-md:text-center")}>
+          <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
             {t("titre")}
           </h1>
-          <p className="mt-pas-3 text-corps text-stone-500">{t("chapo")}</p>
+          <p className="mt-pas-3 text-corps text-pretty text-stone-500">{t("chapo")}</p>
         </div>
 
         <div
