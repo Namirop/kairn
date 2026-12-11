@@ -14,6 +14,7 @@ import { SURFACES, type Surface } from "./surfaces";
 export function PileDePanneaux({
   sol = "papier",
   graine = true,
+  className,
   children,
 }: {
   sol?: Surface;
@@ -22,6 +23,7 @@ export function PileDePanneaux({
    * session) n'en a pas : grainé, le dégagement s'y lirait en bande plus sombre.
    */
   graine?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   return (
@@ -31,6 +33,7 @@ export function PileDePanneaux({
         // l'en-tête sans connaître sa hauteur, ni même savoir s'il est là.
         "flex flex-1 flex-col",
         SURFACES[sol].fond,
+        className,
       )}
     >
       {children}
