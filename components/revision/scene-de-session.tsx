@@ -13,9 +13,11 @@ import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
  * plus large que la mesure de lecture, car une question est un titre, et serrée
  * à 65 caractères elle se casse en lignes de trois mots.
  *
- * Sur grand écran, le contenu est centré en hauteur par `my-auto` et non `justify-center` : quand
- * une question dépasse la fenêtre, les marges tombent à zéro, alors qu'un
- * centrage par le conteneur couperait le haut, devenu inatteignable.
+ * La colonne est une pile en hauteur : l'en-tête en haut, le pied de la carte
+ * en bas, et la question au milieu de ce qui reste (`my-auto` dans
+ * `CarteQuestion`, et non `justify-center` : quand une question dépasse la
+ * fenêtre, les marges tombent à zéro, alors qu'un centrage par le conteneur
+ * couperait le haut, devenu inatteignable). Rien ne défile tant que tout tient.
  *
  * Sur grand écran, la bande devient une carte de roche posée dans la feuille,
  * à droite, de toute sa hauteur : la même matière que la carte du cairn de
@@ -37,7 +39,7 @@ export function SceneDeSession({
   children: ReactNode;
 }) {
   return (
-    <PileDePanneaux sol="session">
+    <PileDePanneaux sol="session" graine={false}>
       {/* La déclaration que lit la coquille pour se retirer — voir
           `app/styles/coquille.css`. */}
       <div data-passage className="lg:gap-pas-6 lg:p-pas-6 flex flex-1 flex-col lg:flex-row">
@@ -52,12 +54,10 @@ export function SceneDeSession({
           </aside>
         ) : null}
 
-        {/* Sur téléphone, la colonne part du haut, sous la bande : centrée, une
-            question courte laisserait l'en-tête flotter au milieu de l'écran. */}
-        <div className="px-pas-4 md:px-pas-8 pt-pas-4 pb-pas-8 lg:py-pas-4 @container relative flex flex-1 lg:order-1">
-          <div className="relative z-10 mx-auto w-full max-w-3xl lg:my-auto">
-            {enTete ? <div className="mb-pas-4 lg:mb-pas-6">{enTete}</div> : null}
-            {children}
+        <div className="px-pas-4 md:px-pas-8 pt-pas-4 pb-pas-4 lg:py-pas-4 @container relative flex flex-1 lg:order-1">
+          <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-col">
+            {enTete ? <div className="mb-pas-4 lg:mb-pas-6 shrink-0">{enTete}</div> : null}
+            <div className="flex flex-1 flex-col">{children}</div>
           </div>
         </div>
       </div>

@@ -72,7 +72,9 @@ export function ReponseFermee({
                 // La pierre, pas la pilule : une option tient plusieurs lignes,
                 // et le rayon d'une pilule y mangerait le premier et le dernier
                 // mot.
-                "rounded-pierre gap-pas-4 py-pas-4 px-pas-4 h-auto w-full justify-start border-2 border-transparent text-left font-medium whitespace-normal disabled:opacity-100",
+                // `pointer-coarse:h-auto` défait la hauteur tactile du bouton : une
+                // option tient plusieurs lignes, elle prend la hauteur de son texte.
+                "rounded-pierre gap-pas-4 py-pas-4 px-pas-4 h-auto w-full justify-start border-2 border-transparent text-left font-medium whitespace-normal disabled:opacity-100 pointer-coarse:h-auto pointer-coarse:min-h-14",
                 // En relief comme tout bouton tant qu'on choisit. Une fois la
                 // réponse donnée, les options hors jeu redescendent dans le sol.
                 // Un seul `bg-*` par état : deux laisseraient l'ordre de la

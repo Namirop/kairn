@@ -42,56 +42,59 @@ export function CarteQuestion({
   const t = useTranslations("revision.question");
 
   return (
-    <section className="flex w-full flex-col">
-      {/* Une carte par question, posée sur celles qui restent : la clé la fait
+    <section className="flex w-full flex-1 flex-col">
+      {/* La question et sa réponse, au milieu de la hauteur qui reste entre
+          l'en-tête de la scène et le pied. */}
+      <div className="my-auto">
+        {/* Une carte par question, posée sur celles qui restent : la clé la fait
           monter de la pile à chaque question. Voir `app/styles/revision.css`. */}
-      <div
-        key={rang}
-        className="carte-en-pile"
-        data-reste={Math.min(2, Math.max(0, total - rang - 1))}
-      >
-        {/* `--pas-dedans` suit la hauteur de fenêtre et serait trop large autour
+        <div
+          key={rang}
+          className="carte-en-pile"
+          data-reste={Math.min(2, Math.max(0, total - rang - 1))}
+        >
+          {/* `--pas-dedans` suit la hauteur de fenêtre et serait trop large autour
             de la colonne étroite d'un téléphone : un cran de moins y suffit. */}
-        <div className="carte-du-dessus rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8">
-          {/* Le thème situe la question ; l'intervalle tenu depuis le dernier
+          <div className="carte-du-dessus rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8">
+            {/* Le thème situe la question ; l'intervalle tenu depuis le dernier
               passage explique l'effort demandé. Les deux se lisent avant. */}
-          <div className="mb-pas-4 md:mb-pas-6 gap-x-pas-4 gap-y-pas-1 flex flex-wrap items-center justify-between">
-            <CheminDeThemes tags={tags} />
+            <div className="mb-pas-4 md:mb-pas-6 gap-x-pas-4 flex items-center justify-between">
+              <CheminDeThemes tags={tags} className="min-w-0" />
 
-            {chiffree ? (
-              <p className="text-petit shrink-0 font-medium text-stone-500 tabular-nums">
-                {rang + 1} / {total}
-              </p>
-            ) : vuIlYaJours === null ? null : (
-              <p className="text-petit text-stone-500">
-                {t("dernierPassage", { jours: vuIlYaJours })}
-              </p>
-            )}
-          </div>
+              <div className="gap-pas-2 -my-pas-2 -mr-pas-2 flex shrink-0 items-center">
+                {chiffree ? (
+                  <p className="text-petit font-medium text-stone-500 tabular-nums">
+                    {rang + 1} / {total}
+                  </p>
+                ) : vuIlYaJours === null ? null : (
+                  <p className="text-petit text-right text-stone-500">
+                    {t("dernierPassage", { jours: vuIlYaJours })}
+                  </p>
+                )}
 
-          {/* L'énoncé porte son propre titre, et parfois un extrait de code en
+                {/* Le signalement est le plus léger des gestes : un défaut à
+                  remonter, pas une décision sur la mémoire. Il vit sur la carte,
+                  comme ce qu'il signale. */}
+                {variantId ? <SignalerLaQuestion key={variantId} variantId={variantId} /> : null}
+              </div>
+            </div>
+
+            {/* L'énoncé porte son propre titre, et parfois un extrait de code en
               bloc qui ne peut pas vivre dans un `h1`. Voir `EnonceDeQuestion`. */}
-          {enonce}
-        </div>
-      </div>
-
-      {children}
-
-      {/* Le pied : les gestes qui portent sur le concept ou la question, en
-          retrait de la réponse. Une grille : les deux boutons se tiennent aux
-          deux bouts de la rangée, et ce qui explique le premier se glisse
-          entre eux, ou dessous sur téléphone. */}
-      <div className="mt-pas-8 pt-pas-6 gap-x-pas-4 gap-y-pas-3 grid grid-cols-[1fr_auto] items-center border-t border-stone-900/10 sm:grid-cols-[auto_1fr_auto]">
-        {actions}
-
-        {/* Le signalement est le plus léger des gestes : un défaut à remonter,
-            pas une décision sur la mémoire. */}
-        {variantId ? (
-          <div className="col-start-2 justify-self-end sm:col-start-3">
-            <SignalerLaQuestion key={variantId} variantId={variantId} />
+            {enonce}
           </div>
-        ) : null}
+        </div>
+
+        {children}
       </div>
+
+      {/* Le pied : le geste qui porte sur le concept lui-même, en retrait de
+          la réponse, posé au bas de la scène. L'entraînement n'en a pas. */}
+      {actions ? (
+        <div className="mt-pas-8 pt-pas-6 gap-x-pas-4 gap-y-pas-2 flex flex-col border-t border-stone-900/10 sm:flex-row sm:items-center">
+          {actions}
+        </div>
+      ) : null}
     </section>
   );
 }

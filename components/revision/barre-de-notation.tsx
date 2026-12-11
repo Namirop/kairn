@@ -91,7 +91,7 @@ export function BarreDeNotation({
             disabled={enCours}
             onClick={() => onNoter(note)}
             aria-keyshortcuts={TOUCHES[rang]}
-            className="py-pas-4 px-pas-3 h-auto w-full text-center whitespace-normal"
+            className="py-pas-4 px-pas-3 h-auto w-full text-center whitespace-normal pointer-coarse:h-auto"
           >
             {/* Le lecteur d'écran a la touche par `aria-keyshortcuts`. */}
             <kbd aria-hidden className="touche-de-note">

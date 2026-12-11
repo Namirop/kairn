@@ -70,15 +70,18 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
         if (!etat) setMotif(null);
       }}
     >
-      {/* Sur téléphone, le nom court laisse la place à « Je maîtrise ça » sur
-          la même rangée ; le nom entier reste celui qu'on entend. */}
+      {/* Un drapeau dans le coin de la carte : le nom se lit au survol et
+          s'entend au lecteur d'écran. */}
       <DialogTrigger
         aria-label={t("declencheur")}
-        className={buttonVariants({ variant: "ghost", size: "sm", className: "max-sm:h-11" })}
+        title={t("declencheur")}
+        className={buttonVariants({
+          variant: "ghost",
+          size: "icon",
+          className: "bg-transparent text-stone-500 hover:text-stone-900",
+        })}
       >
         <Flag aria-hidden />
-        <span className="sm:hidden">{t("declencheurCourt")}</span>
-        <span className="max-sm:hidden">{t("declencheur")}</span>
       </DialogTrigger>
 
       <DialogContent className="max-w-lg">
@@ -94,14 +97,16 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
             pilule rentrerait là où passe le texte. Pas de marge propre aux
             blocs, la grille du dialogue les espace déjà : la fenêtre doit tenir
             dans le pli d'un téléphone, bouton « Envoyer » compris. */}
-        <ul className="gap-pas-1 flex flex-col">
+        <ul className="gap-pas-2 flex flex-col">
           {MOTIFS.map((choix) => (
             <li key={choix}>
+              {/* Le motif retenu prend l'encre pleine, comme la langue choisie
+                  dans les réglages ; les autres sont des feuilles posées. */}
               <label
-                className={`rounded-carte px-pas-4 py-pas-3 has-[:focus-visible]:border-accent block cursor-pointer border transition-colors ${
+                className={`rounded-champ px-pas-4 py-pas-3 gap-pas-3 has-[:focus-visible]:outline-accent flex cursor-pointer items-center border transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${
                   motif === choix
-                    ? "border-accent bg-accent/10"
-                    : "border-transparent hover:bg-stone-100"
+                    ? "border-stone-900 bg-stone-900"
+                    : "bg-surface-feuille border-stone-900/12 shadow-(--profondeur-carte) hover:border-stone-900/30"
                 }`}
               >
                 <input
@@ -113,11 +118,27 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
                   disabled={envoi}
                   className="sr-only"
                 />
-                <span className="text-corps block text-stone-900">
-                  {t(`motifs.${choix}.libelle`)}
+                <span className="min-w-0 flex-1">
+                  <span
+                    className={`text-corps block font-semibold ${motif === choix ? "text-stone-50" : "text-stone-900"}`}
+                  >
+                    {t(`motifs.${choix}.libelle`)}
+                  </span>
+                  <span
+                    className={`text-petit block ${motif === choix ? "text-stone-300" : "text-stone-500"}`}
+                  >
+                    {t(`motifs.${choix}.aide`)}
+                  </span>
                 </span>
-                <span className="mt-pas-1 text-petit block text-stone-500">
-                  {t(`motifs.${choix}.aide`)}
+
+                {/* Le repère du choix : un rond vide, plein une fois retenu. */}
+                <span
+                  aria-hidden
+                  className={`rounded-galet grid size-5 shrink-0 place-items-center border-2 ${
+                    motif === choix ? "border-stone-50" : "border-stone-900/25"
+                  }`}
+                >
+                  {motif === choix ? <span className="rounded-galet size-2 bg-stone-50" /> : null}
                 </span>
               </label>
             </li>
@@ -136,7 +157,7 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
             maxLength={500}
             disabled={envoi}
             // 16 px sur mobile : en deçà, Safari zoome à la mise au point.
-            className="rounded-champ mt-pas-2 px-pas-4 py-pas-3 md:text-petit focus-visible:border-accent bg-surface-feuille w-full resize-none border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none hover:border-stone-900/20 disabled:opacity-45"
+            className="rounded-champ mt-pas-2 px-pas-4 py-pas-3 md:text-petit focus-visible:border-accent bg-craie-creux w-full resize-none border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none hover:border-stone-900/20 disabled:opacity-45"
           />
         </div>
 

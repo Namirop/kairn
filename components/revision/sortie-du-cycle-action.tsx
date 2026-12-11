@@ -10,10 +10,8 @@ import { Button } from "@/components/ui/button";
  * Le geste appartient à la session : il repousse l'échéance et sort le concept
  * du cycle. L'entraînement ne le propose pas, il ne touche pas à la mémoire.
  *
- * Le geste le plus lourd du pied : un bouton dessiné, et sa conséquence. Il rend
- * deux enfants que la grille du pied place (voir `CarteQuestion`) : la phrase
- * suit le bouton sur grand écran, et passe sous la rangée sur téléphone, où
- * elle n'aurait que la largeur d'un mot.
+ * Le geste du pied : un bouton dessiné, et sa conséquence, qui le suit sur
+ * grand écran et passe dessous sur téléphone (le pied, `CarteQuestion`).
  */
 export function SortieDuCycleAction({
   enCours,
@@ -33,15 +31,13 @@ export function SortieDuCycleAction({
         disabled={enCours}
         onClick={onSortir}
         /* 44 px sur téléphone : à la hauteur `sm`, il se ratait au doigt. */
-        className="max-sm:px-pas-6 justify-self-start max-sm:h-11"
+        className="max-sm:px-pas-6 self-start max-sm:h-11 sm:self-auto"
       >
         <Check aria-hidden className="size-4" />
         {t("geste")}
       </Button>
 
-      <p className="text-petit text-stone-500 max-sm:order-last max-sm:col-span-2">
-        {t("precision")}
-      </p>
+      <p className="text-petit text-stone-500">{t("precision")}</p>
     </>
   );
 }

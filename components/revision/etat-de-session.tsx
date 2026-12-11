@@ -37,7 +37,7 @@ export function EtatDeSession({
   const part = total > 0 ? Math.min(100, Math.round((faites / total) * 100)) : 0;
 
   return (
-    <div className="px-pas-4 py-pas-3 md:px-pas-8 lg:p-pas-6 gap-pas-4 flex h-full items-center lg:flex-col lg:items-stretch lg:gap-0">
+    <div className="px-pas-4 py-pas-4 md:px-pas-8 lg:p-pas-6 gap-pas-6 flex h-full items-center lg:flex-col lg:items-stretch lg:gap-0">
       {/* Le compte et sa barre : le seul bloc qui reste en bande sur téléphone. */}
       <div className="gap-pas-4 lg:pb-pas-6 flex min-w-0 flex-1 items-center lg:flex-none lg:flex-col lg:items-stretch">
         <p className="gap-pas-2 flex shrink-0 items-baseline">
