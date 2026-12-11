@@ -20,8 +20,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PageAccueil() {
   const langue = await langueDeLaRequete();
-  // Lu ici et non dans le composant : quelqu'un qui revient doit retrouver ses
-  // concepts au premier rendu, pas après un aller-retour.
+  // Ici : qui revient retrouve ses concepts au premier rendu, sans aller-retour.
   const essaiPrecedent = await lireLEssaiEnCours();
   const connecte = (await lireLUtilisateur()) !== null;
   // L'invite change à chaque visite, et c'est voulu. Un Server Component se rend

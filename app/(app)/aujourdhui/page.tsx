@@ -65,9 +65,8 @@ export default async function PageAujourdhui() {
             </div>
           ) : null}
 
-          {/* Sous le compteur, qui reste la première chose lue, mais encore
-              dans le premier écran d'un téléphone. Ici seulement : c'est
-              l'écran d'entrée, où proposer d'installer ne coupe rien. */}
+          {/* Sous le compteur, encore dans le premier écran d'un téléphone. Ici
+              seulement : à l'entrée, proposer d'installer ne coupe rien. */}
           <InviteInstallation />
         </CaseDuJour>
 

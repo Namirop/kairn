@@ -30,13 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitre") };
 }
 
-/**
- * Un dépôt et ce qu'il a donné.
- *
- * Trois fins sans concept sont distinguées — rejeté faute de matière, arrêté
- * par une panne, vidé par son auteur — parce qu'elles n'appellent pas la même
- * conduite.
- */
+/** Trois fins sans concept (sans matière, en panne, vidé) : chacune appelle sa conduite. */
 export default async function PageDepot({ params }: { params: Promise<{ id: string }> }) {
   const tEtat = await getTranslations("etatDepot");
   const tTemps = await getTranslations("temps");
@@ -56,19 +50,13 @@ export default async function PageDepot({ params }: { params: Promise<{ id: stri
     travaux: depot.travauxEnCours,
     concepts: depot.concepts.length,
   });
-  // Lu seulement une fois la chaîne finie : c'est le seul état où le compte de
-  // la journée tient compte de ce dépôt.
+  // Chaîne finie seulement : avant, le compte du jour ignore ce dépôt.
   const duJour = etat === "pret" ? await lireChargeDuJour(utilisateur.id) : null;
   const depose = depot.rawContent.trim() || depot.extractedText || "";
-  /*
-    On montre ce sur quoi on sera questionné : quand la consigne écarte une
-    partie du dépôt, seule la partie retenue s'affiche, avec une mention dessous.
-    `rawContent` reste intact et c'est lui qui repartirait au modèle. Voir
-    `lib/domain/texte-retenu.ts`.
-  */
+  // On montre ce sur quoi on sera questionné ; `rawContent` reste intact et c'est
+  // lui qui repartirait au modèle. Voir `lib/domain/texte-retenu.ts`.
   const texte = depot.texteRetenu ?? depose;
-  // Les concepts que le modèle a marqués douteux, dans l'ordre de la liste :
-  // c'est le premier qui porte l'ancre, et c'est vers lui que le chapeau mène.
+  // Dans l'ordre de la liste : le premier porte l'ancre vers laquelle le chapeau mène.
   const aVerifier = depot.concepts.filter((concept) => concept.uncertain);
 
   return (

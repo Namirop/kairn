@@ -27,11 +27,9 @@ export default async function PageConnexion({
   const brut = parametres[PARAMETRE_DE_SUITE];
   const suite = cheminDeSuite(Array.isArray(brut) ? brut[0] : brut) ?? ROUTES.aujourdhui;
 
-  // Déjà connecté : on le mène là où il allait, sans lui redemander un code.
   if (await lireLUtilisateur()) redirect(suite);
 
   const t = await getTranslations("compte.connexion");
-  // La politique de confidentialité a sa version anglaise : on mène à celle qu'on lit.
   const confidentialite = adressePublique(ROUTES.confidentialite, await langueDeLaRequete());
 
   return (

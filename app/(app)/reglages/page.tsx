@@ -34,10 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitre") };
 }
 
-/**
- * La page est recalculée à chaque visite : les réglages viennent d'être écrits,
- * et une version en cache montrerait l'état d'avant.
- */
+/** Les réglages viennent d'être écrits : une version en cache montrerait l'état d'avant. */
 export const dynamic = "force-dynamic";
 
 /**
@@ -50,10 +47,7 @@ export const dynamic = "force-dynamic";
  */
 const BOITE = "mx-auto w-full max-w-5xl";
 
-/**
- * Une donnée du compte qu'on ne change pas ici, et pourquoi : une valeur
- * intouchable sans raison écrite ressemble à une fonctionnalité oubliée.
- */
+/** Une valeur intouchable sans raison écrite ressemble à une fonctionnalité oubliée. */
 function Ligne({ intitule, valeur, raison }: { intitule: string; valeur: string; raison: string }) {
   return (
     // Sur téléphone, la valeur suit le nom : à droite, elle repoussait la
@@ -70,7 +64,7 @@ function Ligne({ intitule, valeur, raison }: { intitule: string; valeur: string;
   );
 }
 
-/** Ce que porte l'adresse au retour de Stripe. Rien d'autre n'est lu ici. */
+/** Le retour de Stripe ; rien d'autre n'est lu ici. */
 type Parametres = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export default async function PageReglages({ searchParams }: Parametres) {
@@ -81,17 +75,13 @@ export default async function PageReglages({ searchParams }: Parametres) {
   const [reglages, offre, dossier, parametres] = await Promise.all([
     lireReglages(utilisateur.id),
     lireLOffreDuCompte(utilisateur.id),
-    // Un dossier chez Stripe, même sans abonnement en cours : c'est ce qui dit
-    // s'il y a des factures et une carte à aller voir.
+    // Même sans abonnement : dit s'il y a des factures et une carte à voir.
     lireDossierStripe(utilisateur.id),
     searchParams,
   ]);
 
-  /**
-   * L'exploitant ne voit ni « Comment ça marche », ni l'export, ni la
-   * suppression : il détient déjà les données, et ce bouton qui efface tout
-   * n'a rien à faire sur l'écran qu'il ouvre pour vérifier son fuseau.
-   */
+  // Ni guide, ni export, ni suppression pour l'exploitant : il détient déjà les
+  // données, et un bouton qui efface tout n'a rien à faire sur son écran.
   const administrateur = estAdministrateur(utilisateur.email);
   const t = await getTranslations("compte.reglages");
   const tDonnees = await getTranslations("compte.donnees");

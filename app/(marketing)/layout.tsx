@@ -27,6 +27,7 @@ import { TAILLE_DE_PARTAGE } from "@/lib/site/dessin-de-partage";
  * `/en` leur carte de partage anglaise. Un `openGraph` posé ici remplace celui
  * de la racine en entier, image comprise : il reprend donc ce qu'elle y mettait.
  */
+/** Un `openGraph` posé ici remplace celui de la racine en entier : il le reprend donc. */
 export async function generateMetadata(): Promise<Metadata> {
   const enTetes = await headers();
   const chemin = enTetes.get(EN_TETE_DU_CHEMIN);
