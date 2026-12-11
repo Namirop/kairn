@@ -6,15 +6,14 @@ import { lireFigeDAssets } from "@/scripts/assets/fige";
 
 /**
  * Ce que les captures visent en base : les dépôts du compte de démo rattachés à
- * leur sujet, et une question par format pour la vitrine, toujours choisie
- * parmi les vraies questions générées.
+ * leur sujet, et pour chacun une question par format, toujours choisie parmi
+ * les vraies questions générées.
  */
 
 export type DepotDeDemo = {
   id: string;
   cle: string;
   titre: string;
-  estImage: boolean;
   langue: Langue;
 };
 
@@ -35,13 +34,7 @@ export async function depotsDeDemo(): Promise<DepotDeDemo[]> {
     );
 
     if (input) {
-      cibles.push({
-        id: input.id,
-        cle: depot.cle,
-        titre: depot.titre,
-        estImage: depot.estImage,
-        langue: input.langue,
-      });
+      cibles.push({ id: input.id, cle: depot.cle, titre: depot.titre, langue: input.langue });
     }
   }
 
@@ -59,15 +52,19 @@ function servable(format: string, payload: unknown, answerKey: string): boolean 
   return true;
 }
 
+/** En dessous, un énoncé ne dit pas assez de quoi il parle pour une capture. */
+const ENONCE_MINIMUM = 30;
+
 /**
- * Une question par format, dans la langue capturée : celle dont l'énoncé
- * approche le mieux une longueur lisible, claire sans être tronquée à l'écran.
+ * Une question par format, prise dans un dépôt : la plus compacte (énoncé,
+ * options, réponse et correction comptés ensemble), pour qu'une fois répondue
+ * elle tienne entière dans l'écran du téléphone.
  */
-export async function variantesParFormat(langue: Langue): Promise<CibleDeFormat[]> {
-  const LONGUEUR_CIBLE = 90;
+export async function variantesParFormat(inputId: string): Promise<CibleDeFormat[]> {
   const variants = await prisma.variant.findMany({
-    where: { atom: { userId: ID_DE_DEMONSTRATION, input: { langue } }, retiredAt: null },
+    where: { atom: { userId: ID_DE_DEMONSTRATION, inputId }, retiredAt: null },
     select: { id: true, format: true, question: true, answerKey: true, payload: true },
+    orderBy: { id: "asc" },
   });
 
   const meilleur = new Map<string, { id: string; ecart: number }>();
@@ -75,7 +72,9 @@ export async function variantesParFormat(langue: Langue): Promise<CibleDeFormat[
   for (const v of variants) {
     if (!servable(v.format, v.payload, v.answerKey)) continue;
 
-    const ecart = Math.abs(v.question.length - LONGUEUR_CIBLE);
+    if (v.question.length < ENONCE_MINIMUM) continue;
+
+    const ecart = v.question.length + v.answerKey.length + JSON.stringify(v.payload ?? "").length;
     const actuel = meilleur.get(v.format);
 
     if (!actuel || ecart < actuel.ecart) meilleur.set(v.format, { id: v.id, ecart });

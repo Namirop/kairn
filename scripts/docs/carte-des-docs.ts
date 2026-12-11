@@ -74,6 +74,6 @@ export const CARTE_DES_DOCS: CarteDesDocs = {
   "docs/paiement.md": ["lib/paiement/", "app/api/paiement/"],
   "docs/glossaire-anglais.md": ["lib/i18n/messages/en/"],
   "docs/campagne-modeles.md": ["scripts/evaluation/"],
-  "scripts/assets/README.md": ["scripts/assets/", "app/(apercu)/"],
+  "scripts/assets/README.md": ["scripts/assets/", "app/(apercu)/", "app/(app)/apercu/"],
   "app/fonts/README.md": ["app/fonts/"],
 };

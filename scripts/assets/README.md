@@ -16,53 +16,64 @@ domaine. On ne fabrique ni compteur, ni série, ni question.
 
 ```bash
 # 1. Extraire les vrais concepts/questions des sujets → figé versionné (LA dépense).
-#    Réservé : MOCK_AI=false et un plafond. Lancé une fois, mis en cache ensuite.
-BANC_DAILY_CALL_CAP=60 MOCK_AI=false AI_ENABLED=true npm run assets:figer -- --emettre
+#    Sans --emettre : le plan et le coût estimé. La dépense s'arrête à ASSETS_PLAFOND_USD (3 $).
+BANC_DAILY_CALL_CAP=80 MOCK_AI=false AI_ENABLED=true npm run assets:figer -- --emettre
 
-# 2. Semer le compte de démo depuis le figé (aucune dépense).
-npm run assets:seed
-
-# 3. Lancer le serveur dev avec la vitrine, puis capturer (aucune dépense).
+# 2. Lancer le serveur dev avec la vitrine, puis capturer (aucune dépense).
 ASSETS_PREVIEW=1 npm run dev            # un terminal
 npm run assets:captures                 # un autre
 
-# 4. Vidéos. Le dépôt garde la vraie génération, donc serveur en MOCK_AI=false.
+# 3. Vidéos. Le dépôt garde la vraie génération, donc serveur en MOCK_AI=false.
 MOCK_AI=false AI_ENABLED=true ASSETS_PREVIEW=1 npm run dev
 npm run assets:videos                   # ou : -- session   pour une seule scène
 ```
 
 `assets:figer` ne réextrait que les sujets absents du figé ; `-- --refaire` les
-reprend tous. `assets:videos` accepte un filtre par nom de scène.
+reprend tous. `assets:seed` sème le compte de démo depuis le figé (`-- --sujets
+langues-fr` pour un seul dépôt) ; les captures le lancent elles-mêmes.
 
-`assets:captures` prend deux options. `--langue en` capture l'interface anglaise
-sur les seuls dépôts anglais (un sujet dont le fichier porte `.en.`) : le compte
-de démo passe en anglais le temps des captures puis reprend sa langue, et les
-fichiers prennent `.en` avant l'extension. `--seulement` ne tire que les
-fichiers nommés, en `<viewport>/<ecran>/<sujet>` :
+## Les sujets : un dépôt par cible et par langue
+
+Les comptes sociaux parlent à quatre cibles (`langues`, `lecteurs`,
+`enregistreurs`, `etudiants`), en français et en anglais. Chaque cible a son
+dépôt dans `sujets/<cible>.<fr|en>.txt` : une liste d'expressions, des notes de
+podcast, un post enregistré, un extrait de cours. Les textes français sont écrits
+en français, pas traduits.
+
+`assets:captures` ressème le compte de démo avec **un seul** dépôt, le passe dans
+la langue du sujet, puis tire la série mobile : le dépôt collé, ses concepts,
+chaque format de question posé puis répondu (juste et faux pour les formats
+fermés, révélé pour les ouverts), la session, le tableau du jour et la
+progression. Tout ce qu'on lit sur une série vient du même texte. La landing
+est tirée au téléphone et au bureau, dans les deux langues. Options :
 
 ```bash
-npm run assets:captures -- --langue en --seulement mobile/depot-colle/cours-biologie,mobile/question/mcq-faux
+npm run assets:captures -- --sujets langues-fr,etudiants-en --ecrans depot,question-qcm-faux --sans-landing
 ```
 
 ## Sortie
 
-Les fichiers sont écrits **hors du dépôt**, dans `../contenu/commun/assets/`
-(réglable par `ASSETS_OUT_DIR`), rangés en
-`<mobile|bureau>/<ecran>/<sujet>[.en].png|.mp4`. Un `manifest.json` à la racine décrit
-chaque fichier (écran, sujet, format de question, viewport, langue, date, dépôt source) —
-c'est lui que le studio interroge. Les PNG et MP4 ne sont pas versionnés ; le
-manifeste, si.
+Les fichiers sont écrits **hors du dépôt**, dans
+`../studio-contenu/donnees/assets/kairn/` (réglable par `ASSETS_OUT_DIR`), à plat :
+`<cible>-<langue>-<ecran>-<appareil>.png`, par exemple
+`langues-fr-question-qcm-faux-mobile.png` (`commun` pour la landing). Mobile :
+390 × 844 à l'échelle 3 (1170 × 2532) ; bureau : 1440 × 900 à l'échelle 2. Une
+capture attend l'interface au repos : polices chargées, animations finies, sans
+curseur de saisie ni pastille de l'outillage de Next. Un `manifest.json` à la
+racine décrit chaque fichier (cible, langue, écran, appareil, dimensions, format
+de question, dépôt source, date) : c'est lui que le studio interroge.
 
 Le figé, lui, est versionné ici (`fige/demo.json`) : il rend le compte de démo
 reproductible sans repayer.
 
-## La vitrine `app/(apercu)/`
+## La vitrine
 
-Pour capturer chaque format de question en juste/faux et le cairn à des hauteurs
-choisies, une route monte les vrais composants dans un état figé. Elle est inerte
-hors développement : `notFound()` si `NODE_ENV=production` ou sans
+Pour capturer chaque format de question dans un état choisi, `/apercu/question`
+monte une vraie question dans la scène de la session et la coquille de
+l'application ; `/apercu/cairn` dessine un cairn à la hauteur choisie. Elles sont
+inertes hors développement : `notFound()` si `NODE_ENV=production` ou sans
 `ASSETS_PREVIEW=1`. `next.config.ts` éteint aussi l'indicateur de dev de Next
-sous ce même drapeau, pour qu'il ne se glisse pas dans les captures.
+sous ce même drapeau.
 
 ## Fichiers
 
@@ -71,7 +82,7 @@ sous ce même drapeau, pour qu'il ne se glisse pas dans les captures.
 | `config.ts`                                                                               | Racine de sortie, viewports, chemins.                        |
 | `manifeste.ts`                                                                            | Schéma et écriture du manifeste.                             |
 | `session.ts`                                                                              | Cookie de session (better-auth `testUtils`) pour Playwright. |
-| `sujets.ts` / `sujets/`                                                                   | Les textes déposés, un par sujet.                            |
+| `sujets.ts` / `sujets/`                                                                   | Les textes déposés, un par cible et par langue.              |
 | `fige.ts` / `figer-les-sujets.ts`                                                         | Figé d'assets sans perte, et son extraction réelle.          |
 | `fige-vers-seed.ts` / `stats-de-demo.ts` / `seed-demo.ts`                                 | Compte de démo depuis le figé + historique simulé.           |
 | `navigateur.ts` / `cibles-de-capture.ts` / `scenarios.ts` / `captures.ts` / `capturer.ts` | Captures fixes.                                              |
@@ -83,3 +94,8 @@ sous ce même drapeau, pour qu'il ne se glisse pas dans les captures.
 (`npx playwright install chromium`) — ou, à défaut, `ASSETS_NAVIGATEUR=chrome`
 pour piloter le Chrome installé. Le serveur dev et le seed doivent viser la
 même base.
+
+Sous Windows, si `next dev` refuse de charger SWC (`ERR_SWC_NATIVE_CACHE` : le
+cache par défaut sous `AppData\Local` a des droits qu'il juge trop larges),
+pointer `SWC_NATIVE_BINDING_CACHE` vers un dossier hors de `AppData\Local`, par
+exemple `node_modules/.cache/swc-native`.

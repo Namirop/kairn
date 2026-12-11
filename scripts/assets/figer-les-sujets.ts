@@ -17,8 +17,13 @@ appliquerCapDuBanc();
  *   BANC_DAILY_CALL_CAP=60 MOCK_AI=false npm run assets:figer               # le plan
  *   BANC_DAILY_CALL_CAP=60 MOCK_AI=false npm run assets:figer -- --emettre  # la dépense
  *
- * `--refaire` réextrait tous les sujets même déjà figés.
+ * `--refaire` réextrait tous les sujets même déjà figés. La dépense s'arrête
+ * entre deux sujets dès qu'elle atteint `ASSETS_PLAFOND_USD` (3 $ par défaut).
  */
+
+/** Mesuré au figé du 28/09/2026 : 42 appels pour 8 sujets, 0,89 $. Arrondi au-dessus. */
+const COUT_ESTIME_PAR_SUJET_USD = 0.2;
+const PLAFOND_USD = Number(process.env.ASSETS_PLAFOND_USD ?? "3");
 
 function refuser(motif: string): never {
   console.error(`Le figé ne démarre pas : ${motif}`);
@@ -42,7 +47,9 @@ async function main(): Promise<void> {
   const { lireReservationsDuJour } = await import("@/lib/db/ai-quota");
 
   const refaire = process.argv.includes("--refaire");
-  const existants = refaire ? [] : lireFigeDAssets();
+  const connus = new Set(SUJETS.map((sujet) => sujet.cle));
+  // Un sujet retiré de la liste quitte aussi le figé.
+  const existants = refaire ? [] : lireFigeDAssets().filter((depot) => connus.has(depot.cle));
   const dejaFige = new Set(existants.map((depot) => depot.cle));
   const aFaire = SUJETS.filter((sujet) => refaire || !dejaFige.has(sujet.cle));
 
@@ -60,6 +67,15 @@ async function main(): Promise<void> {
     return;
   }
 
+  const estimation = aFaire.length * COUT_ESTIME_PAR_SUJET_USD;
+  console.info(
+    `Coût estimé : ${estimation.toFixed(2)} $ (${COUT_ESTIME_PAR_SUJET_USD} $ par sujet), plafond ${PLAFOND_USD} $.`,
+  );
+
+  if (estimation > PLAFOND_USD) {
+    refuser(`l'estimation dépasse le plafond (ASSETS_PLAFOND_USD=${PLAFOND_USD}).`);
+  }
+
   if (!process.argv.includes("--emettre")) {
     console.info(`\nÀ extraire : ${aFaire.map((sujet) => sujet.cle).join(", ")}.`);
     console.info("Rien n'a été émis. Relance avec --emettre pour dépenser.");
@@ -70,6 +86,15 @@ async function main(): Promise<void> {
   const parCle = new Map(existants.map((depot) => [depot.cle, depot]));
 
   for (const sujet of aFaire) {
+    const depense = Number((await sommerLesAppels(debut)).costUsd);
+
+    if (depense >= PLAFOND_USD) {
+      console.warn(
+        `Plafond atteint (${depense.toFixed(4)} $) : ${sujet.cle} et la suite attendent.`,
+      );
+      break;
+    }
+
     console.info(`… ${sujet.cle}`);
     const evalue = await evaluerDepot(sujet.depot);
     parCle.set(
@@ -77,7 +102,7 @@ async function main(): Promise<void> {
       depuisDepotEvalue(evalue, {
         cle: sujet.cle,
         titre: sujet.titre,
-        estImage: sujet.depot.image !== undefined,
+        estImage: false,
       }),
     );
   }
