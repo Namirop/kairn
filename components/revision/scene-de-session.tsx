@@ -13,7 +13,7 @@ import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
  * plus large que la mesure de lecture, car une question est un titre, et serrée
  * à 65 caractères elle se casse en lignes de trois mots.
  *
- * Le contenu est centré en hauteur par `m-auto` et non `justify-center` : quand
+ * Sur grand écran, le contenu est centré en hauteur par `my-auto` et non `justify-center` : quand
  * une question dépasse la fenêtre, les marges tombent à zéro, alors qu'un
  * centrage par le conteneur couperait le haut, devenu inatteignable.
  *
@@ -52,9 +52,11 @@ export function SceneDeSession({
           </aside>
         ) : null}
 
-        <div className="px-pas-4 md:px-pas-8 py-pas-scene lg:py-pas-4 @container relative flex flex-1 lg:order-1">
-          <div className="relative z-10 m-auto w-full max-w-3xl">
-            {enTete ? <div className="mb-pas-8">{enTete}</div> : null}
+        {/* Sur téléphone, la colonne part du haut, sous la bande : centrée, une
+            question courte laisserait l'en-tête flotter au milieu de l'écran. */}
+        <div className="px-pas-4 md:px-pas-8 pt-pas-4 pb-pas-8 lg:py-pas-4 @container relative flex flex-1 lg:order-1">
+          <div className="relative z-10 mx-auto w-full max-w-3xl lg:my-auto">
+            {enTete ? <div className="mb-pas-4 lg:mb-pas-6">{enTete}</div> : null}
             {children}
           </div>
         </div>

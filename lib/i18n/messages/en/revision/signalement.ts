@@ -2,6 +2,7 @@ import type { Messages } from "../../fr";
 
 export const signalement: Messages["revision"]["signalement"] = {
   declencheur: "Something's wrong with this question",
+  declencheurCourt: "Report",
   titre: "What's wrong?",
   description: "You won't be asked it again. It gets read, then fixed at the source.",
   motifs: {

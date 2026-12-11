@@ -48,7 +48,7 @@ export function CorrectionFermee({
       </p>
 
       {!juste && complete ? (
-        <div className="mb-pas-8">
+        <div className="mb-pas-6">
           <BlocReponse intitule={t("pourquoi")}>
             <TexteTechnique>{etalonLisible(answerKey)}</TexteTechnique>
           </BlocReponse>

@@ -20,11 +20,10 @@ import { blocsDeTexte, porteDuCodeEnBloc } from "@/lib/domain/blocs-de-texte";
 
 /**
  * Le titre de la carte. `break-words` retient les saisies absurdes dans la
- * carte. Centré sur téléphone, où une dernière ligne courte ferait pencher la
- * carte ; aligné à gauche dès `md`.
+ * carte. Aligné à gauche partout, sur le même bord que le chemin des thèmes et
+ * les options : `text-pretty` évite la dernière ligne d'un mot.
  */
-const ENONCE =
-  "text-enonce leading-tight font-bold text-pretty break-words text-stone-900 max-md:text-center";
+const ENONCE = "text-enonce leading-tight font-bold text-pretty break-words text-stone-900";
 
 export function EnonceDeQuestion({
   question,

@@ -15,18 +15,6 @@
 }
 
 /*
-  Deux sorties de secours qui se suivent forment un groupe, et se serrent.
-  Elles ne sont pas sœurs dans le balisage — « Je sèche » est dans le
-  formulaire, « Je jette la pierre » dans le déroulé —, d'où le crochet par le
-  parent. Sans la première (un QCM n'a pas de coup de pouce), la seconde garde
-  son écart plein.
-*/
-form:has(> .sortie-de-secours) + .sortie-de-secours,
-.sortie-de-secours + .sortie-de-secours {
-  margin-top: var(--pas-2);
-}
-
-/*
   La feuille de l'application : sous connexion, le papier devient la craie et
   l'ombre la feuille. Les écrans qui n'ont pas encore leur composition propre
   quittent ainsi le bleu ciel avec les autres, sans qu'aucun composant ne change

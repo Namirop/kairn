@@ -69,9 +69,7 @@ export function Palier({
       {embleme ? <div className="mb-pas-6 md:mb-pas-8">{embleme}</div> : null}
 
       {intitule ? (
-        <p className="text-mono mb-pas-4 font-mono tracking-[0.14em] text-stone-500 uppercase">
-          {intitule}
-        </p>
+        <p className="text-petit mb-pas-3 font-semibold text-stone-500">{intitule}</p>
       ) : null}
 
       <h1 className="font-display text-h2-site leading-[1.05] font-bold tracking-[-0.02em] text-balance text-stone-900">

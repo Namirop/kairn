@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import { BlocReponse } from "@/components/revision/bloc-reponse";
 import { SuiteDeLaQuestion } from "@/components/revision/suite-de-la-question";
 import { useDelaiDeLecture } from "@/components/revision/use-delai-de-lecture";
@@ -41,17 +42,17 @@ export function PierreJetee({
         ) : null}
       </BlocReponse>
 
-      {/* Le texte dit ce qui est noté, pas ce que ça déclenche : en
-          entraînement, rien ne se replanifie. */}
-      <p className="mt-pas-6 text-petit text-stone-500">{t("nonRetrouve")}</p>
-
-      <div className="gap-pas-4 mt-pas-3 flex flex-wrap items-center">
-        <Button type="button" disabled={enCours || !lu} onClick={onSuite}>
+      <div className="gap-x-pas-4 gap-y-pas-2 mt-pas-6 flex flex-wrap items-center">
+        <Button type="button" size="lg" disabled={enCours || !lu} onClick={onSuite}>
           {dernier ? t("terminer") : t("continuer")}
+          <ArrowRight aria-hidden className="size-5" />
         </Button>
 
-        <p className="text-petit min-h-5 text-stone-500" aria-hidden>
-          {lu ? "" : t("tempsDeLire")}
+        {/* Le texte dit ce qui est noté, pas ce que ça déclenche : en
+            entraînement, rien ne se replanifie. */}
+        <p className="text-petit text-stone-500">
+          {t("nonRetrouve")}
+          {lu ? null : <span aria-hidden> {t("tempsDeLire")}</span>}
         </p>
       </div>
     </SuiteDeLaQuestion>

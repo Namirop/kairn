@@ -4,6 +4,7 @@
  */
 export const signalement = {
   declencheur: "Cette question ne va pas",
+  declencheurCourt: "Signaler",
   titre: "Qu'est-ce qui ne va pas ?",
   description: "Elle ne te sera plus reposée. C'est lu, puis corrigé à la source.",
   motifs: {

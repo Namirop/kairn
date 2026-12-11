@@ -93,26 +93,25 @@ export function DerouleQuestions({
           onSuite={() => void suite.suivre("AGAIN")}
         />
       ) : (
-        <>
-          <ZoneDeReponse
-            question={question}
-            choisi={suite.choisi}
-            revelee={suite.revelee}
-            trou={suite.trou}
-            enCours={suite.enCours}
-            dernier={suite.dernier}
-            onChoisir={suite.choisir}
-            onReveler={suite.reveler}
-            onVerifier={suite.verifier}
-            onNoter={(note) => void suite.suivre(note)}
-          />
-
-          {/* Renoncer n'a de sens que là où il faut produire quelque chose ;
-              sur une question ouverte, « Voir la réponse » est déjà la sortie. */}
-          {suite.engage || !demandeUneProduction(question) ? null : (
-            <JeterLaPierre enCours={suite.enCours} onJeter={suite.jeter} />
-          )}
-        </>
+        <ZoneDeReponse
+          question={question}
+          choisi={suite.choisi}
+          revelee={suite.revelee}
+          trou={suite.trou}
+          enCours={suite.enCours}
+          dernier={suite.dernier}
+          onChoisir={suite.choisir}
+          onReveler={suite.reveler}
+          onVerifier={suite.verifier}
+          onNoter={(note) => void suite.suivre(note)}
+          /* Renoncer n'a de sens que là où il faut produire quelque chose ;
+               sur une question ouverte, « Voir la réponse » est déjà la sortie. */
+          renoncer={
+            suite.engage || !demandeUneProduction(question) ? null : (
+              <JeterLaPierre enCours={suite.enCours} onJeter={suite.jeter} />
+            )
+          }
+        />
       )}
 
       {/* L'espace du message est réservé : une erreur ne décale pas la carte. */}

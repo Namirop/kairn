@@ -62,7 +62,8 @@
 
   /*
     La touche qui note, dans un bouton de la graduation : un repère pour qui a
-    un clavier. Un pointeur grossier n'en a pas, elle s'efface.
+    un clavier. Sous un doigt, elle reste le numéro de l'option, mais perd son
+    relief de touche : rien ne s'y enfonce.
   */
   .touche-de-note {
     display: inline-grid;
@@ -79,7 +80,7 @@
 
   @media (pointer: coarse) {
     .touche-de-note {
-      display: none;
+      box-shadow: none;
     }
   }
 }

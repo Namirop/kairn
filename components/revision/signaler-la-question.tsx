@@ -70,9 +70,15 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
         if (!etat) setMotif(null);
       }}
     >
-      <DialogTrigger className={buttonVariants({ variant: "ghost", size: "sm" })}>
+      {/* Sur téléphone, le nom court laisse la place à « Je maîtrise ça » sur
+          la même rangée ; le nom entier reste celui qu'on entend. */}
+      <DialogTrigger
+        aria-label={t("declencheur")}
+        className={buttonVariants({ variant: "ghost", size: "sm", className: "max-sm:h-11" })}
+      >
         <Flag aria-hidden />
-        {t("declencheur")}
+        <span className="sm:hidden">{t("declencheurCourt")}</span>
+        <span className="max-sm:hidden">{t("declencheur")}</span>
       </DialogTrigger>
 
       <DialogContent className="max-w-lg">

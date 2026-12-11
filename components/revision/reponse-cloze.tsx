@@ -1,11 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, Lightbulb } from "lucide-react";
 import { SuiteDeLaQuestion } from "@/components/revision/suite-de-la-question";
 import { useVenirEnVue } from "@/components/revision/use-venir-en-vue";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SortiesDeSecours } from "@/components/revision/sorties-de-secours";
 import { JETON, jetonInsecable } from "@/components/typographie/texte-technique";
 import type { TexteATrou } from "@/components/revision/use-suite-de-questions";
 import { LONGUEUR_MAX_SAISIE } from "@/lib/domain/reponse-cloze";
@@ -28,12 +30,15 @@ export function ReponseCloze({
   enCours,
   dernier,
   onVerifier,
+  renoncer,
 }: {
   trou: TexteATrou;
   enCours: boolean;
   dernier: boolean;
   /** Compare la saisie aux formes acceptées et fige le chronomètre. */
   onVerifier: () => void;
+  /** L'autre sortie de secours, posée dans la même rangée que le coup de pouce. */
+  renoncer?: ReactNode;
 }) {
   const propre = trou.saisie.trim();
   const t = useTranslations("revision.question");
@@ -128,45 +133,43 @@ export function ReponseCloze({
         </Button>
       </div>
 
-      <CoupDePouce trou={trou} />
+      <Pistes trou={trou} />
+
+      <SortiesDeSecours>
+        {trou.aide || trou.pistes.length === 0 ? null : (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="max-sm:h-11"
+            onClick={trou.demanderDeLaide}
+          >
+            <Lightbulb aria-hidden className="size-4" />
+            {t("cloze.jeSeche")}
+          </Button>
+        )}
+        {renoncer}
+      </SortiesDeSecours>
     </form>
   );
 }
 
 /**
- * Le coup de pouce : la porte, puis les pistes.
+ * Les pistes du coup de pouce, une fois demandé. Il dit son prix avec ce qu'il
+ * donne, et vient en vue car il se pose sous le pli d'un téléphone.
  *
  * Absent si la question n'a pas de leurres (formulations anciennes) : une aide
- * proposée qui n'arrive pas serait pire. Une fois ouvert, il dit son prix avec
- * ce qu'il donne, et vient en vue car il se pose sous le pli d'un téléphone.
+ * proposée qui n'arrive pas serait pire. La porte, « Je sèche », vit dans la
+ * rangée des sorties de secours.
  *
  * Les termes ne sont pas cliquables, délibérément : produire la réponse fixe le
  * souvenir, une liste à cliquer en ferait un QCM de plus.
  */
-function CoupDePouce({ trou }: { trou: TexteATrou }) {
+function Pistes({ trou }: { trou: TexteATrou }) {
   const pistes = useVenirEnVue<HTMLDivElement>(trou.aide);
   const t = useTranslations("revision.question.cloze");
 
-  if (trou.pistes.length === 0) return null;
-
-  if (!trou.aide) {
-    return (
-      /* Même registre et même bord que l'autre sortie de secours : elle ne
-         doit pas se présenter plus fort que celle qui renonce. */
-      <div className="sortie-de-secours mt-pas-6">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="max-sm:h-11"
-          onClick={trou.demanderDeLaide}
-        >
-          <Lightbulb aria-hidden className="size-4" />
-          {t("jeSeche")}
-        </Button>
-      </div>
-    );
-  }
+  if (!trou.aide || trou.pistes.length === 0) return null;
 
   return (
     /* Le jeton, pas la pilule : dans l'échelle des formes la pilule est un

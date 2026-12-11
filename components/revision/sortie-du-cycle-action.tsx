@@ -10,8 +10,10 @@ import { Button } from "@/components/ui/button";
  * Le geste appartient à la session : il repousse l'échéance et sort le concept
  * du cycle. L'entraînement ne le propose pas, il ne touche pas à la mémoire.
  *
- * Le geste le plus lourd de l'écran : un bouton dessiné, sa conséquence collée
- * à lui, pour qu'elle ne se rapporte à aucune autre action de la rangée.
+ * Le geste le plus lourd du pied : un bouton dessiné, et sa conséquence. Il rend
+ * deux enfants que la grille du pied place (voir `CarteQuestion`) : la phrase
+ * suit le bouton sur grand écran, et passe sous la rangée sur téléphone, où
+ * elle n'aurait que la largeur d'un mot.
  */
 export function SortieDuCycleAction({
   enCours,
@@ -23,7 +25,7 @@ export function SortieDuCycleAction({
   const t = useTranslations("revision.question.maitrise");
 
   return (
-    <div className="gap-pas-3 flex min-w-0 flex-1 flex-col sm:flex-row sm:items-center">
+    <>
       <Button
         type="button"
         variant="outline"
@@ -31,15 +33,15 @@ export function SortieDuCycleAction({
         disabled={enCours}
         onClick={onSortir}
         /* 44 px sur téléphone : à la hauteur `sm`, il se ratait au doigt. */
-        className="max-sm:px-pas-6 self-start max-sm:h-11 sm:self-auto"
+        className="max-sm:px-pas-6 justify-self-start max-sm:h-11"
       >
         <Check aria-hidden className="size-4" />
         {t("geste")}
       </Button>
 
-      {/* Sans mesure : la phrase tient sur une ligne dès que la colonne a la
-          largeur. */}
-      <p className="text-petit max-w-sm text-stone-500">{t("precision")}</p>
-    </div>
+      <p className="text-petit text-stone-500 max-sm:order-last max-sm:col-span-2">
+        {t("precision")}
+      </p>
+    </>
   );
 }

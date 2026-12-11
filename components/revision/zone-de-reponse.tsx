@@ -1,9 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { CorrectionFermee } from "@/components/revision/correction-fermee";
 import { ReponseCloze } from "@/components/revision/reponse-cloze";
 import { ReponseFermee } from "@/components/revision/reponse-fermee";
 import { ReponseOuverte } from "@/components/revision/reponse-ouverte";
+import { SortiesDeSecours } from "@/components/revision/sorties-de-secours";
 import type { TexteATrou } from "@/components/revision/use-suite-de-questions";
 import type { QuestionServie } from "@/lib/db/question-servie";
 import type { ReviewRating } from "@/lib/db/types";
@@ -26,6 +28,7 @@ export function ZoneDeReponse({
   onReveler,
   onVerifier,
   onNoter,
+  renoncer,
 }: {
   question: QuestionServie;
   choisi: number | null;
@@ -38,6 +41,8 @@ export function ZoneDeReponse({
   onReveler: () => void;
   onVerifier: () => void;
   onNoter: (note: ReviewRating) => void;
+  /** « Je jette la pierre », quand la question demande de produire et qu'on n'a pas répondu. */
+  renoncer?: ReactNode;
 }) {
   if (question.options && question.correctIndex !== null) {
     const correctIndex = question.correctIndex;
@@ -50,6 +55,7 @@ export function ZoneDeReponse({
           choisi={choisi}
           onChoisir={onChoisir}
         />
+        <SortiesDeSecours>{renoncer}</SortiesDeSecours>
         {choisi !== null ? (
           <CorrectionFermee
             juste={choisi === correctIndex}
@@ -68,7 +74,13 @@ export function ZoneDeReponse({
     return (
       // Le texte à trou note lui-même, par `trou.juger` : un coup de pouce
       // demandé fait descendre la note d'un cran (règle du domaine).
-      <ReponseCloze trou={trou} enCours={enCours} dernier={dernier} onVerifier={onVerifier} />
+      <ReponseCloze
+        trou={trou}
+        enCours={enCours}
+        dernier={dernier}
+        onVerifier={onVerifier}
+        renoncer={renoncer}
+      />
     );
   }
 

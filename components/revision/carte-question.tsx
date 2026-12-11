@@ -55,8 +55,8 @@ export function CarteQuestion({
         <div className="carte-du-dessus rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8">
           {/* Le thème situe la question ; l'intervalle tenu depuis le dernier
               passage explique l'effort demandé. Les deux se lisent avant. */}
-          <div className="mb-pas-6 gap-x-pas-4 gap-y-pas-2 flex flex-wrap items-center justify-between max-md:justify-center">
-            <CheminDeThemes tags={tags} className="max-md:justify-center" />
+          <div className="mb-pas-4 md:mb-pas-6 gap-x-pas-4 gap-y-pas-1 flex flex-wrap items-center justify-between">
+            <CheminDeThemes tags={tags} />
 
             {chiffree ? (
               <p className="text-petit shrink-0 font-medium text-stone-500 tabular-nums">
@@ -77,15 +77,20 @@ export function CarteQuestion({
 
       {children}
 
-      {/* Le pied de la scène : les gestes qui portent sur le concept ou la
-          question, en retrait de la réponse. Sur téléphone, un pas de scène
-          au-dessus creuserait une centaine de pixels de vide. */}
-      <div className="mt-pas-8 md:mt-pas-scene pt-pas-6 gap-pas-4 flex flex-wrap items-center justify-between border-t border-stone-900/10 sm:flex-nowrap">
+      {/* Le pied : les gestes qui portent sur le concept ou la question, en
+          retrait de la réponse. Une grille : les deux boutons se tiennent aux
+          deux bouts de la rangée, et ce qui explique le premier se glisse
+          entre eux, ou dessous sur téléphone. */}
+      <div className="mt-pas-8 pt-pas-6 gap-x-pas-4 gap-y-pas-3 grid grid-cols-[1fr_auto] items-center border-t border-stone-900/10 sm:grid-cols-[auto_1fr_auto]">
         {actions}
 
         {/* Le signalement est le plus léger des gestes : un défaut à remonter,
             pas une décision sur la mémoire. */}
-        {variantId ? <SignalerLaQuestion key={variantId} variantId={variantId} /> : null}
+        {variantId ? (
+          <div className="col-start-2 justify-self-end sm:col-start-3">
+            <SignalerLaQuestion key={variantId} variantId={variantId} />
+          </div>
+        ) : null}
       </div>
     </section>
   );
