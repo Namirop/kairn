@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Hors ligne · Kairn</title>
-    <meta name="theme-color" content="#1e2b3c" />
+    <meta name="theme-color" content="#ebe8e1" />
     <link rel="icon" href="/icones/icone-192.png" />
 
     <!--
@@ -71,8 +71,11 @@
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
       }
 
-      /* La bande de roche de l'application sur téléphone, avec la marque. */
+      /* L'en-tête du téléphone : une feuille posée sur le haut de la craie,
+         coins bas arrondis et ombre courte, comme dans l'application. */
       header {
+        position: relative;
+        z-index: 2;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -80,8 +83,12 @@
         height: 3.5rem;
         padding-top: env(safe-area-inset-top);
         box-sizing: content-box;
-        background: var(--roche);
-        color: var(--clair);
+        border-radius: 0 0 28px 28px;
+        background: var(--feuille);
+        box-shadow:
+          0 1px 0 color-mix(in oklab, var(--encre) 7%, transparent),
+          0 12px 24px -16px color-mix(in oklab, var(--encre) 38%, transparent);
+        color: var(--encre);
         font-weight: 700;
         font-size: 1.25rem;
         letter-spacing: -0.02em;
@@ -97,21 +104,19 @@
         padding: 1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom));
       }
 
-      .feuille {
+      /* Pas de carte : le cairn, le titre et le geste se tiennent seuls au
+         milieu de la craie, comme un palier de l'application. */
+      .palier {
         width: 100%;
-        max-width: 28rem;
-        padding: 2.5rem 1.5rem 2rem;
-        border-radius: 28px;
-        background: var(--feuille);
-        box-shadow: var(--profondeur-carte);
+        max-width: 26rem;
         text-align: center;
       }
 
       .cairn {
         display: block;
-        height: 7rem;
+        height: 9rem;
         width: auto;
-        margin: 0 auto 1.5rem;
+        margin: 0 auto 2rem;
       }
 
       .cairn .bas {
@@ -211,9 +216,6 @@
           background: var(--craie);
         }
 
-        .feuille {
-          padding: 3rem 2.5rem 2.5rem;
-        }
       }
     </style>
   </head>
@@ -223,13 +225,13 @@
       <svg viewBox="19.67 -46.95 60.35 50.95" height="28" aria-hidden="true">
         <g transform="translate(49.84 -9.07) rotate(1.18)">
           <path
-            fill="#f4f9fb"
+            fill="#0d2236"
             d="M -22.39 -8.42 L 22.14 -9.72 Q 26.77 -9.72 26.77 -5.09 L 29.17 5.46 Q 29.17 9.54 25.09 9.54 L -23.88 8.6 Q -29.17 8.6 -29.17 3.31 L -26.77 -4.04 Q -26.77 -8.42 -22.39 -8.42 Z"
           />
         </g>
         <g transform="translate(50.16 -23.03) rotate(0.06)">
           <path
-            fill="#dcebf0"
+            fill="#143049"
             d="M -18.01 -6.27 L 16.35 -5.31 Q 20.77 -5.31 20.77 -0.89 L 21.95 0.49 Q 21.95 5.9 16.54 5.9 L -18.34 5.68 Q -21.95 5.68 -21.95 2.07 L -20.77 -3.51 Q -20.77 -6.27 -18.01 -6.27 Z"
           />
         </g>
@@ -244,7 +246,7 @@
     </header>
 
     <main>
-      <div class="feuille">
+      <div class="palier">
         <svg class="cairn" viewBox="17 -46 66 50" aria-hidden="true">
           <g transform="translate(49.84 -9.07) rotate(1.18)">
             <path
