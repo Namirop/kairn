@@ -5,6 +5,8 @@ export const commentCaMarche: Messages["tableau"]["commentCaMarche"] = {
   intro:
     "You don't need this page to use Kairn. It's here for those who'd rather know what happens behind the scenes.",
   retour: "Back to Settings",
+  sommaire: "The six principles",
+  suivant: "Next principle",
   sections: {
     oubli: {
       titre: "You review just before you forget",
