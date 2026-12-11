@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
+import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import type { Messages } from "@/lib/i18n/messages";
 
@@ -35,36 +37,59 @@ export default async function PageCommentCaMarche() {
   const t = await getTranslations("tableau.commentCaMarche");
 
   return (
-    <PileDePanneaux sol="papier">
-      <Panneau surface="papier" mesure="texte" remplit className="md:py-pas-16">
-        <h1 className="text-h1-app leading-tight font-bold text-stone-900">{t("titre")}</h1>
-        <p className="mt-pas-4 text-corps max-w-prose leading-relaxed text-stone-500">
-          {t("intro")}
-        </p>
+    <PileDePanneaux sol="craie">
+      <Panneau surface="craie" mesure="colonne" remplit className="md:pt-pas-12 md:pb-pas-16">
+        <header className="max-md:text-center">
+          <h1 className="font-display text-titre-page leading-[0.95] font-extrabold tracking-[-0.035em] text-balance">
+            {t("titre")}
+          </h1>
+          <p className="mt-pas-4 text-corps max-w-prose leading-relaxed text-pretty text-stone-500 max-md:mx-auto">
+            {t("intro")}
+          </p>
+        </header>
 
-        {SECTIONS.map((section) => (
-          <section key={section} className="mt-pas-12">
-            <h2 className="text-h2-app leading-snug font-bold text-stone-900">
-              {t(`sections.${section}.titre`)}
-            </h2>
-            {PARAGRAPHES.map((paragraphe) => (
-              <p
-                key={paragraphe}
-                className="mt-pas-3 text-corps max-w-prose leading-relaxed text-stone-800"
-              >
-                {t(`sections.${section}.${paragraphe}`)}
-              </p>
-            ))}
-          </section>
-        ))}
+        {/* Une seule feuille, les sections en rangées : le titre et son rang à
+            gauche, le texte à droite. Une carte par section ferait six objets
+            là où il n'y a qu'une lecture. */}
+        <ol className="mt-pas-8 md:mt-pas-12 rounded-feuille bg-surface-feuille px-pas-6 md:px-pas-12 divide-y divide-stone-900/8 shadow-(--profondeur-carte)">
+          {SECTIONS.map((section, rang) => (
+            <li
+              key={section}
+              className="py-pas-8 md:py-pas-12 gap-x-pas-12 gap-y-pas-4 grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+            >
+              <div>
+                <span
+                  aria-hidden
+                  className="font-display text-titre-bloc leading-none font-extrabold text-stone-300 tabular-nums"
+                >
+                  {rang + 1}
+                </span>
+                <h2 className="mt-pas-3 text-titre-bloc leading-snug font-bold text-balance text-stone-900">
+                  {t(`sections.${section}.titre`)}
+                </h2>
+              </div>
 
-        <div className="mt-pas-16">
-          <Link
-            href={ROUTES.reglages}
-            className="rounded-galet text-petit text-stone-500 underline-offset-4 hover:underline focus-visible:underline"
-          >
-            {t("retour")}
-          </Link>
+              <div className="gap-pas-3 flex flex-col">
+                {PARAGRAPHES.map((paragraphe) => (
+                  <p
+                    key={paragraphe}
+                    className="text-corps leading-relaxed text-pretty text-stone-700"
+                  >
+                    {t(`sections.${section}.${paragraphe}`)}
+                  </p>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-pas-8 flex max-md:justify-center">
+          <Button asChild variant="ghost" size="sm">
+            <Link href={ROUTES.reglages}>
+              <ArrowLeft aria-hidden />
+              {t("retour")}
+            </Link>
+          </Button>
         </div>
       </Panneau>
     </PileDePanneaux>
