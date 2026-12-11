@@ -44,7 +44,7 @@ export function ThemeDeReglages({
         {titre}
       </h2>
 
-      <div className="mt-pas-6 relative z-10">{children}</div>
+      <div className="mt-pas-4 relative z-10">{children}</div>
     </section>
   );
 }

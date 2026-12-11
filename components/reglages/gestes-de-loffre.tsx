@@ -8,6 +8,7 @@ import {
   portailAction,
   renouvellementAction,
 } from "@/app/(app)/reglages/paiement";
+import { ReceiptText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PRIX_ANNUEL, PRIX_MENSUEL } from "@/lib/domain/prix";
 
@@ -98,9 +99,9 @@ export function Renouvellement({ resilieALaFin }: { resilieALaFin: boolean }) {
 }
 
 /**
- * Le lien vers le portail Stripe, discret : on y vient rarement, en sachant ce
- * qu'on cherche. Le libellé nomme les deux seules choses que la configuration
- * du portail autorise.
+ * Le passage vers le portail Stripe : un bouton secondaire, pas un lien gris
+ * qui se perdait sous le texte. Le libellé nomme les deux seules choses que la
+ * configuration du portail autorise.
  */
 export function Portail() {
   const [etat, action, enCours] = useActionState<EtatDuPaiement, FormData>(portailAction, {});
@@ -108,13 +109,10 @@ export function Portail() {
 
   return (
     <form action={action}>
-      <button
-        type="submit"
-        disabled={enCours}
-        className="rounded-galet text-petit text-stone-500 underline-offset-4 transition-colors hover:text-stone-900 hover:underline focus-visible:underline disabled:opacity-60"
-      >
+      <Button type="submit" variant="outline" size="sm" disabled={enCours}>
+        <ReceiptText aria-hidden />
         {t("portail")}
-      </button>
+      </Button>
 
       <Message erreur={etat.erreur} />
     </form>

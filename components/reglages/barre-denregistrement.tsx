@@ -42,9 +42,12 @@ export function BarreDEnregistrement({
         <div className={cn(modifie && "px-pas-6 md:px-pas-8 mx-auto w-full max-w-3xl")}>
           <div
             className={cn(
-              "gap-pas-4 flex flex-wrap items-center",
+              // L'écart n'existe que barre ouverte : au repos, le message est
+              // masqué mais tient encore sa place de rangée, et l'écart
+              // décalait le bouton du bord des réglages.
+              "flex flex-wrap items-center",
               modifie &&
-                "px-pas-4 py-pas-3 rounded-carte bg-surface-roche grain grain-clair relative justify-between overflow-hidden text-stone-50",
+                "gap-pas-4 px-pas-4 py-pas-3 rounded-carte bg-surface-roche grain grain-clair relative justify-between overflow-hidden text-stone-50",
             )}
           >
             {/* Le refus se dit dans la barre, à côté du bouton, et remplace

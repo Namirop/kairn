@@ -49,6 +49,7 @@ export function ChoixDeLaLangue({ langue }: { langue: Langue }) {
 
   return (
     <Reglage
+      large
       nom="langue"
       intitule={t("intitule")}
       explication={echec ? t("echec") : t("explication")}

@@ -9,6 +9,8 @@ import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
 import { ChoixDeLaLangue } from "@/components/reglages/choix-de-la-langue";
 import { FormulaireDeReglages } from "@/components/reglages/formulaire-de-reglages";
+import { GroupeDeReglages, RANGEE } from "@/components/reglages/reglage";
+import { SommaireDesReglages } from "@/components/reglages/sommaire-des-reglages";
 import { ThemeDeReglages } from "@/components/reglages/theme-de-reglages";
 import { TonOffre } from "@/components/reglages/ton-offre";
 import { UnRetour } from "@/components/reglages/un-retour";
@@ -46,8 +48,6 @@ export const dynamic = "force-dynamic";
  * s'efface.
  */
 const BOITE = "mx-auto w-full max-w-5xl";
-/** Les rangées d'une carte, séparées d'un filet d'encre diluée. */
-const RANGEES = "divide-y divide-stone-900/8";
 
 /**
  * Une donnée du compte qu'on ne change pas ici, et pourquoi : une valeur
@@ -55,13 +55,17 @@ const RANGEES = "divide-y divide-stone-900/8";
  */
 function Ligne({ intitule, valeur, raison }: { intitule: string; valeur: string; raison: string }) {
   return (
-    <div>
-      <div className="gap-pas-4 flex flex-wrap items-baseline justify-between">
-        <dt className="text-corps font-semibold text-stone-900">{intitule}</dt>
-        <dd className="text-petit font-medium text-stone-700 tabular-nums">{valeur}</dd>
-      </div>
-      <p className="mt-pas-1 text-petit text-stone-500">{raison}</p>
-    </div>
+    // Sur téléphone, la valeur suit le nom : à droite, elle repoussait la
+    // raison dans une colonne de trois mots.
+    <dl
+      className={`${RANGEE} gap-x-pas-4 gap-y-pas-1 grid items-center sm:grid-cols-[minmax(0,1fr)_auto]`}
+    >
+      <dt className="text-corps font-semibold text-stone-900">{intitule}</dt>
+      <dd className="text-petit font-medium break-all text-stone-700 tabular-nums sm:col-start-2 sm:row-span-2 sm:row-start-1">
+        {valeur}
+      </dd>
+      <dd className="text-petit text-stone-500">{raison}</dd>
+    </dl>
   );
 }
 
@@ -92,13 +96,20 @@ export default async function PageReglages({ searchParams }: Parametres) {
   const tDonnees = await getTranslations("compte.donnees");
   const tOffre = await getTranslations("compte.offre");
 
+  const icone = { "aria-hidden": true, strokeWidth: 1.75 };
   const sections = [
-    { id: "theme-revisions", titre: t("themes.revisions"), icone: Repeat },
-    { id: "theme-offre", titre: tOffre("titre"), icone: Gem },
-    { id: "theme-langue", titre: t("themes.langue"), icone: Globe },
-    { id: "theme-compte", titre: t("themes.compte"), icone: UserRound },
-    ...(administrateur ? [] : [{ id: "theme-donnees", titre: tDonnees("titre"), icone: Archive }]),
-    { id: "theme-probleme", titre: t("probleme.titre"), icone: MessageSquareText },
+    { id: "theme-revisions", titre: t("themes.revisions"), icone: <Repeat {...icone} /> },
+    { id: "theme-offre", titre: tOffre("titre"), icone: <Gem {...icone} /> },
+    { id: "theme-langue", titre: t("themes.langue"), icone: <Globe {...icone} /> },
+    { id: "theme-compte", titre: t("themes.compte"), icone: <UserRound {...icone} /> },
+    ...(administrateur
+      ? []
+      : [{ id: "theme-donnees", titre: tDonnees("titre"), icone: <Archive {...icone} /> }]),
+    {
+      id: "theme-probleme",
+      titre: t("probleme.titre"),
+      icone: <MessageSquareText {...icone} />,
+    },
   ];
 
   return (
@@ -115,22 +126,8 @@ export default async function PageReglages({ searchParams }: Parametres) {
           className={`${BOITE} mt-pas-12 gap-pas-12 grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:items-start`}
         >
           {/* Le sommaire suit la lecture : il colle au haut de la feuille
-              pendant que les cartes défilent. */}
-          <nav aria-label={t("sommaire")} className="lg:top-pas-8 hidden lg:sticky lg:block">
-            <ul className="gap-pas-1 flex flex-col">
-              {sections.map(({ id, titre, icone: Icone }) => (
-                <li key={id}>
-                  <a
-                    href={`#${id}`}
-                    className="gap-pas-3 px-pas-3 py-pas-2 rounded-champ text-petit flex items-center font-medium text-stone-700 transition-colors hover:bg-stone-900/6 hover:text-stone-900"
-                  >
-                    <Icone aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
-                    {titre}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+              pendant que les cartes défilent, et marque le thème lu. */}
+          <SommaireDesReglages intitule={t("sommaire")} sections={sections} />
 
           <div className="gap-pas-6 flex min-w-0 flex-col">
             <ThemeDeReglages id="theme-revisions" titre={t("themes.revisions")}>
@@ -168,30 +165,26 @@ export default async function PageReglages({ searchParams }: Parametres) {
             {/* La langue s'enregistre au clic, hors du formulaire : elle vit avec
                 le fuseau, l'autre donnée qui dit où et quand tu lis. */}
             <ThemeDeReglages id="theme-langue" titre={t("themes.langue")}>
-              <div className={RANGEES}>
+              <GroupeDeReglages>
                 <ChoixDeLaLangue langue={reglages.langue} />
-                <dl className="py-pas-6 last:pb-0">
-                  <Ligne
-                    intitule={t("fuseau.intitule")}
-                    valeur={reglages.timezone}
-                    raison={t("fuseau.raison")}
-                  />
-                </dl>
-              </div>
+                <Ligne
+                  intitule={t("fuseau.intitule")}
+                  valeur={reglages.timezone}
+                  raison={t("fuseau.raison")}
+                />
+              </GroupeDeReglages>
             </ThemeDeReglages>
 
             <ThemeDeReglages id="theme-compte" titre={t("themes.compte")}>
-              <div className={RANGEES}>
-                <dl className="pb-pas-6">
-                  <Ligne
-                    intitule={t("adresse.intitule")}
-                    valeur={utilisateur.email}
-                    raison={t("adresse.raison")}
-                  />
-                </dl>
-                <div className="pt-pas-6">
-                  <BoutonDeconnexion />
-                </div>
+              <GroupeDeReglages>
+                <Ligne
+                  intitule={t("adresse.intitule")}
+                  valeur={utilisateur.email}
+                  raison={t("adresse.raison")}
+                />
+              </GroupeDeReglages>
+              <div className="mt-pas-4">
+                <BoutonDeconnexion />
               </div>
             </ThemeDeReglages>
 
@@ -205,16 +198,16 @@ export default async function PageReglages({ searchParams }: Parametres) {
                 dans la navigation : c'est une porte de service, trouvable sans
                 occuper le devant. */}
             <ThemeDeReglages id="theme-probleme" titre={t("probleme.titre")}>
-              <p className="text-petit text-stone-500">{t("probleme.texte")}</p>
+              <p className="text-petit -mt-pas-2 text-stone-500">{t("probleme.texte")}</p>
 
-              <div className="mt-pas-6">
+              <div className="mt-pas-4">
                 <UnRetour />
               </div>
 
               {/* Pas de lien vers l'administration : il est dans le rail, et un
                   raccourci en double finit par mentir. */}
               {administrateur ? null : (
-                <div className="mt-pas-8 pt-pas-6 border-t border-stone-900/8">
+                <div className="mt-pas-6 pt-pas-4 border-t border-stone-900/8">
                   <Button asChild variant="outline" size="sm">
                     <Link href={ROUTES.commentCaMarche}>
                       <BookOpen aria-hidden />

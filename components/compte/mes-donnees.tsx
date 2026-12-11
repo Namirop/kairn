@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Download, Trash2 } from "lucide-react";
 import { supprimerMonCompteAction, type EtatSuppression } from "@/app/(app)/reglages/actions";
+import { GroupeDeReglages, RANGEE } from "@/components/reglages/reglage";
 import { Button } from "@/components/ui/button";
 import { MOT_DE_CONFIRMATION } from "@/lib/domain/confirmation-de-suppression";
 import { useLangue } from "@/lib/i18n/use-langue";
@@ -26,10 +27,12 @@ export function MesDonnees() {
   const mot = MOT_DE_CONFIRMATION[useLangue()];
 
   return (
-    <div className="divide-y divide-stone-900/8">
-      <div className="gap-pas-4 pb-pas-6 flex flex-col items-start">
+    <GroupeDeReglages>
+      <div
+        className={`${RANGEE} gap-x-pas-6 gap-y-pas-3 flex flex-col sm:flex-row sm:items-center sm:justify-between`}
+      >
         <p className="text-petit max-w-prose text-stone-500">{t("texte")}</p>
-        <Button asChild variant="outline" size="sm">
+        <Button asChild variant="outline" size="sm" className="shrink-0 self-start sm:self-auto">
           <a href="/api/mon-compte/export" download>
             <Download aria-hidden />
             {t("telecharger")}
@@ -37,7 +40,7 @@ export function MesDonnees() {
         </Button>
       </div>
 
-      <div className="pt-pas-6">
+      <div className={RANGEE}>
         {ouvert ? (
           <form action={action} noValidate className="max-w-prose">
             <p className="text-petit text-stone-500">{t("avertissement")}</p>
@@ -80,6 +83,6 @@ export function MesDonnees() {
           </Button>
         )}
       </div>
-    </div>
+    </GroupeDeReglages>
   );
 }
