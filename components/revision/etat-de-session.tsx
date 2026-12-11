@@ -25,11 +25,10 @@ export function EtatDeSession({
   serie,
   rappel,
 }: {
-  /** Combien de concepts sont passés. */
   faites: number;
   total: number;
   serie: number;
-  /** Quand tombe le prochain rappel quotidien. Nul quand il est coupé. */
+  /** Nul si le rappel quotidien est coupé. */
   rappel: ProchainRappel | null;
 }) {
   const t = useTranslations("revision.session.etat");

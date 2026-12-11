@@ -5,10 +5,9 @@ import { Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /**
- * Renoncer à une question. Sans cette sortie, un texte à trou dont le terme ne
- * revient pas pousse à inventer une saisie fausse, qui écrit un passage
- * mensonger. Discret et sous la réponse — renoncer doit rester moins
- * confortable que chercher —, il disparaît dès qu'une réponse existe.
+ * Renoncer à une question : sans cette sortie, un terme qui ne revient pas
+ * pousse à une saisie inventée, donc à un passage mensonger. Discret, pour que
+ * renoncer reste moins confortable que chercher.
  */
 export function JeterLaPierre({ enCours, onJeter }: { enCours: boolean; onJeter: () => void }) {
   const t = useTranslations("revision.question");

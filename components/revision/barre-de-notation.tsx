@@ -19,7 +19,7 @@ import type { ReviewRating } from "@/lib/db/types";
  * réponse des yeux.
  */
 
-/** Les quatre niveaux, dans l'ordre de la graduation. */
+/** Dans l'ordre de la graduation. */
 export const NIVEAUX: ReviewRating[] = ["AGAIN", "HARD", "GOOD", "EASY"];
 
 /** La touche de chaque niveau, au même rang. */

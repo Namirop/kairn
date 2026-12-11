@@ -13,17 +13,10 @@ import type { TexteATrou } from "@/components/revision/use-suite-de-questions";
 import { LONGUEUR_MAX_SAISIE } from "@/lib/domain/reponse-cloze";
 
 /**
- * Le texte à trou. La phrase est l'énoncé, porté par la carte ; ici, la
- * consigne, le champ et la vérification.
- *
- * La vérification est locale : les formes acceptées sont écrites avec la
- * question. Juste, l'écran le dit et attend un clic, pour qu'on sache que la
- * réponse a été lue — le passage est déjà écrit, la confirmation ne retient
- * rien. Raté, on montre le terme attendu et on laisse dire « je l'avais » : un
- * synonyme absent de la liste n'est pas une erreur.
- *
- * Le coup de pouce donne des pistes sans la réponse : c'est encore un rappel,
- * plus facile, et compté comme tel. Le prix est dit avant qu'on le paie.
+ * Consigne, champ et vérification du texte à trou ; la phrase est portée par la
+ * carte. Vérification locale contre les formes acceptées. Juste, on attend un
+ * clic pour savoir la réponse lue (le passage est déjà écrit). Raté, on laisse
+ * dire « je l'avais » : un synonyme absent de la liste n'est pas une erreur.
  */
 export function ReponseCloze({
   trou,
@@ -73,8 +66,7 @@ export function ReponseCloze({
           })}
         </p>
 
-        {/* Deux issues nommées comme la graduation des formats ouverts : chaque
-            bouton dit ce qu'il enregistre. */}
+        {/* Nommées comme la graduation des formats ouverts : chaque bouton dit ce qu'il enregistre. */}
         <div className="gap-pas-2 mt-pas-6 flex flex-wrap">
           <Button
             type="button"

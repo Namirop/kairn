@@ -10,8 +10,8 @@ import { etalonLisible } from "@/lib/domain/etalon-lisible";
 import { TexteTechnique } from "@/components/typographie/texte-technique";
 
 /**
- * Ce qui suit une pierre jetée (on renonce) : la réponse, et ce qui est noté.
- * Le bouton attend le temps de lire, comme après une réponse fausse.
+ * Ce qui suit un renoncement : la réponse, et ce qui est noté. Le bouton
+ * attend le temps de lire, comme après une réponse fausse.
  */
 export function PierreJetee({
   reponse,
@@ -21,7 +21,7 @@ export function PierreJetee({
   onSuite,
 }: {
   reponse: string;
-  /** Ce que l'étalon ajoute à la réponse, quand il ajoute quelque chose. */
+  /** Ce que l'étalon ajoute à la réponse, s'il ajoute quelque chose. */
   precision?: string;
   enCours: boolean;
   dernier: boolean;

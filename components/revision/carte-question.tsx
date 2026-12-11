@@ -6,12 +6,9 @@ import { SignalerLaQuestion } from "@/components/revision/signaler-la-question";
 import { CheminDeThemes } from "@/components/typographie/chemin-de-themes";
 
 /**
- * La carte de révision.
- *
- * Elle ne montre ni le concept (ce serait donner la réponse) ni la facette,
- * vocabulaire de génération inutile à qui répond. La carte ne contient que ce
- * qu'on lit avant de répondre ; les réponses vivent dessous, et sous le trait
- * les gestes qui portent sur le concept ou la question elle-même.
+ * La carte de révision : ce qu'on lit avant de répondre, ni le concept (ce
+ * serait la réponse) ni la facette (vocabulaire de génération). Les réponses
+ * vivent dessous ; sous le trait, les gestes sur le concept ou la question.
  */
 
 export function CarteQuestion({
@@ -27,14 +24,13 @@ export function CarteQuestion({
 }: {
   rang: number;
   total: number;
-  /** Le compte de la session. L'entraînement ne tient pas de longueur. */
+  /** Le compte de la session ; l'entraînement n'a pas de longueur. */
   chiffree?: boolean;
   tags: string[];
-  /** L'énoncé, composé par le format : son titre, et ce qu'il descend dessous. */
+  /** Composé par le format : son titre, et ce qu'il descend dessous. */
   enonce: ReactNode;
-  /** L'intervalle tenu depuis le dernier passage, quand il y en a eu un. */
   vuIlYaJours?: number | null;
-  /** La question qu'on peut signaler. Absent, l'action ne s'affiche pas. */
+  /** Absent, le signalement ne s'affiche pas. */
   variantId?: string;
   actions?: ReactNode;
   children: ReactNode;

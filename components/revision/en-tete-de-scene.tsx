@@ -1,9 +1,8 @@
 import { ArreterLa } from "@/components/revision/arreter-la";
 
 /**
- * Ce qui nomme le passage en cours, et la porte pour en sortir. Ce qu'elle
- * demande et promet est écrit par l'écran qui la pose : une session déplace des
- * échéances, un tour d'entraînement ne laisse rien.
+ * Le nom du passage et la porte de sortie. L'écran qui la pose écrit ce qu'elle
+ * promet : une session déplace des échéances, un entraînement ne laisse rien.
  */
 export function EnTeteDeScene({
   intitule,

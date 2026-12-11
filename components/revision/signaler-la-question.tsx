@@ -17,14 +17,11 @@ import {
 import type { MotifDeSignalement } from "@/lib/db/types";
 
 /**
- * Dire qu'une question ne va pas.
- *
- * Le motif se choisit, puis s'envoie : deux gestes, pour laisser le temps de
- * préciser et de se relire. L'action est discrète, sous la carte : ce n'est pas
- * une note à donner, c'est un défaut à remonter.
+ * Dire qu'une question ne va pas. Choisir le motif, puis envoyer : deux gestes,
+ * pour laisser le temps de préciser et de se relire.
  */
 
-/** L'ordre des motifs ; leurs mots vivent dans l'espace `revision.signalement`. */
+/** L'ordre des motifs ; leurs mots vivent dans `revision.signalement`. */
 const MOTIFS: MotifDeSignalement[] = ["INCOMPREHENSIBLE", "FAUSSE", "HORS_SUJET", "TROP_FACILE"];
 
 export function SignalerLaQuestion({ variantId }: { variantId: string }) {
@@ -65,8 +62,7 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
       open={ouvert}
       onOpenChange={(etat) => {
         setOuvert(etat);
-        // Refermer sans envoyer efface le choix : rouvrir repose la question à
-        // neuf.
+        // Refermer sans envoyer efface le choix.
         if (!etat) setMotif(null);
       }}
     >

@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
 
 /**
- * La scène d'un passage de questions : la colonne où l'on répond, et la bande
- * qui dit où l'on en est.
+ * La colonne où l'on répond et la bande qui dit où l'on en est.
  *
  * La bande vient en premier dans le document : un lecteur d'écran entend le
  * cadre avant la question. Elle passe à droite (`lg:order-2`) dès qu'il y a la
@@ -29,7 +28,6 @@ export function SceneDeSession({
   rail,
   children,
 }: {
-  /** Ce qui nomme le passage en cours et permet de s'en aller. Facultatif. */
   enTete?: ReactNode;
   /**
    * L'état à montrer à côté des questions. Absent, la scène n'a qu'une colonne :

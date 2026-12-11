@@ -17,10 +17,7 @@ import { Button } from "@/components/ui/button";
 export type Lien = {
   libelle: string;
   href: string;
-  /**
-   * Ce que fait cette action, en une phrase. Elle s'affiche sous la paire de
-   * boutons, pas sous le sien : elle doit donc nommer l'action dont elle parle.
-   */
+  /** Affichée sous la paire, pas sous son bouton : elle doit nommer son action. */
   precision?: string;
 };
 
@@ -43,10 +40,7 @@ export function Palier({
   pied,
   children,
 }: {
-  /**
-   * Ce qui vient de se passer, dessiné au-dessus du titre : une pile qu'on a
-   * montée, jamais un pictogramme de félicitation.
-   */
+  /** Une pile qu'on a montée, jamais un pictogramme de félicitation. */
   embleme?: ReactNode;
   /** Ce que ce palier clôt, en petites capitales. Facultatif. */
   intitule?: string;

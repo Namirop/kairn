@@ -4,12 +4,9 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
 /**
- * La réponse de référence, sur la roche : la carte de la question est claire et
- * demande, ce bloc est sombre et répond.
- *
- * Ce bloc ne se fait pas défiler à l'écran lui-même : c'est `SuiteDeLaQuestion`
- * qui s'en charge, pour amener aussi le bouton qui le suit au-dessus de la
- * barre du bas d'un téléphone.
+ * La réponse de référence, sombre face à la carte claire qui demande. Il ne se
+ * fait pas défiler lui-même : `SuiteDeLaQuestion` amène aussi le bouton qui le
+ * suit au-dessus de la barre du bas d'un téléphone.
  */
 export function BlocReponse({
   intitule,
