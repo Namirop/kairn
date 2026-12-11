@@ -9,5 +9,10 @@ export function SortiesDeSecours({ children }: { children: ReactNode }) {
 
   if (!presents) return null;
 
-  return <div className="mt-pas-6 gap-pas-2 flex flex-wrap items-center">{children}</div>;
+  // Centrée sur téléphone, sous des champs qui prennent toute la largeur.
+  return (
+    <div className="mt-pas-6 gap-pas-2 flex flex-wrap items-center max-sm:justify-center">
+      {children}
+    </div>
+  );
 }

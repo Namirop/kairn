@@ -172,29 +172,39 @@ function Pistes({ trou }: { trou: TexteATrou }) {
   if (!trou.aide || trou.pistes.length === 0) return null;
 
   return (
-    /* Le jeton, pas la pilule : dans l'échelle des formes la pilule est un
-       geste, et ces termes ne se cliquent pas. */
+    /* Deux étages : les termes sur la feuille, au corps de la réponse qu'on
+       cherche ; ce que coûte l'aide en pied, dans le creux, comme une note.
+       Centré sur téléphone, où la carte prend toute la largeur. */
     <div
       ref={pistes}
-      className="rounded-carte bg-surface-feuille px-pas-6 py-pas-4 mt-pas-6 max-w-2xl shadow-(--profondeur-carte)"
+      className="rounded-carte bg-surface-feuille mt-pas-6 max-w-2xl overflow-hidden shadow-(--profondeur-carte) max-sm:text-center"
       role="status"
     >
-      <p className="text-petit font-semibold text-stone-900">{t("pistes")}</p>
+      <div className="px-pas-6 pt-pas-4 pb-pas-6">
+        <p className="text-petit gap-pas-2 inline-flex items-center font-semibold text-stone-500">
+          <Lightbulb aria-hidden className="size-4" />
+          {t("pistes")}
+        </p>
 
-      {/* Le jeton est en `em` : la taille se pose sur la liste, jamais sur le
-          jeton (deux `font-size` sur un élément, le gagnant ne se lit pas). */}
-      <ul className="gap-pas-2 mt-pas-3 text-corps flex flex-wrap">
-        {trou.pistes.map((piste) => (
-          <li
-            key={piste}
-            className={`${JETON} text-stone-900 ${jetonInsecable(piste) ? "whitespace-nowrap" : ""}`}
-          >
-            {piste}
-          </li>
-        ))}
-      </ul>
+        {/* Le jeton, pas la pilule : dans l'échelle des formes la pilule est un
+            geste, et ces termes ne se cliquent pas. Il est en `em` : la taille
+            se pose sur la liste, jamais sur le jeton (deux `font-size` sur un
+            élément, le gagnant ne se lit pas). */}
+        <ul className="gap-pas-3 mt-pas-4 text-corps md:text-titre-bloc flex flex-wrap max-sm:justify-center">
+          {trou.pistes.map((piste) => (
+            <li
+              key={piste}
+              className={`${JETON} text-stone-900 ${jetonInsecable(piste) ? "whitespace-nowrap" : ""}`}
+            >
+              {piste}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <p className="mt-pas-3 text-petit text-stone-500">{t("rappelAide")}</p>
+      <p className="bg-craie-creux px-pas-6 py-pas-3 text-petit border-t border-stone-900/8 text-stone-600">
+        {t("rappelAide")}
+      </p>
     </div>
   );
 }
