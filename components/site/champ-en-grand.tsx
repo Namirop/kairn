@@ -133,8 +133,6 @@ export function ChampEnGrand({
 
         <DialogDescription className="sr-only">{t("descriptionEnGrand")}</DialogDescription>
 
-        {/* Les mêmes mesures que le creux de la bande : seule la hauteur
-            change. */}
         <div className="rounded-t-champ bg-surface-ombre p-pas-4 md:p-pas-6 focus-within:border-accent-profond border-b-2 border-stone-300 transition-colors">
           <textarea
             id="essai-en-grand"

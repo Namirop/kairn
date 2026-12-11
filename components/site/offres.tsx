@@ -20,8 +20,7 @@ const CARTE = "p-pas-6 md:p-pas-8 rounded-carte relative overflow-hidden max-md:
 
 export function Offres() {
   const t = useTranslations("site.tarifs.offres");
-  // Premium n'est pas vendu en anglais : la colonne payante y dit la limite,
-  // sans prix en euros ni rien qui mène à une caisse.
+  // Premium n'est pas vendu en anglais : ni prix ni chemin vers une caisse.
   const vendable = useLangue() === "FR";
 
   return (
@@ -87,7 +86,7 @@ function Offre({
   second?: string;
   concepts: number;
   raison: string;
-  /** L'offre payante. C'est elle qui est posée. */
+  /** L'offre payante, la seule posée sur une surface. */
   vendue?: boolean;
 }) {
   const t = useTranslations("site.tarifs.offres");
