@@ -49,6 +49,11 @@
   --profondeur-feuille:
     inset 0 0 0 1px color-mix(in oklab, var(--stone-50) 30%, transparent),
     0 10px 30px -10px rgb(4 12 26 / 0.6);
+  /* L'en-tête du téléphone, une feuille posée sur le haut de la craie : un
+     filet au bord, et une ombre courte qui tombe sur la page qui défile. */
+  --profondeur-en-tete:
+    0 1px 0 color-mix(in oklab, var(--stone-900) 7%, transparent),
+    0 12px 24px -16px color-mix(in oklab, var(--stone-900) 38%, transparent);
   /* Le creux d'un champ : l'ombre tombe du bord haut vers l'intérieur. */
   --profondeur-creux:
     inset 0 1px 2px color-mix(in oklab, var(--stone-900) 8%, transparent),
