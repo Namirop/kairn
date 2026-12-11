@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { enregistrerLesReglagesAction, type EtatDesReglages } from "@/app/(app)/reglages/actions";
 import { BarreDEnregistrement } from "@/components/reglages/barre-denregistrement";
@@ -60,8 +60,20 @@ export function FormulaireDeReglages({
 
   // `input` remonte des champs de texte ; les interrupteurs n'émettent rien qui
   // remonte jusqu'ici, d'où leur `setModifie` explicite.
+  //
+  // L'envoi passe par `onSubmit` et non par `action` : une action de formulaire
+  // remet les champs à leur valeur initiale une fois finie, et l'écran
+  // affichait l'ancien plafond alors que le nouveau était écrit.
   return (
-    <form action={envoyer} onInput={() => setModifie(true)} className="gap-pas-6 flex flex-col">
+    <form
+      onSubmit={(evenement) => {
+        evenement.preventDefault();
+        const donnees = new FormData(evenement.currentTarget);
+        startTransition(() => envoyer(donnees));
+      }}
+      onInput={() => setModifie(true)}
+      className="gap-pas-6 flex flex-col"
+    >
       <GroupeDeReglages nom={t("session")}>
         <Reglage
           nom="plafond"

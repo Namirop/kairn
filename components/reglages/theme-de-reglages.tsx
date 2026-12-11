@@ -34,17 +34,21 @@ export function ThemeDeReglages({
         className,
       )}
     >
+      {/* Au-dessus du grain sur la roche seulement. Sur la feuille, un `z-10`
+          ferait de chaque thème un contexte d'empilement, et la barre
+          d'enregistrement, collée au bas de l'écran, passerait sous le thème
+          suivant. */}
       <h2
         id={id}
         className={cn(
-          "font-display text-titre-bloc scroll-mt-pas-16 relative z-10 leading-tight font-bold",
-          ton === "roche" ? "text-stone-50" : "text-stone-900",
+          "font-display text-titre-bloc scroll-mt-pas-16 leading-tight font-bold",
+          ton === "roche" ? "relative z-10 text-stone-50" : "text-stone-900",
         )}
       >
         {titre}
       </h2>
 
-      <div className="mt-pas-4 relative z-10">{children}</div>
+      <div className={cn("mt-pas-4", ton === "roche" && "relative z-10")}>{children}</div>
     </section>
   );
 }
