@@ -89,9 +89,13 @@ export function CarteQuestion({
       </div>
 
       {/* Le pied : le geste qui porte sur le concept lui-même, en retrait de
-          la réponse, posé au bas de la scène. L'entraînement n'en a pas. */}
+          la réponse, posé au bas de la scène. L'entraînement n'en a pas.
+
+          Sur téléphone, il colle au-dessus de la barre basse : une question
+          longue ou l'aide ouverte le poussaient sous le pli, coupé à moitié.
+          Quand tout tient, il reste à sa place, au bas de la scène. */}
       {actions ? (
-        <div className="mt-pas-8 pt-pas-6 gap-x-pas-4 gap-y-pas-2 flex flex-col border-t border-stone-900/10 sm:flex-row sm:items-center">
+        <div className="mt-pas-8 pt-pas-6 gap-x-pas-4 gap-y-pas-2 max-md:-mx-pas-4 max-md:px-pas-4 max-md:py-pas-3 max-md:mt-pas-6 max-md:bg-surface-session flex flex-row items-center border-t border-stone-900/10 max-md:sticky max-md:bottom-(--barre-basse) max-md:z-20">
           {actions}
         </div>
       ) : null}
