@@ -13,24 +13,35 @@ import { ROUTES } from "@/lib/auth/routes";
  * en-tête et grain sont déjà là, seul le contenu reste. Les `!` : sans eux, les
  * variantes `md:` passent après `in-data-ecran:` et rétablissent le cadre.
  */
-export function CoquilleSansNavigation({ children }: { children: ReactNode }) {
+export function CoquilleSansNavigation({
+  marque = true,
+  children,
+}: {
+  /** Sans elle, l'écran pose lui-même la marque, au centre (l'entrée). */
+  marque?: boolean;
+  children: ReactNode;
+}) {
   return (
     <div className="bg-surface-craie md:bg-surface-roche md:p-pas-3 flex min-h-dvh flex-1 flex-col in-data-ecran:min-h-0 in-data-ecran:bg-transparent! in-data-ecran:p-0!">
-      <header className="bg-surface-feuille rounded-b-feuille sticky top-0 z-30 flex h-14 items-center justify-center shadow-(--profondeur-en-tete) in-data-ecran:hidden! md:hidden">
-        <Link href={ROUTES.accueil} className="rounded-galet">
-          <Marque taille={32} />
-        </Link>
-      </header>
+      {marque ? (
+        <header className="bg-surface-feuille rounded-b-feuille sticky top-0 z-30 flex h-14 items-center justify-center shadow-(--profondeur-en-tete) in-data-ecran:hidden! md:hidden">
+          <Link href={ROUTES.accueil} className="rounded-galet">
+            <Marque taille={32} />
+          </Link>
+        </header>
+      ) : null}
 
       <div className="md:rounded-feuille md:bg-surface-craie grain relative flex flex-1 flex-col in-data-ecran:rounded-none! in-data-ecran:bg-transparent! in-data-ecran:shadow-none! in-data-ecran:after:hidden md:shadow-(--profondeur-feuille)">
-        <Link
-          href={ROUTES.accueil}
-          className="rounded-galet left-pas-8 top-pas-8 absolute z-10 hidden in-data-ecran:hidden! md:block"
-        >
-          <Marque taille={36} />
-        </Link>
+        {marque ? (
+          <Link
+            href={ROUTES.accueil}
+            className="rounded-galet left-pas-8 top-pas-8 absolute z-10 hidden in-data-ecran:hidden! md:block"
+          >
+            <Marque taille={36} />
+          </Link>
+        ) : null}
 
-        <div className="px-pas-4 py-pas-8 md:py-pas-16 relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
+        <div className="px-pas-4 py-pas-8 md:py-pas-16 relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center">
           {children}
         </div>
       </div>
