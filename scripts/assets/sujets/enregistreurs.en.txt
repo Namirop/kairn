@@ -1,0 +1,19 @@
+Saved post — how AI chat models actually read your prompt
+
+1. Tokens, not words
+Models read text as tokens, chunks of a few characters. In English, one token is roughly three quarters of a word, so 1,000 tokens is about 750 words. Limits and prices are counted in tokens.
+
+2. The context window
+Everything the model can see at once, your messages, its replies and any pasted files, has to fit in its context window. Once a long conversation goes past it, the oldest parts are dropped or summarised.
+
+3. No memory between chats
+A model does not learn from your conversation. Unless the app has a separate memory feature, a new chat starts from zero.
+
+4. Temperature
+Temperature controls how random the next token is. Low values give focused, repeatable answers; high values give more varied, creative ones.
+
+5. Show, don't describe
+Giving two or three examples of the output you want, called few-shot prompting, usually works better than a long description of it.
+
+6. Hallucinations
+The model predicts plausible text, it does not look things up. It can state a wrong fact or invent a source with total confidence, so check anything that matters.

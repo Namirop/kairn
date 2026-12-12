@@ -6,15 +6,14 @@ import { lireFigeDAssets } from "@/scripts/assets/fige";
 
 /**
  * Ce que les captures visent en base : les dépôts du compte de démo rattachés à
- * leur sujet, et une question par format pour la vitrine, toujours choisie
- * parmi les vraies questions générées.
+ * leur sujet, et pour chacun une question par format, toujours choisie parmi
+ * les vraies questions générées.
  */
 
 export type DepotDeDemo = {
   id: string;
   cle: string;
   titre: string;
-  estImage: boolean;
   langue: Langue;
 };
 
@@ -35,20 +34,15 @@ export async function depotsDeDemo(): Promise<DepotDeDemo[]> {
     );
 
     if (input) {
-      cibles.push({
-        id: input.id,
-        cle: depot.cle,
-        titre: depot.titre,
-        estImage: depot.estImage,
-        langue: input.langue,
-      });
+      cibles.push({ id: input.id, cle: depot.cle, titre: depot.titre, langue: input.langue });
     }
   }
 
   return cibles;
 }
 
-export type CibleDeFormat = { format: string; variantId: string };
+/** Les questions d'un format, de la plus compacte à la plus longue. */
+export type CibleDeFormat = { format: string; variantIds: string[] };
 
 /** Peut-on servir ce format proprement, avec la charge qu'on a en base ? */
 function servable(format: string, payload: unknown, answerKey: string): boolean {
@@ -59,27 +53,39 @@ function servable(format: string, payload: unknown, answerKey: string): boolean 
   return true;
 }
 
+/** En dessous, un énoncé ne dit pas assez de quoi il parle pour une capture. */
+const ENONCE_MINIMUM = 30;
+
+/** Un énoncé qui s'appuie sur ses options ne se comprend pas d'un coup d'œil. */
+const RENVOIE_AUX_OPTIONS = /propositions suivantes|of the following/i;
+
 /**
- * Une question par format, dans la langue capturée : celle dont l'énoncé
- * approche le mieux une longueur lisible, claire sans être tronquée à l'écran.
+ * Les questions d'un dépôt par format, les plus compactes d'abord (énoncé,
+ * options, réponse et correction comptés ensemble). La longueur n'est qu'un
+ * ordre d'essai : c'est la capture qui mesure si l'écran répondu tient.
  */
-export async function variantesParFormat(langue: Langue): Promise<CibleDeFormat[]> {
-  const LONGUEUR_CIBLE = 90;
+export async function variantesParFormat(inputId: string): Promise<CibleDeFormat[]> {
   const variants = await prisma.variant.findMany({
-    where: { atom: { userId: ID_DE_DEMONSTRATION, input: { langue } }, retiredAt: null },
+    where: { atom: { userId: ID_DE_DEMONSTRATION, inputId }, retiredAt: null },
     select: { id: true, format: true, question: true, answerKey: true, payload: true },
+    orderBy: { id: "asc" },
   });
 
-  const meilleur = new Map<string, { id: string; ecart: number }>();
+  const parFormat = new Map<string, { id: string; longueur: number }[]>();
 
   for (const v of variants) {
     if (!servable(v.format, v.payload, v.answerKey)) continue;
 
-    const ecart = Math.abs(v.question.length - LONGUEUR_CIBLE);
-    const actuel = meilleur.get(v.format);
+    if (v.question.length < ENONCE_MINIMUM || RENVOIE_AUX_OPTIONS.test(v.question)) continue;
 
-    if (!actuel || ecart < actuel.ecart) meilleur.set(v.format, { id: v.id, ecart });
+    const longueur =
+      v.question.length + v.answerKey.length + JSON.stringify(v.payload ?? "").length;
+
+    parFormat.set(v.format, [...(parFormat.get(v.format) ?? []), { id: v.id, longueur }]);
   }
 
-  return [...meilleur.entries()].map(([format, { id }]) => ({ format, variantId: id }));
+  return [...parFormat.entries()].map(([format, questions]) => ({
+    format,
+    variantIds: questions.sort((a, b) => a.longueur - b.longueur).map((question) => question.id),
+  }));
 }

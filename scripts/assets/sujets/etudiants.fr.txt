@@ -1,0 +1,15 @@
+SVT, première — Chapitre 4 : la photosynthèse
+
+La photosynthèse permet aux végétaux chlorophylliens de fabriquer de la matière organique à partir de matière minérale, en utilisant l'énergie lumineuse. On dit qu'ils sont autotrophes.
+
+Bilan : 6 CO2 + 6 H2O → C6H12O6 + 6 O2, en présence de lumière. Le dioxyde de carbone vient de l'air et entre par les stomates des feuilles ; l'eau est puisée dans le sol par les racines.
+
+Elle se déroule dans les chloroplastes. Leur pigment principal, la chlorophylle, absorbe surtout le bleu et le rouge et réfléchit le vert, d'où la couleur des feuilles.
+
+Deux phases :
+- la phase photochimique, dans les thylakoïdes, dépend directement de la lumière. L'eau y est oxydée et c'est elle qui libère le dioxygène ;
+- la phase non photochimique, dans le stroma, utilise l'énergie produite par la première pour fixer le CO2. C'est le cycle de Calvin, catalysé par l'enzyme rubisco.
+
+Le glucose produit est stocké sous forme d'amidon ou transformé en saccharose pour circuler dans la sève élaborée.
+
+À retenir pour le contrôle : l'oxygène rejeté vient de l'eau, pas du CO2. Cela a été montré avec de l'eau marquée à l'oxygène 18.

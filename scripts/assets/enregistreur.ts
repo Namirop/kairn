@@ -10,6 +10,7 @@ import {
   URL_DE_L_APPLICATION,
   cheminDeSortie,
   cheminRelatif,
+  SANS_CIBLE,
   VIEWPORTS,
 } from "@/scripts/assets/config";
 import { ajouterAuManifeste } from "@/scripts/assets/manifeste";
@@ -91,7 +92,13 @@ export async function enregistrer(
   const videoBrute = video ? await video.path() : null;
   if (!videoBrute) throw new Error("Aucune vidéo n'a été enregistrée.");
 
-  const sortie = cheminDeSortie({ viewport: "mobile", ecran: options.nom, ext: "mp4" });
+  const sortie = cheminDeSortie({
+    cible: SANS_CIBLE,
+    langue: "FR",
+    ecran: options.nom,
+    viewport: "mobile",
+    ext: "mp4",
+  });
   assurerLeDossier(sortie);
   monterLaVideo(videoBrute, coupures, sortie);
 
@@ -99,9 +106,12 @@ export async function enregistrer(
   ajouterAuManifeste({
     fichier: relatif,
     type: "video",
+    cible: SANS_CIBLE,
+    langue: "fr",
     ecran: options.nom,
-    sujet: null,
-    viewport: "mobile",
+    appareil: "mobile",
+    largeur: 780,
+    hauteur: 1688,
     format: null,
     depotSource: null,
     date: new Date().toISOString(),

@@ -5,25 +5,28 @@ import { z } from "zod";
 import { DOSSIER_DE_SORTIE, assurerLeDossier } from "@/scripts/assets/config";
 
 /**
- * Le manifeste, seul fichier versionné du dossier de sortie (PNG et MP4 se
- * régénèrent) : il décrit chaque fichier produit pour qu'on l'interroge sans
- * deviner d'après les noms.
+ * Le manifeste de la banque : il décrit chaque fichier produit pour qu'on
+ * l'interroge sans deviner d'après les noms. Les PNG et MP4 se régénèrent ;
+ * le manifeste suit ce qui est réellement sur le disque.
  */
 
 const entree = z.object({
   /** Chemin relatif à la racine de sortie, en séparateurs POSIX. */
   fichier: z.string().min(1),
   type: z.enum(["capture", "video"]),
+  /** La cible de contenu du dépôt montré, ou `commun` pour un écran sans dépôt. */
+  cible: z.string().min(1),
+  langue: z.enum(["fr", "en"]),
+  /** L'écran, au sens du nom de fichier : `depot`, `question-qcm-faux`, `landing`… */
   ecran: z.string().min(1),
-  /** Le sujet du dépôt, quand l'écran en décline un. */
-  sujet: z.string().nullable(),
-  viewport: z.enum(["mobile", "bureau"]).nullable(),
+  appareil: z.enum(["mobile", "bureau"]),
+  /** Dimensions du fichier, en pixels. */
+  largeur: z.number().int().positive(),
+  hauteur: z.number().int().positive(),
   /** Le format de question illustré, quand l'écran en montre un. */
   format: z.string().nullable(),
-  /** Le nom du dépôt source dans le figé d'assets, quand il y en a un. */
+  /** La clé du dépôt source dans le figé d'assets, quand il y en a un. */
   depotSource: z.string().nullable(),
-  /** La langue de l'interface capturée ; absente des entrées anciennes, toutes françaises. */
-  langue: z.enum(["FR", "EN"]).default("FR"),
   /** Instant de génération, en ISO 8601. */
   date: z.string().min(1),
 });
