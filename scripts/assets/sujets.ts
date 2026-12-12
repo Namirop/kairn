@@ -25,6 +25,11 @@ export type Sujet = {
   cible: Cible;
   langue: Langue;
   titre: string;
+  /**
+   * Le vrai ou faux de la capture cadrée, tel qu'il est dans le figé : court, et
+   * assez piégeux pour qu'on ait envie d'y répondre.
+   */
+  questionCadree: string;
   depot: Depot;
 };
 
@@ -35,6 +40,25 @@ const TITRES: Record<Cible, Record<Langue, string>> = {
   lecteurs: { FR: "Notes de podcast sur le sommeil", EN: "Podcast notes on the printing press" },
   enregistreurs: { FR: "Post enregistré sur git", EN: "Saved post on AI chat models" },
   etudiants: { FR: "Cours de SVT sur la photosynthèse", EN: "Psychology lecture on learning" },
+};
+
+const QUESTIONS_CADREES: Record<Cible, Record<Langue, string>> = {
+  langues: {
+    FR: "« Actually » signifie « actuellement » en anglais.",
+    EN: 'The Spanish word `constipado` does not mean "constipated" in English.',
+  },
+  lecteurs: {
+    FR: "Dans un cycle de sommeil, le sommeil paradoxal survient avant le sommeil profond.",
+    EN: "Johannes Gutenberg developed his printing system in Venice around 1450.",
+  },
+  enregistreurs: {
+    FR: "`git stash list` affiche les travaux mis de côté.",
+    EN: "If an English text has 1,000 tokens, it is roughly equal to 1,000 words.",
+  },
+  etudiants: {
+    FR: "L'oxygène libéré lors de la photosynthèse provient du CO2 absorbé par la plante.",
+    EN: "Slot machines operate on a variable-ratio reinforcement schedule.",
+  },
 };
 
 /**
@@ -50,6 +74,7 @@ function sujet(cible: Cible, langue: Langue): Sujet {
     cible,
     langue,
     titre: TITRES[cible][langue],
+    questionCadree: QUESTIONS_CADREES[cible][langue],
     depot: { nom: fichier, texte: readFileSync(path.join(DOSSIER, fichier), "utf8").trim() },
   };
 }

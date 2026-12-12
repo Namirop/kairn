@@ -9,6 +9,7 @@ import {
   cheminRelatif,
   codeDeLangue,
   VIEWPORTS,
+  type ReglageDeViewport,
   type Viewport,
 } from "@/scripts/assets/config";
 import { ajouterAuManifeste } from "@/scripts/assets/manifeste";
@@ -31,8 +32,8 @@ export async function contexte(
   navigateur: Browser,
   viewport: Viewport,
   connecte: boolean,
+  reglage: ReglageDeViewport = VIEWPORTS[viewport],
 ): Promise<BrowserContext> {
-  const reglage = VIEWPORTS[viewport];
   const ctx = await navigateur.newContext({
     viewport: { width: reglage.width, height: reglage.height },
     deviceScaleFactor: reglage.deviceScaleFactor,
@@ -85,6 +86,8 @@ export type OptionsDeTir = {
   depotSource?: string;
   /** Un sélecteur CSS pour ne tirer qu'un élément (recadrage serré). */
   selecteur?: string;
+  /** Une zone de la fenêtre, en pixels CSS. */
+  zone?: { x: number; y: number; width: number; height: number };
 };
 
 /** Largeur et hauteur d'un PNG, lues dans son en-tête IHDR. */
@@ -104,7 +107,7 @@ export async function tirer(page: Page, options: OptionsDeTir): Promise<string> 
   if (options.selecteur) {
     await page.locator(options.selecteur).first().screenshot({ path: fichier });
   } else {
-    await page.screenshot({ path: fichier });
+    await page.screenshot({ path: fichier, ...(options.zone ? { clip: options.zone } : {}) });
   }
 
   ajouterAuManifeste({

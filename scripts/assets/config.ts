@@ -18,7 +18,7 @@ export const URL_DE_L_APPLICATION = process.env.ASSETS_BASE_URL ?? "http://local
 
 export type Viewport = "mobile" | "bureau";
 
-type ReglageDeViewport = { width: number; height: number; deviceScaleFactor: number };
+export type ReglageDeViewport = { width: number; height: number; deviceScaleFactor: number };
 
 /**
  * Les deux formats de capture, en thème clair : l'application n'en a pas
@@ -28,6 +28,9 @@ export const VIEWPORTS = {
   mobile: { width: 390, height: 844, deviceScaleFactor: 3 },
   bureau: { width: 1440, height: 900, deviceScaleFactor: 2 },
 } as const satisfies Record<Viewport, ReglageDeViewport>;
+
+/** La question cadrée : un petit téléphone, pour que ses textes s'agrandissent davantage sur une slide. */
+export const VIEWPORT_CADRE = { width: 375, height: 812, deviceScaleFactor: 3 } as const;
 
 /** Les vidéos : un short vertical 9/16, 1080 × 1920. */
 export const VIEWPORT_VIDEO = { width: 360, height: 640, deviceScaleFactor: 3 } as const;

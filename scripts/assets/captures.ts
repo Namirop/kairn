@@ -6,7 +6,7 @@ import { ID_DE_DEMONSTRATION } from "@/prisma/seed/compte-de-demonstration";
 import { DELAI_DE_LECTURE_MS } from "@/components/revision/use-delai-de-lecture";
 import type { Langue } from "@/lib/db/types";
 import type { CibleDeFormat, DepotDeDemo } from "@/scripts/assets/cibles-de-capture";
-import { SANS_CIBLE, type Viewport } from "@/scripts/assets/config";
+import { SANS_CIBLE, VIEWPORT_CADRE, type Viewport } from "@/scripts/assets/config";
 import {
   aller,
   attendreLeRepos,
@@ -209,6 +209,52 @@ async function ouvrirLesConcepts(page: Page, inputId: string) {
   });
 }
 
+/**
+ * La question et ses deux réponses, seules : de quoi remplir l'écran d'un grand
+ * téléphone sur une slide, avec des textes lisibles dans un fil. Rien n'est
+ * coupé : la zone s'arrête à l'air qui suit la dernière réponse.
+ */
+async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
+  const { sujet, depot } = serie;
+  const variante = await prisma.variant.findFirst({
+    where: { question: sujet.questionCadree, atom: { inputId: depot.id }, retiredAt: null },
+    select: { id: true },
+  });
+
+  if (!variante) throw new Error(`${sujet.cle} : question cadrée absente du figé.`);
+
+  const ctx = await contexte(navigateur, "mobile", true, VIEWPORT_CADRE);
+  const page = await ctx.newPage();
+
+  await aller(page, `/apercu/question/${variante.id}?etat=faux&themes=non`);
+  await attendreLeRepos(page);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+
+  const carte = await page.locator(".carte-du-dessus").first().boundingBox();
+  const reponses = await page.locator("[data-passage] ul:has(kbd)").first().boundingBox();
+
+  if (!carte || !reponses) throw new Error(`${sujet.cle} : question cadrée introuvable à l'écran.`);
+
+  const AIR = 14;
+  const haut = carte.y - AIR;
+
+  await tirer(page, {
+    cible: sujet.cible,
+    langue: sujet.langue,
+    ecran: "question-cadree",
+    viewport: "mobile",
+    format: "TRUE_FALSE",
+    depotSource: sujet.cle,
+    zone: {
+      x: 0,
+      y: haut,
+      width: VIEWPORT_CADRE.width,
+      height: reponses.y + reponses.height + AIR - haut,
+    },
+  });
+  await ctx.close();
+}
+
 /** La landing, au téléphone et au bureau. */
 export async function capturerLaLanding(navigateur: Browser, langue: Langue, garde: Garde) {
   for (const viewport of ["mobile", "bureau"] as const satisfies Viewport[]) {
@@ -280,6 +326,8 @@ export async function capturerLaSerie(navigateur: Browser, serie: Serie, garde: 
       await tirer(page, { ...base, ecran, format: cible.format });
     }
   }
+
+  if (garde("question-cadree")) await capturerLaQuestionCadree(navigateur, serie);
 
   await allerEtTirer(page, "/aujourdhui", { ...base, ecran: "aujourdhui" }, garde);
 
