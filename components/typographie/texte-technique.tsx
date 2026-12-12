@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { blocsDeTexte, porteDuCodeEnBloc } from "@/lib/domain/blocs-de-texte";
 import { releverLeCodeCite } from "@/lib/domain/code-sous-guillemets";
+import { espacesInsecables } from "@/lib/domain/espaces-insecables";
 import { segmentsDeCode } from "@/lib/domain/texte-code";
 import { segmentsEnGras } from "@/lib/domain/texte-en-gras";
 
@@ -44,7 +45,7 @@ function Jetons({ texte }: { texte: string }) {
             {segment.texte}
           </code>
         ) : (
-          <Fragment key={rang}>{segment.texte}</Fragment>
+          <Fragment key={rang}>{espacesInsecables(segment.texte)}</Fragment>
         ),
       )}
     </>
