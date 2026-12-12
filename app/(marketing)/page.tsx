@@ -1,9 +1,11 @@
 import { Strates } from "@/components/coquille/strates";
+import { CompteurDeVisite } from "@/components/site/compteur-de-visite";
 import { Essai } from "@/components/site/essai";
 import { Ouverture } from "@/components/site/ouverture";
 import { PasCeci } from "@/components/site/pas-ceci";
 import { Feuille, PileDeFeuilles } from "@/components/site/pile-de-feuilles";
 import { Sentier } from "@/components/site/sentier";
+import { visiteACompter } from "@/lib/auth/arrivee";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { lireLEssaiEnCours } from "@/lib/depots/essai-en-cours";
 import { inviteDeDepot } from "@/lib/domain/invites-de-depot";
@@ -23,6 +25,7 @@ export default async function PageAccueil() {
   // Ici : qui revient retrouve ses concepts au premier rendu, sans aller-retour.
   const essaiPrecedent = await lireLEssaiEnCours();
   const connecte = (await lireLUtilisateur()) !== null;
+  const aCompter = !connecte && (await visiteACompter()) !== null;
   // L'invite change à chaque visite, et c'est voulu. Un Server Component se rend
   // une fois par requête : la règle de pureté, qui ne le distingue pas d'un
   // composant client, ne s'applique pas ici.
@@ -35,6 +38,7 @@ export default async function PageAccueil() {
           geste mène à l'essai ou à la journée selon l'état. */}
       <Feuille>
         <Ouverture connecte={connecte} />
+        {aCompter ? <CompteurDeVisite /> : null}
       </Feuille>
 
       {/* L'essai n'existe que pour un visiteur. */}

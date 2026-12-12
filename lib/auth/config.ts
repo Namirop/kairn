@@ -3,9 +3,11 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { emailOTP } from "better-auth/plugins";
+import { arriveeDuVisiteur } from "@/lib/auth/arrivee";
 import { ENTETE_DU_FUSEAU } from "@/lib/auth/en-tetes";
 import { envoyerLAccueil } from "@/lib/auth/email-d-accueil";
 import { reprendreLaVisite } from "@/lib/auth/reprise-de-visite";
+import { compterUnPassage } from "@/lib/db/arrivees";
 import { ouvrirLeCompte } from "@/lib/db/ouverture-du-compte";
 import { langueDesEnTetes } from "@/lib/i18n/langue-des-en-tetes";
 import { prisma } from "@/lib/db/client";
@@ -93,6 +95,9 @@ export const auth = betterAuth({
 
           // Seul instant qui tient à la fois le compte neuf et le cookie de visite.
           await reprendreLaVisite(user.id);
+
+          // Un total du jour, rien sur le compte : voir `ArriveeQuotidienne`.
+          await compterUnPassage(await arriveeDuVisiteur(), "inscriptions");
 
           // Après la reprise, dont dépend son contenu. Son échec ne remonte pas.
           await envoyerLAccueil(user.id);

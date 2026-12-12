@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
+import { compterUnPassage } from "@/lib/db/arrivees";
 import { prisma } from "@/lib/db/client";
+import type { Arrivee } from "@/lib/domain/arrivee";
 import { prefixeDeLAdresse } from "@/lib/domain/prefixe-de-l-adresse";
 
 /**
@@ -36,10 +38,14 @@ export type OuvertureDeSession =
  * Assumé : la fermer demanderait une table de compteurs pour des lignes
  * éphémères. `sansCompte` est décidé par `lib/depots/essai-sans-limite.ts` :
  * l'accès aux données ne lit pas d'interrupteur.
+ *
+ * `arrivee` n'est pas écrit sur la session : il désigne le total du jour à
+ * augmenter, un par visite qui essaie et non par texte déposé.
  */
 export async function ouvrirUneSession(
   adresse: string,
   sansCompte = false,
+  arrivee: Arrivee | null = null,
 ): Promise<OuvertureDeSession> {
   const ipHash = empreinteDeLAdresse(adresse);
 
@@ -56,6 +62,8 @@ export async function ouvrirUneSession(
     data: { ipHash },
     select: { id: true },
   });
+
+  if (arrivee) await compterUnPassage(arrivee, "essais");
 
   return { ouverte: true, sessionId: session.id };
 }

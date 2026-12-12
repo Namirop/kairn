@@ -9,6 +9,7 @@ import {
   PANNES_TOLEREES,
 } from "@/lib/db/essais-de-la-visite";
 import { ouvrirUneSession } from "@/lib/db/session-anonyme";
+import type { Arrivee } from "@/lib/domain/arrivee";
 import {
   CARACTERES_MAXIMUM,
   defautDeLongueur,
@@ -68,6 +69,8 @@ export async function deposerSansCompte(
   t: TraduireLesRefus = textesDesRefus(),
   /** Figée sur le dépôt. Le défaut sert aux scripts. */
   langue: Langue = "FR",
+  /** Nul pour un script : son essai n'entre pas dans les totaux. */
+  arrivee: Arrivee | null = null,
 ): Promise<ResultatDepotAnonyme> {
   const valide = schemaAnonyme(t).safeParse({ texte });
 
@@ -93,7 +96,7 @@ export async function deposerSansCompte(
   const session =
     visite === "ouverte" && sessionExistante
       ? { ouverte: true as const, sessionId: sessionExistante }
-      : await ouvrirUneSession(adresse, sansLimite);
+      : await ouvrirUneSession(adresse, sansLimite, arrivee);
 
   if (!session.ouverte) return { ok: false, motif: t("essai.tropDeDepots") };
 
