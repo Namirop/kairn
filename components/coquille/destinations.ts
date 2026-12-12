@@ -3,6 +3,7 @@ import {
   CircleUser,
   Coins,
   Flag,
+  Funnel,
   MessageSquareWarning,
   Gauge,
   Inbox,
@@ -44,6 +45,7 @@ export const DESTINATIONS_ADMIN: Destination[] = [
   { href: ROUTES.admin, libelle: "synthese", icone: Gauge, exact: true },
   { href: ROUTES.adminDepense, libelle: "depense", icone: Coins },
   { href: ROUTES.adminComptes, libelle: "comptes", icone: Users },
+  { href: ROUTES.adminEntonnoir, libelle: "entonnoir", icone: Funnel },
   { href: ROUTES.adminContenu, libelle: "contenu", icone: Layers },
   { href: ROUTES.adminSignalements, libelle: "signalements", icone: Flag },
   // « Retours » : même contrainte, et à ne pas confondre avec les signalements.

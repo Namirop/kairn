@@ -16,8 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Les chiffres suivent le code et se changent avec lui : sept jours =
  * `JOURS_AVANT_OUBLI`, six heures = fenêtre de restauration de la base de prod.
- * L'audience a sa rubrique : « aucun cookie de mesure » se lirait « aucune
- * mesure ». L'empreinte d'IP est une donnée personnelle : hacher pseudonymise.
+ * Tout cookie posé figure à la rubrique des cookies, avec sa durée. L'audience
+ * a la sienne : deux mesures, dont une sans cookie, s'y distinguent. L'empreinte d'IP est une donnée personnelle : hacher pseudonymise.
  * Le rappel repose sur le contrat : `dailyReminderEnabled` est vrai par défaut,
  * et un consentement pré-coché n'en est pas un.
  */
@@ -41,9 +41,17 @@ const RUBRIQUES: Rubrique[] = [
   },
   {
     titre: "cookies.titre",
-    corps: ["cookies.p1", "cookies.p2", "cookies.p3", "cookies.p4", "cookies.p5", "cookies.p6"],
+    corps: [
+      "cookies.p1",
+      "cookies.p2",
+      "cookies.p3",
+      "cookies.p4",
+      "cookies.p5",
+      "cookies.p6",
+      "cookies.p7",
+    ],
   },
-  { titre: "audience.titre", corps: ["audience.p1", "audience.p2", "audience.p3"] },
+  { titre: "audience.titre", corps: ["audience.p1", "audience.p2", "audience.p3", "audience.p4"] },
   {
     titre: "sousTraitants.titre",
     corps: [

@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { arriveeDuVisiteur } from "@/lib/auth/arrivee";
 import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { adresseDuVisiteur, lireLaVisite, poserLaVisite } from "@/lib/auth/visite";
@@ -29,6 +30,7 @@ export async function essayerAction(_precedent: EtatEssai, donnees: FormData): P
     await lireLaVisite(),
     await getTranslations("depots.refus"),
     await langueDeLaRequete(),
+    await arriveeDuVisiteur(),
   );
 
   if (!resultat.ok) return { erreur: resultat.motif };

@@ -1,6 +1,15 @@
 import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse, type NextRequest } from "next/server";
+import { OPTIONS_DU_COOKIE_D_ARRIVEE } from "@/lib/auth/arrivee";
 import { PARAMETRE_DE_SUITE, ROUTES } from "@/lib/auth/routes";
+import {
+  COOKIE_D_ARRIVEE,
+  ecrireLArriveeRetenue,
+  LIENS_COURTS,
+  premiereArrivee,
+  type Arrivee,
+  type LienCourt,
+} from "@/lib/domain/arrivee";
 import { langueDepuisCode, langueDevinee } from "@/lib/domain/langue-devinee";
 import { adressePublique, EN_TETE_DU_CHEMIN, estPagePublique } from "@/lib/i18n/adresses";
 import { COOKIE_DE_LANGUE, EN_TETE_DE_LANGUE, LOCALE } from "@/lib/i18n/langues";
@@ -40,22 +49,35 @@ export function proxy(request: NextRequest) {
   return NextResponse.redirect(destination);
 }
 
-/**
- * Les liens courts des bios TikTok, un par compte. Ils servent l'accueil sans
- * changer d'adresse : l'onglet Pages de Vercel Analytics compte ainsi les
- * visites de chaque bio sur le plan gratuit, où les paramètres UTM ne se
- * lisent pas.
- */
-const LIENS_COURTS: Record<string, Langue> = { "/tt": "FR", "/en/tt": "EN" };
-
-function servirUnLienCourt(request: NextRequest, langue: Langue): NextResponse {
+function servirUnLienCourt(request: NextRequest, { langue, arrivee }: LienCourt): NextResponse {
   const reponse = NextResponse.rewrite(
     versLaPage(request, "/"),
     avecLaLangue(request, langue, "/"),
   );
 
+  retenirLArrivee(request, reponse, arrivee);
+
   // Le compte anglais retient l'anglais, comme `/en` ; le français ne pose rien.
   return langue === "EN" ? retenir(reponse, langue) : reponse;
+}
+
+/**
+ * Le canal de la première arrivée, pour les totaux du jour. Posé sur l'accueil
+ * servi, jamais sur une redirection : `/fr/tt` passerait pour une arrivée
+ * directe. Un compte connecté n'arrive pas, il revient.
+ */
+function retenirLArrivee(request: NextRequest, reponse: NextResponse, arrivee: Arrivee): void {
+  if (getSessionCookie(request)) return;
+
+  const retenue = premiereArrivee(request.cookies.get(COOKIE_D_ARRIVEE)?.value, arrivee);
+
+  if (!retenue) return;
+
+  reponse.cookies.set(
+    COOKIE_D_ARRIVEE,
+    ecrireLArriveeRetenue(retenue),
+    OPTIONS_DU_COOKIE_D_ARRIVEE,
+  );
 }
 
 /** Le choix retenu un an, pour les pages qu'on visite sans compte. */
@@ -96,10 +118,14 @@ function servirLaLangue(request: NextRequest, langue: Langue, reste: string): Ne
     return retenir(NextResponse.redirect(versLaPage(request, reste)), langue);
   }
 
-  return retenir(
-    NextResponse.rewrite(versLaPage(request, reste), avecLaLangue(request, langue, reste)),
-    langue,
+  const reponse = NextResponse.rewrite(
+    versLaPage(request, reste),
+    avecLaLangue(request, langue, reste),
   );
+
+  if (reste === ROUTES.accueil) retenirLArrivee(request, reponse, "direct");
+
+  return retenir(reponse, langue);
 }
 
 function orienter(request: NextRequest): NextResponse {
@@ -116,13 +142,18 @@ function orienter(request: NextRequest): NextResponse {
     );
   }
 
-  return NextResponse.next(avecLaLangue(request, "FR", request.nextUrl.pathname));
+  const reponse = NextResponse.next(avecLaLangue(request, "FR", request.nextUrl.pathname));
+
+  if (request.nextUrl.pathname === ROUTES.accueil) retenirLArrivee(request, reponse, "direct");
+
+  return reponse;
 }
 
 export const config = {
   matcher: [
     "/",
     "/tt",
+    "/ig",
     "/en",
     "/en/:path*",
     "/fr",

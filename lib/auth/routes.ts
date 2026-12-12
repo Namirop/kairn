@@ -16,6 +16,7 @@ export const ROUTES = {
   admin: "/admin",
   adminDepense: "/admin/depense",
   adminComptes: "/admin/comptes",
+  adminEntonnoir: "/admin/entonnoir",
   adminContenu: "/admin/contenu",
   adminSignalements: "/admin/signalements",
   adminRetours: "/admin/retours",

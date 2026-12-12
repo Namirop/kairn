@@ -9,6 +9,7 @@ export const navigation: Messages["navigation"] = {
   synthese: "Overview",
   depense: "Spend",
   comptes: "Accounts",
+  entonnoir: "Funnel",
   contenu: "Content",
   signalements: "Reports",
   retours: "Feedback",

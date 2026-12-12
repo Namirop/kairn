@@ -11,6 +11,7 @@ export const navigation = {
   synthese: "Synthèse",
   depense: "Dépense",
   comptes: "Comptes",
+  entonnoir: "Entonnoir",
   contenu: "Contenu",
   signalements: "Signalements",
   retours: "Retours",
