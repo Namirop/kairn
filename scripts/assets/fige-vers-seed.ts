@@ -8,6 +8,7 @@ import type {
 } from "@/prisma/seed/types-du-corpus";
 import { rejouer } from "@/prisma/seed/rejeu";
 import type { DepotDAssets, VariantDAssets } from "@/scripts/assets/fige";
+import { sujetDeCle } from "@/scripts/assets/sujets";
 import { langueDuDepot } from "@/scripts/evaluation/corpus";
 
 /**
@@ -100,24 +101,49 @@ function etatDe(passages: ReviewDuCorpus[], archive: boolean, maintenant: Date):
   return etatApresRevision(card.scheduledDays, reussites, false);
 }
 
-export function construireLeCorpus(depots: DepotDAssets[], maintenant: Date): InputDuCorpus[] {
+/**
+ * Les deux concepts de la session filmée d'abord : à urgence égale, l'application
+ * sert les concepts neufs dans l'ordre de leur création.
+ */
+function ceuxDeLaVideoDAbord(depot: DepotDAssets): DepotDAssets["concepts"] {
+  const { vraiFauxDeVideo, trouDeVideo } = sujetDeCle(depot.cle);
+  const rang = ({ variants }: DepotDAssets["concepts"][number]): number => {
+    if (variants.some((v) => v.question === vraiFauxDeVideo)) return 0;
+    if (variants.some((v) => v.cloze?.sentence === trouDeVideo.phrase)) return 1;
+
+    return 2;
+  };
+
+  return [...depot.concepts].sort((un, autre) => rang(un) - rang(autre));
+}
+
+/**
+ * @param neuf  le dépôt vient d'être découpé : aucun passage, tout est dû aujourd'hui.
+ */
+export function construireLeCorpus(
+  depots: DepotDAssets[],
+  maintenant: Date,
+  neuf = false,
+): InputDuCorpus[] {
   return depots.map((depot) => {
     const profil = PROFIL;
-    const concepts = depot.concepts.filter((concept) => concept.variants.length > 0);
+    const concepts = (neuf ? ceuxDeLaVideoDAbord(depot) : depot.concepts).filter(
+      (concept) => concept.variants.length > 0,
+    );
     let maxJour = 0;
 
     const atoms: AtomDuCorpus[] = concepts.map((concept, index) => {
       const recent = profil.recents[index % profil.recents.length] ?? 0;
       const famille = profil.familles[index % profil.familles.length] ?? "REVISION";
-      const passages = historique(famille, profil.anchor, recent);
-      const archive = profil.archiver !== undefined && index < profil.archiver;
+      const passages = neuf ? [] : historique(famille, profil.anchor, recent);
+      const archive = !neuf && profil.archiver !== undefined && index < profil.archiver;
 
       for (const [joursEcoules] of passages) maxJour = Math.max(maxJour, joursEcoules);
 
       return {
         concept: concept.concept,
         tags: concept.tags,
-        state: etatDe(passages, archive, maintenant),
+        state: neuf ? "LEARNING" : etatDe(passages, archive, maintenant),
         historique: passages,
         ...(archive ? { archiveIlYAJours: recent } : {}),
         variants: concept.variants.map(versSeedVariant),
@@ -129,7 +155,7 @@ export function construireLeCorpus(depots: DepotDAssets[], maintenant: Date): In
       sourceType: depot.estImage ? "IMAGE" : "TEXT",
       ...(depot.estImage ? { extractedText: depot.texte } : {}),
       langue: langueDuDepot(depot.nom),
-      deposeIlYAJours: maxJour + 2,
+      deposeIlYAJours: neuf ? 0 : maxJour + 2,
       atoms,
     };
   });

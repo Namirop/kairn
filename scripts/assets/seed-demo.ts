@@ -23,6 +23,7 @@ import { statsDeDemo } from "@/scripts/assets/stats-de-demo";
  *
  *   npm run assets:seed
  *   npm run assets:seed -- --sujets langues-fr     # un seul dépôt : une série de captures
+ *   npm run assets:seed -- --sujets langues-fr --neuf   # tout juste déposé : les vidéos
  */
 
 /** Les clés passées à `--sujets`, ou null pour tout le figé. */
@@ -50,7 +51,7 @@ async function main(): Promise<void> {
   await effacerLeCompteDeDemonstration();
   const userId = await creerLeCompteDeDemonstration();
 
-  const corpus = construireLeCorpus(depots, maintenant);
+  const corpus = construireLeCorpus(depots, maintenant, process.argv.includes("--neuf"));
   const { reviewedAt } = await ecrireLeCorpus(userId, corpus, maintenant);
   await ecrireLUsageQuotidien(userId, FUSEAU_DE_DEMONSTRATION, reviewedAt);
 
