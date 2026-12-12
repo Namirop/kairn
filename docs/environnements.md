@@ -61,7 +61,7 @@ essais, et en révoquer une sans casser l'autre.
 
 #### Fabriquer un secret
 
-`BETTER_AUTH_SECRET` et `CRON_SECRET` ne viennent d'aucun service : ce sont
+`BETTER_AUTH_SECRET`, `CRON_SECRET` et `ENTONNOIR_SECRET` ne viennent d'aucun service : ce sont
 simplement des chaînes que personne ne peut deviner. Elles se génèrent en local,
 une valeur différente par secret et par environnement :
 
@@ -326,6 +326,7 @@ ni ne se régénèrent, elles **disparaissent**.
 | `DATABASE_URL`, `DIRECT_URL`                                                     | Adresses — celles du projet Neon de production                                                                                                   |
 | `BETTER_AUTH_SECRET`                                                             | Secret — **neuf**                                                                                                                                |
 | `CRON_SECRET`                                                                    | Secret — **neuf**                                                                                                                                |
+| `ENTONNOIR_SECRET`                                                               | Secret — **neuf**                                                                                                                                |
 | `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`, `RESEND_API_KEY`                      | Secrets — clés distinctes de celles de développement ; la clé OpenRouter du produit n'est pas celle du banc                                      |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`                                     | Secrets — la clé `sk_live_…` et le secret de l'endpoint de production, jamais ceux du mode test                                                  |
 | `BETTER_AUTH_URL`                                                                | Adresse — le domaine public, sans slash final                                                                                                    |

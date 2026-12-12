@@ -27,7 +27,7 @@ par `callAI()`.
 
 ```
 app/          (marketing) landing et champ de dépôt · (auth) · (app) application connectée
-              (apercu) rendus isolés pour les captures · api/ crons, webhook, export, fuseau
+              (apercu) rendus isolés pour les captures · api/ crons, webhook, exports, fuseau, arrivée
 components/   ui/ primitives retokenisées · cairn/ · un dossier par domaine
 lib/          domain/ logique pure · db/ seul accès à Prisma · ai/ callAI et ses ponts
               jobs/ la file · depots/ le geste de dépôt · cron/ · images/ · auth/ · email/
@@ -223,6 +223,33 @@ par son /64 ([prefixe-de-l-adresse.ts](../lib/domain/prefixe-de-l-adresse.ts)) :
 détient tout le bloc et changerait d'adresse à chaque requête. Aucune IP n'est conservée :
 `AnonymousSession.ipHash` porte un SHA-256 tronqué, salé par `BETTER_AUTH_SECRET`.
 
+## D'où viennent les visiteurs
+
+Chaque bio a son lien court (`/tt`, `/en/tt`, `/ig`, `/en/ig`, dans
+[arrivee.ts](../lib/domain/arrivee.ts)), servi sur l'accueil sans changer d'adresse. On mesure ce que
+chaque canal amène sans suivre personne : `ArriveeQuotidienne` tient une ligne par jour UTC et par
+canal, trois compteurs, et aucun lien vers une visite ou un compte.
+
+| Étape       | Comptée                                                             | Par                                                               |
+| ----------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Visite      | une fois par visiteur, quand l'accueil s'affiche dans un navigateur | [`POST /api/arrivee`](../app/api/arrivee/route.ts)                |
+| Essai       | à l'ouverture d'une `AnonymousSession`, pas à chaque texte déposé   | [session-anonyme.ts](../lib/db/session-anonyme.ts)                |
+| Inscription | à la création du compte, par code ou par Google                     | le hook `user.create.after` de [config.ts](../lib/auth/config.ts) |
+
+Le cookie `kairn_arrivee` dit seulement quelle ligne augmenter. [proxy.ts](../proxy.ts) le pose sur
+l'accueil s'il est absent, donc la première arrivée gagne, pour trente jours. Il porte le canal et
+une marque une fois la visite comptée, jamais d'identifiant. Le proxy n'a pas la base : c'est la page
+qui appelle la route, ce qui écarte aussi les robots sans script. Un compte connecté n'est pas
+compté. Sans cookie, un essai ou une inscription va à `direct`, et une visite n'est pas comptée.
+
+Les totaux sous-estiment les canaux : un essai fait dans le navigateur intégré d'un réseau social puis
+une inscription dans un autre navigateur comptent séparément, la seconde en `direct`. Un compteur en
+panne se journalise et ne bloque ni l'essai ni l'inscription.
+
+`/admin/entonnoir` les lit en cumuls et jour par jour. `GET /api/admin/entonnoir?jours=30` les rend en
+JSON Lines, une ligne par jour et par canal, zéros compris, depuis le premier jour mesuré et jusqu'au
+jour en cours, qui monte encore. Il exige `Authorization: Bearer $ENTONNOIR_SECRET`.
+
 ## Compte et données
 
 La connexion passe par un code à six chiffres reçu par email : trois essais, dix minutes, stocké
@@ -258,13 +285,13 @@ fois par compte, par type et par jour local (`EmailDelivery`). Les cadences sont
 Les tests unitaires couvrent `lib/domain/` et quelques modules purs ([vitest.config.mts](../vitest.config.mts)).
 Le reste se prouve à l'exécution, contre une vraie base :
 
-| Commande                 | Ce qu'elle prouve                                                                                  |
-| ------------------------ | -------------------------------------------------------------------------------------------------- |
-| `verifier:ai`            | Rien ne sort en mock ; le plafond refuse avant d'émettre et tient sous 25 réservations simultanées |
-| `verifier:ingestion`     | Le pipeline de bout en bout, échecs, quotas, dépôt sans compte et sa reprise                       |
-| `verifier:session`       | Révision, série autour de minuit local, suppression de compte sans ligne restante                  |
-| `verifier:abus`          | Compteurs sous concurrence, remboursement, propriété des ressources, repli                         |
-| `verifier:depot-anonyme` | Le chemin public sur un corpus, à sec sauf `--emettre`                                             |
+| Commande                 | Ce qu'elle prouve                                                                                   |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| `verifier:ai`            | Rien ne sort en mock ; le plafond refuse avant d'émettre et tient sous 25 réservations simultanées  |
+| `verifier:ingestion`     | Le pipeline de bout en bout, échecs, quotas, dépôt sans compte et sa reprise                        |
+| `verifier:session`       | Révision, série autour de minuit local, totaux par canal, suppression de compte sans ligne restante |
+| `verifier:abus`          | Compteurs sous concurrence, remboursement, propriété des ressources, repli                          |
+| `verifier:depot-anonyme` | Le chemin public sur un corpus, à sec sauf `--emettre`                                              |
 
 Les quatre premières arment un piège sur `fetch` et échouent si une requête part vers un hôte de
 modèle ; ces hôtes sont listés dans

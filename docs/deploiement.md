@@ -108,6 +108,7 @@ tout le monde — d'où l'intérêt de le poser une bonne fois avant l'ouverture
 | `EMAIL_FROM`            | Expéditeur, sur le domaine vérifié chez Resend. Obligatoire.                                    |
 | `EMAIL_ALERTES`         | Destinataire des alertes d'exploitation. Absente, elles ne partent pas et le journal le dit.    |
 | `CRON_SECRET`           | Jeton des routes cron. Voir la section « Les passages planifiés ».                              |
+| `ENTONNOIR_SECRET`      | Jeton de l'export de l'entonnoir. Absente, `/api/admin/entonnoir` refuse tout.                  |
 | `BATTEMENT_JOBS_URL`    | Heartbeat Better Stack de `/api/cron/jobs`. Absente, la route tourne sans être surveillée.      |
 | `BATTEMENT_RAPPELS_URL` | Idem pour `/api/cron/rappels`.                                                                  |
 
@@ -391,6 +392,7 @@ qui marche.
       `/signalements`, son ancienne adresse, aussi
 - [ ] L'export de données rend un fichier, la suppression de compte efface tout
 - [ ] Les deux routes planifiées répondent avec le jeton, et refusent sans lui
+- [ ] `/api/admin/entonnoir` répond avec son jeton, et refuse sans lui
 - [ ] Le déclencheur externe les appelle vraiment — vérifier un passage dans ses
       journaux, pas seulement sa configuration
 - [ ] Une ingestion réelle écrit bien une ligne dans `AiCall`, avec son coût
