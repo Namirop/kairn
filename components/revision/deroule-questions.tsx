@@ -6,7 +6,6 @@ import { EnonceDeQuestion } from "@/components/revision/enonce-de-question";
 import { JeterLaPierre } from "@/components/revision/jeter-la-pierre";
 import { demandeUneProduction } from "@/lib/domain/geste-attendu";
 import { PierreJetee } from "@/components/revision/pierre-jetee";
-import { reponseDeSecours } from "@/components/revision/reponse-de-secours";
 import {
   useSuiteDeQuestions,
   type PassageDonne,
@@ -76,7 +75,7 @@ export function DerouleQuestions({
     >
       {suite.jetee ? (
         <PierreJetee
-          {...reponseDeSecours(question)}
+          question={question}
           enCours={suite.enCours}
           dernier={suite.dernier}
           onSuite={() => void suite.suivre("AGAIN")}

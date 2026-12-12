@@ -1,8 +1,9 @@
 import { Fragment, type ReactNode } from "react";
 import { JETON, jetonInsecable } from "@/components/typographie/texte-technique";
 import { releverLeCodeCite } from "@/lib/domain/code-sous-guillemets";
+import { espacesInsecables } from "@/lib/domain/espaces-insecables";
 import { segmentsDeCode } from "@/lib/domain/texte-code";
-import { TROU } from "@/lib/domain/reponse-cloze";
+import { morceauxAutourDuTrou } from "@/lib/domain/trou-et-ses-signes";
 
 /**
  * La phrase d'un texte à trou. Le code se découpe avant de chercher le trou :
@@ -63,18 +64,19 @@ export function PhraseTrouee({
       {segmentsDeCode(releverLeCodeCite(phrase)).map((segment, rang) => {
         // Parfois deux trous : la lecture creuse le terme réécrit en clair dans
         // la phrase, le même mot deux fois. Voir `phraseSansDevoilement`.
-        const morceaux = segment.texte.split(TROU);
-        const contenu: ReactNode =
-          morceaux.length === 1
-            ? segment.texte
-            : morceaux.map((morceau, place) => (
-                <Fragment key={place}>
-                  {place > 0 ? (
-                    <Trou comble={comble} dansDuCode={segment.code} fond={fond} />
-                  ) : null}
-                  {morceau}
-                </Fragment>
-              ));
+        const texte = segment.code ? segment.texte : espacesInsecables(segment.texte);
+        const contenu: ReactNode = morceauxAutourDuTrou(texte).map((morceau, place) =>
+          morceau.type === "texte" ? (
+            <Fragment key={place}>{morceau.texte}</Fragment>
+          ) : (
+            // Comblé, le trou est du texte, parfois long : il doit pouvoir se couper.
+            <span key={place} className={comble === null ? "whitespace-nowrap" : undefined}>
+              {morceau.avant}
+              <Trou comble={comble} dansDuCode={segment.code} fond={fond} />
+              {morceau.apres}
+            </span>
+          ),
+        );
 
         return segment.code ? (
           // Court, insécable (coupé, il se lit comme deux termes) ; long, il se

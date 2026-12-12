@@ -17,6 +17,8 @@ export const question = {
     bonneOption: "Bonne réponse.",
     choixFaux: "Ton choix, faux.",
   },
+  /** Les deux choix d'un vrai ou faux, qui arrivent sans langue. */
+  vraiOuFaux: { VRAI: "Vrai", FAUX: "Faux" },
   jeterLaPierre: "Je jette la pierre",
   nonRetrouve: "Noté comme non retrouvé.",
   ouverte: {
