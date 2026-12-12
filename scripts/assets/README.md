@@ -44,8 +44,17 @@ en français, pas traduits.
 la langue du sujet, puis tire la série mobile : le dépôt collé, ses concepts,
 chaque format de question posé puis répondu (juste et faux pour les formats
 fermés, révélé pour les ouverts), la session, le tableau du jour et la
-progression. Tout ce qu'on lit sur une série vient du même texte. La landing
-est tirée au téléphone et au bureau, dans les deux langues. Options :
+progression. Tout ce qu'on lit sur une série vient du même texte.
+
+Un écran coupé par la barre basse n'entre pas dans la banque. Pour chaque format,
+le script essaie les questions du dépôt, de la plus courte à la plus longue, et
+garde la première qui tient une fois répondue ; si aucune ne tient, il le dit et
+saute l'écran. Pour la session, il retire du compte de démo les questions trop
+longues jusqu'à en servir une qui tient. Les vrai ou faux ne sont pas tirés en
+anglais : l'application écrit leurs deux choix en français
+(`lib/domain/choix-proposes.ts`).
+
+La landing est tirée au téléphone et au bureau, dans les deux langues. Options :
 
 ```bash
 npm run assets:captures -- --sujets langues-fr,etudiants-en --ecrans depot,question-qcm-faux --sans-landing

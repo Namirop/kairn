@@ -53,9 +53,9 @@ function historique(famille: Famille, anchor: number, recent: number): ReviewDuC
   }
 
   if (famille === "REVISION") {
-    // Deux réussites, sous `REUSSITES_POUR_CONSOLIDER` : l'Atom reste en
-    // REVIEWING même quand l'intervalle dépasse trois semaines.
-    return [jour(anchor, "GOOD"), jour(recent, "GOOD")];
+    // Deux réussites rapprochées, sous `REUSSITES_POUR_CONSOLIDER` : l'Atom reste
+    // en REVIEWING et son échéance tombe dans la semaine, que le tableau affiche.
+    return [jour(recent + 1, "GOOD"), jour(recent, "GOOD")];
   }
 
   return [jour(recent + 3, "AGAIN"), jour(recent + 1, "HARD"), jour(recent, "GOOD")];

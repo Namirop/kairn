@@ -15,10 +15,7 @@
       "concepts": [
         {
           "concept": "« to get the hang of something » signifie prendre le coup de main, piger le truc. Exemple : « Don't worry, you'll get the hang of it. »",
-          "tags": [
-            "anglais",
-            "expressions"
-          ],
+          "tags": ["anglais", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -31,14 +28,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Don't worry, you'll get the ___ of it.",
-                "accepted": [
-                  "hang"
-                ],
-                "leurres": [
-                  "feel",
-                  "grip",
-                  "knack"
-                ]
+                "accepted": ["hang"],
+                "leurres": ["feel", "grip", "knack"]
               }
             },
             {
@@ -85,10 +76,7 @@
         },
         {
           "concept": "« to figure out » signifie comprendre ou trouver la solution à force d'y réfléchir. Exemple : « I can't figure out how this works. »",
-          "tags": [
-            "anglais",
-            "expressions"
-          ],
+          "tags": ["anglais", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -101,15 +89,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "I can't ___ how this works.",
-                "accepted": [
-                  "figure out",
-                  "figure"
-                ],
-                "leurres": [
-                  "work out",
-                  "call out",
-                  "sort through"
-                ]
+                "accepted": ["figure out", "figure"],
+                "leurres": ["work out", "call out", "sort through"]
               }
             },
             {
@@ -151,10 +132,7 @@
         },
         {
           "concept": "« to call it a day » signifie s'arrêter là pour aujourd'hui, en général après le travail. Exemple : « It's late, let's call it a day. »",
-          "tags": [
-            "anglais",
-            "expressions"
-          ],
+          "tags": ["anglais", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -167,14 +145,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "It's late, let's ___ it a day.",
-                "accepted": [
-                  "call"
-                ],
-                "leurres": [
-                  "make",
-                  "take",
-                  "leave"
-                ]
+                "accepted": ["call"],
+                "leurres": ["make", "take", "leave"]
               }
             },
             {
@@ -221,10 +193,7 @@
         },
         {
           "concept": "« to run late » signifie être en retard, ou sur le point de l'être. Exemple : « Sorry, I'm running late, start without me. »",
-          "tags": [
-            "anglais",
-            "expressions"
-          ],
+          "tags": ["anglais", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -272,26 +241,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "I'm sorry, I'm ___.",
-                "accepted": [
-                  "running late",
-                  "run late",
-                  "running behind"
-                ],
-                "leurres": [
-                  "running fast",
-                  "running early",
-                  "running home"
-                ]
+                "accepted": ["running late", "run late", "running behind"],
+                "leurres": ["running fast", "running early", "running home"]
               }
             }
           ]
         },
         {
           "concept": "« to look forward to » se construit avec un verbe en -ing et signifie avoir hâte de : on dit « I'm looking forward to seeing you », jamais « to see you ».",
-          "tags": [
-            "anglais",
-            "grammaire"
-          ],
+          "tags": ["anglais", "grammaire"],
           "uncertain": false,
           "variants": [
             {
@@ -304,14 +262,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "I'm looking forward to seeing you, jamais I'm looking forward to ___ you.",
-                "accepted": [
-                  "see"
-                ],
-                "leurres": [
-                  "seen",
-                  "saw",
-                  "seeing"
-                ]
+                "accepted": ["see"],
+                "leurres": ["seen", "saw", "seeing"]
               }
             },
             {
@@ -349,24 +301,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "I'm looking forward to ___ this dish.",
-                "accepted": [
-                  "eating"
-                ],
-                "leurres": [
-                  "eat",
-                  "ate",
-                  "eaten"
-                ]
+                "accepted": ["eating"],
+                "leurres": ["eat", "ate", "eaten"]
               }
             }
           ]
         },
         {
           "concept": "« actually » signifie « en fait » ; c'est un faux ami, il ne veut pas dire « actuellement », qui se dit « currently ».",
-          "tags": [
-            "anglais",
-            "faux-amis"
-          ],
+          "tags": ["anglais", "faux-amis"],
           "uncertain": false,
           "variants": [
             {
@@ -375,12 +318,7 @@
               "question": "Que signifie le mot anglais « actually » ?",
               "answerKey": "Il signifie « en fait ».",
               "estVraie": null,
-              "options": [
-                "En fait",
-                "Réellement rapide",
-                "Actuellement",
-                "Au moment présent"
-              ],
+              "options": ["En fait", "Réellement rapide", "Actuellement", "Au moment présent"],
               "correctIndex": 0,
               "cloze": null
             },
@@ -414,24 +352,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "___, I've already arrived.",
-                "accepted": [
-                  "Actually"
-                ],
-                "leurres": [
-                  "Currently",
-                  "Presently",
-                  "Recently"
-                ]
+                "accepted": ["Actually"],
+                "leurres": ["Currently", "Presently", "Recently"]
               }
             }
           ]
         },
         {
           "concept": "« eventually » signifie « finalement, au bout du compte » ; c'est un faux ami, « éventuellement » se dit « possibly ».",
-          "tags": [
-            "anglais",
-            "faux-amis"
-          ],
+          "tags": ["anglais", "faux-amis"],
           "uncertain": false,
           "variants": [
             {
@@ -479,24 +408,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "After many tries, she ___ succeeded.",
-                "accepted": [
-                  "eventually"
-                ],
-                "leurres": [
-                  "possibly",
-                  "frequently",
-                  "hardly"
-                ]
+                "accepted": ["eventually"],
+                "leurres": ["possibly", "frequently", "hardly"]
               }
             }
           ]
         },
         {
           "concept": "« it's not my cup of tea » signifie que ce n'est pas le truc de la personne, que ça ne lui plaît pas trop.",
-          "tags": [
-            "anglais",
-            "expressions"
-          ],
+          "tags": ["anglais", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -544,24 +464,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Hiking? It's not my cup of ___.",
-                "accepted": [
-                  "tea"
-                ],
-                "leurres": [
-                  "coffee",
-                  "juice",
-                  "milk"
-                ]
+                "accepted": ["tea"],
+                "leurres": ["coffee", "juice", "milk"]
               }
             }
           ]
         },
         {
           "concept": "« I'm on it » signifie « je m'en occupe », que c'est en cours.",
-          "tags": [
-            "anglais",
-            "expressions"
-          ],
+          "tags": ["anglais", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -609,24 +520,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Don't worry about the bug, I'm ___ it.",
-                "accepted": [
-                  "on"
-                ],
-                "leurres": [
-                  "at",
-                  "for",
-                  "in"
-                ]
+                "accepted": ["on"],
+                "leurres": ["at", "for", "in"]
               }
             }
           ]
         },
         {
           "concept": "« no wonder » signifie « pas étonnant que ». Exemple : « No wonder you're tired, you slept four hours. »",
-          "tags": [
-            "anglais",
-            "expressions"
-          ],
+          "tags": ["anglais", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -639,14 +541,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "No ___ you're tired, you slept four hours.",
-                "accepted": [
-                  "wonder"
-                ],
-                "leurres": [
-                  "matter",
-                  "doubt",
-                  "shame"
-                ]
+                "accepted": ["wonder"],
+                "leurres": ["matter", "doubt", "shame"]
               }
             },
             {
@@ -706,10 +602,7 @@
       "concepts": [
         {
           "concept": "The Spanish phrase \"echar de menos\" means \"to miss\" someone or something — \"Te echo de menos\" means \"I miss you\".",
-          "tags": [
-            "spanish-vocab",
-            "expressions"
-          ],
+          "tags": ["spanish-vocab", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -722,16 +615,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "\"Te ___ de menos\" means \"I miss you\".",
-                "accepted": [
-                  "echo",
-                  "echas",
-                  "echa"
-                ],
-                "leurres": [
-                  "tengo",
-                  "busco",
-                  "paso"
-                ]
+                "accepted": ["echo", "echas", "echa"],
+                "leurres": ["tengo", "busco", "paso"]
               }
             },
             {
@@ -773,10 +658,7 @@
         },
         {
           "concept": "In Latin America, people often say \"te extraño\" instead of \"te echo de menos\" to express missing someone.",
-          "tags": [
-            "spanish-vocab",
-            "regional-variation"
-          ],
+          "tags": ["spanish-vocab", "regional-variation"],
           "uncertain": false,
           "variants": [
             {
@@ -789,15 +671,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "In Latin America, people often say \"te ___\" instead of \"te echo de menos\" to express missing someone.",
-                "accepted": [
-                  "extraño",
-                  "extrano"
-                ],
-                "leurres": [
-                  "busco",
-                  "necesito",
-                  "recuerdo"
-                ]
+                "accepted": ["extraño", "extrano"],
+                "leurres": ["busco", "necesito", "recuerdo"]
               }
             },
             {
@@ -826,12 +701,7 @@
               "question": "A Spanish speaker from Latin America wants to tell someone they miss them, following the regional preference described. Which phrase would they most likely use?",
               "answerKey": "In Latin America, people often say \"te extraño\" instead of \"te echo de menos\".",
               "estVraie": null,
-              "options": [
-                "Te echo de menos",
-                "Te tengo ganas",
-                "Te extraño",
-                "Te busco mucho"
-              ],
+              "options": ["Te echo de menos", "Te tengo ganas", "Te extraño", "Te busco mucho"],
               "correctIndex": 2,
               "cloze": null
             }
@@ -839,10 +709,7 @@
         },
         {
           "concept": "The Spanish construction \"tener ganas de\" + infinitive means \"to feel like doing something\" — \"Tengo ganas de salir esta noche\" means \"I feel like going out tonight\".",
-          "tags": [
-            "spanish-vocab",
-            "expressions"
-          ],
+          "tags": ["spanish-vocab", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -855,14 +722,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "\"Tengo ganas de ___ esta noche\" means \"I feel like going out tonight\".",
-                "accepted": [
-                  "salir"
-                ],
-                "leurres": [
-                  "comer",
-                  "dormir",
-                  "bailar"
-                ]
+                "accepted": ["salir"],
+                "leurres": ["comer", "dormir", "bailar"]
               }
             },
             {
@@ -904,10 +765,7 @@
         },
         {
           "concept": "The Spanish phrase \"me cae bien\" means \"I like him or her as a person\", and works like \"gustar\" where the person liked is the grammatical subject.",
-          "tags": [
-            "spanish-vocab",
-            "expressions"
-          ],
+          "tags": ["spanish-vocab", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -935,15 +793,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "`me cae bien` works like `gustar`, where the person liked is the grammatical ___.",
-                "accepted": [
-                  "subject",
-                  "grammatical subject"
-                ],
-                "leurres": [
-                  "object",
-                  "predicate",
-                  "adjective"
-                ]
+                "accepted": ["subject", "grammatical subject"],
+                "leurres": ["object", "predicate", "adjective"]
               }
             },
             {
@@ -956,14 +807,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "In `Me cae bien Juan`, ___ is the grammatical subject, not the speaker.",
-                "accepted": [
-                  "Juan"
-                ],
-                "leurres": [
-                  "Me",
-                  "bien",
-                  "cae"
-                ]
+                "accepted": ["Juan"],
+                "leurres": ["Me", "bien", "cae"]
               }
             },
             {
@@ -980,10 +825,7 @@
         },
         {
           "concept": "The Spanish phrase \"me cae mal\" is the opposite of \"me cae bien\" — it means disliking someone as a person.",
-          "tags": [
-            "spanish-vocab",
-            "expressions"
-          ],
+          "tags": ["spanish-vocab", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -1021,14 +863,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "`me cae mal` is the ___ of `me cae bien`, meaning to dislike someone as a person.",
-                "accepted": [
-                  "opposite"
-                ],
-                "leurres": [
-                  "synonym",
-                  "translation",
-                  "intensifier"
-                ]
+                "accepted": ["opposite"],
+                "leurres": ["synonym", "translation", "intensifier"]
               }
             },
             {
@@ -1045,10 +881,7 @@
         },
         {
           "concept": "The Spanish phrase \"dar igual\" means \"to not matter\" — \"Me da igual\" means \"I don't mind, it's all the same to me\".",
-          "tags": [
-            "spanish-vocab",
-            "expressions"
-          ],
+          "tags": ["spanish-vocab", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -1076,14 +909,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "`Me da igual` means \"I don't mind, it's all the ___ to me\".",
-                "accepted": [
-                  "same"
-                ],
-                "leurres": [
-                  "better",
-                  "worse",
-                  "different"
-                ]
+                "accepted": ["same"],
+                "leurres": ["better", "worse", "different"]
               }
             },
             {
@@ -1096,14 +923,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "`dar igual` means \"to not ___\", not \"to give the same amount\".",
-                "accepted": [
-                  "matter"
-                ],
-                "leurres": [
-                  "divide",
-                  "share",
-                  "calculate"
-                ]
+                "accepted": ["matter"],
+                "leurres": ["divide", "share", "calculate"]
               }
             },
             {
@@ -1120,10 +941,7 @@
         },
         {
           "concept": "The Spanish verb phrase \"quedar con alguien\" means \"to meet up with someone\" — \"He quedado con Ana a las ocho\" means \"I'm meeting Ana at eight\".",
-          "tags": [
-            "spanish-vocab",
-            "expressions"
-          ],
+          "tags": ["spanish-vocab", "expressions"],
           "uncertain": false,
           "variants": [
             {
@@ -1161,15 +979,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "`quedar con alguien` means to ___ up with someone.",
-                "accepted": [
-                  "meet",
-                  "meet up"
-                ],
-                "leurres": [
-                  "stay",
-                  "argue",
-                  "wait"
-                ]
+                "accepted": ["meet", "meet up"],
+                "leurres": ["stay", "argue", "wait"]
               }
             },
             {
@@ -1186,10 +997,7 @@
         },
         {
           "concept": "The Spanish verb \"ser\" is used for what something inherently is — identity, origin, profession — while \"estar\" is used for states and location.",
-          "tags": [
-            "spanish-vocab",
-            "ser-estar"
-          ],
+          "tags": ["spanish-vocab", "ser-estar"],
           "uncertain": false,
           "variants": [
             {
@@ -1227,14 +1035,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Unlike `ser`, which expresses inherent identity, origin, or profession, ___ is reserved for states and location.",
-                "accepted": [
-                  "estar"
-                ],
-                "leurres": [
-                  "tener",
-                  "hacer",
-                  "haber"
-                ]
+                "accepted": ["estar"],
+                "leurres": ["tener", "hacer", "haber"]
               }
             },
             {
@@ -1251,10 +1053,7 @@
         },
         {
           "concept": "\"Es aburrido\" means \"he is boring\" (using \"ser\"), while \"está aburrido\" means \"he is bored\" (using \"estar\"), illustrating the difference in meaning between the two verbs with the same adjective.",
-          "tags": [
-            "spanish-vocab",
-            "ser-estar"
-          ],
+          "tags": ["spanish-vocab", "ser-estar"],
           "uncertain": false,
           "variants": [
             {
@@ -1263,12 +1062,7 @@
               "question": "What does `está aburrido` mean?",
               "answerKey": "It means he is bored, using `estar`, as opposed to `es aburrido` which means he is boring, using `ser`.",
               "estVraie": null,
-              "options": [
-                "He is tired",
-                "He is bored",
-                "He is annoying",
-                "He is boring"
-              ],
+              "options": ["He is tired", "He is bored", "He is annoying", "He is boring"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -1292,14 +1086,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Using `ser` with the adjective `aburrido` produces a meaning about someone's inherent character, while using ___ instead produces a meaning about their temporary feeling of boredom.",
-                "accepted": [
-                  "estar"
-                ],
-                "leurres": [
-                  "tener",
-                  "hacer",
-                  "parecer"
-                ]
+                "accepted": ["estar"],
+                "leurres": ["tener", "hacer", "parecer"]
               }
             },
             {
@@ -1316,10 +1104,7 @@
         },
         {
           "concept": "The Spanish word \"embarazada\" is a false friend: it means \"pregnant\", not \"embarrassed\".",
-          "tags": [
-            "spanish-vocab",
-            "false-friends"
-          ],
+          "tags": ["spanish-vocab", "false-friends"],
           "uncertain": false,
           "variants": [
             {
@@ -1328,12 +1113,7 @@
               "question": "What does the Spanish word `embarazada` actually mean?",
               "answerKey": "It means someone is pregnant.",
               "estVraie": null,
-              "options": [
-                "Confused",
-                "Embarrassed",
-                "Pregnant",
-                "Annoyed"
-              ],
+              "options": ["Confused", "Embarrassed", "Pregnant", "Annoyed"],
               "correctIndex": 2,
               "cloze": null
             },
@@ -1367,24 +1147,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "A Spanish speaker saying \"Estoy ___\" is telling you she is expecting a baby, not that she feels awkward.",
-                "accepted": [
-                  "embarazada"
-                ],
-                "leurres": [
-                  "avergonzada",
-                  "confundida",
-                  "molesta"
-                ]
+                "accepted": ["embarazada"],
+                "leurres": ["avergonzada", "confundida", "molesta"]
               }
             }
           ]
         },
         {
           "concept": "\"Embarrassed\" in Spanish is expressed as \"avergonzado\" or \"me da vergüenza\".",
-          "tags": [
-            "spanish-vocab",
-            "false-friends"
-          ],
+          "tags": ["spanish-vocab", "false-friends"],
           "uncertain": false,
           "variants": [
             {
@@ -1393,12 +1164,7 @@
               "question": "Which of these is a way to say \"embarrassed\" in Spanish?",
               "answerKey": "`avergonzado` is one of the Spanish expressions for \"embarrassed\".",
               "estVraie": null,
-              "options": [
-                "`confundido`",
-                "`avergonzado`",
-                "`constipado`",
-                "`embarazada`"
-              ],
+              "options": ["`confundido`", "`avergonzado`", "`constipado`", "`embarazada`"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -1432,25 +1198,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "To say you feel embarrassed in Spanish, you can use `avergonzado` or the phrase \"me da ___\".",
-                "accepted": [
-                  "vergüenza",
-                  "verguenza"
-                ],
-                "leurres": [
-                  "tristeza",
-                  "confianza",
-                  "molestia"
-                ]
+                "accepted": ["vergüenza", "verguenza"],
+                "leurres": ["tristeza", "confianza", "molestia"]
               }
             }
           ]
         },
         {
           "concept": "The Spanish word \"constipado\" is a false friend: it means \"having a cold\", not \"constipated\".",
-          "tags": [
-            "spanish-vocab",
-            "false-friends"
-          ],
+          "tags": ["spanish-vocab", "false-friends"],
           "uncertain": false,
           "variants": [
             {
@@ -1498,25 +1254,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "A Spanish speaker saying \"Estoy ___\" is telling you they have a cold, not that they are constipated.",
-                "accepted": [
-                  "constipado",
-                  "constipada"
-                ],
-                "leurres": [
-                  "avergonzado",
-                  "embarazada",
-                  "confundido"
-                ]
+                "accepted": ["constipado", "constipada"],
+                "leurres": ["avergonzado", "embarazada", "confundido"]
               }
             }
           ]
         },
         {
           "concept": "The Spanish word \"ojalá\" means \"I hope\" or \"if only\", and is followed by the subjunctive mood — \"Ojalá que llueva\" means \"I hope it rains\".",
-          "tags": [
-            "spanish-vocab",
-            "subjunctive"
-          ],
+          "tags": ["spanish-vocab", "subjunctive"],
           "uncertain": false,
           "variants": [
             {
@@ -1544,14 +1290,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "The Spanish word `ojalá` is followed by the ___ mood.",
-                "accepted": [
-                  "subjunctive"
-                ],
-                "leurres": [
-                  "indicative",
-                  "imperative",
-                  "conditional"
-                ]
+                "accepted": ["subjunctive"],
+                "leurres": ["indicative", "imperative", "conditional"]
               }
             },
             {
@@ -1596,10 +1336,7 @@
       "concepts": [
         {
           "concept": "Une nuit de sommeil enchaîne quatre à six cycles d'environ 90 minutes chacun.",
-          "tags": [
-            "sommeil",
-            "cycles"
-          ],
+          "tags": ["sommeil", "cycles"],
           "uncertain": false,
           "variants": [
             {
@@ -1647,25 +1384,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Une nuit de sommeil enchaîne quatre à ___ cycles d'environ 90 minutes chacun.",
-                "accepted": [
-                  "six",
-                  "6"
-                ],
-                "leurres": [
-                  "cinq",
-                  "huit",
-                  "dix"
-                ]
+                "accepted": ["six", "6"],
+                "leurres": ["cinq", "huit", "dix"]
               }
             }
           ]
         },
         {
           "concept": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil profond, puis le sommeil paradoxal, celui des rêves les plus vifs.",
-          "tags": [
-            "sommeil",
-            "cycles"
-          ],
+          "tags": ["sommeil", "cycles"],
           "uncertain": false,
           "variants": [
             {
@@ -1693,14 +1420,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil ___, puis le sommeil paradoxal, celui des rêves les plus vifs.",
-                "accepted": [
-                  "profond"
-                ],
-                "leurres": [
-                  "agité",
-                  "superficiel",
-                  "intermittent"
-                ]
+                "accepted": ["profond"],
+                "leurres": ["agité", "superficiel", "intermittent"]
               }
             },
             {
@@ -1723,24 +1444,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil profond, puis le sommeil ___, celui des rêves les plus vifs.",
-                "accepted": [
-                  "paradoxal"
-                ],
-                "leurres": [
-                  "profond",
-                  "léger",
-                  "réparateur"
-                ]
+                "accepted": ["paradoxal"],
+                "leurres": ["profond", "léger", "réparateur"]
               }
             }
           ]
         },
         {
           "concept": "La répartition entre les types de sommeil change au fil de la nuit : le sommeil profond domine les premiers cycles, tandis que le sommeil paradoxal s'allonge vers le matin.",
-          "tags": [
-            "sommeil",
-            "cycles"
-          ],
+          "tags": ["sommeil", "cycles"],
           "uncertain": false,
           "variants": [
             {
@@ -1788,24 +1500,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La répartition entre les types de sommeil change au fil de la nuit : le sommeil profond domine les premiers cycles, tandis que le sommeil paradoxal s'allonge vers le ___.",
-                "accepted": [
-                  "matin"
-                ],
-                "leurres": [
-                  "soir",
-                  "minuit",
-                  "début"
-                ]
+                "accepted": ["matin"],
+                "leurres": ["soir", "minuit", "début"]
               }
             }
           ]
         },
         {
           "concept": "Se coucher très tard ou se lever très tôt ne prive donc pas des mêmes phases de sommeil.",
-          "tags": [
-            "sommeil",
-            "cycles"
-          ],
+          "tags": ["sommeil", "cycles"],
           "uncertain": false,
           "variants": [
             {
@@ -1853,25 +1556,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Se coucher très tard ou se lever très tôt ne prive donc pas des mêmes ___ de sommeil.",
-                "accepted": [
-                  "phases",
-                  "phase"
-                ],
-                "leurres": [
-                  "cycles",
-                  "heures",
-                  "stades"
-                ]
+                "accepted": ["phases", "phase"],
+                "leurres": ["cycles", "heures", "stades"]
               }
             }
           ]
         },
         {
           "concept": "L'adénosine est la substance qui donne envie de dormir : elle s'accumule dans le cerveau pendant l'éveil et se dissipe pendant le sommeil, créant ce qu'on appelle la pression de sommeil.",
-          "tags": [
-            "sommeil",
-            "adenosine"
-          ],
+          "tags": ["sommeil", "adenosine"],
           "uncertain": false,
           "variants": [
             {
@@ -1880,12 +1573,7 @@
               "question": "Quelle substance est présentée comme celle qui donne envie de dormir ?",
               "answerKey": "L'adénosine est la substance qui donne envie de dormir.",
               "estVraie": null,
-              "options": [
-                "La sérotonine",
-                "La dopamine",
-                "La mélatonine",
-                "L'adénosine"
-              ],
+              "options": ["La sérotonine", "La dopamine", "La mélatonine", "L'adénosine"],
               "correctIndex": 3,
               "cloze": null
             },
@@ -1919,25 +1607,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "L'adénosine s'accumule dans le cerveau pendant l'éveil et se dissipe pendant le sommeil, créant ce qu'on appelle la ___ de sommeil.",
-                "accepted": [
-                  "pression",
-                  "pression de sommeil"
-                ],
-                "leurres": [
-                  "dette",
-                  "privation",
-                  "carence"
-                ]
+                "accepted": ["pression", "pression de sommeil"],
+                "leurres": ["dette", "privation", "carence"]
               }
             }
           ]
         },
         {
           "concept": "La caféine bloque les récepteurs de l'adénosine : elle ne supprime pas la fatigue, elle la masque.",
-          "tags": [
-            "sommeil",
-            "cafeine"
-          ],
+          "tags": ["sommeil", "cafeine"],
           "uncertain": false,
           "variants": [
             {
@@ -1985,24 +1663,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La caféine bloque les récepteurs de l'adénosine : elle ne supprime pas la fatigue, elle la ___.",
-                "accepted": [
-                  "masque"
-                ],
-                "leurres": [
-                  "efface",
-                  "dissout",
-                  "retarde"
-                ]
+                "accepted": ["masque"],
+                "leurres": ["efface", "dissout", "retarde"]
               }
             }
           ]
         },
         {
           "concept": "La demi-vie de la caféine est d'environ cinq heures, de sorte qu'un café pris à 16 h agit encore à moitié vers 21 h.",
-          "tags": [
-            "sommeil",
-            "cafeine"
-          ],
+          "tags": ["sommeil", "cafeine"],
           "uncertain": false,
           "variants": [
             {
@@ -2040,15 +1709,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Un café pris à 16 h agit encore à moitié vers ___ h.",
-                "accepted": [
-                  "21",
-                  "21h"
-                ],
-                "leurres": [
-                  "19",
-                  "23",
-                  "18"
-                ]
+                "accepted": ["21", "21h"],
+                "leurres": ["19", "23", "18"]
               }
             },
             {
@@ -2065,10 +1727,7 @@
         },
         {
           "concept": "L'horloge interne est le deuxième réglage du sommeil : la lumière du matin la recale, et l'obscurité du soir déclenche la sécrétion de mélatonine.",
-          "tags": [
-            "sommeil",
-            "horloge-interne"
-          ],
+          "tags": ["sommeil", "horloge-interne"],
           "uncertain": false,
           "variants": [
             {
@@ -2106,15 +1765,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "L'obscurité du soir déclenche la sécrétion de ___.",
-                "accepted": [
-                  "mélatonine",
-                  "la mélatonine"
-                ],
-                "leurres": [
-                  "sérotonine",
-                  "adrénaline",
-                  "dopamine"
-                ]
+                "accepted": ["mélatonine", "la mélatonine"],
+                "leurres": ["sérotonine", "adrénaline", "dopamine"]
               }
             },
             {
@@ -2131,10 +1783,7 @@
         },
         {
           "concept": "Les écrans utilisés tard le soir retardent légèrement l'horloge interne, surtout à cause de la lumière qu'ils envoient dans les yeux.",
-          "tags": [
-            "sommeil",
-            "horloge-interne"
-          ],
+          "tags": ["sommeil", "horloge-interne"],
           "uncertain": false,
           "variants": [
             {
@@ -2172,15 +1821,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Les écrans utilisés tard le soir retardent légèrement l'horloge interne, surtout à cause de la ___ qu'ils envoient dans les yeux.",
-                "accepted": [
-                  "lumière",
-                  "la lumière"
-                ],
-                "leurres": [
-                  "chaleur",
-                  "vibration",
-                  "radiation"
-                ]
+                "accepted": ["lumière", "la lumière"],
+                "leurres": ["chaleur", "vibration", "radiation"]
               }
             },
             {
@@ -2197,10 +1839,7 @@
         },
         {
           "concept": "La régularité de l'heure du lever compte plus que l'heure du coucher pour garder une horloge interne stable.",
-          "tags": [
-            "sommeil",
-            "horloge-interne"
-          ],
+          "tags": ["sommeil", "horloge-interne"],
           "uncertain": false,
           "variants": [
             {
@@ -2213,15 +1852,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La régularité de l'heure du ___ compte plus que l'heure du coucher pour garder une horloge interne stable.",
-                "accepted": [
-                  "lever",
-                  "réveil"
-                ],
-                "leurres": [
-                  "repas",
-                  "sommeil",
-                  "exercice"
-                ]
+                "accepted": ["lever", "réveil"],
+                "leurres": ["repas", "sommeil", "exercice"]
               }
             },
             {
@@ -2276,10 +1908,7 @@
       "concepts": [
         {
           "concept": "Around 1450 in Mainz, Johannes Gutenberg combined movable metal type, an oil-based ink that stuck to metal, and a screw press adapted from presses used for wine and paper, into a single printing system.",
-          "tags": [
-            "printing-press",
-            "gutenberg"
-          ],
+          "tags": ["printing-press", "gutenberg"],
           "uncertain": false,
           "variants": [
             {
@@ -2327,25 +1956,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Gutenberg's press was a ___ press adapted from presses used for wine and paper.",
-                "accepted": [
-                  "screw",
-                  "screw press"
-                ],
-                "leurres": [
-                  "lever",
-                  "hydraulic",
-                  "rotary"
-                ]
+                "accepted": ["screw", "screw press"],
+                "leurres": ["lever", "hydraulic", "rotary"]
               }
             }
           ]
         },
         {
           "concept": "The type mould was Gutenberg's key invention: it let a printer cast large numbers of identical letters quickly from an alloy of lead, tin and antimony, which melts at a low temperature and hardens fast.",
-          "tags": [
-            "printing-press",
-            "gutenberg"
-          ],
+          "tags": ["printing-press", "gutenberg"],
           "uncertain": false,
           "variants": [
             {
@@ -2358,17 +1977,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "The ___ was Gutenberg's key invention, letting a printer cast large numbers of identical letters quickly.",
-                "accepted": [
-                  "type mould",
-                  "type mold",
-                  "mould",
-                  "mold"
-                ],
-                "leurres": [
-                  "ink roller",
-                  "screw press",
-                  "engraving plate"
-                ]
+                "accepted": ["type mould", "type mold", "mould", "mold"],
+                "leurres": ["ink roller", "screw press", "engraving plate"]
               }
             },
             {
@@ -2406,24 +2016,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "The type mould used an alloy of lead, tin and ___, which melts at a low temperature and hardens fast.",
-                "accepted": [
-                  "antimony"
-                ],
-                "leurres": [
-                  "mercury",
-                  "zinc",
-                  "copper"
-                ]
+                "accepted": ["antimony"],
+                "leurres": ["mercury", "zinc", "copper"]
               }
             }
           ]
         },
         {
           "concept": "The Gutenberg Bible, Gutenberg's most famous work, was finished around 1455; about 180 copies were printed, some on paper and some on vellum, and fewer than fifty survive today.",
-          "tags": [
-            "gutenberg",
-            "gutenberg-bible"
-          ],
+          "tags": ["gutenberg", "gutenberg-bible"],
           "uncertain": false,
           "variants": [
             {
@@ -2471,24 +2072,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Of the roughly 180 copies of the Gutenberg Bible printed, fewer than ___ survive today.",
-                "accepted": [
-                  "fifty",
-                  "50"
-                ],
-                "leurres": [
-                  "twenty",
-                  "one hundred",
-                  "seventy"
-                ]
+                "accepted": ["fifty", "50"],
+                "leurres": ["twenty", "one hundred", "seventy"]
               }
             }
           ]
         },
         {
           "concept": "Printing spread very fast: by 1500, presses were running in more than 250 European towns.",
-          "tags": [
-            "printing-press"
-          ],
+          "tags": ["printing-press"],
           "uncertain": false,
           "variants": [
             {
@@ -2516,15 +2108,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Printing spread very fast: by 1500, presses were running in more than ___ European towns.",
-                "accepted": [
-                  "250",
-                  "250 towns"
-                ],
-                "leurres": [
-                  "25",
-                  "2,500",
-                  "50"
-                ]
+                "accepted": ["250", "250 towns"],
+                "leurres": ["25", "2,500", "50"]
               }
             },
             {
@@ -2556,10 +2141,7 @@
         },
         {
           "concept": "Books printed before 1501 are called incunabula, from the Latin for \"cradle\".",
-          "tags": [
-            "printing-press",
-            "terminology"
-          ],
+          "tags": ["printing-press", "terminology"],
           "uncertain": false,
           "variants": [
             {
@@ -2568,12 +2150,7 @@
               "question": "What term refers to books printed before 1501?",
               "answerKey": "Such books are called incunabula.",
               "estVraie": null,
-              "options": [
-                "Codices",
-                "Incunabula",
-                "Folios",
-                "Manuscripts"
-              ],
+              "options": ["Codices", "Incunabula", "Folios", "Manuscripts"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -2587,14 +2164,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Books printed before 1501 are called incunabula, from the Latin for \"___\".",
-                "accepted": [
-                  "cradle"
-                ],
-                "leurres": [
-                  "origin",
-                  "beginning",
-                  "source"
-                ]
+                "accepted": ["cradle"],
+                "leurres": ["origin", "beginning", "source"]
               }
             },
             {
@@ -2613,12 +2184,7 @@
               "question": "A book printed in 1498 would fall into which category according to this definition?",
               "answerKey": "Since it was printed before 1501, it would be classified as incunabula.",
               "estVraie": null,
-              "options": [
-                "A modern reprint",
-                "Incunabula",
-                "A manuscript",
-                "An undated edition"
-              ],
+              "options": ["A modern reprint", "Incunabula", "A manuscript", "An undated edition"],
               "correctIndex": 1,
               "cloze": null
             }
@@ -2626,10 +2192,7 @@
         },
         {
           "concept": "Cheaper books changed who could read and argue, widening access to written ideas beyond earlier limits.",
-          "tags": [
-            "printing-press",
-            "social-change"
-          ],
+          "tags": ["printing-press", "social-change"],
           "uncertain": false,
           "variants": [
             {
@@ -2657,15 +2220,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Cheaper books changed who could read and argue, widening access to written ideas beyond earlier ___.",
-                "accepted": [
-                  "limits",
-                  "limit"
-                ],
-                "leurres": [
-                  "languages",
-                  "markets",
-                  "censors"
-                ]
+                "accepted": ["limits", "limit"],
+                "leurres": ["languages", "markets", "censors"]
               }
             },
             {
@@ -2697,10 +2253,7 @@
         },
         {
           "concept": "Martin Luther's pamphlets in the 1520s were printed in huge numbers, in German rather than Latin, and reached people far beyond the universities.",
-          "tags": [
-            "luther",
-            "printing-press"
-          ],
+          "tags": ["luther", "printing-press"],
           "uncertain": false,
           "variants": [
             {
@@ -2713,14 +2266,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Martin Luther's pamphlets in the 1520s were printed in huge numbers, in ___ rather than Latin, and reached people far beyond the universities.",
-                "accepted": [
-                  "German"
-                ],
-                "leurres": [
-                  "French",
-                  "Italian",
-                  "English"
-                ]
+                "accepted": ["German"],
+                "leurres": ["French", "Italian", "English"]
               }
             },
             {
@@ -2762,10 +2309,7 @@
         },
         {
           "concept": "Before printing, every hand copy of a text introduced new errors, so texts drifted with each copy.",
-          "tags": [
-            "printing-press",
-            "textual-transmission"
-          ],
+          "tags": ["printing-press", "textual-transmission"],
           "uncertain": false,
           "variants": [
             {
@@ -2778,15 +2322,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Before printing, every hand copy of a text introduced new ___, so texts drifted with each copy.",
-                "accepted": [
-                  "errors",
-                  "error"
-                ],
-                "leurres": [
-                  "chapters",
-                  "readers",
-                  "editions"
-                ]
+                "accepted": ["errors", "error"],
+                "leurres": ["chapters", "readers", "editions"]
               }
             },
             {
@@ -2828,10 +2365,7 @@
         },
         {
           "concept": "With movable type, hundreds of readers could look at the same page, and the same page number, fixing texts into a stable, shared form.",
-          "tags": [
-            "printing-press",
-            "textual-transmission"
-          ],
+          "tags": ["printing-press", "textual-transmission"],
           "uncertain": false,
           "variants": [
             {
@@ -2844,14 +2378,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "With movable type, hundreds of readers could look at the same page, and the same page number, fixing texts into a stable, ___ form.",
-                "accepted": [
-                  "shared"
-                ],
-                "leurres": [
-                  "private",
-                  "printed",
-                  "ancient"
-                ]
+                "accepted": ["shared"],
+                "leurres": ["private", "printed", "ancient"]
               }
             },
             {
@@ -2906,10 +2434,7 @@
       "concepts": [
         {
           "concept": "La commande `git switch -c nom-de-branche` crée une nouvelle branche et s'y positionne directement.",
-          "tags": [
-            "git",
-            "branches"
-          ],
+          "tags": ["git", "branches"],
           "uncertain": false,
           "variants": [
             {
@@ -2957,24 +2482,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Pour créer une branche `feature-login` et travailler dessus immédiatement en une seule commande, on tape `git switch -c ___`.",
-                "accepted": [
-                  "feature-login"
-                ],
-                "leurres": [
-                  "feature-main",
-                  "feature-base",
-                  "feature-test"
-                ]
+                "accepted": ["feature-login"],
+                "leurres": ["feature-main", "feature-base", "feature-test"]
               }
             }
           ]
         },
         {
           "concept": "`git switch -c` est plus clair que `git checkout -b`, qui fait trop de choses à la fois.",
-          "tags": [
-            "git",
-            "branches"
-          ],
+          "tags": ["git", "branches"],
           "uncertain": false,
           "variants": [
             {
@@ -3022,23 +2538,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Si on préfère une commande plus claire pour créer et basculer sur une branche plutôt que `git checkout -b`, on choisit `git ___ -c`.",
-                "accepted": [
-                  "switch"
-                ],
-                "leurres": [
-                  "branch",
-                  "merge",
-                  "status"
-                ]
+                "accepted": ["switch"],
+                "leurres": ["branch", "merge", "status"]
               }
             }
           ]
         },
         {
           "concept": "La commande `git restore fichier` annule les modifications non commitées d'un fichier.",
-          "tags": [
-            "git"
-          ],
+          "tags": ["git"],
           "uncertain": false,
           "variants": [
             {
@@ -3086,32 +2594,21 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Pour annuler les modifications non commitées d'un fichier nommé `config.yml`, on tape `git ___ config.yml`.",
-                "accepted": [
-                  "restore"
-                ],
-                "leurres": [
-                  "revert",
-                  "reset",
-                  "clean"
-                ]
+                "accepted": ["restore"],
+                "leurres": ["revert", "reset", "clean"]
               }
             }
           ]
         },
         {
           "concept": "L'option `--staged` de `git restore` retire un fichier de l'index sans toucher aux modifications du répertoire de travail.",
-          "tags": [
-            "git"
-          ],
+          "tags": ["git"],
           "uncertain": false,
           "variants": []
         },
         {
           "concept": "La commande `git commit --amend` corrige le dernier commit, que ce soit son message ou un fichier oublié.",
-          "tags": [
-            "git",
-            "commits"
-          ],
+          "tags": ["git", "commits"],
           "uncertain": false,
           "variants": [
             {
@@ -3149,14 +2646,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "`git commit --amend` corrige le ___ commit, que ce soit son message ou un fichier oublié.",
-                "accepted": [
-                  "dernier"
-                ],
-                "leurres": [
-                  "premier",
-                  "précédent",
-                  "initial"
-                ]
+                "accepted": ["dernier"],
+                "leurres": ["premier", "précédent", "initial"]
               }
             },
             {
@@ -3173,10 +2664,7 @@
         },
         {
           "concept": "Il faut éviter `git commit --amend` sur un commit déjà poussé et partagé, car cela réécrit l'historique.",
-          "tags": [
-            "git",
-            "commits"
-          ],
+          "tags": ["git", "commits"],
           "uncertain": false,
           "variants": [
             {
@@ -3214,15 +2702,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Il faut éviter `git commit --amend` sur un commit déjà poussé et ___, car cela réécrit l'historique.",
-                "accepted": [
-                  "partagé",
-                  "partagée"
-                ],
-                "leurres": [
-                  "isolé",
-                  "local",
-                  "temporaire"
-                ]
+                "accepted": ["partagé", "partagée"],
+                "leurres": ["isolé", "local", "temporaire"]
               }
             },
             {
@@ -3239,10 +2720,7 @@
         },
         {
           "concept": "La commande `git stash push -m \"description\"` met de côté le travail en cours sous un nom donné.",
-          "tags": [
-            "git",
-            "stash"
-          ],
+          "tags": ["git", "stash"],
           "uncertain": false,
           "variants": [
             {
@@ -3290,24 +2768,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "git ___ push -m \"correction urgente\"",
-                "accepted": [
-                  "stash"
-                ],
-                "leurres": [
-                  "commit",
-                  "merge",
-                  "rebase"
-                ]
+                "accepted": ["stash"],
+                "leurres": ["commit", "merge", "rebase"]
               }
             }
           ]
         },
         {
           "concept": "La commande `git stash list` affiche les travaux mis de côté.",
-          "tags": [
-            "git",
-            "stash"
-          ],
+          "tags": ["git", "stash"],
           "uncertain": false,
           "variants": [
             {
@@ -3355,24 +2824,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "git stash ___",
-                "accepted": [
-                  "list"
-                ],
-                "leurres": [
-                  "show",
-                  "log",
-                  "status"
-                ]
+                "accepted": ["list"],
+                "leurres": ["show", "log", "status"]
               }
             }
           ]
         },
         {
           "concept": "La commande `git stash apply` remet un travail mis de côté sans l'effacer de la pile.",
-          "tags": [
-            "git",
-            "stash"
-          ],
+          "tags": ["git", "stash"],
           "uncertain": false,
           "variants": [
             {
@@ -3420,24 +2880,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "git stash ___",
-                "accepted": [
-                  "apply"
-                ],
-                "leurres": [
-                  "pop",
-                  "drop",
-                  "clear"
-                ]
+                "accepted": ["apply"],
+                "leurres": ["pop", "drop", "clear"]
               }
             }
           ]
         },
         {
           "concept": "La commande `git reflog` garde la trace de tous les endroits où `HEAD` est passé, même après un `reset` raté, ce qui en fait un filet de sécurité.",
-          "tags": [
-            "git",
-            "reflog"
-          ],
+          "tags": ["git", "reflog"],
           "uncertain": false,
           "variants": [
             {
@@ -3450,15 +2901,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La commande `git reflog` garde la trace de tous les endroits où `HEAD` est passé, même après un `reset` raté, ce qui en fait un ___ de sécurité.",
-                "accepted": [
-                  "filet",
-                  "filet de sécurité"
-                ],
-                "leurres": [
-                  "journal",
-                  "historique",
-                  "registre"
-                ]
+                "accepted": ["filet", "filet de sécurité"],
+                "leurres": ["journal", "historique", "registre"]
               }
             },
             {
@@ -3500,10 +2944,7 @@
         },
         {
           "concept": "Pour récupérer un commit perdu retrouvé via `git reflog`, on utilise `git reset --hard` sur son identifiant.",
-          "tags": [
-            "git",
-            "reflog"
-          ],
+          "tags": ["git", "reflog"],
           "uncertain": false,
           "variants": [
             {
@@ -3516,14 +2957,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Pour récupérer un commit perdu retrouvé via `git reflog`, on utilise `git reset ___` sur son identifiant.",
-                "accepted": [
-                  "--hard"
-                ],
-                "leurres": [
-                  "--soft",
-                  "--mixed",
-                  "--force"
-                ]
+                "accepted": ["--hard"],
+                "leurres": ["--soft", "--mixed", "--force"]
               }
             },
             {
@@ -3565,10 +3000,7 @@
         },
         {
           "concept": "La commande `git bisect` trouve par recherche dichotomique le commit qui a introduit un problème.",
-          "tags": [
-            "git",
-            "bisect"
-          ],
+          "tags": ["git", "bisect"],
           "uncertain": false,
           "variants": [
             {
@@ -3581,14 +3013,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La commande `git bisect` trouve par recherche ___ le commit qui a introduit un problème.",
-                "accepted": [
-                  "dichotomique"
-                ],
-                "leurres": [
-                  "linéaire",
-                  "aléatoire",
-                  "séquentielle"
-                ]
+                "accepted": ["dichotomique"],
+                "leurres": ["linéaire", "aléatoire", "séquentielle"]
               }
             },
             {
@@ -3630,10 +3056,7 @@
         },
         {
           "concept": "Avec `git bisect`, on marque un commit `good` et un commit `bad`, puis git fait tester le milieu de l'intervalle jusqu'à identifier le commit fautif.",
-          "tags": [
-            "git",
-            "bisect"
-          ],
+          "tags": ["git", "bisect"],
           "uncertain": false,
           "variants": [
             {
@@ -3642,12 +3065,7 @@
               "question": "Tu cherches le commit qui a introduit un bug dans un historique de plusieurs centaines de commits. Quelle commande Git est conçue pour automatiser cette recherche par dichotomie ?",
               "answerKey": "`git bisect` permet de marquer un commit `good` et un commit `bad`, puis fait tester le milieu de l'intervalle jusqu'à identifier le commit fautif.",
               "estVraie": null,
-              "options": [
-                "`git blame`",
-                "`git cherry-pick`",
-                "`git bisect`",
-                "`git revert`"
-              ],
+              "options": ["`git blame`", "`git cherry-pick`", "`git bisect`", "`git revert`"],
               "correctIndex": 2,
               "cloze": null
             },
@@ -3661,14 +3079,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Avec `git bisect`, on marque un commit `good` et un commit `bad`, puis git fait tester le ___ de l'intervalle jusqu'à identifier le commit fautif.",
-                "accepted": [
-                  "milieu"
-                ],
-                "leurres": [
-                  "début",
-                  "sommet",
-                  "dernier"
-                ]
+                "accepted": ["milieu"],
+                "leurres": ["début", "sommet", "dernier"]
               }
             },
             {
@@ -3713,10 +3125,7 @@
       "concepts": [
         {
           "concept": "AI chat models process text as tokens, chunks of a few characters, rather than as whole words.",
-          "tags": [
-            "tokens",
-            "llm-basics"
-          ],
+          "tags": ["tokens", "llm-basics"],
           "uncertain": false,
           "variants": [
             {
@@ -3744,15 +3153,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "AI chat models process text as ___, chunks of a few characters, rather than as whole words.",
-                "accepted": [
-                  "tokens",
-                  "token"
-                ],
-                "leurres": [
-                  "symbols",
-                  "phrases",
-                  "letters"
-                ]
+                "accepted": ["tokens", "token"],
+                "leurres": ["symbols", "phrases", "letters"]
               }
             },
             {
@@ -3765,15 +3167,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "AI chat models process text as tokens, chunks of a few characters, rather than as whole ___.",
-                "accepted": [
-                  "words",
-                  "word"
-                ],
-                "leurres": [
-                  "phrases",
-                  "lines",
-                  "pages"
-                ]
+                "accepted": ["words", "word"],
+                "leurres": ["phrases", "lines", "pages"]
               }
             },
             {
@@ -3790,10 +3185,7 @@
         },
         {
           "concept": "In English, one token is roughly three quarters of a word, so 1,000 tokens is about 750 words. Model limits and prices are counted in tokens.",
-          "tags": [
-            "tokens",
-            "llm-basics"
-          ],
+          "tags": ["tokens", "llm-basics"],
           "uncertain": false,
           "variants": [
             {
@@ -3831,15 +3223,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Model limits and ___ are counted in tokens.",
-                "accepted": [
-                  "prices",
-                  "price"
-                ],
-                "leurres": [
-                  "colors",
-                  "dates",
-                  "titles"
-                ]
+                "accepted": ["prices", "price"],
+                "leurres": ["colors", "dates", "titles"]
               }
             },
             {
@@ -3856,9 +3241,7 @@
         },
         {
           "concept": "The context window is everything a model can see at once: user messages, its replies, and any pasted files.",
-          "tags": [
-            "context-window"
-          ],
+          "tags": ["context-window"],
           "uncertain": false,
           "variants": [
             {
@@ -3886,15 +3269,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "The context window is everything a model can see at once: user messages, its replies, and any pasted ___.",
-                "accepted": [
-                  "files",
-                  "file"
-                ],
-                "leurres": [
-                  "images",
-                  "links",
-                  "notes"
-                ]
+                "accepted": ["files", "file"],
+                "leurres": ["images", "links", "notes"]
               }
             },
             {
@@ -3907,15 +3283,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "The context window is everything a model can see at once: user messages, its ___, and any pasted files.",
-                "accepted": [
-                  "replies",
-                  "reply"
-                ],
-                "leurres": [
-                  "settings",
-                  "prompts",
-                  "instructions"
-                ]
+                "accepted": ["replies", "reply"],
+                "leurres": ["settings", "prompts", "instructions"]
               }
             },
             {
@@ -3932,9 +3301,7 @@
         },
         {
           "concept": "Once a conversation exceeds the context window, the oldest parts are dropped or summarised.",
-          "tags": [
-            "context-window"
-          ],
+          "tags": ["context-window"],
           "uncertain": false,
           "variants": [
             {
@@ -3962,14 +3329,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Once a conversation exceeds the context window, the ___ parts are dropped or summarised.",
-                "accepted": [
-                  "oldest"
-                ],
-                "leurres": [
-                  "longest",
-                  "shortest",
-                  "newest"
-                ]
+                "accepted": ["oldest"],
+                "leurres": ["longest", "shortest", "newest"]
               }
             },
             {
@@ -3982,14 +3343,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Once a conversation exceeds the context window, it is the ___ parts, not the most recent ones, that are dropped or summarised.",
-                "accepted": [
-                  "oldest"
-                ],
-                "leurres": [
-                  "longest",
-                  "shortest",
-                  "newest"
-                ]
+                "accepted": ["oldest"],
+                "leurres": ["longest", "shortest", "newest"]
               }
             },
             {
@@ -4006,10 +3361,7 @@
         },
         {
           "concept": "A model does not learn from a conversation; unless the app has a separate memory feature, a new chat starts from zero.",
-          "tags": [
-            "memory",
-            "llm-basics"
-          ],
+          "tags": ["memory", "llm-basics"],
           "uncertain": false,
           "variants": [
             {
@@ -4047,14 +3399,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "A model does not learn from a conversation; unless the app has a separate ___ feature, a new chat starts from zero.",
-                "accepted": [
-                  "memory"
-                ],
-                "leurres": [
-                  "context",
-                  "training",
-                  "history"
-                ]
+                "accepted": ["memory"],
+                "leurres": ["context", "training", "history"]
               }
             },
             {
@@ -4071,9 +3417,7 @@
         },
         {
           "concept": "Temperature controls how random the next predicted token is.",
-          "tags": [
-            "temperature"
-          ],
+          "tags": ["temperature"],
           "uncertain": false,
           "variants": [
             {
@@ -4101,14 +3445,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Temperature controls how ___ the next predicted token is.",
-                "accepted": [
-                  "random"
-                ],
-                "leurres": [
-                  "accurate",
-                  "frequent",
-                  "relevant"
-                ]
+                "accepted": ["random"],
+                "leurres": ["accurate", "frequent", "relevant"]
               }
             },
             {
@@ -4121,14 +3459,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Temperature controls how random the next predicted ___ is.",
-                "accepted": [
-                  "token"
-                ],
-                "leurres": [
-                  "sentence",
-                  "response",
-                  "paragraph"
-                ]
+                "accepted": ["token"],
+                "leurres": ["sentence", "response", "paragraph"]
               }
             },
             {
@@ -4145,9 +3477,7 @@
         },
         {
           "concept": "Low temperature values give focused, repeatable answers; high temperature values give more varied, creative ones.",
-          "tags": [
-            "temperature"
-          ],
+          "tags": ["temperature"],
           "uncertain": false,
           "variants": [
             {
@@ -4195,25 +3525,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "If you need the model to give the same, predictable answer every time, you should set the temperature value to ___.",
-                "accepted": [
-                  "low",
-                  "a low value",
-                  "low value"
-                ],
-                "leurres": [
-                  "high",
-                  "random",
-                  "maximum"
-                ]
+                "accepted": ["low", "a low value", "low value"],
+                "leurres": ["high", "random", "maximum"]
               }
             }
           ]
         },
         {
           "concept": "Few-shot prompting means giving two or three examples of the desired output, and it usually works better than a long description of what is wanted.",
-          "tags": [
-            "prompting"
-          ],
+          "tags": ["prompting"],
           "uncertain": false,
           "variants": [
             {
@@ -4261,24 +3581,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Few-shot prompting means giving two or three ___ of the desired output.",
-                "accepted": [
-                  "examples",
-                  "example"
-                ],
-                "leurres": [
-                  "descriptions",
-                  "summaries",
-                  "instructions"
-                ]
+                "accepted": ["examples", "example"],
+                "leurres": ["descriptions", "summaries", "instructions"]
               }
             }
           ]
         },
         {
           "concept": "The model predicts plausible text rather than looking things up, so it can state a wrong fact or invent a source with total confidence — a hallucination. Anything that matters should be checked.",
-          "tags": [
-            "hallucinations"
-          ],
+          "tags": ["hallucinations"],
           "uncertain": false,
           "variants": [
             {
@@ -4326,15 +3637,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "The model predicts plausible text rather than ___ things up.",
-                "accepted": [
-                  "looking",
-                  "looking up"
-                ],
-                "leurres": [
-                  "writing",
-                  "checking",
-                  "summarizing"
-                ]
+                "accepted": ["looking", "looking up"],
+                "leurres": ["writing", "checking", "summarizing"]
               }
             }
           ]
@@ -4354,10 +3658,7 @@
       "concepts": [
         {
           "concept": "La photosynthèse permet aux végétaux chlorophylliens de fabriquer de la matière organique à partir de matière minérale, en utilisant l'énergie lumineuse. On dit qu'ils sont autotrophes.",
-          "tags": [
-            "photosynthese",
-            "autotrophie"
-          ],
+          "tags": ["photosynthese", "autotrophie"],
           "uncertain": false,
           "variants": [
             {
@@ -4366,12 +3667,7 @@
               "question": "Comment appelle-t-on un organisme capable de fabriquer sa propre matière organique à partir de matière minérale, grâce à l'énergie lumineuse ?",
               "answerKey": "Un tel organisme est dit autotrophe, car il fabrique sa matière organique à partir de matière minérale grâce à l'énergie lumineuse.",
               "estVraie": null,
-              "options": [
-                "Hétérotrophe",
-                "Symbiotique",
-                "Chlorophyllien",
-                "Autotrophe"
-              ],
+              "options": ["Hétérotrophe", "Symbiotique", "Chlorophyllien", "Autotrophe"],
               "correctIndex": 3,
               "cloze": null
             },
@@ -4395,14 +3691,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La photosynthèse permet aux végétaux chlorophylliens de fabriquer de la matière ___ à partir de matière minérale, en utilisant l'énergie lumineuse.",
-                "accepted": [
-                  "organique"
-                ],
-                "leurres": [
-                  "minérale",
-                  "liquide",
-                  "gazeuse"
-                ]
+                "accepted": ["organique"],
+                "leurres": ["minérale", "liquide", "gazeuse"]
               }
             },
             {
@@ -4419,10 +3709,7 @@
         },
         {
           "concept": "Le bilan de la photosynthèse s'écrit : 6 CO2 + 6 H2O → C6H12O6 + 6 O2, en présence de lumière.",
-          "tags": [
-            "photosynthese",
-            "bilan-chimique"
-          ],
+          "tags": ["photosynthese", "bilan-chimique"],
           "uncertain": false,
           "variants": [
             {
@@ -4445,14 +3732,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "6 CO2 + 6 H2O → C6H12O6 + 6 O2, en présence de ___.",
-                "accepted": [
-                  "lumière"
-                ],
-                "leurres": [
-                  "chaleur",
-                  "obscurité",
-                  "humidité"
-                ]
+                "accepted": ["lumière"],
+                "leurres": ["chaleur", "obscurité", "humidité"]
               }
             },
             {
@@ -4465,15 +3746,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "6 CO2 + 6 H2O → C6H12O6 + 6 ___, en présence de lumière.",
-                "accepted": [
-                  "O2",
-                  "dioxygène"
-                ],
-                "leurres": [
-                  "CO2",
-                  "H2",
-                  "N2"
-                ]
+                "accepted": ["O2", "dioxygène"],
+                "leurres": ["CO2", "H2", "N2"]
               }
             },
             {
@@ -4490,10 +3764,7 @@
         },
         {
           "concept": "Le dioxyde de carbone utilisé dans la photosynthèse vient de l'air et entre dans la feuille par les stomates.",
-          "tags": [
-            "photosynthese",
-            "stomates"
-          ],
+          "tags": ["photosynthese", "stomates"],
           "uncertain": false,
           "variants": [
             {
@@ -4502,12 +3773,7 @@
               "question": "Par quelle structure de la feuille le dioxyde de carbone pénètre-t-il pour la photosynthèse ?",
               "answerKey": "Le dioxyde de carbone entre dans la feuille par les stomates.",
               "estVraie": null,
-              "options": [
-                "La tige",
-                "Les stomates",
-                "Les racines",
-                "Les nervures"
-              ],
+              "options": ["La tige", "Les stomates", "Les racines", "Les nervures"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -4531,14 +3797,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Le dioxyde de carbone utilisé dans la photosynthèse vient de l'___ et entre dans la feuille par les stomates.",
-                "accepted": [
-                  "air"
-                ],
-                "leurres": [
-                  "eau",
-                  "sol",
-                  "sève"
-                ]
+                "accepted": ["air"],
+                "leurres": ["eau", "sol", "sève"]
               }
             },
             {
@@ -4555,10 +3815,7 @@
         },
         {
           "concept": "L'eau utilisée dans la photosynthèse est puisée dans le sol par les racines.",
-          "tags": [
-            "photosynthese",
-            "racines"
-          ],
+          "tags": ["photosynthese", "racines"],
           "uncertain": false,
           "variants": [
             {
@@ -4567,12 +3824,7 @@
               "question": "Par quel organe la plante absorbe-t-elle l'eau nécessaire à la photosynthèse ?",
               "answerKey": "Les racines puisent l'eau dans le sol.",
               "estVraie": null,
-              "options": [
-                "Les feuilles",
-                "Les racines",
-                "Les tiges",
-                "Les fleurs"
-              ],
+              "options": ["Les feuilles", "Les racines", "Les tiges", "Les fleurs"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -4596,15 +3848,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "L'eau utilisée dans la photosynthèse est puisée dans le sol par les ___.",
-                "accepted": [
-                  "racines",
-                  "racine"
-                ],
-                "leurres": [
-                  "feuilles",
-                  "tiges",
-                  "fleurs"
-                ]
+                "accepted": ["racines", "racine"],
+                "leurres": ["feuilles", "tiges", "fleurs"]
               }
             },
             {
@@ -4621,10 +3866,7 @@
         },
         {
           "concept": "La photosynthèse se déroule dans les chloroplastes.",
-          "tags": [
-            "photosynthese",
-            "chloroplaste"
-          ],
+          "tags": ["photosynthese", "chloroplaste"],
           "uncertain": false,
           "variants": [
             {
@@ -4633,12 +3875,7 @@
               "question": "Dans quelle structure cellulaire se déroule la photosynthèse ?",
               "answerKey": "La photosynthèse se déroule dans les chloroplastes.",
               "estVraie": null,
-              "options": [
-                "Le noyau",
-                "Les chloroplastes",
-                "Les mitochondries",
-                "Les ribosomes"
-              ],
+              "options": ["Le noyau", "Les chloroplastes", "Les mitochondries", "Les ribosomes"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -4662,15 +3899,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La photosynthèse se déroule dans les ___.",
-                "accepted": [
-                  "chloroplastes",
-                  "chloroplaste"
-                ],
-                "leurres": [
-                  "mitochondries",
-                  "ribosomes",
-                  "vacuoles"
-                ]
+                "accepted": ["chloroplastes", "chloroplaste"],
+                "leurres": ["mitochondries", "ribosomes", "vacuoles"]
               }
             },
             {
@@ -4687,10 +3917,7 @@
         },
         {
           "concept": "La chlorophylle, pigment principal des chloroplastes, absorbe surtout le bleu et le rouge et réfléchit le vert, ce qui donne leur couleur verte aux feuilles.",
-          "tags": [
-            "chlorophylle",
-            "pigment"
-          ],
+          "tags": ["chlorophylle", "pigment"],
           "uncertain": false,
           "variants": [
             {
@@ -4699,12 +3926,7 @@
               "question": "Quel pigment, principal des chloroplastes, est responsable de la couleur verte des feuilles ?",
               "answerKey": "La chlorophylle est le pigment principal des chloroplastes à l'origine de la couleur verte des feuilles.",
               "estVraie": null,
-              "options": [
-                "La chlorophylle",
-                "L'hémoglobine",
-                "La kératine",
-                "La mélanine"
-              ],
+              "options": ["La chlorophylle", "L'hémoglobine", "La kératine", "La mélanine"],
               "correctIndex": 0,
               "cloze": null
             },
@@ -4728,14 +3950,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La chlorophylle absorbe surtout le bleu et le rouge et réfléchit le ___, ce qui donne leur couleur verte aux feuilles.",
-                "accepted": [
-                  "vert"
-                ],
-                "leurres": [
-                  "jaune",
-                  "orange",
-                  "violet"
-                ]
+                "accepted": ["vert"],
+                "leurres": ["jaune", "orange", "violet"]
               }
             },
             {
@@ -4752,10 +3968,7 @@
         },
         {
           "concept": "La phase photochimique de la photosynthèse se déroule dans les thylakoïdes et dépend directement de la lumière ; l'eau y est oxydée, ce qui libère le dioxygène.",
-          "tags": [
-            "phase-photochimique",
-            "thylakoide"
-          ],
+          "tags": ["phase-photochimique", "thylakoide"],
           "uncertain": false,
           "variants": [
             {
@@ -4764,12 +3977,7 @@
               "question": "Dans quel compartiment de la cellule végétale se déroule la phase photochimique de la photosynthèse ?",
               "answerKey": "Elle se déroule dans les thylakoïdes.",
               "estVraie": null,
-              "options": [
-                "La sève élaborée",
-                "Le cycle de Calvin",
-                "Le stroma",
-                "Les thylakoïdes"
-              ],
+              "options": ["La sève élaborée", "Le cycle de Calvin", "Le stroma", "Les thylakoïdes"],
               "correctIndex": 3,
               "cloze": null
             },
@@ -4803,26 +4011,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Dans les thylakoïdes, l'oxydation de l'eau libère le ___.",
-                "accepted": [
-                  "dioxygène",
-                  "O2",
-                  "oxygène"
-                ],
-                "leurres": [
-                  "dioxyde de carbone",
-                  "azote",
-                  "hydrogène"
-                ]
+                "accepted": ["dioxygène", "O2", "oxygène"],
+                "leurres": ["dioxyde de carbone", "azote", "hydrogène"]
               }
             }
           ]
         },
         {
           "concept": "La phase non photochimique de la photosynthèse se déroule dans le stroma et utilise l'énergie produite par la phase photochimique pour fixer le CO2 : c'est le cycle de Calvin, catalysé par l'enzyme rubisco.",
-          "tags": [
-            "cycle-de-calvin",
-            "rubisco"
-          ],
+          "tags": ["cycle-de-calvin", "rubisco"],
           "uncertain": false,
           "variants": [
             {
@@ -4831,12 +4028,7 @@
               "question": "Quel est le nom de l'enzyme qui catalyse le cycle de Calvin lors de la phase non photochimique ?",
               "answerKey": "Il s'agit de la rubisco.",
               "estVraie": null,
-              "options": [
-                "L'amidon",
-                "La chlorophylle",
-                "Le saccharose",
-                "La rubisco"
-              ],
+              "options": ["L'amidon", "La chlorophylle", "Le saccharose", "La rubisco"],
               "correctIndex": 3,
               "cloze": null
             },
@@ -4870,24 +4062,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La fixation du CO2 dans le stroma, catalysée par la rubisco, constitue le cycle de ___.",
-                "accepted": [
-                  "Calvin"
-                ],
-                "leurres": [
-                  "Krebs",
-                  "Benson",
-                  "Hill"
-                ]
+                "accepted": ["Calvin"],
+                "leurres": ["Krebs", "Benson", "Hill"]
               }
             }
           ]
         },
         {
           "concept": "Le glucose produit par la photosynthèse est stocké sous forme d'amidon ou transformé en saccharose pour circuler dans la sève élaborée.",
-          "tags": [
-            "glucose",
-            "sève-elaboree"
-          ],
+          "tags": ["glucose", "sève-elaboree"],
           "uncertain": false,
           "variants": [
             {
@@ -4896,12 +4079,7 @@
               "question": "Sous quelle forme le glucose produit par la photosynthèse peut-il être stocké ?",
               "answerKey": "Il peut être stocké sous forme d'amidon.",
               "estVraie": null,
-              "options": [
-                "Le dioxygène",
-                "L'amidon",
-                "Le stroma",
-                "La rubisco"
-              ],
+              "options": ["Le dioxygène", "L'amidon", "Le stroma", "La rubisco"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -4935,24 +4113,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Transformé pour circuler dans la sève élaborée, le glucose devient du ___.",
-                "accepted": [
-                  "saccharose"
-                ],
-                "leurres": [
-                  "fructose",
-                  "cellulose",
-                  "maltose"
-                ]
+                "accepted": ["saccharose"],
+                "leurres": ["fructose", "cellulose", "maltose"]
               }
             }
           ]
         },
         {
           "concept": "L'oxygène rejeté lors de la photosynthèse provient de l'eau, et non du CO2 ; cela a été démontré grâce à de l'eau marquée à l'oxygène 18.",
-          "tags": [
-            "oxygene-18",
-            "origine-oxygene"
-          ],
+          "tags": ["oxygene-18", "origine-oxygene"],
           "uncertain": false,
           "variants": [
             {
@@ -4961,12 +4130,7 @@
               "question": "Lors de la photosynthèse, d'où provient l'oxygène qui est rejeté ?",
               "answerKey": "L'oxygène rejeté provient de l'eau, et non du CO2.",
               "estVraie": null,
-              "options": [
-                "Du glucose produit",
-                "Du CO2",
-                "De l'eau",
-                "De l'azote atmosphérique"
-              ],
+              "options": ["Du glucose produit", "Du CO2", "De l'eau", "De l'azote atmosphérique"],
               "correctIndex": 2,
               "cloze": null
             },
@@ -5000,15 +4164,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "La preuve que l'oxygène rejeté lors de la photosynthèse provient de l'eau a été obtenue grâce à de l'eau marquée à l'oxygène ___.",
-                "accepted": [
-                  "18",
-                  "dix-huit"
-                ],
-                "leurres": [
-                  "16",
-                  "17",
-                  "14"
-                ]
+                "accepted": ["18", "dix-huit"],
+                "leurres": ["16", "17", "14"]
               }
             }
           ]
@@ -5028,10 +4185,7 @@
       "concepts": [
         {
           "concept": "Classical conditioning is a learning process where a neutral stimulus is repeatedly paired with a stimulus that already triggers a response, until the neutral stimulus triggers that response on its own. Pavlov's dogs salivated at a sound that had been paired with food.",
-          "tags": [
-            "classical-conditioning",
-            "pavlov"
-          ],
+          "tags": ["classical-conditioning", "pavlov"],
           "uncertain": false,
           "variants": [
             {
@@ -5059,16 +4213,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "A neutral stimulus is repeatedly paired with a stimulus that already triggers a response, until the neutral stimulus triggers that response ___.",
-                "accepted": [
-                  "on its own",
-                  "by itself",
-                  "independently"
-                ],
-                "leurres": [
-                  "at random times",
-                  "with less intensity",
-                  "after a short delay"
-                ]
+                "accepted": ["on its own", "by itself", "independently"],
+                "leurres": ["at random times", "with less intensity", "after a short delay"]
               }
             },
             {
@@ -5100,10 +4246,7 @@
         },
         {
           "concept": "In Pavlov's experiment, the unconditioned stimulus (US) is the food, which naturally triggers the unconditioned response (UR) of salivation, without any prior learning.",
-          "tags": [
-            "classical-conditioning",
-            "pavlov"
-          ],
+          "tags": ["classical-conditioning", "pavlov"],
           "uncertain": false,
           "variants": [
             {
@@ -5131,16 +4274,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "The food naturally triggers the unconditioned response of salivation, ___ any prior learning.",
-                "accepted": [
-                  "without",
-                  "with no need for",
-                  "absent"
-                ],
-                "leurres": [
-                  "despite",
-                  "following",
-                  "alongside"
-                ]
+                "accepted": ["without", "with no need for", "absent"],
+                "leurres": ["despite", "following", "alongside"]
               }
             },
             {
@@ -5172,10 +4307,7 @@
         },
         {
           "concept": "After pairing with the food, the sound becomes the conditioned stimulus (CS), and the salivation it triggers on its own becomes the conditioned response (CR).",
-          "tags": [
-            "classical-conditioning",
-            "pavlov"
-          ],
+          "tags": ["classical-conditioning", "pavlov"],
           "uncertain": false,
           "variants": [
             {
@@ -5203,15 +4335,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "After pairing with the food, the sound becomes the conditioned stimulus, and the salivation it triggers on its own becomes the ___.",
-                "accepted": [
-                  "conditioned response",
-                  "CR"
-                ],
-                "leurres": [
-                  "unconditioned response",
-                  "neutral response",
-                  "reflexive response"
-                ]
+                "accepted": ["conditioned response", "CR"],
+                "leurres": ["unconditioned response", "neutral response", "reflexive response"]
               }
             },
             {
@@ -5243,10 +4368,7 @@
         },
         {
           "concept": "Extinction in classical conditioning occurs when the conditioned stimulus keeps appearing without the unconditioned stimulus, causing the conditioned response to fade.",
-          "tags": [
-            "classical-conditioning",
-            "extinction"
-          ],
+          "tags": ["classical-conditioning", "extinction"],
           "uncertain": false,
           "variants": [
             {
@@ -5255,12 +4377,7 @@
               "question": "What term describes the gradual disappearance of a conditioned response when the conditioned stimulus is repeatedly presented without the unconditioned stimulus?",
               "answerKey": "The conditioned response fades because the conditioned stimulus keeps appearing without the unconditioned stimulus.",
               "estVraie": null,
-              "options": [
-                "Generalization",
-                "Extinction",
-                "Reinforcement",
-                "Punishment"
-              ],
+              "options": ["Generalization", "Extinction", "Reinforcement", "Punishment"],
               "correctIndex": 1,
               "cloze": null
             },
@@ -5294,27 +4411,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "When the conditioned stimulus keeps appearing without the unconditioned stimulus, the conditioned response ___.",
-                "accepted": [
-                  "fades",
-                  "diminishes",
-                  "disappears gradually",
-                  "weakens"
-                ],
-                "leurres": [
-                  "intensifies",
-                  "stabilizes",
-                  "reverses"
-                ]
+                "accepted": ["fades", "diminishes", "disappears gradually", "weakens"],
+                "leurres": ["intensifies", "stabilizes", "reverses"]
               }
             }
           ]
         },
         {
           "concept": "Operant conditioning (Skinner) is a learning process where behaviour changes because of its consequences.",
-          "tags": [
-            "operant-conditioning",
-            "skinner"
-          ],
+          "tags": ["operant-conditioning", "skinner"],
           "uncertain": false,
           "variants": [
             {
@@ -5362,24 +4467,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Operant conditioning (Skinner) is a learning process where behaviour changes because of its ___.",
-                "accepted": [
-                  "consequences",
-                  "consequence"
-                ],
-                "leurres": [
-                  "origins",
-                  "intentions",
-                  "stimuli"
-                ]
+                "accepted": ["consequences", "consequence"],
+                "leurres": ["origins", "intentions", "stimuli"]
               }
             }
           ]
         },
         {
           "concept": "Reinforcement makes a behaviour more likely to occur again, while punishment makes a behaviour less likely to occur again.",
-          "tags": [
-            "operant-conditioning"
-          ],
+          "tags": ["operant-conditioning"],
           "uncertain": false,
           "variants": [
             {
@@ -5388,12 +4484,7 @@
               "question": "Which term names the process that makes a behaviour more likely to occur again?",
               "answerKey": "Reinforcement makes a behaviour more likely to occur again.",
               "estVraie": null,
-              "options": [
-                "Habituation",
-                "Punishment",
-                "Reinforcement",
-                "Extinction"
-              ],
+              "options": ["Habituation", "Punishment", "Reinforcement", "Extinction"],
               "correctIndex": 2,
               "cloze": null
             },
@@ -5427,23 +4518,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "While reinforcement makes a behaviour more likely to occur again, punishment makes a behaviour ___ likely to occur again.",
-                "accepted": [
-                  "less"
-                ],
-                "leurres": [
-                  "more",
-                  "equally",
-                  "immediately"
-                ]
+                "accepted": ["less"],
+                "leurres": ["more", "equally", "immediately"]
               }
             }
           ]
         },
         {
           "concept": "In operant conditioning, \"positive\" means something is added after the behaviour, and \"negative\" means something is taken away after the behaviour.",
-          "tags": [
-            "operant-conditioning"
-          ],
+          "tags": ["operant-conditioning"],
           "uncertain": false,
           "variants": [
             {
@@ -5471,14 +4554,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "In operant conditioning, ___ means something is taken away after the behaviour.",
-                "accepted": [
-                  "negative"
-                ],
-                "leurres": [
-                  "positive",
-                  "punishing",
-                  "continuous"
-                ]
+                "accepted": ["negative"],
+                "leurres": ["positive", "punishing", "continuous"]
               }
             },
             {
@@ -5510,10 +4587,7 @@
         },
         {
           "concept": "Negative reinforcement is not punishment: it increases a behaviour by removing something unpleasant, as when removing an unpleasant noise upon buckling a seatbelt makes buckling more likely.",
-          "tags": [
-            "operant-conditioning",
-            "reinforcement"
-          ],
+          "tags": ["operant-conditioning", "reinforcement"],
           "uncertain": false,
           "variants": [
             {
@@ -5541,16 +4615,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Removing an unpleasant noise upon buckling a seatbelt makes ___ more likely.",
-                "accepted": [
-                  "buckling",
-                  "buckling the seatbelt",
-                  "seatbelt buckling"
-                ],
-                "leurres": [
-                  "unbuckling",
-                  "ignoring",
-                  "ringing"
-                ]
+                "accepted": ["buckling", "buckling the seatbelt", "seatbelt buckling"],
+                "leurres": ["unbuckling", "ignoring", "ringing"]
               }
             },
             {
@@ -5582,10 +4648,7 @@
         },
         {
           "concept": "A continuous reinforcement schedule, rewarding a behaviour every time it occurs, builds that behaviour the fastest.",
-          "tags": [
-            "operant-conditioning",
-            "reinforcement-schedules"
-          ],
+          "tags": ["operant-conditioning", "reinforcement-schedules"],
           "uncertain": false,
           "variants": [
             {
@@ -5613,15 +4676,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "A continuous reinforcement schedule, rewarding a behaviour every time it occurs, builds that behaviour the ___.",
-                "accepted": [
-                  "fastest",
-                  "quickest"
-                ],
-                "leurres": [
-                  "slowest",
-                  "strongest",
-                  "longest"
-                ]
+                "accepted": ["fastest", "quickest"],
+                "leurres": ["slowest", "strongest", "longest"]
               }
             },
             {
@@ -5653,10 +4709,7 @@
         },
         {
           "concept": "A variable-ratio reinforcement schedule, rewarding after an unpredictable number of responses, makes a behaviour the hardest to extinguish; slot machines work this way.",
-          "tags": [
-            "operant-conditioning",
-            "reinforcement-schedules"
-          ],
+          "tags": ["operant-conditioning", "reinforcement-schedules"],
           "uncertain": false,
           "variants": [
             {
@@ -5704,25 +4757,15 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Because rewards arrive after an unpredictable number of responses, a ___ reinforcement schedule makes a behaviour the hardest to extinguish.",
-                "accepted": [
-                  "variable-ratio",
-                  "variable ratio"
-                ],
-                "leurres": [
-                  "fixed-ratio",
-                  "fixed-interval",
-                  "continuous"
-                ]
+                "accepted": ["variable-ratio", "variable ratio"],
+                "leurres": ["fixed-ratio", "fixed-interval", "continuous"]
               }
             }
           ]
         },
         {
           "concept": "Classical conditioning links two stimuli together, while operant conditioning links a behaviour to its consequence.",
-          "tags": [
-            "classical-conditioning",
-            "operant-conditioning"
-          ],
+          "tags": ["classical-conditioning", "operant-conditioning"],
           "uncertain": false,
           "variants": [
             {
@@ -5770,14 +4813,8 @@
               "correctIndex": null,
               "cloze": {
                 "sentence": "Unlike classical conditioning, which links two stimuli together, ___ conditioning links a behaviour to its consequence.",
-                "accepted": [
-                  "operant"
-                ],
-                "leurres": [
-                  "reflexive",
-                  "associative",
-                  "sensory"
-                ]
+                "accepted": ["operant"],
+                "leurres": ["reflexive", "associative", "sensory"]
               }
             }
           ]

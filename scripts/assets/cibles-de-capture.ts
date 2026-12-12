@@ -41,7 +41,8 @@ export async function depotsDeDemo(): Promise<DepotDeDemo[]> {
   return cibles;
 }
 
-export type CibleDeFormat = { format: string; variantId: string };
+/** Les questions d'un format, de la plus compacte à la plus longue. */
+export type CibleDeFormat = { format: string; variantIds: string[] };
 
 /** Peut-on servir ce format proprement, avec la charge qu'on a en base ? */
 function servable(format: string, payload: unknown, answerKey: string): boolean {
@@ -55,10 +56,13 @@ function servable(format: string, payload: unknown, answerKey: string): boolean 
 /** En dessous, un énoncé ne dit pas assez de quoi il parle pour une capture. */
 const ENONCE_MINIMUM = 30;
 
+/** Un énoncé qui s'appuie sur ses options ne se comprend pas d'un coup d'œil. */
+const RENVOIE_AUX_OPTIONS = /propositions suivantes|of the following/i;
+
 /**
- * Une question par format, prise dans un dépôt : la plus compacte (énoncé,
- * options, réponse et correction comptés ensemble), pour qu'une fois répondue
- * elle tienne entière dans l'écran du téléphone.
+ * Les questions d'un dépôt par format, les plus compactes d'abord (énoncé,
+ * options, réponse et correction comptés ensemble). La longueur n'est qu'un
+ * ordre d'essai : c'est la capture qui mesure si l'écran répondu tient.
  */
 export async function variantesParFormat(inputId: string): Promise<CibleDeFormat[]> {
   const variants = await prisma.variant.findMany({
@@ -67,18 +71,21 @@ export async function variantesParFormat(inputId: string): Promise<CibleDeFormat
     orderBy: { id: "asc" },
   });
 
-  const meilleur = new Map<string, { id: string; ecart: number }>();
+  const parFormat = new Map<string, { id: string; longueur: number }[]>();
 
   for (const v of variants) {
     if (!servable(v.format, v.payload, v.answerKey)) continue;
 
-    if (v.question.length < ENONCE_MINIMUM) continue;
+    if (v.question.length < ENONCE_MINIMUM || RENVOIE_AUX_OPTIONS.test(v.question)) continue;
 
-    const ecart = v.question.length + v.answerKey.length + JSON.stringify(v.payload ?? "").length;
-    const actuel = meilleur.get(v.format);
+    const longueur =
+      v.question.length + v.answerKey.length + JSON.stringify(v.payload ?? "").length;
 
-    if (!actuel || ecart < actuel.ecart) meilleur.set(v.format, { id: v.id, ecart });
+    parFormat.set(v.format, [...(parFormat.get(v.format) ?? []), { id: v.id, longueur }]);
   }
 
-  return [...meilleur.entries()].map(([format, { id }]) => ({ format, variantId: id }));
+  return [...parFormat.entries()].map(([format, questions]) => ({
+    format,
+    variantIds: questions.sort((a, b) => a.longueur - b.longueur).map((question) => question.id),
+  }));
 }
