@@ -9,7 +9,6 @@ import {
   cheminRelatif,
   codeDeLangue,
   VIEWPORTS,
-  type ReglageDeViewport,
   type Viewport,
 } from "@/scripts/assets/config";
 import { ajouterAuManifeste } from "@/scripts/assets/manifeste";
@@ -32,8 +31,8 @@ export async function contexte(
   navigateur: Browser,
   viewport: Viewport,
   connecte: boolean,
-  reglage: ReglageDeViewport = VIEWPORTS[viewport],
 ): Promise<BrowserContext> {
+  const reglage = VIEWPORTS[viewport];
   const ctx = await navigateur.newContext({
     viewport: { width: reglage.width, height: reglage.height },
     deviceScaleFactor: reglage.deviceScaleFactor,

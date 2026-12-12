@@ -6,7 +6,7 @@ import { ID_DE_DEMONSTRATION } from "@/prisma/seed/compte-de-demonstration";
 import { DELAI_DE_LECTURE_MS } from "@/components/revision/use-delai-de-lecture";
 import type { Langue } from "@/lib/db/types";
 import type { CibleDeFormat, DepotDeDemo } from "@/scripts/assets/cibles-de-capture";
-import { SANS_CIBLE, VIEWPORT_CADRE, type Viewport } from "@/scripts/assets/config";
+import { SANS_CIBLE, VIEWPORTS, type Viewport } from "@/scripts/assets/config";
 import {
   aller,
   attendreLeRepos,
@@ -211,8 +211,9 @@ async function ouvrirLesConcepts(page: Page, inputId: string) {
 
 /**
  * La question et ses deux réponses, seules : de quoi remplir l'écran d'un grand
- * téléphone sur une slide, avec des textes lisibles dans un fil. Rien n'est
- * coupé : la zone s'arrête à l'air qui suit la dernière réponse.
+ * téléphone sur une slide, avec des textes lisibles dans un fil. La rangée des
+ * thèmes et du signalement, trop petite pour ça, reste hors cadre. Rien d'autre
+ * n'est coupé : la zone s'arrête à l'air qui suit la dernière réponse.
  */
 async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
   const { sujet, depot } = serie;
@@ -223,10 +224,13 @@ async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
 
   if (!variante) throw new Error(`${sujet.cle} : question cadrée absente du figé.`);
 
-  const ctx = await contexte(navigateur, "mobile", true, VIEWPORT_CADRE);
+  const ctx = await contexte(navigateur, "mobile", true);
   const page = await ctx.newPage();
 
-  await aller(page, `/apercu/question/${variante.id}?etat=faux&themes=non`);
+  await aller(page, `/apercu/question/${variante.id}?etat=faux`);
+  await page.addStyleTag({
+    content: ".carte-du-dessus > div:has(button){display:none !important}",
+  });
   await attendreLeRepos(page);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
 
@@ -248,7 +252,7 @@ async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
     zone: {
       x: 0,
       y: haut,
-      width: VIEWPORT_CADRE.width,
+      width: VIEWPORTS.mobile.width,
       height: reponses.y + reponses.height + AIR - haut,
     },
   });

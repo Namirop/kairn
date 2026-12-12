@@ -49,7 +49,7 @@ const QUESTIONS_CADREES: Record<Cible, Record<Langue, string>> = {
   },
   lecteurs: {
     FR: "Dans un cycle de sommeil, le sommeil paradoxal survient avant le sommeil profond.",
-    EN: "Johannes Gutenberg developed his printing system in Venice around 1450.",
+    EN: "By 1500, presses were running in more than 250 European towns.",
   },
   enregistreurs: {
     FR: "`git stash list` affiche les travaux mis de côté.",

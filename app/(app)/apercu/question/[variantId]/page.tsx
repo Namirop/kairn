@@ -27,8 +27,7 @@ export default async function PageApercuQuestion({
   searchParams,
 }: {
   params: Promise<{ variantId: string }>;
-  /** `themes=non` : la carte d'un concept sans thème, pour une capture cadrée. */
-  searchParams: Promise<{ etat?: string; themes?: string }>;
+  searchParams: Promise<{ etat?: string }>;
 }) {
   // Garde avant toute lecture de base, et aucune au build de prod.
   if (process.env.NODE_ENV === "production" || process.env.ASSETS_PREVIEW !== "1") notFound();
@@ -38,7 +37,7 @@ export default async function PageApercuQuestion({
   if (!utilisateur) redirect(ROUTES.connexion);
 
   const { variantId } = await params;
-  const { etat, themes } = await searchParams;
+  const { etat } = await searchParams;
   const maintenant = new Date();
   const [donnees, session, compteurs] = await Promise.all([
     lireVariantePourApercu(variantId),
@@ -57,10 +56,7 @@ export default async function PageApercuQuestion({
 
   return (
     <ApercuQuestion
-      question={questionServie(
-        themes === "non" ? { ...donnees.concept, tags: [] } : donnees.concept,
-        donnees.variante,
-      )}
+      question={questionServie(donnees.concept, donnees.variante)}
       etat={estEtat(etat) ? etat : "juste"}
       jour={jour}
       total={Math.max(1, session.questions.length)}
