@@ -6,6 +6,7 @@ import { ReponseCloze } from "@/components/revision/reponse-cloze";
 import { ReponseFermee } from "@/components/revision/reponse-fermee";
 import { ReponseOuverte } from "@/components/revision/reponse-ouverte";
 import { SortiesDeSecours } from "@/components/revision/sorties-de-secours";
+import { useQuestionEcrite } from "@/components/revision/use-question-ecrite";
 import type { TexteATrou } from "@/components/revision/use-suite-de-questions";
 import type { QuestionServie } from "@/lib/db/question-servie";
 import type { ReviewRating } from "@/lib/db/types";
@@ -15,7 +16,7 @@ import type { ReviewRating } from "@/lib/db/types";
  * la question ouverte plutôt que de bloquer : on peut toujours se juger sur l'étalon.
  */
 export function ZoneDeReponse({
-  question,
+  question: servie,
   choisi,
   revelee,
   trou,
@@ -40,6 +41,8 @@ export function ZoneDeReponse({
   /** « Je jette la pierre », quand la question demande de produire et qu'on n'a pas répondu. */
   renoncer?: ReactNode;
 }) {
+  const question = useQuestionEcrite(servie);
+
   if (question.options && question.correctIndex !== null) {
     const correctIndex = question.correctIndex;
 
