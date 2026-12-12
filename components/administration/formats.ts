@@ -27,6 +27,12 @@ export function dollars(valeur: number | null): string {
   return formatDollars(valeur).format(valeur);
 }
 
+export function pourcentage(valeur: number | null): string {
+  if (valeur === null) return ABSENT;
+
+  return valeur.toLocaleString("fr-FR", { style: "percent", maximumFractionDigits: 1 });
+}
+
 export function moyenne(valeur: number | null): string {
   if (valeur === null) return ABSENT;
 

@@ -106,6 +106,7 @@ async function main(): Promise<void> {
   const usure = await import("./cases/regeneration-usee");
   const phase4 = await import("./cases/progression-et-signalement");
   const administration = await import("./cases/administration");
+  const entonnoir = await import("./cases/entonnoir");
   const reglages = await import("./cases/reglages");
   const compte = await import("./cases/compte-efface");
 
@@ -155,6 +156,7 @@ async function main(): Promise<void> {
     await administration.casChiffresLisibles(maintenant);
     await administration.casJoursVidesMontres(maintenant);
     await administration.casMoyenneCalculee(utilisateur.id, maintenant);
+    await entonnoir.casEntonnoirCompte(maintenant);
 
     // Les réglages en base l'emportent sur l'environnement : un reste oublié
     // ferait dépenser un poste de développement.
