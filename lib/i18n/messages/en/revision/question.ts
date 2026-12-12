@@ -14,6 +14,7 @@ export const question: Messages["revision"]["question"] = {
     bonneOption: "Correct answer.",
     choixFaux: "Your choice, incorrect.",
   },
+  vraiOuFaux: { VRAI: "True", FAUX: "False" },
   jeterLaPierre: "I give up",
   nonRetrouve: "Marked as not recalled.",
   ouverte: {

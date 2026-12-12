@@ -3,9 +3,12 @@
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { BlocReponse } from "@/components/revision/bloc-reponse";
+import { reponseDeSecours } from "@/components/revision/reponse-de-secours";
 import { SuiteDeLaQuestion } from "@/components/revision/suite-de-la-question";
 import { useDelaiDeLecture } from "@/components/revision/use-delai-de-lecture";
+import { useQuestionEcrite } from "@/components/revision/use-question-ecrite";
 import { Button } from "@/components/ui/button";
+import type { QuestionServie } from "@/lib/db/question-servie";
 import { etalonLisible } from "@/lib/domain/etalon-lisible";
 import { TexteTechnique } from "@/components/typographie/texte-technique";
 
@@ -14,19 +17,17 @@ import { TexteTechnique } from "@/components/typographie/texte-technique";
  * attend le temps de lire, comme après une réponse fausse.
  */
 export function PierreJetee({
-  reponse,
-  precision,
+  question,
   enCours,
   dernier,
   onSuite,
 }: {
-  reponse: string;
-  /** Ce que l'étalon ajoute à la réponse, s'il ajoute quelque chose. */
-  precision?: string;
+  question: QuestionServie;
   enCours: boolean;
   dernier: boolean;
   onSuite: () => void;
 }) {
+  const { reponse, precision } = reponseDeSecours(useQuestionEcrite(question));
   const lu = useDelaiDeLecture(true);
   const t = useTranslations("revision.question");
 

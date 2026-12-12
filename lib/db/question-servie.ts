@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { VariantFacet, VariantFormat } from "@/lib/db/types";
 import { trouSansRedite } from "@/lib/domain/bord-du-trou";
-import { choixDUnVraiOuFaux } from "@/lib/domain/choix-proposes";
+import { choixDUnVraiOuFaux, motsDeLaBonneOption } from "@/lib/domain/choix-proposes";
 import { joursEntre, jourLocal } from "@/lib/domain/jour-local";
 import { optionsDistinguables } from "@/lib/domain/options-de-qcm";
 import { TROU } from "@/lib/domain/reponse-cloze";
@@ -47,6 +47,7 @@ export type QuestionServie = {
   question: string;
   /** L'étalon montré après coup sur un format ouvert. */
   answerKey: string;
+  /** Sur un vrai ou faux, des verdicts sans langue : voir `useQuestionEcrite`. */
   options: string[] | null;
   correctIndex: number | null;
   cloze: { sentence: string; accepted: string[]; leurres: string[] } | null;
@@ -142,7 +143,7 @@ export function questionServie(
     // Le concept garde les siennes pour le classement et l'alternance.
     tags: tagsSansReponse(concept.tags, [
       variante.answerKey,
-      choix ? choix.options[choix.correctIndex] : null,
+      ...(choix ? motsDeLaBonneOption(variante.format, choix) : []),
       ...(trou?.accepted ?? []),
     ]),
     variantId: variante.id,
