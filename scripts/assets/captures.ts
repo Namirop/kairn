@@ -308,9 +308,6 @@ export async function capturerLaSerie(navigateur: Browser, serie: Serie, garde: 
     }));
 
     if (!ecrans.some(({ ecran }) => garde(ecran))) continue;
-    // L'application écrit « Vrai » et « Faux » en dur (`lib/domain/choix-proposes.ts`) :
-    // rien à montrer en anglais tant qu'elle ne les traduit pas.
-    if (cible.format === "TRUE_FALSE" && sujet.langue === "EN") continue;
 
     const variantId = await questionQuiTient(page, cible);
     if (!variantId) continue;

@@ -50,9 +50,12 @@ Un écran coupé par la barre basse n'entre pas dans la banque. Pour chaque form
 le script essaie les questions du dépôt, de la plus courte à la plus longue, et
 garde la première qui tient une fois répondue ; si aucune ne tient, il le dit et
 saute l'écran. Pour la session, il retire du compte de démo les questions trop
-longues jusqu'à en servir une qui tient. Les vrai ou faux ne sont pas tirés en
-anglais : l'application écrit leurs deux choix en français
-(`lib/domain/choix-proposes.ts`).
+longues jusqu'à en servir une qui tient.
+
+`question-cadree` est à part : un vrai ou faux choisi à la main pour chaque cible
+(`questionCadree` dans `sujets.ts`), réduit à l'énoncé et à ses deux réponses. Il
+remplit le téléphone de la slide produit, où les textes d'un écran entier seraient
+trop petits pour un fil.
 
 La landing est tirée au téléphone et au bureau, dans les deux langues. Options :
 
