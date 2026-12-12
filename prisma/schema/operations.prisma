@@ -486,3 +486,22 @@ model EnvoisDeCode {
   debutDeFenetre DateTime
   nombre         Int
 }
+
+/// Ce que chaque canal amène, en totaux du jour et rien d'autre.
+///
+/// **Aucune relation, ni vers une visite ni vers un compte, et c'est le point.**
+/// Le cookie d'arrivée dit seulement quelle ligne incrémenter : on sait combien
+/// de personnes un canal a amenées, jamais lesquelles.
+model ArriveeQuotidienne {
+  /// Minuit UTC du jour concerné, comme les autres compteurs.
+  jour    DateTime @db.Date
+  /// Un canal de `lib/domain/arrivee.ts`. Un texte et non un enum : ouvrir un
+  /// canal ne demande pas de migration.
+  arrivee String
+
+  visites      Int @default(0)
+  essais       Int @default(0)
+  inscriptions Int @default(0)
+
+  @@id([jour, arrivee])
+}
