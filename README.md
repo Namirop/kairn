@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/01-couverture.jpg" alt="Kairn : retenir ce qu'on lit, sans écrire de fiches" width="100%">
+  <img src="docs/images/01-couverture.jpg" alt="Kairn : la page d'accueil et les concepts du jour au téléphone" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/images/02-depot.jpg" alt="Essai sans compte : un texte découpé en concepts et questions" width="32%">
-  <img src="docs/images/03-revision.jpg" alt="Session de révision" width="32%">
-  <img src="docs/images/04-suivi.jpg" alt="Concepts du jour et dépôts" width="32%">
+  <img src="docs/images/02-depot.jpg" alt="Dépôt d'un texte et concepts qui en sont tirés" width="32%">
+  <img src="docs/images/03-revision.jpg" alt="Session de révision : une question posée, une autre répondue" width="32%">
+  <img src="docs/images/04-suivi.jpg" alt="Concepts du jour, échéances de la semaine et cairn" width="32%">
 </p>
 
 ## Ce que fait Kairn
