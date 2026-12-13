@@ -56,10 +56,12 @@ export function CarteQuestion({
           <div className="carte-du-dessus rounded-carte bg-surface-feuille p-pas-6 md:p-pas-8">
             {/* Le thème situe la question ; l'intervalle tenu depuis le dernier
               passage explique l'effort demandé. Les deux se lisent avant. */}
-            <div className="mb-pas-4 md:mb-pas-6 gap-x-pas-4 flex items-center justify-between">
+            <div className="mb-pas-4 md:mb-pas-6 gap-x-pas-4 flex items-center">
               <CheminDeThemes tags={tags} className="min-w-0" />
 
-              <div className="gap-pas-2 -my-pas-2 -mr-pas-2 flex shrink-0 items-center">
+              {/* `ml-auto` : un thème qui donnerait la réponse est retiré, et ce
+                groupe, seul sur sa ligne, doit rester à droite. */}
+              <div className="gap-pas-2 -my-pas-2 -mr-pas-2 ml-auto flex shrink-0 items-center">
                 {chiffree ? (
                   <p className="text-petit font-medium text-stone-500 tabular-nums">
                     {rang + 1} / {total}
