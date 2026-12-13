@@ -8,6 +8,7 @@ import { LienDeLangue } from "@/components/site/lien-de-langue";
 import { Negations } from "@/components/site/negations";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
+import { espacesInsecables } from "@/lib/domain/espaces-insecables";
 import type { LangueDuProduit } from "@/lib/domain/langue-du-produit";
 import { adressePublique } from "@/lib/i18n/adresses";
 
@@ -63,7 +64,7 @@ export function PasCeci({ connecte, langue }: { connecte: boolean; langue: Langu
       <Apparition attente={0.9} className="md:col-start-1 md:row-start-2 md:self-end">
         <Temps>
           <p className="max-w-[22em] text-[clamp(1.25rem,1.9vw,1.5rem)] leading-[1.35] font-medium text-stone-50">
-            {t("affirmation")}
+            {espacesInsecables(t("affirmation"))}
           </p>
         </Temps>
 
@@ -91,9 +92,9 @@ function PiedDePage({ langue }: { langue: LangueDuProduit }) {
     <footer className="relative z-10">
       <div className="px-pas-6 md:px-pas-8 mx-auto w-full max-w-[68rem]">
         <div className="gap-x-pas-8 gap-y-pas-4 py-pas-6 flex flex-wrap items-baseline justify-between border-t border-stone-50/10">
-          <p className="text-petit text-stone-400">{tPied("devise")}</p>
+          <p className="text-petit text-balance text-stone-400">{tPied("devise")}</p>
 
-          <nav className="gap-x-pas-6 gap-y-pas-2 text-petit flex flex-wrap">
+          <nav className="gap-x-pas-4 md:gap-x-pas-6 gap-y-pas-2 text-petit flex flex-wrap">
             <LienDuPied href={adressePublique(ROUTES.tarifs, langue)}>{tPied("tarifs")}</LienDuPied>
             <LienDuPied href={adressePublique(ROUTES.mentionsLegales, langue)}>
               {tPied("mentionsLegales")}

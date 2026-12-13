@@ -3,11 +3,9 @@
   mot du pied de page. Les scènes et le mot sont `aria-hidden` : ce qu'ils
   montrent, le texte à côté le dit.
 
-  Une scène ne tourne que sous la main, au survol de sa carte, ou dans la vue
-  sur un écran sans survol (`data-joue`, posé par `EcrinDeScene`), et repart
-  de son début à chaque fois. Son style de base est son image finale : c'est
-  elle qu'on voit au repos, et elle que montre un mouvement refusé. La coupure générale de `mouvement.css` ne suffirait pas : elle
-  arrêterait chaque boucle sur sa dernière image, où la scène s'est vidée.
+  Une scène se joue une fois, sous `data-joue` (posé par `EcrinDeScene`), et
+  finit sur son style de base : c'est cette image qu'on voit au repos, et elle
+  que montre un mouvement refusé.
 */
 
 @layer components {
@@ -17,8 +15,28 @@
      l'ombre au haut de la bande. */
 
   .bord-de-feuille {
-    filter: drop-shadow(0 -2px 3px color-mix(in oklab, var(--stone-900) 45%, transparent))
-      drop-shadow(0 -16px 28px color-mix(in oklab, var(--stone-900) 38%, transparent));
+    filter: drop-shadow(0 -1px 2px color-mix(in oklab, var(--pierre-proche-1) 30%, transparent))
+      drop-shadow(0 -10px 20px color-mix(in oklab, var(--pierre-proche-3) 26%, transparent));
+    /* L'ombre ne tombe que sur la feuille d'avant : son flou déborde aussi vers
+       le bas, et salirait le haut de la feuille qu'elle borde. */
+    clip-path: inset(-6rem 0 0 0);
+  }
+
+  /* Une feuille recouverte s'éloigne : un voile du bleu des pierres, pas un
+     assombrissement, qui rendrait gris un papier clair. */
+  [data-feuille]:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: var(--pierre-proche-3);
+    opacity: var(--voile, 0);
+    pointer-events: none;
+  }
+
+  .voile-de-coupe {
+    fill: var(--pierre-proche-3);
+    opacity: var(--voile, 0);
   }
 
   .coupe-en-bord {
@@ -35,6 +53,11 @@
     fill: none;
     stroke: color-mix(in oklab, var(--stone-50) 60%, transparent);
     stroke-width: 1.5px;
+  }
+
+  /* Entre deux sombres, une lisière aussi claire ferait un fil tendu. */
+  .lisiere-de-coupe[data-sombre] {
+    stroke: color-mix(in oklab, var(--stone-50) 20%, transparent);
   }
 
   /* ---------- La fiche de l'essai ---------- */

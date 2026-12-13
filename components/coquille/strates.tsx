@@ -7,10 +7,27 @@ import { cn } from "@/lib/fusion-des-classes";
 import { SURFACES, variableDe, type Surface } from "./surfaces";
 
 /**
- * La jointure entre deux panneaux. Les veines se mêlent à `--stone-500` plutôt
- * qu'aux deux surfaces : entre papier et ombre, l'écart ne se voit pas. Elles ne
- * bougent qu'au défilement, la haute deux fois plus : l'écart fait la profondeur.
+ * La jointure entre deux panneaux. Les veines ne bougent qu'au défilement, la
+ * haute deux fois plus : l'écart fait la profondeur.
  */
+
+/**
+ * Les deux veines, du haut vers le bas : un relief qui s'éclaire ou s'assombrit
+ * d'un cran à la fois, jamais un gris. Au-dessus ou au-dessous d'un clair, les
+ * terrasses de l'ouverture ; entre deux sombres, l'un qui se fond dans l'autre.
+ */
+function teintesDesVeines(de: Surface, vers: Surface): [string, string] {
+  if (SURFACES[de].sombre && SURFACES[vers].sombre) {
+    const fondu = (part: number) =>
+      `color-mix(in oklab, ${variableDe(de)} ${part}%, ${variableDe(vers)})`;
+
+    return [fondu(62), fondu(28)];
+  }
+
+  return SURFACES[de].sombre || SURFACES[vers].sombre
+    ? ["var(--ciel-teinte)", "var(--terre)"]
+    : ["var(--ciel-teinte)", "var(--surface-ombre)"];
+}
 
 /** Sur une traversée complète, en unités de viewBox. */
 const DERIVE_HAUTE = 1.3;
@@ -29,6 +46,8 @@ const DERIVE_BASSE = 0.6;
  * - une lisière claire sur sa crête, la tranche qui prend la lumière ;
  * - deux ombres vers le haut, une courte et dense au ras de la crête, une
  *   large et douce, portées sur la feuille d'avant ;
+ * - le voile de sa feuille (`--voile`, voir `PileDeFeuilles`), qu'elle prend
+ *   avec elle ;
  * - des coins arrondis aux deux bouts de la crête, qui en font le bord d'une
  *   feuille posée plutôt qu'une bande.
  */
@@ -55,8 +74,7 @@ export function Strates({
   const deriveHaute = useTransform(scrollYProgress, [0, 1], [DERIVE_HAUTE, -DERIVE_HAUTE]);
   const deriveBasse = useTransform(scrollYProgress, [0, 1], [DERIVE_BASSE, -DERIVE_BASSE]);
 
-  const veine = (surface: Surface, part: number) =>
-    `color-mix(in oklab, ${variableDe(surface)} ${part}%, var(--stone-500))`;
+  const [haute, basse] = teintesDesVeines(de, vers);
 
   return (
     <div
@@ -73,24 +91,25 @@ export function Strates({
         preserveAspectRatio="none"
         className={cn("absolute inset-0 h-full w-full", enBord && "coupe-en-bord")}
       >
-        <motion.path
-          d={veines[0]}
-          fill={veine(de, 78)}
-          style={immobile ? undefined : { y: deriveHaute }}
-        />
-        <motion.path
-          d={veines[1]}
-          fill={veine(vers, 62)}
-          style={immobile ? undefined : { y: deriveBasse }}
-        />
+        <motion.path d={veines[0]} fill={haute} style={immobile ? undefined : { y: deriveHaute }} />
+        <motion.path d={veines[1]} fill={basse} style={immobile ? undefined : { y: deriveBasse }} />
         <path d={coupe} fill={variableDe(vers)} />
         {enBord ? (
-          <motion.path
-            d={lisiere}
-            className="lisiere-de-coupe"
-            vectorEffect="non-scaling-stroke"
-            style={immobile ? undefined : { y: deriveHaute }}
-          />
+          <>
+            <motion.path
+              d={lisiere}
+              className="lisiere-de-coupe"
+              data-sombre={SURFACES[de].sombre || undefined}
+              vectorEffect="non-scaling-stroke"
+              style={immobile ? undefined : { y: deriveHaute }}
+            />
+            {/* Descend sous la bande de ce que la dérive le fait monter. */}
+            <motion.path
+              d={`${lisiere} V ${HAUTEUR_STRATES + 2 * DERIVE_HAUTE} H 0 Z`}
+              className="voile-de-coupe"
+              style={immobile ? undefined : { y: deriveHaute }}
+            />
+          </>
         ) : null}
       </svg>
     </div>

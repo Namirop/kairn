@@ -83,8 +83,8 @@ export const SURFACES: Record<Surface, Habillage> = {
     sombre: true,
   },
   /*
-    Le panneau des trois gestes, sur la page publique. Ses objets sont des
-    vitres plus claires que lui, comme sur la roche : voir `accueil.css`.
+    Le panneau des trois gestes, sur la page publique. Ses cartes sont blanches,
+    pour se détacher du bleu : voir `sentier.tsx`.
   */
   lac: {
     fond: "bg-surface-lac",

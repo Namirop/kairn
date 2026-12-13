@@ -31,9 +31,11 @@ const TEMPS = {
 
 /**
  * Une ligne de titre descend sur la précédente, comme une pierre sur le
- * cairn, quand le reste de la page monte. Son écart se règle par `ecart`.
+ * cairn, quand le reste de la page monte. Son écart se règle par `ecart`. La
+ * chute tient dans l'interligne : plus haute, les deux lignes se liraient l'une
+ * sur l'autre.
  */
-const CHUTE_PIERRE_PX = 56;
+const CHUTE_PIERRE_PX = 16;
 
 const PIERRE = {
   cache: { opacity: 0, y: -CHUTE_PIERRE_PX },
