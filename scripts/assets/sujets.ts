@@ -30,6 +30,10 @@ export type Sujet = {
    * assez piégeux pour qu'on ait envie d'y répondre.
    */
   questionCadree: string;
+  /** Le vrai ou faux de la vidéo : le même, sauf quand sa correction n'apprend rien. */
+  vraiFauxDeVideo: string;
+  /** Le texte à trou de la vidéo, par sa phrase dans le figé, et ce qu'on y tape. */
+  trouDeVideo: { phrase: string; reponse: string };
   depot: Depot;
 };
 
@@ -61,6 +65,44 @@ const QUESTIONS_CADREES: Record<Cible, Record<Langue, string>> = {
   },
 };
 
+const VRAI_FAUX_DE_VIDEO: Partial<Record<string, string>> = {
+  "lecteurs-en": "Johannes Gutenberg developed his printing system in Venice around 1450.",
+  "enregistreurs-fr": "`git stash apply` remet un travail mis de côté puis l'efface de la pile.",
+};
+
+const TROUS_DE_VIDEO: Record<Cible, Record<Langue, { phrase: string; reponse: string }>> = {
+  langues: {
+    FR: { phrase: "It's late, let's ___ it a day.", reponse: "call" },
+    EN: { phrase: '"Te ___ de menos" means "I miss you".', reponse: "echo" },
+  },
+  lecteurs: {
+    FR: {
+      phrase: "L'obscurité du soir déclenche la sécrétion de ___.",
+      reponse: "mélatonine",
+    },
+    EN: {
+      phrase:
+        "Of the roughly 180 copies of the Gutenberg Bible printed, fewer than ___ survive today.",
+      reponse: "fifty",
+    },
+  },
+  enregistreurs: {
+    FR: { phrase: 'git ___ push -m "correction urgente"', reponse: "stash" },
+    EN: {
+      phrase: "Temperature controls how ___ the next predicted token is.",
+      reponse: "random",
+    },
+  },
+  etudiants: {
+    FR: { phrase: "La photosynthèse se déroule dans les ___.", reponse: "chloroplastes" },
+    EN: {
+      phrase:
+        "Unlike classical conditioning, which links two stimuli together, ___ conditioning links a behaviour to its consequence.",
+      reponse: "operant",
+    },
+  },
+};
+
 /**
  * Le dépôt porte le nom de son fichier, comme au banc : `<cible>.en.txt` le
  * fait déposer par quelqu'un qui révise en anglais (`langueDuDepot`).
@@ -75,6 +117,8 @@ function sujet(cible: Cible, langue: Langue): Sujet {
     langue,
     titre: TITRES[cible][langue],
     questionCadree: QUESTIONS_CADREES[cible][langue],
+    vraiFauxDeVideo: VRAI_FAUX_DE_VIDEO[`${cible}-${code}`] ?? QUESTIONS_CADREES[cible][langue],
+    trouDeVideo: TROUS_DE_VIDEO[cible][langue],
     depot: { nom: fichier, texte: readFileSync(path.join(DOSSIER, fichier), "utf8").trim() },
   };
 }

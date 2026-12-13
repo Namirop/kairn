@@ -22,10 +22,12 @@ export async function remplirLeDepot(page: Page, texte: string): Promise<void> {
 
 /**
  * Rejoue le seed dans un processus séparé, sur les seuls sujets nommés (tout le
- * figé sinon), pour repartir d'un compte plein.
+ * figé sinon), pour repartir d'un compte plein. `neuf` : le dépôt vient d'être
+ * découpé, rien n'est encore révisé.
  */
-export function resemerLeCompte(sujets?: string[]): void {
-  const filtre = sujets && sujets.length > 0 ? ` -- --sujets ${sujets.join(",")}` : "";
+export function resemerLeCompte(sujets?: string[], neuf = false): void {
+  const filtre =
+    sujets && sujets.length > 0 ? ` -- --sujets ${sujets.join(",")}${neuf ? " --neuf" : ""}` : "";
   const resultat = spawnSync(`npm run assets:seed${filtre}`, { shell: true, stdio: "ignore" });
 
   if (resultat.status !== 0) throw new Error(`Le seed a échoué${filtre}.`);
