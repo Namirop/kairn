@@ -64,12 +64,19 @@ npm run assets:captures -- --sujets langues-fr,etudiants-en --ecrans depot,quest
 
 ## Les vidéos
 
-`assets:videos` filme le parcours clé de chaque sujet, en moins de vingt secondes et
-en 1080 × 1920 (360 × 640 à l'échelle 3) : le texte collé puis déposé, les concepts
-qui en sortent, un vrai ou faux raté et sa correction, un texte à trou réussi. Pas de
-curseur : un appui se lit à l'enfoncement du bouton. L'attente du découpage est
-coupée, et le dépôt filmé ne part pas au serveur : les concepts et les questions sont
-ceux du figé, tirés du même texte.
+`assets:videos` filme le parcours clé de chaque sujet, en moins de vingt secondes et à
+30 images par seconde : le texte collé puis déposé, les concepts qui en sortent, un vrai
+ou faux raté et sa correction, un texte à trou réussi. Pas de curseur : un appui se lit à
+l'enfoncement du bouton. L'attente du découpage est coupée, et le dépôt filmé ne part pas
+au serveur : les concepts et les questions sont ceux du figé, tirés du même texte.
+
+Chaque parcours donne deux fichiers, montés depuis les mêmes images :
+
+- `<cible>-<langue>-parcours-mobile.mp4`, la référence : l'écran d'un iPhone 16
+  (393 × 852 à l'échelle 3), en 1178 × 2556. Le H.264 refuse une largeur impaire, la
+  1179ᵉ colonne est retirée ;
+- `<cible>-<langue>-parcours-vertical-mobile.mp4`, à publier : 1080 × 1920, l'écran
+  entier réduit et centré sur la roche de l'application (`decor-vertical.ts`).
 
 Le temps de la page est piloté (`temps-pilote.ts`) : minuteurs, animations et
 défilements avancent d'une image à la fois, entre deux photos. La vidéo est fluide
@@ -80,8 +87,7 @@ quelle que soit la vitesse de la machine ou de la base.
 Les fichiers sont écrits **hors du dépôt**, dans
 `../studio-contenu/donnees/assets/kairn/` (réglable par `ASSETS_OUT_DIR`), à plat :
 `<cible>-<langue>-<ecran>-<appareil>.png`, par exemple
-`langues-fr-question-qcm-faux-mobile.png` (`commun` pour la landing, `parcours` pour
-une vidéo). Mobile :
+`langues-fr-question-qcm-faux-mobile.png` (`commun` pour la landing). Captures mobiles :
 390 × 844 à l'échelle 3 (1170 × 2532) ; bureau : 1440 × 900 à l'échelle 2. Une
 capture attend l'interface au repos : polices chargées, animations finies, sans
 curseur de saisie ni pastille de l'outillage de Next. Un `manifest.json` à la
@@ -102,16 +108,16 @@ sous ce même drapeau.
 
 ## Fichiers
 
-| Fichier                                                                                          | Rôle                                                                            |
-| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| `config.ts`                                                                                      | Racine de sortie, viewports, chemins.                                           |
-| `manifeste.ts`                                                                                   | Schéma et écriture du manifeste.                                                |
-| `session.ts`                                                                                     | Cookie de session (better-auth `testUtils`) pour Playwright.                    |
-| `sujets.ts` / `sujets/`                                                                          | Les textes déposés, un par cible et par langue.                                 |
-| `fige.ts` / `figer-les-sujets.ts`                                                                | Figé d'assets sans perte, et son extraction réelle.                             |
-| `fige-vers-seed.ts` / `stats-de-demo.ts` / `seed-demo.ts`                                        | Compte de démo depuis le figé + historique simulé.                              |
-| `navigateur.ts` / `cibles-de-capture.ts` / `scenarios.ts` / `captures.ts` / `capturer.ts`        | Captures fixes.                                                                 |
-| `temps-pilote.ts` / `session-de-video.ts` / `parcours.ts` / `enregistreur.ts` / `enregistrer.ts` | Vidéos : le temps image par image, les questions, les plans, le montage ffmpeg. |
+| Fichier                                                                                                                               | Rôle                                                                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `config.ts`                                                                                                                           | Racine de sortie, viewports, chemins.                                                    |
+| `manifeste.ts`                                                                                                                        | Schéma et écriture du manifeste.                                                         |
+| `session.ts`                                                                                                                          | Cookie de session (better-auth `testUtils`) pour Playwright.                             |
+| `sujets.ts` / `sujets/`                                                                                                               | Les textes déposés, un par cible et par langue.                                          |
+| `fige.ts` / `figer-les-sujets.ts`                                                                                                     | Figé d'assets sans perte, et son extraction réelle.                                      |
+| `fige-vers-seed.ts` / `stats-de-demo.ts` / `seed-demo.ts`                                                                             | Compte de démo depuis le figé + historique simulé.                                       |
+| `navigateur.ts` / `cibles-de-capture.ts` / `scenarios.ts` / `captures.ts` / `capturer.ts`                                             | Captures fixes.                                                                          |
+| `temps-pilote.ts` / `session-de-video.ts` / `parcours.ts` / `decor-vertical.ts` / `montage.ts` / `enregistreur.ts` / `enregistrer.ts` | Vidéos : le temps image par image, les questions, les plans, le fond, le montage ffmpeg. |
 
 ## Prérequis
 

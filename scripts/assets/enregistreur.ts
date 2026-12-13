@@ -1,5 +1,4 @@
 import "dotenv/config";
-import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -7,27 +6,28 @@ import type { Browser, Page } from "@playwright/test";
 import {
   assurerLeDossier,
   cheminDeSortie,
+  CADRE_VERTICAL,
   cheminRelatif,
   codeDeLangue,
   URL_DE_L_APPLICATION,
   VIEWPORT_VIDEO,
 } from "@/scripts/assets/config";
+import { photographierLeDecor } from "@/scripts/assets/decor-vertical";
 import { ajouterAuManifeste } from "@/scripts/assets/manifeste";
+import { DIMENSIONS_DE_L_ECRAN, monterLaVerticale, monterLEcran } from "@/scripts/assets/montage";
 import { cookiesDeSession } from "@/scripts/assets/session";
 import type { Sujet } from "@/scripts/assets/sujets";
 import { IMAGES_PAR_SECONDE, preparerLaPage, TempsPilote } from "@/scripts/assets/temps-pilote";
 
 /**
- * L'enregistrement d'une vidéo verticale, image par image, à la résolution
- * physique de l'écran (1080 × 1920) : ni agrandissement, ni cadence variable.
- * Sans curseur ni halo : un appui se lit à l'enfoncement du bouton.
+ * L'enregistrement d'un écran de téléphone, image par image, à sa résolution
+ * physique : ni agrandissement, ni cadence variable. Sans curseur ni halo : un
+ * appui se lit à l'enfoncement du bouton. Les mêmes images donnent deux
+ * fichiers, l'écran seul et sa version verticale à publier.
  */
 
 /** Déroule la scène : navigue, agit, et filme par le temps piloté. */
 export type Deroule = (page: Page, temps: TempsPilote) => Promise<void>;
-
-const LARGEUR = VIEWPORT_VIDEO.width * VIEWPORT_VIDEO.deviceScaleFactor;
-const HAUTEUR = VIEWPORT_VIDEO.height * VIEWPORT_VIDEO.deviceScaleFactor;
 
 /** Ni barre de défilement, ni curseur de saisie, ni pastille de l'outillage de Next. */
 const STYLE_DE_TOURNAGE =
@@ -36,7 +36,7 @@ const STYLE_DE_TOURNAGE =
 export async function enregistrer(
   navigateur: Browser,
   options: { sujet: Sujet; ecran: string; deroule: Deroule },
-): Promise<{ fichier: string; secondes: number }> {
+): Promise<{ fichiers: string[]; secondes: number }> {
   const travail = mkdtempSync(path.join(tmpdir(), "kairn-video-"));
   const ctx = await navigateur.newContext({
     viewport: { width: VIEWPORT_VIDEO.width, height: VIEWPORT_VIDEO.height },
@@ -70,49 +70,49 @@ export async function enregistrer(
     await options.deroule(page, temps);
 
     const { sujet, ecran } = options;
-    const fichier = cheminDeSortie({
-      cible: sujet.cible,
-      langue: sujet.langue,
-      ecran,
-      viewport: "mobile",
-      ext: "mp4",
-    });
+    const decor = await photographierLeDecor(navigateur, travail);
+    const fichiers = [
+      produire(sujet, ecran, DIMENSIONS_DE_L_ECRAN, (sortie) => monterLEcran(travail, sortie)),
+      produire(
+        sujet,
+        `${ecran}-vertical`,
+        { largeur: CADRE_VERTICAL.width, hauteur: CADRE_VERTICAL.height },
+        (sortie) => monterLaVerticale(travail, decor, sortie),
+      ),
+    ];
 
-    assurerLeDossier(fichier);
-    monter(travail, fichier);
-    ajouterAuManifeste({
-      fichier: cheminRelatif(fichier),
-      type: "video",
-      cible: sujet.cible,
-      langue: codeDeLangue(sujet.langue),
-      ecran,
-      appareil: "mobile",
-      largeur: LARGEUR,
-      hauteur: HAUTEUR,
-      format: null,
-      depotSource: sujet.cle,
-      date: new Date().toISOString(),
-    });
-
-    return { fichier: cheminRelatif(fichier), secondes: images / IMAGES_PAR_SECONDE };
+    return { fichiers, secondes: images / IMAGES_PAR_SECONDE };
   } finally {
     await ctx.close();
     rmSync(travail, { recursive: true, force: true });
   }
 }
 
-function monter(dossierDesImages: string, sortie: string): void {
-  const cadence = String(IMAGES_PAR_SECONDE);
-  const entree = ["-framerate", cadence, "-i", path.join(dossierDesImages, "%05d.jpg")];
-  // Le JPEG est en plage complète : sans conversion, les teintes virent au montage.
-  const couleur = ["-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p"];
-  const marques = ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"];
-  const codec = ["-c:v", "libx264", "-preset", "slow", "-crf", "15", "-movflags", "+faststart"];
-  const resultat = spawnSync(
-    "ffmpeg",
-    ["-y", "-v", "error", ...entree, ...couleur, ...marques, ...codec, sortie],
-    { stdio: "inherit" },
-  );
+/** Monte un fichier à sa place dans la banque, et l'inscrit au manifeste. */
+function produire(
+  sujet: Sujet,
+  ecran: string,
+  dimensions: { largeur: number; hauteur: number },
+  monter: (sortie: string) => void,
+): string {
+  const { cible, langue } = sujet;
+  const sortie = cheminDeSortie({ cible, langue, ecran, viewport: "mobile", ext: "mp4" });
+  const fichier = cheminRelatif(sortie);
 
-  if (resultat.status !== 0) throw new Error(`ffmpeg a échoué pour ${sortie}`);
+  assurerLeDossier(sortie);
+  monter(sortie);
+  ajouterAuManifeste({
+    fichier,
+    type: "video",
+    cible,
+    langue: codeDeLangue(langue),
+    ecran,
+    appareil: "mobile",
+    ...dimensions,
+    format: null,
+    depotSource: sujet.cle,
+    date: new Date().toISOString(),
+  });
+
+  return fichier;
 }

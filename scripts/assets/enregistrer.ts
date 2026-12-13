@@ -11,7 +11,8 @@ import { SUJETS, sujetDeCle } from "@/scripts/assets/sujets";
 
 /**
  * Les vidéos de la banque d'assets : le parcours clé, par cible et par langue,
- * en 1080 × 1920 à 30 images par seconde. Rien ne dépense : tout vient du figé.
+ * à 30 images par seconde, en deux fichiers : l'écran d'un iPhone 16, et le même
+ * posé entier dans un cadre 1080 × 1920. Rien ne dépense : tout vient du figé.
  *
  *   ASSETS_PREVIEW=1 npm run dev                        # un terminal
  *   npm run assets:videos                               # un autre : les huit
@@ -37,13 +38,13 @@ async function main(): Promise<void> {
 
       if (!depot) throw new Error(`${sujet.cle} : aucun dépôt seedé.`);
 
-      const { fichier, secondes } = await enregistrer(navigateur, {
+      const { fichiers, secondes } = await enregistrer(navigateur, {
         sujet,
         ecran: "parcours",
         deroule: parcours(sujet, depot.id),
       });
 
-      console.info(`${fichier} : ${secondes.toFixed(1)} s`);
+      console.info(`${fichiers.join(", ")} : ${secondes.toFixed(1)} s`);
     }
 
     console.info("Vidéos terminées.");

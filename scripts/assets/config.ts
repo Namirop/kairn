@@ -29,8 +29,15 @@ export const VIEWPORTS = {
   bureau: { width: 1440, height: 900, deviceScaleFactor: 2 },
 } as const satisfies Record<Viewport, ReglageDeViewport>;
 
-/** Les vidéos : un short vertical 9/16, 1080 × 1920. */
-export const VIEWPORT_VIDEO = { width: 360, height: 640, deviceScaleFactor: 3 } as const;
+/**
+ * Les vidéos : l'écran d'un iPhone 16. Il y fait 1179 px de large, que le H.264
+ * n'accepte pas : le montage retire la dernière colonne, comme l'enregistreur
+ * d'iOS (1178 × 2556).
+ */
+export const VIEWPORT_VIDEO = { width: 393, height: 852, deviceScaleFactor: 3 } as const;
+
+/** La version à publier : l'écran entier, réduit et centré dans un cadre 9/16. */
+export const CADRE_VERTICAL = { width: 1080, height: 1920, hauteurDeLEcran: 1728 } as const;
 
 /** Ce que montre un fichier qui ne dépend d'aucun dépôt (la landing). */
 export const SANS_CIBLE = "commun";

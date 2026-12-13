@@ -90,38 +90,11 @@ async function filmerLesConcepts(page: Page, temps: TempsPilote, inputId: string
   await temps.filmer(600);
 }
 
-/** Un énoncé de quatre lignes pousse la dernière réponse sous la bande du bas : on l'amène en vue. */
-async function montrerLesReponses(page: Page, temps: TempsPilote): Promise<void> {
-  const cache = await page
-    .locator("[data-passage] ul button")
-    .last()
-    .evaluate((reponse) => {
-      const { left, width, bottom } = reponse.getBoundingClientRect();
-
-      for (let y = bottom - 2; y > 0; y -= 4) {
-        if (reponse.contains(document.elementFromPoint(left + width / 2, y))) return bottom - y;
-      }
-
-      return 0;
-    });
-
-  if (cache <= 4) return;
-  const depart = await page.evaluate(() => window.scrollY);
-
-  await temps.defilerJusqua(depart + cache + 12, 350);
-  await temps.filmer(250);
-}
-
 /** La mauvaise réponse, puis la correction, jusqu'au bouton qui se dégrise. */
 async function raterLeVraiFaux(page: Page, temps: TempsPilote, estVraie: boolean): Promise<void> {
-  await montrerLesReponses(page, temps);
   // « Vrai » est toujours le premier choix : la mauvaise réponse est l'autre.
   await appuyer(page, temps, page.locator("[data-passage] ul button").nth(estVraie ? 1 : 0));
-  // L'application amène la correction en vue ; « Continuer » reste sous la bande
-  // « Je maîtrise ça » sur un petit écran : on finit de défiler, comme au pouce.
-  await temps.filmer(1000);
-  await temps.defilerJusqua(BAS_DE_PAGE, 450);
-  await temps.filmer(DELAI_DE_LECTURE_MS - 1450 + 300);
+  await temps.filmer(DELAI_DE_LECTURE_MS + 300);
 }
 
 async function reussirLeTrou(
@@ -130,7 +103,6 @@ async function reussirLeTrou(
   reponse: string,
   continuer: Locator,
 ): Promise<void> {
-  await temps.defilerJusqua(BAS_DE_PAGE, 450);
   await page
     .locator("#trou")
     .evaluate((champ: HTMLElement) => champ.focus({ preventScroll: true }));
@@ -146,9 +118,7 @@ async function reussirLeTrou(
   await temps.filmer(130);
   // Le bouton se dégrise quand la base a répondu : on l'attend hors champ.
   await expect(continuer).toBeEnabled({ timeout: 15_000 });
-  await temps.filmer(400);
-  await temps.defilerJusqua(BAS_DE_PAGE, 300);
-  await temps.filmer(800);
+  await temps.filmer(1500);
 }
 
 async function filmerLesQuestions(
