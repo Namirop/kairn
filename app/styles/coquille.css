@@ -39,6 +39,20 @@ body:has([data-passage]) [data-coquille] {
   display: none;
 }
 
+/*
+  Sur téléphone, trois bandes collent par-dessus la session : l'état en haut,
+  « Je maîtrise ça » et la barre basse en bas. La page les retranche de ce
+  qu'elle tient pour visible : un défilement ou un focus amènerait sinon
+  « Continuer » dessous, et le doigt toucherait « Je maîtrise ça ». La hauteur du
+  pied est mesurée (`usePiedColle`), sa phrase tenant sur deux à quatre lignes.
+*/
+@media (width < 48rem) {
+  html:has([data-passage]) {
+    scroll-padding-top: var(--pas-16);
+    scroll-padding-bottom: calc(var(--barre-basse) + var(--pied-colle, 0px) + var(--pas-4));
+  }
+}
+
 @media (min-width: 48rem) {
   body:has([data-passage]) [data-colonne] {
     padding-left: var(--pas-3);

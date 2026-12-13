@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { SignalerLaQuestion } from "@/components/revision/signaler-la-question";
+import { usePiedColle } from "@/components/revision/use-pied-colle";
 import { CheminDeThemes } from "@/components/typographie/chemin-de-themes";
 
 /**
@@ -36,6 +37,7 @@ export function CarteQuestion({
   children: ReactNode;
 }) {
   const t = useTranslations("revision.question");
+  const pied = usePiedColle();
 
   return (
     <section className="flex w-full flex-1 flex-col">
@@ -91,7 +93,10 @@ export function CarteQuestion({
           longue ou l'aide ouverte le poussaient sous le pli, coupé à moitié.
           Quand tout tient, il reste à sa place, au bas de la scène. */}
       {actions ? (
-        <div className="mt-pas-8 pt-pas-6 gap-x-pas-4 gap-y-pas-2 max-md:-mx-pas-4 max-md:px-pas-4 max-md:py-pas-3 max-md:mt-pas-6 max-md:bg-surface-session flex flex-row items-center border-t border-stone-900/10 max-md:sticky max-md:bottom-(--barre-basse) max-md:z-20">
+        <div
+          ref={pied}
+          className="mt-pas-8 pt-pas-6 gap-x-pas-4 gap-y-pas-2 max-md:-mx-pas-4 max-md:px-pas-4 max-md:py-pas-3 max-md:mt-pas-6 max-md:bg-surface-session flex flex-row items-center border-t border-stone-900/10 max-md:sticky max-md:bottom-(--barre-basse) max-md:z-20"
+        >
           {actions}
         </div>
       ) : null}
