@@ -36,12 +36,10 @@ export const accueil = {
       titre: "Tu déposes",
       texte:
         "Rien à formater, rien à découper, rien à mettre en fiches : tu colles, et c'est fini. Même la photo d'une page de livre.",
-      /** Quatre lignes courtes : chacune doit tenir sur la feuille d'un téléphone. */
       scene: {
-        ligne1: "Le repos d'une heure",
-        ligne2: "ne change rien aux",
-        ligne3: "grumeaux : il détend",
-        ligne4: "le gluten de la pâte.",
+        texte:
+          "Le repos d'une heure ne change rien aux grumeaux : il détend le gluten, et les crêpes restent souples.",
+        coller: "Coller",
         depose: "Déposé",
       },
     },
@@ -53,10 +51,10 @@ export const accueil = {
       scene: {
         paragraphe:
           "<m>Le sommeil n'est pas un état mais une alternance.</m> Une nuit se compose de <m>quatre à six cycles d'environ 90 minutes</m>, et <m>le sommeil profond domine en début de nuit</m>.",
-        bilan: "3 concepts · 11 questions",
-        concept1: "Le sommeil alterne, il n'est pas un état",
-        concept2: "Une nuit compte 4 à 6 cycles de 90 min",
-        concept3: "Le sommeil profond domine en début de nuit",
+        /** Courts : chacun tient sur une ligne de l'écrin d'un téléphone. */
+        concept1: "Le sommeil est une alternance",
+        concept2: "4 à 6 cycles de 90 minutes",
+        concept3: "Profond en début de nuit",
         questions: "{nombre, plural, one {# question} other {# questions}}",
       },
     },
@@ -64,9 +62,10 @@ export const accueil = {
       titre: "Ça revient",
       texte:
         "Chaque concept revient à l'instant où tu es sur le point de l'oublier. Plus tu le sais, plus il s'espace. Une pierre de plus au cairn quand il est acquis.",
-      /** La question est coupée à l'endroit du trou. */
+      /** La question est coupée à l'endroit du trou, que `reponse` remplit. */
       scene: {
         avant: "Le sommeil profond domine en",
+        reponse: "début",
         apres: "de nuit.",
         jalon: "{jours, plural, =0 {J0} other {J+#}}",
         acquis: "Acquis",
