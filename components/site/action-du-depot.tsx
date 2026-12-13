@@ -10,8 +10,8 @@ import { useLangue } from "@/lib/i18n/use-langue";
 const SEUIL_COMPTEUR = Math.floor(CARACTERES_MAXIMUM_ANONYME * 0.75);
 
 /**
- * Le bouton, sa mention, et ce que le dépôt a à dire. Sans `flex-wrap` : sur
- * téléphone, la mention se plie au lieu de passer dessous.
+ * Le bouton, sa mention, et ce que le dépôt a à dire. Trop étroite pour la
+ * ligne, la mention passe entière dessous plutôt que de se plier à côté.
  */
 export function ActionDuDepot({
   enCours,
@@ -31,7 +31,7 @@ export function ActionDuDepot({
 
   return (
     <div>
-      <div className="gap-pas-3 md:gap-pas-4 flex items-center">
+      <div className="gap-x-pas-4 gap-y-pas-2 flex flex-wrap items-center">
         <Button
           type="submit"
           size="lg"
@@ -50,7 +50,7 @@ export function ActionDuDepot({
             {CARACTERES_MAXIMUM_ANONYME.toLocaleString(etiquette)}
           </span>
         ) : (
-          <span className="text-petit min-w-0 text-stone-500">{t("rassurance")}</span>
+          <span className="text-petit whitespace-nowrap text-stone-500">{t("rassurance")}</span>
         )}
       </div>
 

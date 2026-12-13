@@ -62,14 +62,17 @@
 
   /* ---------- La fiche de l'essai ---------- */
 
+  /* Une feuille posée sur le papier : claire et portée par son ombre, sans quoi
+     elle se confond avec lui. */
   .fiche-dexemple {
     --filet-de-fiche: color-mix(in oklab, var(--stone-900) 10%, transparent);
 
     margin: 0;
-    padding: 1.125rem 1.375rem 0.25rem;
-    border: 1px solid var(--filet-de-fiche);
+    padding: 1.125rem 1.375rem 0;
+    overflow: hidden;
     border-radius: var(--r-carte);
-    background: var(--surface-givre);
+    background: var(--surface-feuille);
+    box-shadow: var(--profondeur-carte-haute);
   }
 
   .fiche-dexemple figcaption {
@@ -99,39 +102,73 @@
     background: var(--stone-50);
   }
 
-  /* Huit traits pour huit jours, alignés sur le bas du texte d'à côté. */
-  .regle-du-retour {
-    display: flex;
-    flex: 1;
-    align-items: flex-end;
-    justify-content: space-between;
-    max-width: 9rem;
-    height: 0.875rem;
+  /* Le pied de la fiche, d'un bord à l'autre : trois pierres sur un trait, qui
+     se pointille après la première révision, quand la date n'est plus dite. */
+  .retour-de-fiche {
+    margin-inline: -1.375rem;
+    padding: 0.875rem 1.375rem 1.125rem;
+    background: color-mix(in oklab, var(--surface-ombre) 55%, var(--surface-feuille));
   }
 
-  .regle-du-retour i {
-    width: 2px;
-    height: 40%;
-    border-radius: 1px;
-    background: color-mix(in oklab, var(--stone-900) 22%, transparent);
+  .retour-de-fiche ol {
+    --pierre: 0.875rem;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr auto;
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.3;
   }
 
-  .regle-du-retour i[data-jour="depot"] {
-    height: 100%;
+  .retour-de-fiche li {
+    position: relative;
+    padding-top: calc(var(--pierre) + 0.5rem);
+    color: var(--stone-500);
+    white-space: nowrap;
+  }
+
+  .retour-de-fiche li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: var(--pierre);
+    height: var(--pierre);
+    border-radius: 45% 55% 40% 50%;
     background: var(--stone-900);
   }
 
-  .regle-du-retour i[data-jour="retour"] {
-    width: 0.625rem;
-    height: 0.625rem;
-    margin-inline: -0.25rem;
-    border-radius: 45% 55% 40% 50%;
+  .retour-de-fiche li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--pierre) / 2 - 1px);
+    right: 0.375rem;
+    left: calc(var(--pierre) + 0.375rem);
+    border-top: 2px solid var(--stone-900);
+  }
+
+  .retour-de-fiche li[data-retour]::after {
+    border-top: 2px dashed color-mix(in oklab, var(--stone-900) 40%, transparent);
+  }
+
+  .retour-de-fiche li[data-retour] {
+    color: var(--stone-900);
+    font-weight: 700;
+  }
+
+  .retour-de-fiche li[data-retour]::before {
     background: var(--lichen);
-    box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--stone-900) 18%, transparent);
+    box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--stone-900) 22%, transparent);
+  }
+
+  .retour-de-fiche li:last-child::before {
+    background: transparent;
+    border: 2px solid color-mix(in oklab, var(--stone-900) 40%, transparent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .ligne-de-fiche {
+    .ligne-de-fiche,
+    .retour-de-fiche {
       animation: ligne-qui-se-pose 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
@@ -139,7 +176,7 @@
       animation-delay: 70ms;
     }
 
-    .ligne-de-fiche:nth-child(3) {
+    .retour-de-fiche {
       animation-delay: 140ms;
     }
   }

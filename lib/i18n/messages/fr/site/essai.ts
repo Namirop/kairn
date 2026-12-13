@@ -26,7 +26,10 @@ export const essai = {
     legende: "Exemple · {etiquette}",
     concept: "Concept",
     revient: "Revient",
+    /** Les trois temps du retour : le dépôt, la première fois, la suite. */
+    depot: "aujourd'hui",
     retour: "{jours, plural, =1 {demain} other {dans # jours}}",
+    ensuite: "puis plus tard",
   },
   action: {
     envoyer: "Voir ce que ça donne",

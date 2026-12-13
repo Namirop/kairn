@@ -22,34 +22,33 @@ export type ExempleDeDepot = {
 export type ApercuDExemple = {
   concept: string;
   format: "CLOZE" | "MCQ" | "TRUE_FALSE";
-  /** L'énoncé. Celui d'un texte à trou est coupé en deux à l'endroit du trou. */
+  /**
+   * L'énoncé. Celui d'un texte à trou est coupé en deux à l'endroit du trou ; la
+   * suite porte son espace de tête, que l'anglais n'a pas devant un signe.
+   */
   enonce: readonly [string] | readonly [string, string];
   /** Les choix proposés, pour un QCM ou un vrai ou faux. */
   options?: readonly string[];
-  /**
-   * Dans combien de jours le concept revient après une première bonne réponse,
-   * jusqu'à `RETOUR_MAXIMUM_DUN_APERCU` : la fiche de l'essai montre une semaine.
-   */
+  /** Dans combien de jours le concept revient après une première bonne réponse. */
   retour: number;
 };
 
-export const RETOUR_MAXIMUM_DUN_APERCU = 7;
-
 /**
  * Trois natures qui ne se recouvrent pas : deux exemples techniques diraient
- * « outil pour développeurs ». Les étiquettes doivent tenir sur une ligne de
- * 576 px sous le champ de l'essai : vérifier avant d'en allonger une.
+ * « outil pour développeurs ». Les trois étiquettes tiennent ensemble sur une
+ * ligne de téléphone, sous le champ de l'essai : vérifier à 360 px avant d'en
+ * allonger une.
  */
 const EXEMPLES_FR: readonly ExempleDeDepot[] = [
   {
-    etiquette: "Une astuce de cuisine",
+    etiquette: "Une recette",
     texte:
       "Pour qu'une pâte à crêpes ne fasse pas de grumeaux, verser le lait froid en une fois sur la farine et fouetter depuis le centre. Le repos d'une heure n'a rien à voir avec les grumeaux : il détend le gluten, ce qui rend les crêpes souples plutôt que caoutchouteuses.",
     apercu: {
       concept:
         "Verser tout le lait froid d'un coup sur la farine, puis fouetter depuis le centre : pas de grumeaux.",
       format: "CLOZE",
-      enonce: ["Le repos d'une heure détend le", ": les crêpes restent souples."],
+      enonce: ["Le repos d'une heure détend le", " : les crêpes restent souples."],
       retour: 3,
     },
   },
@@ -66,7 +65,7 @@ const EXEMPLES_FR: readonly ExempleDeDepot[] = [
     },
   },
   {
-    etiquette: "Une ligne de documentation",
+    etiquette: "Une doc",
     texte:
       "Un index PostgreSQL sur `(a, b)` sert une requête qui filtre sur `a`, ou sur `a` et `b`. Il ne sert pas une requête qui ne filtre que sur `b` : l'ordre des colonnes d'un index composite décide de ce qu'il peut couvrir.",
     apercu: {
@@ -91,10 +90,10 @@ const INVITES_FR: readonly string[] = [
   "Une commande que tu retapes toujours de travers.",
 ];
 
-/** Même contrainte d'une ligne de 576 px. */
+/** Même contrainte d'une ligne de téléphone. */
 const EXEMPLES_EN: readonly ExempleDeDepot[] = [
   {
-    etiquette: "A cooking tip",
+    etiquette: "A recipe",
     texte:
       "To keep crêpe batter from going lumpy, pour all the cold milk onto the flour at once and whisk from the center outward. Resting the batter for an hour has nothing to do with lumps: it relaxes the gluten, which makes the crêpes supple rather than rubbery.",
     apercu: {
@@ -118,7 +117,7 @@ const EXEMPLES_EN: readonly ExempleDeDepot[] = [
     },
   },
   {
-    etiquette: "A line of docs",
+    etiquette: "Some docs",
     texte:
       "A PostgreSQL index on `(a, b)` serves a query that filters on `a`, or on `a` and `b`. It does not serve a query that filters on `b` alone: the column order of a composite index decides what it can cover.",
     apercu: {
