@@ -22,7 +22,7 @@ import { SUJETS, sujetDeCle, type Sujet } from "@/scripts/assets/sujets";
  *
  * Options :
  *   --sujets langues-fr,etudiants-en  ne capture que ces séries
- *   --ecrans depot,question-qcm-faux  ne tire que ces écrans (`landing` compris)
+ *   --ecrans depot,question-qcm-faux  ne tire que ces écrans (`landing`, `landing-fin`…)
  *   --sans-landing                    saute la landing
  */
 

@@ -259,14 +259,99 @@ async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
   await ctx.close();
 }
 
-/** La landing, au téléphone et au bureau. */
+/** Une section de la landing : l'élément à cadrer, et sa place dans la fenêtre. */
+type SectionDeLanding = { ecran: string; selecteur: string; marge: number };
+
+/** La marge qui amène la feuille à sa place collée, donc sur son bas. */
+const FEUILLE_EN_PLACE = Number.NEGATIVE_INFINITY;
+
+/**
+ * Au bureau une feuille tient entière ; au téléphone, l'essai se lit en deux
+ * écrans et le sentier en un par carte.
+ */
+const SECTIONS_DE_LA_LANDING: Record<Viewport, SectionDeLanding[]> = {
+  bureau: [
+    { ecran: "landing-essai", selecteur: "#depot", marge: FEUILLE_EN_PLACE },
+    { ecran: "landing-gestes", selecteur: ".carte-de-geste", marge: FEUILLE_EN_PLACE },
+  ],
+  mobile: [
+    { ecran: "landing-essai", selecteur: "[data-feuille]:nth-child(2) h2", marge: 96 },
+    {
+      ecran: "landing-exemple",
+      selecteur: "[data-feuille]:nth-child(2) h2",
+      marge: FEUILLE_EN_PLACE,
+    },
+    { ecran: "landing-geste-deposer", selecteur: ".carte-de-geste:has(.scene-depot)", marge: 190 },
+    {
+      ecran: "landing-geste-decouper",
+      selecteur: ".carte-de-geste:has(.scene-decoupe)",
+      marge: 60,
+    },
+    {
+      ecran: "landing-geste-revenir",
+      selecteur: ".carte-de-geste:has(.scene-retour)",
+      marge: FEUILLE_EN_PLACE,
+    },
+  ],
+};
+
+/** Le temps que les négations du bas de page se barrent, l'une après l'autre. */
+const DELAI_DES_NEGATIONS_MS = 5000;
+
+/**
+ * Amène un élément à `marge` pixels du haut, sans dépasser le point où sa
+ * feuille colle : au-delà, la suivante la recouvrirait. Se mesure page en haut,
+ * quand aucune feuille n'est encore collée.
+ */
+async function cadrerLaSection(page: Page, { selecteur, marge }: SectionDeLanding) {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(200);
+  await page
+    .locator(selecteur)
+    .first()
+    .evaluate((element, marge) => {
+      const feuille = element.closest<HTMLElement>("[data-feuille]");
+
+      if (!feuille) throw new Error("Section hors de la pile de feuilles.");
+
+      const colle =
+        feuille.getBoundingClientRect().top - (window.innerHeight - feuille.offsetHeight);
+
+      window.scrollTo({
+        top: Math.min(element.getBoundingClientRect().top - marge, colle),
+        behavior: "instant",
+      });
+    }, marge);
+  // Les scènes du sentier se jouent en entrant dans la vue : on attend leur image finale.
+  await page.waitForTimeout(600);
+  await page.waitForFunction(() => document.querySelector("[data-joue]") === null);
+}
+
+/** La landing, au téléphone et au bureau : l'ouverture, puis chaque section jusqu'au pied. */
 export async function capturerLaLanding(navigateur: Browser, langue: Langue, garde: Garde) {
   for (const viewport of ["mobile", "bureau"] as const satisfies Viewport[]) {
     const ctx = await contexte(navigateur, viewport, false);
     const page = await ctx.newPage();
-    const options = { cible: SANS_CIBLE, langue, ecran: "landing", viewport };
+    const options = { cible: SANS_CIBLE, langue, viewport };
 
-    await allerEtTirer(page, langue === "EN" ? "/en" : "/fr", options, garde);
+    await aller(page, langue === "EN" ? "/en" : "/fr");
+    if (garde("landing")) await tirer(page, { ...options, ecran: "landing" });
+
+    for (const section of SECTIONS_DE_LA_LANDING[viewport]) {
+      if (!garde(section.ecran)) continue;
+
+      await cadrerLaSection(page, section);
+      await tirer(page, { ...options, ecran: section.ecran });
+    }
+
+    if (garde("landing-fin")) {
+      await page.evaluate(() =>
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+      );
+      await page.waitForTimeout(DELAI_DES_NEGATIONS_MS);
+      await tirer(page, { ...options, ecran: "landing-fin" });
+    }
+
     await ctx.close();
   }
 }
