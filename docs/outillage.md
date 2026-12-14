@@ -39,7 +39,7 @@ projet, tout le monde les connaît, elles ne bougent jamais. Rien à décider.
 Elles exercent des invariants que les tests unitaires **ne peuvent pas** atteindre, et elles
 restent tant que le sujet existe. Chez Kairn : `verifier:ai`, `verifier:ingestion`,
 `verifier:session`, `verifier:abus`, `verifier:abonnement`, `verifier:contrastes`,
-`verifier:depot-anonyme`, `verifier:openrouter`, `eprouver:paiement`.
+`verifier:depot-anonyme`, `verifier:openrouter`, `verifier:duree`, `eprouver:paiement`.
 
 ### 3. Les chantiers ponctuels
 
@@ -65,6 +65,7 @@ l'application.
 | `maintenance/`  | Les réparations de données en production et les lectures de registre                 |
 | `brand/`        | L'export de la marque et des icônes depuis la géométrie du cairn                     |
 | `assets/`       | La banque de captures et de vidéos (voir son `README.md`)                            |
+| `simulation/`   | La simulation de longue durée : son horloge, ses profils, ses contrôles              |
 | `docs/`         | Le contrôle des docs à relire                                                        |
 
 ---
@@ -97,6 +98,30 @@ Ces scripts créent un compte de vérification, jouent le scénario, puis efface
 constats dans un carnet (`scripts/verification/cases/journal.ts`) et concluent d'un bloc : une
 vérification se lit d'un coup, pas au fil de l'eau. Chaque constat est formulé comme la règle qu'on
 veut voir tenir — de sorte qu'une ligne en échec soit un **trou**, et non une panne du script.
+
+#### La durée, que personne n'attend
+
+Un concept réussi revient au bout d'une semaine, puis d'un mois, puis de trois. Aucun essai à la
+main n'atteint le troisième retour. `npm run verifier:duree` fait vivre soixante jours à un
+utilisateur simulé, en trois minutes : il dépose, révise, rate, s'entraîne, s'absente.
+
+- **Le vrai code, pas une copie.** La simulation appelle les fonctions que les Server Actions
+  appellent, et les routes des crons elles-mêmes, toutes les quinze minutes simulées. Les actions et
+  l'écran, qui demandent une requête, n'y passent pas.
+- **Sa base, et aucune autre.** Elle démarre un PostgreSQL local dans Docker (`kairn-simulation`,
+  port 54329) et crée une base neuve par lancement. L'adresse est écrite dans le code : le `.env`
+  n'y peut rien. `docker rm -f -v kairn-simulation` enlève tout.
+- **Rien ne sort.** Les clés des services sont retirées de l'environnement, le modèle est simulé, et
+  toute requête réseau échoue et devient une anomalie.
+- **L'heure est tenue des deux côtés** : `Date` dans le processus, `now()` dans la base, que les
+  limites de débit lisent en SQL.
+- **Elle compare à ce qui a été fait.** Chaque geste s'inscrit dans un livre, et chaque jour la base
+  est confrontée à ce livre : relire un compteur faux dans la base le trouverait toujours cohérent.
+
+Le rapport va dans `scripts/simulation/rapports/`, hors de git. Même graine, même période, même
+rapport : son empreinte le dit, et une anomalie se rejoue donc à l'identique. Changer `--graine`
+change les réponses, les absences et les dépôts ; certaines anomalies n'apparaissent que sous
+certaines graines. La commande sort en erreur tant qu'il reste une anomalie.
 
 ### Étage 3 — Les épreuves contre un vrai service
 
