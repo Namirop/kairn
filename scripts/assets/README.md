@@ -56,7 +56,19 @@ longues jusqu'à en servir une qui tient.
 remplit le téléphone de la slide produit, où les textes d'un écran entier seraient
 trop petits pour un fil.
 
-La landing est tirée au téléphone et au bureau, dans les deux langues. Options :
+La landing est tirée au téléphone et au bureau, dans les deux langues, section par
+section, une fois les scènes jouées :
+
+| Écran                                                                      | Appareil | Ce qu'on y voit                    |
+| -------------------------------------------------------------------------- | -------- | ---------------------------------- |
+| `landing`                                                                  | les deux | L'ouverture                        |
+| `landing-essai`                                                            | les deux | Le champ de dépôt sans compte      |
+| `landing-exemple`                                                          | mobile   | La carte d'exemple, sous le champ  |
+| `landing-gestes`                                                           | bureau   | Les trois scènes du sentier        |
+| `landing-geste-deposer`, `landing-geste-decouper`, `landing-geste-revenir` | mobile   | Une scène par écran                |
+| `landing-fin`                                                              | les deux | Les négations, barrées, et le pied |
+
+Options :
 
 ```bash
 npm run assets:captures -- --sujets langues-fr,etudiants-en --ecrans depot,question-qcm-faux --sans-landing

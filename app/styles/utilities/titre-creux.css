@@ -4,6 +4,11 @@
   Le contour est en `--stone-700` : un titre reste du texte et tient le plancher
   AA. Jamais sous 1,6 px, où `0.021em` seul l'effilerait sur les petites tailles.
 
+  Les lettres de la police sont faites de formes qui se chevauchent, et le trait
+  suit chacune : il barrerait l'intérieur du T et des e. Le trait passe donc sous
+  le fond (`paint-order`), qui en cache la moitié intérieure : il est déclaré au
+  double de l'épaisseur qu'on voit.
+
   L'intérieur n'est pas transparent mais de la couleur de la surface : les
   pierres du cairn qui se renverse passent derrière la phrase, et se verraient
   à travers les lettres.
@@ -18,6 +23,7 @@
     /* Fond et trait passent par une variable : sur un ciel coloré, le creux se
        remplit du sol et se trace en clair. */
     color: var(--creux-fond, var(--surface-papier));
-    -webkit-text-stroke: max(1.6px, 0.021em) var(--creux-trait, var(--stone-700));
+    -webkit-text-stroke: max(3.2px, 0.042em) var(--creux-trait, var(--stone-700));
+    paint-order: stroke fill;
   }
 }
