@@ -69,7 +69,7 @@ export const PLANS: Plan[] = [
  */
 export const PLANS_TELEPHONE: Plan[] = [
   {
-    crete: 0.2,
+    crete: 0.27,
     appuis: [0, -30, 12, -22],
     sol: 18,
     pierre: 26,
@@ -84,7 +84,7 @@ export const PLANS_TELEPHONE: Plan[] = [
     ],
   },
   {
-    crete: 0.115,
+    crete: 0.19,
     appuis: [14, -18, 26, -10],
     sol: 100,
     pierre: 46,

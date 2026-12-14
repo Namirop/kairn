@@ -22,7 +22,7 @@ import { cn } from "@/lib/fusion-des-classes";
  * pousse en arrivant les feuilles rangées vers le haut, et leurs onglets se
  * partagent la place qui reste au-dessus d'elle : aucun ne disparaît.
  *
- * La profondeur : chaque feuille posée sur une autre l'assombrit un peu, et la
+ * La profondeur : chaque feuille posée sur une autre la voile un peu, et la
  * crête de la suivante porte son ombre sur elle (voir `Strates`). Rien ne
  * rétrécit : une feuille garde toute la largeur, sans bord coupé sur les côtés.
  *
@@ -30,7 +30,7 @@ import { cn } from "@/lib/fusion-des-classes";
  * place collée de la cible, pas sa place dans le flux.
  *
  * Mouvement réduit : les feuilles se rangent toujours au défilement, que la
- * main conduit, mais aucune n'est poussée ni ne s'assombrit.
+ * main conduit, mais aucune n'est poussée ni ne se voile.
  */
 
 /**
@@ -40,9 +40,9 @@ import { cn } from "@/lib/fusion-des-classes";
  */
 const ONGLET = { part: 0.08, minimum: 40, etroit: 52, large: 72 } as const;
 
-/** Ce qu'une feuille perd de sa lumière par feuille posée sur elle. */
-const OMBRE = 0.12;
-const OMBRE_MAXIMUM = 0.4;
+/** Ce que prend le voile d'une feuille (`accueil.css`) par feuille posée sur elle. */
+const VOILE = 0.12;
+const VOILE_MAXIMUM = 0.3;
 
 function hauteurDOnglet(fenetre: number) {
   const maximum = window.matchMedia("(min-width: 48rem)").matches ? ONGLET.large : ONGLET.etroit;
@@ -117,10 +117,7 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
         poussees[rang] = poussee;
         feuille.style.transform = poussee < -0.5 ? `translateY(${poussee.toFixed(1)}px)` : "";
-        feuille.style.filter =
-          dessus > 0
-            ? `brightness(${(1 - Math.min(OMBRE_MAXIMUM, dessus * OMBRE)).toFixed(3)})`
-            : "";
+        feuille.style.setProperty("--voile", Math.min(VOILE_MAXIMUM, dessus * VOILE).toFixed(3));
 
         dessus += poses[rang] ?? 0;
       }
@@ -186,7 +183,7 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
       document.removeEventListener("click", rattraperLAncre);
       feuilles.forEach((feuille) => {
         feuille.style.removeProperty("transform");
-        feuille.style.removeProperty("filter");
+        feuille.style.removeProperty("--voile");
         feuille.style.removeProperty("min-height");
         feuille.style.removeProperty("top");
       });
@@ -195,8 +192,11 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
   return (
     /* Remonte sous l'en-tête (`h-20` dans la coquille publique) : le ciel de la
-       première feuille passe derrière la capsule. */
-    <div ref={pile} className="-mt-20">
+       première feuille passe derrière la capsule.
+       Sur téléphone, les titres des feuilles se calent sur le plus long,
+       « quelque chose. », 6,9 fois son corps,
+       plus une garde pour un ascenseur : deux lignes partout. */
+    <div ref={pile} className="-mt-20 max-md:[--t-h2-site:min(3.5rem,calc((100vw-3rem)/7.4))]">
       {children}
     </div>
   );
@@ -204,16 +204,17 @@ export function PileDeFeuilles({ children }: { children: ReactNode }) {
 
 /**
  * La tenue : le temps qu'une feuille reste seule avant que la suivante monte.
- * Deux crans de molette, plus la hauteur de la coupe qui arrive avant la
- * feuille ; plus long pour une feuille qui a plus à regarder.
+ * Cinq à six crans de molette sur bureau, un bon geste du pouce sur téléphone :
+ * moins, et l'élan du défilement emporte la feuille avant qu'on l'ait lue. Plus
+ * long pour une feuille qui a plus à regarder.
  *
  * Elle se pose en marge haute de la feuille suivante, pas en marge basse de la
  * feuille tenue : la marge d'une feuille collante compte jusqu'au pied de la
  * pile, et y soulèverait les feuilles rangées.
  */
 const TENUE_DE_LA_PRECEDENTE =
-  "[[data-tenue=ordinaire]+&]:mt-[calc(18svh+2rem)] md:[[data-tenue=ordinaire]+&]:mt-[calc(22svh+3rem)] " +
-  "[[data-tenue=longue]+&]:mt-[calc(28svh+2rem)] md:[[data-tenue=longue]+&]:mt-[calc(34svh+3rem)]";
+  "[[data-tenue=ordinaire]+&]:mt-[calc(45svh+2rem)] md:[[data-tenue=ordinaire]+&]:mt-[calc(55svh+3rem)] " +
+  "[[data-tenue=longue]+&]:mt-[calc(60svh+2rem)] md:[[data-tenue=longue]+&]:mt-[calc(80svh+3rem)]";
 
 /**
  * Une feuille de la pile. `bord` est la coupe qui la sépare de la précédente :

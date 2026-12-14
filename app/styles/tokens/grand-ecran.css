@@ -37,7 +37,7 @@
     --t-h1-site: clamp(3.5rem, min(7.4vw, 9.6vh), 6.5rem);
     --t-ouverture: clamp(
       3.5rem,
-      min(13.5vh, calc((min(80rem, 100vw - 4rem) - 3rem) * 0.084)),
+      min(13.5vh, calc((min(80rem, 100vw - 4rem) - 3rem) * 0.082)),
       8rem
     );
 
@@ -51,7 +51,7 @@
   :root {
     --t-ouverture: clamp(
       3.5rem,
-      min(13.5vh, calc((min(96rem, 100vw - 4rem) - 3rem) * 0.084)),
+      min(13.5vh, calc((min(96rem, 100vw - 4rem) - 3rem) * 0.082)),
       8rem
     );
   }

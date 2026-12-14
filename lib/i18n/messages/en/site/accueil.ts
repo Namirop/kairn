@@ -28,10 +28,9 @@ export const accueil: Messages["site"]["accueil"] = {
       texte:
         "Nothing to format, nothing to split up, no cards to make: you paste, and you're done. Even a photo of a page from a book.",
       scene: {
-        ligne1: "Resting the batter",
-        ligne2: "does nothing for lumps:",
-        ligne3: "it relaxes the gluten",
-        ligne4: "in the dough.",
+        texte:
+          "Resting the batter for an hour does nothing for lumps: it relaxes the gluten, so the crêpes stay supple.",
+        coller: "Paste",
         depose: "Dropped in",
       },
     },
@@ -42,10 +41,9 @@ export const accueil: Messages["site"]["accueil"] = {
       scene: {
         paragraphe:
           "<m>Sleep isn't a single state but an alternation.</m> A night is made of <m>four to six cycles of about 90 minutes</m>, and <m>deep sleep dominates early in the night</m>.",
-        bilan: "3 concepts · 11 questions",
-        concept1: "Sleep alternates, it isn't one state",
-        concept2: "A night has 4 to 6 cycles of 90 min",
-        concept3: "Deep sleep dominates early in the night",
+        concept1: "Sleep is an alternation",
+        concept2: "4 to 6 cycles of 90 minutes",
+        concept3: "Deepest early in the night",
         questions: "{nombre, plural, one {# question} other {# questions}}",
       },
     },
@@ -55,6 +53,7 @@ export const accueil: Messages["site"]["accueil"] = {
         "Each concept comes back right when you're about to forget it. The better you know it, the further apart it comes. One more stone on the cairn once it's yours.",
       scene: {
         avant: "Deep sleep dominates",
+        reponse: "early",
         apres: "in the night.",
         jalon: "{jours, plural, =0 {D0} other {D+#}}",
         acquis: "For good",

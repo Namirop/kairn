@@ -23,6 +23,9 @@ export const policeTexte = localFont({
     { path: "./fonts/Satoshi-500.woff2", weight: "500", style: "normal" },
     { path: "./fonts/Satoshi-700.woff2", weight: "700", style: "normal" },
   ],
+  // Sans U+0060 : son accent grave a une largeur nulle et se pose sur la lettre
+  // voisine. Un « `a` » collé dans un champ se lirait « à ».
+  declarations: [{ prop: "unicode-range", value: "U+0000-005F, U+0061-10FFFF" }],
 });
 
 export const classesPolices = [

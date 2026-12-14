@@ -39,14 +39,14 @@ export function PucesDExemples({
   const langue = useLangue();
 
   return (
-    <ul className={cn("gap-pas-2 flex flex-wrap", className)}>
+    <ul className={cn("gap-pas-2 flex flex-wrap max-sm:gap-1", className)}>
       {EXEMPLES_DE_DEPOT[langue].map((exemple, rang) => (
         <li key={exemple.etiquette}>
           <button
             type="button"
             onClick={() => onChoisir(exemple.texte, rang)}
             aria-pressed={presse === undefined ? undefined : presse === rang}
-            className="rounded-galet px-pas-3 py-pas-2 text-petit bg-surface-feuille focus-visible:border-accent border border-stone-900/15 text-stone-700 transition-colors hover:border-stone-900/40 hover:text-stone-900 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:text-stone-50"
+            className="rounded-galet px-pas-3 py-pas-2 text-petit bg-surface-feuille focus-visible:border-accent border border-stone-900/15 whitespace-nowrap text-stone-700 transition-colors hover:border-stone-900/40 hover:text-stone-900 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-stone-50 aria-pressed:hover:text-stone-50 max-sm:px-2.5"
           >
             {exemple.etiquette}
           </button>

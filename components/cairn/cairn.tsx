@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
+import { OmbreAuSol } from "@/components/cairn/ombre-au-sol";
 import { PierrePosee } from "@/components/cairn/pierre-posee";
 import { SolDuCairn } from "@/components/cairn/sol-du-cairn";
 import { useAnimationPossible } from "@/components/cairn/use-animation-possible";
@@ -20,12 +21,15 @@ export function Cairn({
   graines,
   className,
   clair = false,
+  dehors = false,
 }: {
   nombre: number;
   graines?: string[];
   className?: string;
   /** Pour un panneau de roche. */
   clair?: boolean;
+  /** Posé sur la terre de l'ouverture : son ombre remplace le trait de sol. */
+  dehors?: boolean;
 }) {
   const t = useTranslations("tableau.cairn");
   const immobile = useReducedMotion() ?? false;
@@ -45,7 +49,7 @@ export function Cairn({
       role="img"
       aria-label={legende}
     >
-      <SolDuCairn clair={clair} largeur={largeur} />
+      {dehors ? <OmbreAuSol /> : <SolDuCairn clair={clair} largeur={largeur} />}
       {cairns.map((cairn) => (
         // Le décalage du cairn ici, la place de la pierre dans son groupe :
         // aucune translation à recomposer.

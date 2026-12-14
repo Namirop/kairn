@@ -154,6 +154,12 @@ export function FormulaireDEssai({
               setPresse(rang);
               setErreurLocale(null);
               champ.current?.focus();
+              // Le curseur suit un texte remplacé jusqu'à sa fin, et le champ
+              // avec lui : l'exemple s'ouvrirait sur sa dernière ligne.
+              requestAnimationFrame(() => {
+                champ.current?.setSelectionRange(0, 0);
+                champ.current?.scrollTo({ top: 0 });
+              });
             }}
             presse={presse}
             className="mt-pas-2"

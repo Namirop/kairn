@@ -53,23 +53,23 @@
   --creux-trait: #ffffff;
 
   /*
-    Sous le cairn, le trait de sol se tait (même raison que les arêtes) : seule
-    l'ombre dit que la pierre touche terre, d'où sa densité.
+    Sous le cairn, pas de trait de sol (même raison que les arêtes) : seule
+    l'ombre dit que la pierre touche terre (`OmbreAuSol`).
   */
   --sol-du-cairn: transparent;
   --ombre-du-cairn: #0b1c2c;
-  --ombre-du-cairn-part: 0.3;
 
   /*
-    Le titre de l'ouverture. Sous `md`, une colonne : le diviseur de
-    `--t-h1-site`, mais quatre rems de marge au lieu de cinq — la formule
-    partagée ignore son panneau, l'ouverture connaît le sien (`px-pas-6`).
+    Le titre de l'ouverture. Sous `md`, il remplit le ciel sur quatre lignes :
+    la plus longue, « beaucoup. », occupe 4,82 fois son corps, d'où le
+    diviseur. La hauteur le borne aussi, pour que le cairn garde sa terre sur
+    un petit téléphone.
 
     Au-delà de `md` (`grand-ecran.css`), c'est la colonne qui borne le titre et
     non la fenêtre : mesure du panneau bornée par la fenêtre, moins la
-    gouttière, fois `0.084` — la part de gauche (1,7 sur 2,7) divisée par 7,5,
+    gouttière, fois `0.082` — la part de gauche (1,7 sur 2,7) divisée par 7,7,
     largeur de « Tu lis beaucoup. » en multiples de son corps, plus une garde
     pour la police de secours. Un titre plus long se remesure.
   */
-  --t-ouverture: clamp(2.25rem, calc((100vw - 4rem) / 7.4), 3.75rem);
+  --t-ouverture: clamp(2.75rem, min(calc((100vw - 3rem) / 4.95), 9.4svh), 5.5rem);
 }

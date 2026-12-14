@@ -7,7 +7,7 @@ import { Cairn } from "@/components/cairn/cairn";
 import { ArêtesDePierre } from "@/components/cairn/aretes-de-pierre";
 import { PoseDePierre } from "@/components/cairn/pose-de-pierre";
 import { BandeDePrise, PriseDuCairn } from "@/components/cairn/prise-du-cairn";
-import { SolDuCairn } from "@/components/cairn/sol-du-cairn";
+import { OmbreAuSol } from "@/components/cairn/ombre-au-sol";
 import { useAnimationPossible } from "@/components/cairn/use-animation-possible";
 import { useChuteDesPierres } from "@/components/cairn/use-chute-des-pierres";
 import { usePriseDuCairn } from "@/components/cairn/use-prise-du-cairn";
@@ -40,7 +40,7 @@ export function CairnRenversable({
   const { refZoneDeJeu, refSvg, refsGroupes, surDeplacement, surAppui, surSortie } =
     useChuteDesPierres(pierres, !immobile, { cadre: SANS_BORDS, tenu });
 
-  if (immobile) return <Cairn nombre={nombre} graines={graines} className={className} />;
+  if (immobile) return <Cairn nombre={nombre} graines={graines} className={className} dehors />;
 
   return (
     <div ref={refZone} className={cn("relative h-full w-full", className)}>
@@ -63,7 +63,7 @@ export function CairnRenversable({
           role="img"
           aria-label={t("renversable", { nombre })}
         >
-          <SolDuCairn />
+          <OmbreAuSol />
           {pierres.map((pierre, rang) => (
             <g
               key={pierre.cle}

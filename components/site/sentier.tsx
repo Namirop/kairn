@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ArêtesDePierre } from "@/components/cairn/aretes-de-pierre";
 import { Panneau } from "@/components/coquille/panneau";
 import { Apparition, Temps } from "@/components/site/apparition";
 import { EcrinDeScene } from "@/components/site/ecrin-de-scene";
 import { empiler, LARGEUR_VUE } from "@/lib/domain/cairn-empilement";
+import { espacesInsecables } from "@/lib/domain/espaces-insecables";
 import { cn } from "@/lib/fusion-des-classes";
 
 /**
@@ -14,16 +16,15 @@ import { cn } from "@/lib/fusion-des-classes";
  * des deux premières places ; le retour prend toute la largeur, parce que
  * c'est un trajet, et y pose son texte à côté de sa scène.
  *
- * Sur bureau, la feuille tient dans la hauteur d'un portable : les scènes
- * sont plates et rognées en bas, des fenêtres sur une interface plus grande,
- * et le rythme est serré, la coupe de roche au-dessus donnant l'air du haut.
+ * Les cartes sont des feuilles claires posées sur le lac, et chaque scène se
+ * joue dans un écrin de la couleur de la terre : trois valeurs franches, la
+ * carte ne se confond ni avec son fond ni avec ce qu'elle montre. Une scène
+ * tient entière dans son écrin, à toutes les largeurs : rien n'y est placé à
+ * une hauteur fixe.
  *
  * Les scènes sont des exemples, pas le produit : `aria-hidden`, le texte de
  * chaque carte dit déjà ce qu'elles montrent.
  */
-
-/** Les lignes de la page collée, dans l'ordre où elles se tapent. */
-const LIGNES = ["ligne1", "ligne2", "ligne3", "ligne4"] as const;
 
 /** Les concepts sortis du paragraphe, et le nombre de questions de chacun. */
 const CONCEPTS = [
@@ -34,7 +35,7 @@ const CONCEPTS = [
 
 /**
  * Les retours d'un concept, en jours depuis le dépôt : l'écart grandit. Leur
- * place sur la voie vit dans `accueil.css`, avec le trajet de la question.
+ * place sur la voie vit dans `accueil.css`, avec l'avancée du trait.
  */
 const JALONS = [0, 2, 6, 15, 40] as const;
 
@@ -65,21 +66,26 @@ export function Sentier() {
       </Apparition>
 
       <CarteDeGeste titre={t("deposer.titre")} texte={t("deposer.texte")} className="lg:col-span-5">
-        <EcrinDeScene>
-          <div className="touches-de-scene">
-            {TOUCHES.map((touche) => (
-              <kbd key={touche}>{touche}</kbd>
-            ))}
-          </div>
-          <span className="tampon-de-scene">{t("deposer.scene.depose")}</span>
-          <div className="page-collee" data-dessous="2" />
-          <div className="page-collee" data-dessous="1" />
-          <div className="page-collee">
-            {LIGNES.map((ligne) => (
-              <span key={ligne} className="ligne-collee">
-                {t(`deposer.scene.${ligne}`)}
+        <EcrinDeScene className="scene-depot">
+          <span className="feuille-dessous" data-rang="2" />
+          <span className="feuille-dessous" data-rang="1" />
+          <div className="feuille-de-scene">
+            <p>
+              <span className="texte-colle">{t("deposer.scene.texte")}</span>
+            </p>
+            <div className="pied-de-scene">
+              <span className="touches-de-scene">
+                {TOUCHES.map((touche) => (
+                  <kbd key={touche}>{touche}</kbd>
+                ))}
+                {/* Un téléphone n'a pas de Ctrl V : il a ce menu. */}
+                <kbd data-tactile>{t("deposer.scene.coller")}</kbd>
               </span>
-            ))}
+              <span className="tampon-de-scene">
+                <Check strokeWidth={3} />
+                {t("deposer.scene.depose")}
+              </span>
+            </div>
           </div>
         </EcrinDeScene>
       </CarteDeGeste>
@@ -90,18 +96,12 @@ export function Sentier() {
         className="lg:col-span-7"
       >
         <EcrinDeScene className="scene-decoupe">
-          <p className="paragraphe-de-scene">
+          <p className="feuille-de-scene">
             {t.rich("decouper.scene.paragraphe", {
               m: (passage) => <mark>{passage}</mark>,
             })}
           </p>
-          <div className="avancee-de-scene text-mono font-mono">
-            <i>
-              <i />
-            </i>
-            <span>{t("decouper.scene.bilan")}</span>
-          </div>
-          <div className="gap-pas-2 flex flex-col">
+          <div className="concepts-de-scene">
             {CONCEPTS.map(({ cle, questions }) => (
               <div key={cle} className="concept-de-scene">
                 {t(`decouper.scene.${cle}`)}
@@ -119,20 +119,25 @@ export function Sentier() {
         className="lg:col-span-12"
       >
         <EcrinDeScene className="scene-retour">
-          <div className="voie-de-scene">
-            {JALONS.map((jours) => (
-              <i key={jours} className="jalon-de-scene">
-                <span>{t("revenir.scene.jalon", { jours })}</span>
-              </i>
-            ))}
-          </div>
-          <div className="question-en-voyage">
-            {t("revenir.scene.avant")} <span className="trou-de-lapercu" />{" "}
+          <p className="feuille-de-scene">
+            {t("revenir.scene.avant")}{" "}
+            <span className="trou-de-scene">
+              <span>{t("revenir.scene.reponse")}</span>
+            </span>{" "}
             {t("revenir.scene.apres")}
-          </div>
-          <div className="cairn-de-scene">
-            <CairnAcquis />
-            <span>{t("revenir.scene.acquis")}</span>
+          </p>
+          <div className="rail-de-scene">
+            <span className="voie-de-scene" />
+            {JALONS.map((jours) => (
+              <span key={jours} className="jalon-de-scene">
+                <i />
+                <small>{t("revenir.scene.jalon", { jours })}</small>
+              </span>
+            ))}
+            <span className="cairn-de-scene">
+              <CairnAcquis />
+              <small>{t("revenir.scene.acquis")}</small>
+            </span>
           </div>
         </EcrinDeScene>
       </CarteDeGeste>
@@ -158,8 +163,12 @@ function CarteDeGeste({
     <Apparition className={cn("flex", className)}>
       <Temps className={cn("carte-de-geste flex-1", enLigne && "carte-en-ligne")}>
         <div className="gap-pas-2 flex flex-col">
-          <h3 className="font-display text-[1.375rem] leading-[1.1] font-bold">{titre}</h3>
-          <p className="max-w-[40em] text-[0.9375rem] leading-[1.5] text-stone-100">{texte}</p>
+          <h3 className="font-display text-[1.5rem] leading-[1.1] font-bold tracking-[-0.01em]">
+            {titre}
+          </h3>
+          <p className="max-w-[44em] text-[0.9375rem] leading-[1.5] text-stone-500">
+            {espacesInsecables(texte)}
+          </p>
         </div>
         {children}
       </Temps>
@@ -167,7 +176,7 @@ function CarteDeGeste({
   );
 }
 
-/** Quatre pierres claires sur le lac ; la dernière tombe à la fin du trajet. */
+/** Quatre pierres ; la dernière tombe à la fin du trajet. */
 const PIERRES_DU_CAIRN = 4;
 
 function CairnAcquis() {
@@ -189,7 +198,7 @@ function CairnAcquis() {
             {/* L'animation vit sur ce groupe intérieur : sur celui qui porte la
                 position, elle remplacerait l'attribut `transform`. */}
             <g className={derniere ? "pierre-qui-arrive" : undefined}>
-              <ArêtesDePierre pierre={pierre} derniere={derniere} clair />
+              <ArêtesDePierre pierre={pierre} derniere={derniere} />
             </g>
           </g>
         );

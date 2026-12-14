@@ -21,7 +21,9 @@ export const essai: Messages["site"]["essai"] = {
     legende: "Example · {etiquette}",
     concept: "Concept",
     revient: "Comes back",
+    depot: "today",
     retour: "{jours, plural, =1 {tomorrow} other {in # days}}",
+    ensuite: "then later on",
   },
   action: {
     envoyer: "See what comes out",
