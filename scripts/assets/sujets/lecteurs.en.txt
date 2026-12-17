@@ -1,13 +1,21 @@
-Podcast notes — how the printing press changed Europe
+Reading notes — The Great Gatsby, F. Scott Fitzgerald
 
-Around 1450 in Mainz, Johannes Gutenberg combined several existing techniques into one system: movable metal type, an oil-based ink that stuck to metal, and a screw press adapted from the presses used for wine and paper.
+Finally read it. Published in 1925, set in the summer of 1922 on Long Island, outside New York.
 
-The key invention was the type mould. It let a printer cast large numbers of identical letters quickly from an alloy of lead, tin and antimony, which melts at a low temperature and hardens fast.
+The narrator isn't Gatsby, it's Nick Carraway, a young bond salesman from the Midwest who rents a small house next to Gatsby's mansion in West Egg.
 
-His most famous work, the Gutenberg Bible, was finished around 1455. About 180 copies were printed, some on paper and some on vellum, and fewer than fifty survive today.
+Across the bay, in the old-money East Egg, live Daisy Buchanan, Nick's cousin, and her husband Tom, who is rich, brutal and openly cheating on her.
 
-Printing spread very fast. By 1500, presses were running in more than 250 European towns. Books printed before 1501 are called incunabula, from the Latin for "cradle".
+Gatsby throws huge parties every weekend, and most of his guests have never actually met him. He throws them hoping Daisy will wander in one night: they were in love five years earlier, before he went to war.
 
-The host's main point: cheaper books changed who could read and argue. Martin Luther's pamphlets in the 1520s were printed in huge numbers, in German rather than Latin, and reached people far beyond the universities.
+The green light at the end of Daisy's dock: Gatsby stares at it from across the water. It stands for the future he wants and can't reach.
 
-Printing also fixed texts. Before it, every hand copy introduced new errors; with type, hundreds of readers could look at the same page, and the same page number.
+Gatsby's real name is James Gatz, the son of poor farmers from North Dakota. His money comes from shady deals with Meyer Wolfsheim, the man said to have fixed the 1919 World Series. Bootlegging, according to Tom.
+
+Between the Eggs and the city lies the valley of ashes, watched over by the giant eyes of Doctor T. J. Eckleburg on an old billboard.
+
+Tom's mistress is Myrtle Wilson, the wife of a garage owner in the valley. Driving back from New York, Daisy is at the wheel of Gatsby's car when it hits and kills Myrtle. Gatsby is ready to say he was the one driving.
+
+George Wilson, Myrtle's husband, shoots Gatsby in his pool, then kills himself. Hardly anyone comes to the funeral.
+
+The last line, copied down: "So we beat on, boats against the current, borne back ceaselessly into the past."

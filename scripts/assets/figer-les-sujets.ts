@@ -17,6 +17,7 @@ appliquerCapDuBanc();
  *   BANC_DAILY_CALL_CAP=60 MOCK_AI=false npm run assets:figer               # le plan
  *   BANC_DAILY_CALL_CAP=60 MOCK_AI=false npm run assets:figer -- --emettre  # la dépense
  *
+ * Seuls les sujets absents du figé, ou dont le texte a changé, partent ;
  * `--refaire` réextrait tous les sujets même déjà figés. La dépense s'arrête
  * entre deux sujets dès qu'elle atteint `ASSETS_PLAFOND_USD` (3 $ par défaut).
  */
@@ -47,9 +48,11 @@ async function main(): Promise<void> {
   const { lireReservationsDuJour } = await import("@/lib/db/ai-quota");
 
   const refaire = process.argv.includes("--refaire");
-  const connus = new Set(SUJETS.map((sujet) => sujet.cle));
-  // Un sujet retiré de la liste quitte aussi le figé.
-  const existants = refaire ? [] : lireFigeDAssets().filter((depot) => connus.has(depot.cle));
+  const textes = new Map(SUJETS.map((sujet) => [sujet.cle, sujet.depot.texte]));
+  // Un sujet retiré de la liste quitte aussi le figé ; un sujet réécrit est réextrait.
+  const existants = refaire
+    ? []
+    : lireFigeDAssets().filter((depot) => textes.get(depot.cle) === depot.texte);
   const dejaFige = new Set(existants.map((depot) => depot.cle));
   const aFaire = SUJETS.filter((sujet) => refaire || !dejaFige.has(sujet.cle));
 

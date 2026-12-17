@@ -210,19 +210,34 @@ async function ouvrirLesConcepts(page: Page, inputId: string) {
 }
 
 /**
+ * Les noms d'écran de la n-ième question cadrée (à partir de 1). La première
+ * garde aussi le nom sans numéro, celui que le studio lisait avant la liste.
+ */
+function ecransDeLaQuestionCadree(rang: number): string[] {
+  const numerote = `question-cadree-${rang}`;
+
+  return rang === 1 ? ["question-cadree", numerote] : [numerote];
+}
+
+/**
  * La question et ses deux réponses, seules : de quoi remplir l'écran d'un grand
  * téléphone sur une slide, avec des textes lisibles dans un fil. La rangée des
  * thèmes et du signalement, trop petite pour ça, reste hors cadre. Rien d'autre
  * n'est coupé : la zone s'arrête à l'air qui suit la dernière réponse.
  */
-async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
+async function capturerLaQuestionCadree(
+  navigateur: Browser,
+  serie: Serie,
+  question: string,
+  ecrans: string[],
+) {
   const { sujet, depot } = serie;
   const variante = await prisma.variant.findFirst({
-    where: { question: sujet.questionCadree, atom: { inputId: depot.id }, retiredAt: null },
+    where: { question, atom: { inputId: depot.id }, retiredAt: null },
     select: { id: true },
   });
 
-  if (!variante) throw new Error(`${sujet.cle} : question cadrée absente du figé.`);
+  if (!variante) throw new Error(`${sujet.cle} : question cadrée absente du figé : ${question}`);
 
   const ctx = await contexte(navigateur, "mobile", true);
   const page = await ctx.newPage();
@@ -242,21 +257,32 @@ async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
   const AIR = 14;
   const haut = carte.y - AIR;
 
-  await tirer(page, {
-    cible: sujet.cible,
-    langue: sujet.langue,
-    ecran: "question-cadree",
-    viewport: "mobile",
-    format: "TRUE_FALSE",
-    depotSource: sujet.cle,
-    zone: {
-      x: 0,
-      y: haut,
-      width: VIEWPORTS.mobile.width,
-      height: reponses.y + reponses.height + AIR - haut,
-    },
-  });
+  for (const ecran of ecrans) {
+    await tirer(page, {
+      cible: sujet.cible,
+      langue: sujet.langue,
+      ecran,
+      viewport: "mobile",
+      format: "TRUE_FALSE",
+      depotSource: sujet.cle,
+      zone: {
+        x: 0,
+        y: haut,
+        width: VIEWPORTS.mobile.width,
+        height: reponses.y + reponses.height + AIR - haut,
+      },
+    });
+  }
   await ctx.close();
+}
+
+/** Chaque question cadrée du sujet, dans l'ordre de la liste, si le filtre garde l'un de ses écrans. */
+async function capturerLesQuestionsCadrees(navigateur: Browser, serie: Serie, garde: Garde) {
+  for (const [index, question] of serie.sujet.questionsCadrees.entries()) {
+    const ecrans = ecransDeLaQuestionCadree(index + 1).filter(garde);
+
+    if (ecrans.length > 0) await capturerLaQuestionCadree(navigateur, serie, question, ecrans);
+  }
 }
 
 /** Une section de la landing : l'élément à cadrer, et sa place dans la fenêtre. */
@@ -413,7 +439,7 @@ export async function capturerLaSerie(navigateur: Browser, serie: Serie, garde: 
     }
   }
 
-  if (garde("question-cadree")) await capturerLaQuestionCadree(navigateur, serie);
+  await capturerLesQuestionsCadrees(navigateur, serie, garde);
 
   await allerEtTirer(page, "/aujourdhui", { ...base, ecran: "aujourdhui" }, garde);
 
