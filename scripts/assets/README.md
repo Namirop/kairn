@@ -27,17 +27,18 @@ npm run assets:captures                 # un autre
 npm run assets:videos                   # ou : -- --sujets langues-fr
 ```
 
-`assets:figer` ne réextrait que les sujets absents du figé ; `-- --refaire` les
-reprend tous. `assets:seed` sème le compte de démo depuis le figé (`-- --sujets
-langues-fr` pour un seul dépôt) ; les captures le lancent elles-mêmes.
+`assets:figer` ne réextrait que les sujets absents du figé ou dont le texte a
+changé ; `-- --refaire` les reprend tous. `assets:seed` sème le compte de démo
+depuis le figé (`-- --sujets langues-fr` pour un seul dépôt) ; les captures le
+lancent elles-mêmes.
 
 ## Les sujets : un dépôt par cible et par langue
 
 Les comptes sociaux parlent à quatre cibles (`langues`, `lecteurs`,
 `enregistreurs`, `etudiants`), en français et en anglais. Chaque cible a son
 dépôt dans `sujets/<cible>.<fr|en>.txt` : une liste d'expressions, des notes de
-podcast, un post enregistré, un extrait de cours. Les textes français sont écrits
-en français, pas traduits.
+lecture d'un livre, un post enregistré, un extrait de cours. Les textes français
+sont écrits en français, pas traduits.
 
 `assets:captures` ressème le compte de démo avec **un seul** dépôt, le passe dans
 la langue du sujet, puis tire la série mobile : le dépôt collé, ses concepts,
@@ -51,10 +52,12 @@ garde la première qui tient une fois répondue ; si aucune ne tient, il le dit 
 saute l'écran. Pour la session, il retire du compte de démo les questions trop
 longues jusqu'à en servir une qui tient.
 
-`question-cadree` est à part : un vrai ou faux choisi à la main pour chaque cible
-(`questionCadree` dans `sujets.ts`), réduit à l'énoncé et à ses deux réponses. Il
-remplit le téléphone de la slide produit, où les textes d'un écran entier seraient
-trop petits pour un fil.
+`question-cadree` est à part : deux ou trois vrais ou faux choisis à la main dans
+le figé pour chaque sujet (`questionsCadrees` dans `sujets.ts`), chacun réduit à
+l'énoncé et à ses deux réponses. Ils remplissent le téléphone de la slide produit,
+où les textes d'un écran entier seraient trop petits pour un fil, et tournent d'un
+jour à l'autre. Ils sortent en `question-cadree-1`, `-2`, `-3` ; la première sort
+aussi en `question-cadree`, le nom que le studio lisait avant la liste.
 
 La landing est tirée au téléphone et au bureau, dans les deux langues, section par
 section, une fois les scènes jouées :
