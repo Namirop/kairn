@@ -277,7 +277,7 @@ dépôt (`marquerPretSiPlusRienEnAttente`) et elle garde les concepts déjà éc
 | Route                                                   | Rôle                                                                                                                 |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | [`/api/cron/jobs`](../app/api/cron/jobs/route.ts)       | Ferme les jobs épuisés, efface les visites non réclamées et les fenêtres de codes closes, reprend trois jobs au plus |
-| [`/api/cron/rappels`](../app/api/cron/rappels/route.ts) | Rappel à l'heure locale si un concept est dû, alerte de série à 21 h, relance des comptes vides                      |
+| [`/api/cron/rappels`](../app/api/cron/rappels/route.ts) | Rappel à l'heure locale si un concept est dû, alerte de série à 21 h si elle tient encore, relance des comptes vides |
 
 Les deux exigent `Authorization: Bearer $CRON_SECRET` ([autorisation.ts](../lib/cron/autorisation.ts))
 et signalent un battement à chaque passage abouti : c'est le silence qui alerte. Un email part une
