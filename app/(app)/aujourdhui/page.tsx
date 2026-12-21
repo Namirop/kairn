@@ -111,10 +111,7 @@ export default async function PageAujourdhui() {
               </div>
 
               <div className="md:mt-auto">
-                <ProgressionDuCairn
-                  streak={tableau.stats?.currentStreak ?? 0}
-                  xp={tableau.stats?.xp ?? 0}
-                />
+                <ProgressionDuCairn streak={tableau.serie} xp={tableau.stats?.xp ?? 0} />
               </div>
             </div>
 

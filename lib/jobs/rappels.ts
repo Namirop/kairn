@@ -1,7 +1,6 @@
 import { compterDusAujourdhui } from "@/lib/db/session-du-jour";
 import { trouverLesDestinataires } from "@/lib/db/destinataires-des-rappels";
-import { trouverLesCompteurs } from "@/lib/db/reglages-du-compte";
-import { lireLEtatDeLaSerie } from "@/lib/db/serie";
+import { lireLaSerieEnCours, lireLEtatDeLaSerie } from "@/lib/db/serie";
 import { envoyerLaNotification } from "@/lib/email/notifications";
 import { aNotifier, journaliser, passage, type Passage } from "./passage-de-notification";
 import { estLHeureDeLAlerte, serieEnSursis } from "@/lib/domain/alerte-de-streak";
@@ -29,10 +28,10 @@ export async function envoyerLesRappels(maintenant: Date = new Date()): Promise<
       continue;
     }
 
-    const stats = await trouverLesCompteurs(cible.userId);
+    const currentStreak = await lireLaSerieEnCours(cible.userId, maintenant);
     const envoi = await envoyerLaNotification(cible.userId, {
       type: "DAILY_REMINDER",
-      payload: { dus, currentStreak: stats?.currentStreak ?? 0 },
+      payload: { dus, currentStreak },
     });
 
     if (envoi.status === "SENT") resultat.envoyes += 1;

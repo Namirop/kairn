@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db/client";
-import type { Langue, UserSettings, UserStats } from "@/lib/db/types";
+import type { Langue, UserSettings } from "@/lib/db/types";
 
-/** Réglages et compteurs d'un compte, toujours lus par l'id de session. */
+/** Réglages d'un compte, toujours lus par l'id de session. */
 
 /** Impossible en principe : compte et réglages naissent dans une même transaction. */
 export class ReglagesIntrouvablesError extends Error {
@@ -51,10 +51,6 @@ export async function lireCadreDeSession(userId: string): Promise<CadreDeSession
   if (!reglages) throw new ReglagesIntrouvablesError(userId);
 
   return { fuseau: reglages.timezone, plafond: reglages.sessionCap };
-}
-
-export async function trouverLesCompteurs(userId: string): Promise<UserStats | null> {
-  return prisma.userStats.findUnique({ where: { userId } });
 }
 
 /** Le fuseau détecté côté client. */

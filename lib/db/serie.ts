@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db/client";
 import { lireFuseauUtilisateur } from "@/lib/db/reglages-du-compte";
-import type { EtatDeLaSerie } from "@/lib/domain/progression";
+import { serieEnCours, type EtatDeLaSerie } from "@/lib/domain/progression";
 
 /** Les faits dont la série se déduit ; `lib/domain/progression.ts` tranche. */
 
@@ -39,4 +39,9 @@ export async function lireLEtatDeLaSerie(userId: string, maintenant: Date): Prom
     dernierJourRevise: stats?.lastReviewedOn?.toISOString().slice(0, 10) ?? null,
     echeances,
   };
+}
+
+/** Le nombre à montrer, jamais `UserStats.currentStreak` seul. */
+export async function lireLaSerieEnCours(userId: string, maintenant: Date): Promise<number> {
+  return serieEnCours(maintenant, await lireLEtatDeLaSerie(userId, maintenant));
 }

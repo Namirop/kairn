@@ -4,7 +4,7 @@ import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { lireVariantePourApercu } from "@/lib/db/apercu";
 import { questionServie } from "@/lib/db/question-servie";
-import { trouverLesCompteurs } from "@/lib/db/reglages-du-compte";
+import { lireLaSerieEnCours } from "@/lib/db/serie";
 import { lireSessionDuJour } from "@/lib/db/session-du-jour";
 import { langueDeLaRequete } from "@/lib/i18n/langue-de-la-requete";
 import { ETIQUETTE_INTL } from "@/lib/i18n/langues";
@@ -39,10 +39,10 @@ export default async function PageApercuQuestion({
   const { variantId } = await params;
   const { etat } = await searchParams;
   const maintenant = new Date();
-  const [donnees, session, compteurs] = await Promise.all([
+  const [donnees, session, serie] = await Promise.all([
     lireVariantePourApercu(variantId),
     lireSessionDuJour(utilisateur.id, maintenant),
-    trouverLesCompteurs(utilisateur.id),
+    lireLaSerieEnCours(utilisateur.id, maintenant),
   ]);
 
   if (!donnees) notFound();
@@ -60,7 +60,7 @@ export default async function PageApercuQuestion({
       etat={estEtat(etat) ? etat : "juste"}
       jour={jour}
       total={Math.max(1, session.questions.length)}
-      serie={compteurs?.currentStreak ?? 0}
+      serie={serie}
     />
   );
 }
