@@ -1,5 +1,5 @@
 {
-  "genereLe": "2026-12-11T19:20:12.080Z",
+  "genereLe": "2026-12-17T21:09:53.871Z",
   "modele": "claude-sonnet-5",
   "depots": [
     {
@@ -1325,31 +1325,357 @@
     },
     {
       "cle": "lecteurs-fr",
-      "titre": "Notes de podcast sur le sommeil",
+      "titre": "Notes de lecture de 1984",
       "nom": "lecteurs.fr.txt",
-      "texte": "Notes du podcast — épisode sur le sommeil\n\nUne nuit n'est pas un bloc : elle enchaîne quatre à six cycles d'environ 90 minutes. Chaque cycle passe par un sommeil léger, un sommeil profond, puis le sommeil paradoxal, celui des rêves les plus vifs.\n\nLa répartition change au fil de la nuit. Le sommeil profond domine les premiers cycles, le sommeil paradoxal s'allonge vers le matin. Se coucher très tard ou se lever très tôt ne coupe donc pas la même chose.\n\nCe qui donne envie de dormir, c'est d'abord l'adénosine. Elle s'accumule dans le cerveau pendant qu'on est éveillé et se dissipe pendant le sommeil. C'est ce qu'on appelle la pression de sommeil.\n\nLa caféine bloque les récepteurs de l'adénosine : elle ne supprime pas la fatigue, elle la masque. Sa demi-vie est d'environ cinq heures. Un café pris à 16 h agit donc encore à moitié vers 21 h.\n\nLe deuxième réglage, c'est l'horloge interne. La lumière du matin la recale, et c'est l'obscurité du soir qui déclenche la sécrétion de mélatonine. Les écrans tard le soir la retardent un peu, surtout par la lumière qu'ils envoient dans les yeux.\n\nL'invitée insistait sur un point : la régularité de l'heure du lever compte plus que l'heure du coucher pour garder une horloge stable.",
+      "texte": "Notes de lecture — 1984, George Orwell\n\nPublié en 1949, pas en 1984.\nOrwell est un pseudonyme. Vrai nom : Eric Blair.\n\nCadre : Londres, en Océania. Trois super-États toujours en guerre : Océania, Eurasia, Estasia.\n\nWinston Smith, le héros. Il travaille au ministère de la Vérité.\nSon travail : réécrire les vieux journaux pour que le passé colle au Parti.\n\nLes ministères font l'inverse de leur nom.\n- Vérité : la propagande.\n- Paix : la guerre.\n- Amour : la police et la torture.\n- Abondance : le rationnement.\n\nBig Brother : le visage du Parti, sur toutes les affiches. Personne ne l'a jamais vu en personne.\nGoldstein : l'ennemi officiel, hué pendant les Deux Minutes de la Haine.\n\nTélécrans : ils diffusent la propagande et filment en même temps.\n\nNovlangue : chaque édition du dictionnaire a moins de mots. Moins de mots, moins de pensées possibles.\n\nDoublepensée : croire deux choses contradictoires à la fois.\nSlogan : « La guerre, c'est la paix. »\n\nJulia : l'amoureuse de Winston.\nO'Brien : fait semblant d'être un opposant. En vrai, il torture Winston.\n\nChambre 101 : la pire peur de chacun. Pour Winston, les rats.\n\nFin : Winston est brisé. Dernière phrase : il aimait Big Brother.",
       "estImage": false,
       "lecture": null,
-      "nature": "FACTUEL",
+      "nature": "FICTION",
       "rejet": null,
       "echec": null,
       "concepts": [
         {
-          "concept": "Une nuit de sommeil enchaîne quatre à six cycles d'environ 90 minutes chacun.",
-          "tags": ["sommeil", "cycles"],
+          "concept": "Le roman « 1984 » de George Orwell a été publié en 1949.",
+          "tags": ["1984", "orwell"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Combien de cycles de sommeil s'enchaînent en une nuit typique ?",
-              "answerKey": "Entre quatre et six cycles.",
+              "question": "En quelle année le roman « 1984 » de George Orwell a-t-il été publié ?",
+              "answerKey": "Le roman a été publié en 1949.",
+              "estVraie": null,
+              "options": ["1945", "1947", "1949", "1951"],
+              "correctIndex": 2,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "Le roman « 1984 » de George Orwell a été publié en ___.",
+              "answerKey": "Il s'agit de l'année de parution du roman « 1984 » de George Orwell.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Le roman « 1984 » de George Orwell a été publié en ___.",
+                "accepted": ["1949"],
+                "leurres": ["1945", "1947", "1951"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Le roman « 1984 » de George Orwell a été publié en 1984.",
+              "answerKey": "Le titre du roman évoque une année, mais sa publication réelle a eu lieu en 1949, bien avant l'année qui donne son nom à l'œuvre.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Un bibliothécaire classe des œuvres par date de parution. À quelle période doit-il rattacher « 1984 » de George Orwell ?",
+              "answerKey": "Le roman a été publié en 1949.",
               "estVraie": null,
               "options": [
-                "Sept à neuf cycles",
-                "Quatre à six cycles",
-                "Deux à trois cycles",
-                "Un seul cycle continu"
+                "Fin des années 1940",
+                "Début des années 1980",
+                "Début des années 1950",
+                "Milieu des années 1930"
+              ],
+              "correctIndex": 0,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "George Orwell est un pseudonyme ; son vrai nom est Eric Blair.",
+          "tags": ["orwell"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Quel est le vrai nom de l'auteur connu sous le pseudonyme George Orwell ?",
+              "answerKey": "Son vrai nom est Eric Blair.",
+              "estVraie": null,
+              "options": ["Eric Blair", "Thomas Reed", "Henry Clarke", "Arthur Wilson"],
+              "correctIndex": 0,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "George Orwell est un pseudonyme ; son vrai nom est ___.",
+              "answerKey": "George Orwell est un pseudonyme, derrière lequel se trouve le nom véritable de l'auteur.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "George Orwell est un pseudonyme ; son vrai nom est ___.",
+                "accepted": ["Eric Blair"],
+                "leurres": ["Arthur Wilson", "Henry Clarke", "Thomas Reed"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Eric Blair est un pseudonyme utilisé par l'écrivain George Orwell.",
+              "answerKey": "C'est l'inverse : George Orwell est le pseudonyme, et Eric Blair est le vrai nom de l'auteur.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Un documentaliste rédige une fiche sur l'auteur et veut indiquer son identité civile plutôt que son nom de plume. Quel nom doit-il écrire ?",
+              "answerKey": "Le vrai nom de l'auteur est Eric Blair, George Orwell étant son pseudonyme.",
+              "estVraie": null,
+              "options": ["George Orwell", "Arthur Wilson", "Eric Blair", "Henry Clarke"],
+              "correctIndex": 2,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "« 1984 » se déroule à Londres, dans un territoire appelé Océania.",
+          "tags": ["1984", "univers"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans quel territoire se déroule l'action du roman « 1984 » ?",
+              "answerKey": "L'action se déroule dans un territoire appelé Océania.",
+              "estVraie": null,
+              "options": ["Eurasia", "Atlantide", "Océania", "Estasia"],
+              "correctIndex": 2,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "« 1984 » se déroule à Londres, dans un territoire appelé ___.",
+              "answerKey": "Le roman situe son action à Londres, ville rattachée à un territoire nommé Océania.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "« 1984 » se déroule à Londres, dans un territoire appelé ___.",
+                "accepted": ["Océania"],
+                "leurres": ["Eurasia", "Estasia", "Atlantide"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "« 1984 » se déroule à Paris, dans un territoire appelé Océania.",
+              "answerKey": "La ville où se déroule le roman est Londres, et non Paris.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Un professeur demande à ses élèves de situer la ville où se déroule l'intrigue du roman « 1984 ». Quelle ville doivent-ils citer ?",
+              "answerKey": "L'intrigue se déroule à Londres, dans le territoire appelé Océania.",
+              "estVraie": null,
+              "options": ["Londres", "New York", "Moscou", "Paris"],
+              "correctIndex": 0,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Le monde de « 1984 » est divisé en trois super-États perpétuellement en guerre : Océania, Eurasia et Estasia.",
+          "tags": ["1984", "univers"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans « 1984 », combien de super-États se partagent le monde et sont perpétuellement en guerre les uns avec les autres ?",
+              "answerKey": "Le monde est divisé en trois super-États : Océania, Eurasia et Estasia.",
+              "estVraie": null,
+              "options": ["Quatre", "Cinq", "Trois", "Deux"],
+              "correctIndex": 2,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "Le monde de « 1984 » est divisé en trois super-États perpétuellement en ___ : Océania, Eurasia et Estasia.",
+              "answerKey": "Ces trois super-États, Océania, Eurasia et Estasia, sont dans un état de conflit permanent entre eux.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Le monde de « 1984 » est divisé en trois super-États perpétuellement en ___ : Océania, Eurasia et Estasia.",
+                "accepted": ["guerre"],
+                "leurres": ["paix", "crise", "alliance"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Dans « 1984 », le monde est partagé entre deux super-États rivaux, Océania et Eurasia, qui se disputent le contrôle du globe.",
+              "answerKey": "Le monde de « 1984 » compte trois super-États perpétuellement en guerre : Océania, Eurasia et Estasia, pas seulement deux.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Parmi ces noms, lequel désigne l'un des trois super-États qui se partagent le monde dans « 1984 » ?",
+              "answerKey": "Estasia est l'un des trois super-États, avec Océania et Eurasia.",
+              "estVraie": null,
+              "options": ["Océanie-Unie", "Eurafrasie", "Estasia", "Panasia"],
+              "correctIndex": 2,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Winston Smith est le héros de « 1984 ». Il travaille au ministère de la Vérité, où son travail consiste à réécrire les vieux journaux pour que le passé corresponde à la version du Parti.",
+          "tags": ["1984", "personnages"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Qui est le personnage principal de « 1984 » ?",
+              "answerKey": "Winston Smith est le héros de « 1984 ».",
+              "estVraie": null,
+              "options": ["O'Brien", "Big Brother", "Emmanuel Goldstein", "Winston Smith"],
+              "correctIndex": 3,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "Au ministère de la Vérité, le travail de Winston Smith consiste à réécrire les vieux journaux pour que le passé corresponde à la version du ___.",
+              "answerKey": "Le but de ce travail est de faire coïncider les archives passées avec la ligne officielle imposée par cette organisation politique dirigeante.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Au ministère de la Vérité, le travail de Winston Smith consiste à réécrire les vieux journaux pour que le passé corresponde à la version du ___.",
+                "accepted": ["Parti"],
+                "leurres": ["Peuple", "Gouvernement", "Pouvoir"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Winston Smith travaille au ministère de la Vérité, où il réécrit les vieux journaux pour que le passé corresponde à la version du Parti.",
+              "answerKey": "C'est exactement la fonction de Winston Smith : il modifie les journaux anciens afin que le passé s'accorde avec la version officielle du Parti.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Un employé du ministère de la Vérité reçoit l'ordre de modifier un article de journal vieux de dix ans pour qu'il corresponde aux déclarations actuelles du Parti. Quelle tâche cela correspond-il, telle qu'elle est exercée par Winston Smith ?",
+              "answerKey": "Cette tâche correspond à réécrire les vieux journaux pour que le passé corresponde à la version du Parti, exactement le travail de Winston Smith.",
+              "estVraie": null,
+              "options": [
+                "Réécrire le passé pour l'accorder à la version du Parti",
+                "Organiser le rationnement des biens",
+                "Rédiger de nouveaux discours pour Big Brother",
+                "Surveiller les communications des citoyens"
+              ],
+              "correctIndex": 0,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Dans « 1984 », les quatre ministères du Parti font chacun l'inverse de ce que leur nom indique : le ministère de la Vérité produit la propagande, celui de la Paix mène la guerre, celui de l'Amour gère la police et la torture, celui de l'Abondance organise le rationnement.",
+          "tags": ["1984", "univers"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans « 1984 », quel ministère du Parti gère la police et la torture ?",
+              "answerKey": "Le ministère de l'Amour gère la police et la torture.",
+              "estVraie": null,
+              "options": [
+                "Le ministère de l'Amour",
+                "Le ministère de l'Abondance",
+                "Le ministère de la Vérité",
+                "Le ministère de la Paix"
+              ],
+              "correctIndex": 0,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "Dans « 1984 », le ministère de la Paix mène la ___.",
+              "answerKey": "Chacun des quatre ministères fait l'inverse de ce que son nom indique : celui qui porte le nom de la paix s'occupe en réalité du conflit armé.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Dans « 1984 », le ministère de la Paix mène la ___.",
+                "accepted": ["guerre"],
+                "leurres": ["propagande", "torture", "famine"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Dans « 1984 », le ministère de l'Abondance distribue effectivement des biens en abondance à la population, conformément à son nom.",
+              "answerKey": "Chaque ministère fait l'inverse de ce que son nom indique : le ministère de l'Abondance organise en réalité le rationnement, pas la distribution abondante de biens.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Un ministère du Parti annonce officiellement qu'il œuvre pour le bien-être matériel des citoyens, mais en réalité il impose des restrictions strictes sur les biens disponibles. De quel ministère s'agit-il, selon le principe des quatre ministères de « 1984 » ?",
+              "answerKey": "Il s'agit du ministère de l'Abondance, qui organise le rationnement alors que son nom indique l'abondance.",
+              "estVraie": null,
+              "options": [
+                "Le ministère de l'Abondance",
+                "Le ministère de l'Amour",
+                "Le ministère de la Vérité",
+                "Le ministère de la Paix"
+              ],
+              "correctIndex": 0,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Big Brother est le visage du Parti dans « 1984 », présent sur toutes les affiches, mais personne ne l'a jamais vu en personne.",
+          "tags": ["1984", "personnages"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans « 1984 », comment est décrite la présence de Big Brother auprès de la population ?",
+              "answerKey": "Il est présent partout sous forme d'affiches, représentant le visage du Parti.",
+              "estVraie": null,
+              "options": [
+                "Il est représenté uniquement dans les télécrans",
+                "Il apparaît sur toutes les affiches comme le visage du Parti",
+                "Il s'adresse personnellement à chaque citoyen une fois par an",
+                "Il n'apparaît que lors des Deux Minutes de la Haine"
               ],
               "correctIndex": 1,
               "cloze": null
@@ -1357,343 +1683,122 @@
             {
               "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Explique comment se construit une nuit de sommeil en termes de cycles et de leur durée.",
-              "answerKey": "Une nuit de sommeil enchaîne quatre à six cycles, chacun durant environ 90 minutes.",
+              "question": "Quelle particularité concernant Big Brother coexiste avec son omniprésence sur les affiches ?",
+              "answerKey": "Personne ne l'a jamais vu en personne, malgré sa présence constante sur toutes les affiches.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": null
             },
             {
-              "format": "TRUE_FALSE",
+              "format": "CLOZE",
               "facet": "BOUNDARY",
-              "question": "Une nuit de sommeil comporte généralement entre quatre et six cycles d'environ 90 minutes chacun.",
-              "answerKey": "Une nuit enchaîne quatre à six cycles d'environ 90 minutes chacun.",
+              "question": "Big Brother est présent sur toutes les affiches, mais personne ne l'a jamais ___.",
+              "answerKey": "Il faut distinguer la présence visuelle omniprésente de Big Brother de l'absence totale de contact ou d'observation directe de sa personne.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Big Brother est présent sur toutes les affiches, mais personne ne l'a jamais ___.",
+                "accepted": ["vu en personne", "vu", "rencontré en personne"],
+                "leurres": ["entendu parler", "photographié récemment", "approché physiquement"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "APPLICATION",
+              "question": "Dans « 1984 », Big Brother est visible sur les affiches à travers tout le pays, mais aucun habitant ne l'a jamais vu de ses propres yeux.",
+              "answerKey": "Cette présence purement visuelle et affichée, sans apparition directe, correspond à la description du personnage dans le roman.",
               "estVraie": true,
               "options": null,
               "correctIndex": null,
               "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "Une nuit de sommeil enchaîne quatre à ___ cycles d'environ 90 minutes chacun.",
-              "answerKey": "La fourchette haute du nombre de cycles par nuit.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Une nuit de sommeil enchaîne quatre à ___ cycles d'environ 90 minutes chacun.",
-                "accepted": ["six", "6"],
-                "leurres": ["cinq", "huit", "dix"]
-              }
             }
           ]
         },
         {
-          "concept": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil profond, puis le sommeil paradoxal, celui des rêves les plus vifs.",
-          "tags": ["sommeil", "cycles"],
+          "concept": "Goldstein est l'ennemi officiel du Parti dans « 1984 », hué publiquement lors des Deux Minutes de la Haine.",
+          "tags": ["1984", "personnages"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Quel est l'ordre dans lequel se succèdent les phases au sein d'un cycle de sommeil ?",
-              "answerKey": "Sommeil léger, puis sommeil profond, puis sommeil paradoxal.",
+              "question": "Qui occupe le rôle d'ennemi officiel du Parti dans « 1984 » ?",
+              "answerKey": "Goldstein est désigné comme l'ennemi officiel du Parti.",
               "estVraie": null,
-              "options": [
-                "Sommeil léger, puis sommeil paradoxal, puis sommeil profond",
-                "Sommeil profond, puis sommeil paradoxal, puis sommeil léger",
-                "Sommeil paradoxal, puis sommeil léger, puis sommeil profond",
-                "Sommeil léger, puis sommeil profond, puis sommeil paradoxal"
-              ],
-              "correctIndex": 3,
+              "options": ["Winston", "Big Brother", "Goldstein", "O'Brien"],
+              "correctIndex": 2,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Comment le Parti met-il en scène publiquement l'hostilité envers Goldstein ?",
+              "answerKey": "Goldstein est hué publiquement lors des Deux Minutes de la Haine, un rituel collectif organisé par le Parti.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
               "cloze": null
             },
             {
               "format": "CLOZE",
-              "facet": "MECHANISM",
-              "question": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil ___, puis le sommeil paradoxal, celui des rêves les plus vifs.",
-              "answerKey": "La phase intermédiaire du cycle, avant le sommeil paradoxal.",
+              "facet": "BOUNDARY",
+              "question": "Goldstein est hué publiquement lors des ___.",
+              "answerKey": "Ce rituel collectif est le moment précis où l'hostilité envers Goldstein s'exprime publiquement et de façon organisée.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil ___, puis le sommeil paradoxal, celui des rêves les plus vifs.",
-                "accepted": ["profond"],
-                "leurres": ["agité", "superficiel", "intermittent"]
+                "sentence": "Goldstein est hué publiquement lors des ___.",
+                "accepted": [
+                  "Deux Minutes de la Haine",
+                  "Deux Minutes de la Haine (Two Minutes Hate)"
+                ],
+                "leurres": [
+                  "Semaines de la Haine",
+                  "Rassemblements du Parti",
+                  "Cérémonies de Loyauté"
+                ]
               }
             },
             {
               "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Dans un cycle de sommeil, le sommeil paradoxal survient avant le sommeil profond.",
-              "answerKey": "Chaque cycle passe par un sommeil léger, puis un sommeil profond, puis le sommeil paradoxal : le sommeil paradoxal vient en dernier, pas avant le sommeil profond.",
+              "facet": "APPLICATION",
+              "question": "Dans « 1984 », Goldstein est célébré comme un héros par le Parti lors des Deux Minutes de la Haine.",
+              "answerKey": "Goldstein y est au contraire hué publiquement, puisqu'il est désigné comme l'ennemi officiel du Parti, et non comme un héros célébré.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
               "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil profond, puis le sommeil ___, celui des rêves les plus vifs.",
-              "answerKey": "La phase finale du cycle, celle des rêves les plus vifs.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Chaque cycle de sommeil passe successivement par un sommeil léger, un sommeil profond, puis le sommeil ___, celui des rêves les plus vifs.",
-                "accepted": ["paradoxal"],
-                "leurres": ["profond", "léger", "réparateur"]
-              }
             }
           ]
         },
         {
-          "concept": "La répartition entre les types de sommeil change au fil de la nuit : le sommeil profond domine les premiers cycles, tandis que le sommeil paradoxal s'allonge vers le matin.",
-          "tags": ["sommeil", "cycles"],
+          "concept": "Les télécrans, dans « 1984 », diffusent la propagande du Parti tout en filmant simultanément les habitants.",
+          "tags": ["1984", "univers"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Comment la répartition entre types de sommeil évolue-t-elle au fil d'une nuit ?",
-              "answerKey": "Le sommeil profond domine les premiers cycles, tandis que le sommeil paradoxal s'allonge vers le matin.",
+              "question": "Que sont les télécrans dans « 1984 » ?",
+              "answerKey": "Des dispositifs qui diffusent la propagande du Parti tout en filmant simultanément les habitants.",
               "estVraie": null,
               "options": [
-                "Le sommeil profond domine les premiers cycles, le sommeil paradoxal s'allonge vers le matin",
-                "Le sommeil léger remplace progressivement les autres phases vers le matin",
-                "Le sommeil paradoxal domine les premiers cycles, le sommeil profond s'allonge vers le matin",
-                "La répartition reste identique à chaque cycle de la nuit"
+                "Des dispositifs qui diffusent la propagande tout en filmant les habitants",
+                "Des affiches représentant le visage du Parti",
+                "Des écrans utilisés uniquement pour surveiller sans diffuser de contenu",
+                "Des appareils réservés à la diffusion des Deux Minutes de la Haine"
               ],
               "correctIndex": 0,
               "cloze": null
             },
             {
-              "format": "EXPLAIN",
-              "facet": "MECHANISM",
-              "question": "Explique comment évolue la place respective du sommeil profond et du sommeil paradoxal entre le début et la fin de la nuit.",
-              "answerKey": "Le sommeil profond domine les premiers cycles de la nuit, tandis que le sommeil paradoxal s'allonge vers le matin.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Le sommeil profond est plus présent dans les premiers cycles de la nuit, alors que le sommeil paradoxal prend davantage de place vers le matin.",
-              "answerKey": "La répartition entre types de sommeil change au fil de la nuit : le sommeil profond domine les premiers cycles, tandis que le sommeil paradoxal s'allonge vers le matin.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "La répartition entre les types de sommeil change au fil de la nuit : le sommeil profond domine les premiers cycles, tandis que le sommeil paradoxal s'allonge vers le ___.",
-              "answerKey": "Le moment de la nuit où le sommeil paradoxal prend le plus de place.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "La répartition entre les types de sommeil change au fil de la nuit : le sommeil profond domine les premiers cycles, tandis que le sommeil paradoxal s'allonge vers le ___.",
-                "accepted": ["matin"],
-                "leurres": ["soir", "minuit", "début"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "Se coucher très tard ou se lever très tôt ne prive donc pas des mêmes phases de sommeil.",
-          "tags": ["sommeil", "cycles"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Un dormeur qui se couche très tard et un dormeur qui se lève très tôt perdent chacun des heures de sommeil. Que dit le concept sur ces deux situations ?",
-              "answerKey": "Se coucher très tard ou se lever très tôt ne prive pas des mêmes phases de sommeil.",
-              "estVraie": null,
-              "options": [
-                "Elles privent toutes deux uniquement des phases de sommeil profond",
-                "Elles n'ont aucun effet sur les phases de sommeil",
-                "Elles ne privent pas des mêmes phases de sommeil",
-                "Elles privent des mêmes phases de sommeil"
-              ],
-              "correctIndex": 2,
-              "cloze": null
-            },
-            {
               "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Explique pourquoi se coucher tard et se lever tôt ne retirent pas les mêmes phases de sommeil au dormeur.",
-              "answerKey": "Se coucher très tard ou se lever très tôt ne prive pas des mêmes phases de sommeil : selon le moment de la nuit qui est retranché, ce ne sont pas les mêmes phases qui sont perdues.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Se coucher très tard ou se lever très tôt privent le dormeur des mêmes phases de sommeil.",
-              "answerKey": "Se coucher très tard ou se lever très tôt ne prive pas des mêmes phases de sommeil : ces deux façons de réduire la nuit retirent des phases différentes.",
-              "estVraie": false,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "Se coucher très tard ou se lever très tôt ne prive donc pas des mêmes ___ de sommeil.",
-              "answerKey": "La phrase oppose les deux moments où l'on peut réduire sa nuit, en précisant que les phases perdues ne sont pas les mêmes selon le moment choisi.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Se coucher très tard ou se lever très tôt ne prive donc pas des mêmes ___ de sommeil.",
-                "accepted": ["phases", "phase"],
-                "leurres": ["cycles", "heures", "stades"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "L'adénosine est la substance qui donne envie de dormir : elle s'accumule dans le cerveau pendant l'éveil et se dissipe pendant le sommeil, créant ce qu'on appelle la pression de sommeil.",
-          "tags": ["sommeil", "adenosine"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Quelle substance est présentée comme celle qui donne envie de dormir ?",
-              "answerKey": "L'adénosine est la substance qui donne envie de dormir.",
-              "estVraie": null,
-              "options": ["La sérotonine", "La dopamine", "La mélatonine", "L'adénosine"],
-              "correctIndex": 3,
-              "cloze": null
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Décris ce qui arrive à l'adénosine pendant l'éveil puis pendant le sommeil, et le nom donné à ce phénomène.",
-              "answerKey": "L'adénosine s'accumule dans le cerveau pendant l'éveil et se dissipe pendant le sommeil, créant ce qu'on appelle la pression de sommeil.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "L'adénosine s'accumule dans le cerveau pendant l'éveil et se dissipe pendant le sommeil.",
-              "answerKey": "C'est exactement ce que dit le concept : l'adénosine s'accumule pendant l'éveil et se dissipe pendant le sommeil, créant la pression de sommeil.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "L'adénosine s'accumule dans le cerveau pendant l'éveil et se dissipe pendant le sommeil, créant ce qu'on appelle la ___ de sommeil.",
-              "answerKey": "Le cycle d'accumulation pendant l'éveil et de dissipation pendant le sommeil porte un nom précis dans le concept.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "L'adénosine s'accumule dans le cerveau pendant l'éveil et se dissipe pendant le sommeil, créant ce qu'on appelle la ___ de sommeil.",
-                "accepted": ["pression", "pression de sommeil"],
-                "leurres": ["dette", "privation", "carence"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "La caféine bloque les récepteurs de l'adénosine : elle ne supprime pas la fatigue, elle la masque.",
-          "tags": ["sommeil", "cafeine"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Sur quels récepteurs agit la caféine selon le concept ?",
-              "answerKey": "La caféine bloque les récepteurs de l'adénosine.",
-              "estVraie": null,
-              "options": [
-                "Les récepteurs de la sérotonine",
-                "Les récepteurs de la mélatonine",
-                "Les récepteurs de l'adénosine",
-                "Les récepteurs de la dopamine"
-              ],
-              "correctIndex": 2,
-              "cloze": null
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Explique ce que fait réellement la caféine à la fatigue, selon le concept, plutôt que ce qu'on croit souvent.",
-              "answerKey": "La caféine bloque les récepteurs de l'adénosine : elle ne supprime pas la fatigue, elle la masque.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "La caféine masque la fatigue en bloquant les récepteurs de l'adénosine, mais elle ne la supprime pas.",
-              "answerKey": "C'est ce que dit le concept : la caféine bloque les récepteurs de l'adénosine, et elle masque la fatigue sans la supprimer.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "La caféine bloque les récepteurs de l'adénosine : elle ne supprime pas la fatigue, elle la ___.",
-              "answerKey": "Le concept distingue deux verbes différents pour décrire l'effet de la caféine sur la fatigue : l'un est nié, l'autre est affirmé.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "La caféine bloque les récepteurs de l'adénosine : elle ne supprime pas la fatigue, elle la ___.",
-                "accepted": ["masque"],
-                "leurres": ["efface", "dissout", "retarde"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "La demi-vie de la caféine est d'environ cinq heures, de sorte qu'un café pris à 16 h agit encore à moitié vers 21 h.",
-          "tags": ["sommeil", "cafeine"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Comment appelle-t-on le temps nécessaire pour que la quantité de caféine dans l'organisme diminue de moitié ?",
-              "answerKey": "C'est la demi-vie de la caféine.",
-              "estVraie": null,
-              "options": [
-                "La période réfractaire",
-                "Le seuil de tolérance",
-                "Le pic d'absorption",
-                "La demi-vie"
-              ],
-              "correctIndex": 3,
-              "cloze": null
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Un café pris à 16 h : explique pourquoi il agit encore à moitié vers 21 h.",
-              "answerKey": "La demi-vie de la caféine est d'environ cinq heures ; entre 16 h et 21 h, il s'écoule environ cinq heures, donc la quantité de caféine restante est réduite de moitié, et elle agit encore à moitié.",
+              "question": "En quoi la double fonction des télécrans permet-elle au Parti d'agir sur les habitants ?",
+              "answerKey": "Les télécrans diffusent la propagande du Parti tout en filmant simultanément les habitants, combinant endoctrinement et surveillance en un seul dispositif.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
@@ -1702,22 +1807,22 @@
             {
               "format": "CLOZE",
               "facet": "BOUNDARY",
-              "question": "Un café pris à 16 h agit encore à moitié vers ___ h.",
-              "answerKey": "Il faut ajouter environ cinq heures, la durée de la demi-vie de la caféine, au moment de la prise à 16 h.",
+              "question": "Les télécrans diffusent la propagande du Parti tout en ___ simultanément les habitants.",
+              "answerKey": "Il s'agit de la seconde fonction du télécran, exercée en même temps que la diffusion de propagande, et non à la place de celle-ci.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "Un café pris à 16 h agit encore à moitié vers ___ h.",
-                "accepted": ["21", "21h"],
-                "leurres": ["19", "23", "18"]
+                "sentence": "Les télécrans diffusent la propagande du Parti tout en ___ simultanément les habitants.",
+                "accepted": ["filmant", "surveillant par caméra"],
+                "leurres": ["écoutant", "recensant", "interrogeant"]
               }
             },
             {
               "format": "TRUE_FALSE",
               "facet": "APPLICATION",
-              "question": "Si la demi-vie de la caféine est d'environ cinq heures, un café pris à 14 h devrait encore agir à moitié vers 19 h.",
-              "answerKey": "Entre 14 h et 19 h, il s'écoule environ cinq heures, la durée de la demi-vie de la caféine, donc la quantité restante est réduite de moitié et le café agit encore à moitié à ce moment-là.",
+              "question": "Un télécran installé dans un logement, dans « 1984 », peut à la fois montrer un discours du Parti et enregistrer les faits et gestes de la personne qui l'écoute.",
+              "answerKey": "Cette double fonction, diffusion de propagande et filmage simultané des habitants, correspond bien à la description du télécran.",
               "estVraie": true,
               "options": null,
               "correctIndex": null,
@@ -1726,141 +1831,29 @@
           ]
         },
         {
-          "concept": "L'horloge interne est le deuxième réglage du sommeil : la lumière du matin la recale, et l'obscurité du soir déclenche la sécrétion de mélatonine.",
-          "tags": ["sommeil", "horloge-interne"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Parmi les propositions suivantes, laquelle désigne le deuxième réglage du sommeil ?",
-              "answerKey": "C'est l'horloge interne.",
-              "estVraie": null,
-              "options": [
-                "Le rythme cardiaque",
-                "La température corporelle",
-                "La pression de sommeil",
-                "L'horloge interne"
-              ],
-              "correctIndex": 3,
-              "cloze": null
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Explique comment la lumière du matin et l'obscurité du soir agissent chacune sur l'horloge interne.",
-              "answerKey": "La lumière du matin recale l'horloge interne, et l'obscurité du soir déclenche la sécrétion de mélatonine.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "BOUNDARY",
-              "question": "L'obscurité du soir déclenche la sécrétion de ___.",
-              "answerKey": "C'est l'hormone dont la sécrétion est déclenchée par l'obscurité du soir, selon le mécanisme de l'horloge interne.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "L'obscurité du soir déclenche la sécrétion de ___.",
-                "accepted": ["mélatonine", "la mélatonine"],
-                "leurres": ["sérotonine", "adrénaline", "dopamine"]
-              }
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "APPLICATION",
-              "question": "Selon le fonctionnement de l'horloge interne décrit, c'est l'obscurité du matin qui la recale, tandis que la lumière du soir déclenche la sécrétion de mélatonine.",
-              "answerKey": "C'est l'inverse : la lumière du matin recale l'horloge interne, et c'est l'obscurité du soir qui déclenche la sécrétion de mélatonine.",
-              "estVraie": false,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "Les écrans utilisés tard le soir retardent légèrement l'horloge interne, surtout à cause de la lumière qu'ils envoient dans les yeux.",
-          "tags": ["sommeil", "horloge-interne"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Que provoquent les écrans utilisés tard le soir sur l'horloge interne, selon le concept ?",
-              "answerKey": "Ils retardent légèrement l'horloge interne.",
-              "estVraie": null,
-              "options": [
-                "Un dérèglement irréversible de l'horloge interne",
-                "Un arrêt complet de l'horloge interne",
-                "Un léger retard de l'horloge interne",
-                "Une avance marquée de l'horloge interne"
-              ],
-              "correctIndex": 2,
-              "cloze": null
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Explique pourquoi les écrans utilisés tard le soir retardent l'horloge interne.",
-              "answerKey": "C'est surtout à cause de la lumière que les écrans envoient dans les yeux que l'horloge interne est légèrement retardée.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "BOUNDARY",
-              "question": "Les écrans utilisés tard le soir retardent légèrement l'horloge interne, surtout à cause de la ___ qu'ils envoient dans les yeux.",
-              "answerKey": "C'est l'élément envoyé dans les yeux par les écrans qui explique le léger retard de l'horloge interne.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Les écrans utilisés tard le soir retardent légèrement l'horloge interne, surtout à cause de la ___ qu'ils envoient dans les yeux.",
-                "accepted": ["lumière", "la lumière"],
-                "leurres": ["chaleur", "vibration", "radiation"]
-              }
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "APPLICATION",
-              "question": "D'après le concept, utiliser un écran tard le soir avance fortement l'horloge interne, principalement à cause du bruit qu'il émet.",
-              "answerKey": "Les écrans retardent légèrement l'horloge interne, et c'est la lumière envoyée dans les yeux, et non le bruit, qui en est surtout la cause.",
-              "estVraie": false,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "La régularité de l'heure du lever compte plus que l'heure du coucher pour garder une horloge interne stable.",
-          "tags": ["sommeil", "horloge-interne"],
+          "concept": "La novlangue est la langue officielle de « 1984 » : chaque nouvelle édition de son dictionnaire contient moins de mots, l'idée étant que moins de mots disponibles réduit les pensées possibles.",
+          "tags": ["1984", "novlangue"],
           "uncertain": false,
           "variants": [
             {
               "format": "CLOZE",
               "facet": "RECOGNITION",
-              "question": "La régularité de l'heure du ___ compte plus que l'heure du coucher pour garder une horloge interne stable.",
-              "answerKey": "Pour garder une horloge interne stable, c'est la constance du moment du réveil chaque jour qui importe le plus, bien plus que celle du coucher.",
+              "question": "Dans « 1984 », la langue officielle du Parti s'appelle la ___.",
+              "answerKey": "Il s'agit du nom donné à la langue officielle décrite dans « 1984 ».",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "La régularité de l'heure du ___ compte plus que l'heure du coucher pour garder une horloge interne stable.",
-                "accepted": ["lever", "réveil"],
-                "leurres": ["repas", "sommeil", "exercice"]
+                "sentence": "Dans « 1984 », la langue officielle du Parti s'appelle la ___.",
+                "accepted": ["novlangue"],
+                "leurres": ["doublepensée", "mentalangue", "penséecrime"]
               }
             },
             {
               "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Entre l'heure du lever et l'heure du coucher, laquelle faut-il prioriser pour stabiliser l'horloge interne, et que dit le concept sur l'importance relative de ces deux horaires ?",
-              "answerKey": "L'heure du lever est celle qu'il faut garder régulière en priorité : sa constance compte plus que celle de l'heure du coucher pour maintenir une horloge interne stable.",
+              "question": "Explique le raisonnement qui relie la réduction du nombre de mots disponibles, à chaque nouvelle édition du dictionnaire de la novlangue, à son objectif sur la pensée.",
+              "answerKey": "Chaque nouvelle édition du dictionnaire de la novlangue contient moins de mots, l'idée étant que moins de mots disponibles réduit les pensées possibles.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
@@ -1869,9 +1862,9 @@
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "Selon ce principe, se coucher à une heure fixe tous les soirs est plus déterminant que se lever à une heure fixe tous les matins pour stabiliser l'horloge interne.",
-              "answerKey": "C'est l'inverse : la régularité de l'heure du lever compte plus que celle du coucher pour garder une horloge interne stable.",
-              "estVraie": false,
+              "question": "Chaque nouvelle édition du dictionnaire de la novlangue contient moins de mots que la précédente.",
+              "answerKey": "C'est bien ainsi que fonctionne la novlangue : ses éditions successives réduisent le nombre de mots disponibles, dans l'idée que moins de mots réduit les pensées possibles.",
+              "estVraie": true,
               "options": null,
               "correctIndex": null,
               "cloze": null
@@ -1879,17 +1872,297 @@
             {
               "format": "MCQ",
               "facet": "APPLICATION",
-              "question": "Une personne veut stabiliser son horloge interne mais n'a du temps que pour fixer un seul horaire régulier dans sa journée. Lequel choisir en priorité ?",
-              "answerKey": "La régularité de l'heure du lever compte plus que celle du coucher pour garder une horloge interne stable.",
+              "question": "Un régime qui s'inspirerait de la novlangue telle que décrite dans « 1984 » chercherait à :",
+              "answerKey": "Réduire le nombre de mots disponibles dans la langue pour restreindre les pensées que ses locuteurs peuvent formuler.",
               "estVraie": null,
               "options": [
-                "L'heure du lever",
-                "L'heure du coucher",
-                "L'heure de l'exercice physique",
-                "L'heure du repas du soir"
+                "Publier des dictionnaires toujours plus réduits en nombre de mots, pour limiter les pensées possibles",
+                "Publier des dictionnaires toujours plus riches en nombre de mots, pour enrichir le vocabulaire officiel",
+                "Traduire tous les mots existants dans une langue étrangère pour les rendre incompréhensibles",
+                "Supprimer uniquement les mots liés à la guerre pour empêcher toute critique militaire"
               ],
               "correctIndex": 0,
               "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "La doublepensée, dans « 1984 », consiste à croire deux choses contradictoires à la fois, illustrée par le slogan du Parti « La guerre, c'est la paix. »",
+          "tags": ["1984", "novlangue"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "CLOZE",
+              "facet": "RECOGNITION",
+              "question": "Dans « 1984 », croire deux choses contradictoires à la fois s'appelle la ___.",
+              "answerKey": "Il s'agit du nom donné dans « 1984 » à la capacité de croire deux choses contradictoires à la fois.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Dans « 1984 », croire deux choses contradictoires à la fois s'appelle la ___.",
+                "accepted": ["doublepensée"],
+                "leurres": ["novlangue", "penséecrime", "bipolarité"]
+              }
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explique comment le slogan du Parti « La guerre, c'est la paix. » illustre la doublepensée.",
+              "answerKey": "La doublepensée consiste à croire deux choses contradictoires à la fois ; le slogan du Parti « La guerre, c'est la paix. » illustre cette croyance simultanée en deux idées opposées, la guerre et la paix.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Le slogan du Parti « La guerre, c'est la paix. » illustre la doublepensée telle que décrite dans « 1984 ».",
+              "answerKey": "La doublepensée consiste à croire deux choses contradictoires à la fois, et ce slogan en est précisément l'illustration donnée.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Laquelle de ces affirmations relèverait de la doublepensée telle que décrite dans « 1984 » ?",
+              "answerKey": "La doublepensée consiste à croire deux choses contradictoires à la fois, comme le montre le slogan du Parti « La guerre, c'est la paix. »",
+              "estVraie": null,
+              "options": [
+                "Changer d'avis sur la guerre après de nouvelles informations",
+                "Reconnaître qu'une guerre peut parfois mener à la paix",
+                "Préférer la liberté à l'esclavage après avoir comparé les deux",
+                "Croire sincèrement que « la liberté, c'est l'esclavage » tout en l'affirmant vrai"
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Julia est l'amoureuse de Winston dans « 1984 ».",
+          "tags": ["1984", "personnages"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "CLOZE",
+              "facet": "RECOGNITION",
+              "question": "Dans « 1984 », l'amoureuse de Winston s'appelle ___.",
+              "answerKey": "Il s'agit du prénom du personnage qui est l'amoureuse de Winston dans « 1984 ».",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Dans « 1984 », l'amoureuse de Winston s'appelle ___.",
+                "accepted": ["Julia"],
+                "leurres": ["Katharine", "Emmanuel", "O'Brien"]
+              }
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Quel est le lien entre Julia et Winston dans « 1984 » ?",
+              "answerKey": "Julia est l'amoureuse de Winston dans « 1984 ».",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Julia est l'amoureuse de Winston dans « 1984 ».",
+              "answerKey": "C'est bien le lien qui unit ces deux personnages dans « 1984 ».",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Dans un résumé de « 1984 », comment décrirait-on correctement le personnage de Julia par rapport à Winston ?",
+              "answerKey": "Julia est l'amoureuse de Winston dans « 1984 ».",
+              "estVraie": null,
+              "options": [
+                "Elle est l'ancienne épouse de Winston",
+                "Elle est l'amoureuse de Winston",
+                "Elle est la supérieure hiérarchique de Winston au Parti",
+                "Elle est la sœur de Winston"
+              ],
+              "correctIndex": 1,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "O'Brien, dans « 1984 », se fait passer pour un opposant au Parti mais torture en réalité Winston.",
+          "tags": ["1984", "personnages"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans « 1984 », quel rôle O'Brien joue-t-il face à Winston ?",
+              "answerKey": "O'Brien se fait passer pour un opposant au Parti, mais il torture en réalité Winston.",
+              "estVraie": null,
+              "options": [
+                "Il est un membre loyal du Parti qui surveille ouvertement Winston",
+                "Il est un ancien ami d'enfance de Winston devenu délateur",
+                "Il se fait passer pour un opposant au Parti tout en torturant en réalité Winston",
+                "Il est un prolétaire qui aide Winston à fuir Océania"
+              ],
+              "correctIndex": 2,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explique en quoi consiste la double posture d'O'Brien envers Winston dans « 1984 ».",
+              "answerKey": "O'Brien se fait passer pour un opposant au Parti, ce qui lui permet de gagner la confiance de Winston, alors qu'en réalité il le torture.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Dans « 1984 », O'Brien est réellement un opposant au Parti qui aide sincèrement Winston à résister.",
+              "answerKey": "O'Brien se fait seulement passer pour un opposant ; en réalité il torture Winston pour le compte du Parti.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "APPLICATION",
+              "question": "O'Brien se fait passer pour un opposant au Parti mais ___ en réalité Winston.",
+              "answerKey": "O'Brien n'est qu'en apparence du côté de Winston ; son action réelle consiste à le faire souffrir pour le compte du Parti.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "O'Brien se fait passer pour un opposant au Parti mais ___ en réalité Winston.",
+                "accepted": ["torture", "tortura"],
+                "leurres": ["libère", "recrute", "protège"]
+              }
+            }
+          ]
+        },
+        {
+          "concept": "La Chambre 101, dans « 1984 », expose chaque prisonnier à sa pire peur personnelle ; pour Winston, ce sont les rats.",
+          "tags": ["1984", "univers"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Que fait la Chambre 101 dans « 1984 » ?",
+              "answerKey": "Elle expose chaque prisonnier à sa pire peur personnelle.",
+              "estVraie": null,
+              "options": [
+                "Elle rééduque les prisonniers par des discours idéologiques répétés",
+                "Elle expose chaque prisonnier à sa pire peur personnelle",
+                "Elle isole les prisonniers dans le silence total",
+                "Elle soumet les prisonniers à des privations de nourriture prolongées"
+              ],
+              "correctIndex": 1,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explique comment la Chambre 101 agit sur Winston en particulier.",
+              "answerKey": "La Chambre 101 expose chaque prisonnier à sa pire peur personnelle ; pour Winston, cette peur personnelle est celle des rats.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Dans « 1984 », la peur utilisée contre Winston dans la Chambre 101 est celle des rats.",
+              "answerKey": "La Chambre 101 expose chaque prisonnier à sa pire peur personnelle, et pour Winston il s'agit bien des rats.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "APPLICATION",
+              "question": "La Chambre 101 expose chaque prisonnier à sa pire peur personnelle ; pour Winston, ce sont les ___.",
+              "answerKey": "La Chambre 101 cible la peur la plus intime de chaque prisonnier ; chez Winston, cette peur prend la forme d'un animal précis.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "La Chambre 101 expose chaque prisonnier à sa pire peur personnelle ; pour Winston, ce sont les ___.",
+                "accepted": ["rats", "rat"],
+                "leurres": ["araignées", "serpents", "corbeaux"]
+              }
+            }
+          ]
+        },
+        {
+          "concept": "« 1984 » se termine avec Winston brisé psychologiquement ; la dernière phrase du roman indique qu'il aimait Big Brother.",
+          "tags": ["1984", "personnages"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans quel état se trouve Winston à la fin de « 1984 » ?",
+              "answerKey": "Il est brisé psychologiquement.",
+              "estVraie": null,
+              "options": [
+                "Brisé psychologiquement",
+                "Toujours secrètement rebelle mais résigné",
+                "Exilé loin d'Océania",
+                "Exécuté publiquement par le Parti"
+              ],
+              "correctIndex": 0,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explique ce qu'indique la dernière phrase du roman « 1984 » sur l'état final de Winston.",
+              "answerKey": "« 1984 » se termine avec Winston brisé psychologiquement ; la dernière phrase du roman indique qu'il aimait Big Brother.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "La dernière phrase de « 1984 » indique que Winston aimait Big Brother.",
+              "answerKey": "Le roman se termine avec Winston brisé psychologiquement, et sa dernière phrase indique bien qu'il aimait Big Brother.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "APPLICATION",
+              "question": "« 1984 » se termine avec Winston brisé psychologiquement ; la dernière phrase du roman indique qu'il aimait ___.",
+              "answerKey": "La dernière phrase du roman révèle le sentiment final de Winston envers la figure suprême du Parti, après qu'il a été brisé psychologiquement.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "« 1984 » se termine avec Winston brisé psychologiquement ; la dernière phrase du roman indique qu'il aimait ___.",
+                "accepted": ["Big Brother"],
+                "leurres": ["Julia", "O'Brien", "le Parti"]
+              }
             }
           ]
         }
@@ -1899,29 +2172,243 @@
       "cle": "lecteurs-en",
       "titre": "Podcast notes on the printing press",
       "nom": "lecteurs.en.txt",
-      "texte": "Podcast notes — how the printing press changed Europe\n\nAround 1450 in Mainz, Johannes Gutenberg combined several existing techniques into one system: movable metal type, an oil-based ink that stuck to metal, and a screw press adapted from the presses used for wine and paper.\n\nThe key invention was the type mould. It let a printer cast large numbers of identical letters quickly from an alloy of lead, tin and antimony, which melts at a low temperature and hardens fast.\n\nHis most famous work, the Gutenberg Bible, was finished around 1455. About 180 copies were printed, some on paper and some on vellum, and fewer than fifty survive today.\n\nPrinting spread very fast. By 1500, presses were running in more than 250 European towns. Books printed before 1501 are called incunabula, from the Latin for \"cradle\".\n\nThe host's main point: cheaper books changed who could read and argue. Martin Luther's pamphlets in the 1520s were printed in huge numbers, in German rather than Latin, and reached people far beyond the universities.\n\nPrinting also fixed texts. Before it, every hand copy introduced new errors; with type, hundreds of readers could look at the same page, and the same page number.",
+      "texte": "Reading notes — The Great Gatsby, F. Scott Fitzgerald\n\nFinally read it. Published in 1925, set in the summer of 1922 on Long Island, outside New York.\n\nThe narrator isn't Gatsby, it's Nick Carraway, a young bond salesman from the Midwest who rents a small house next to Gatsby's mansion in West Egg.\n\nAcross the bay, in the old-money East Egg, live Daisy Buchanan, Nick's cousin, and her husband Tom, who is rich, brutal and openly cheating on her.\n\nGatsby throws huge parties every weekend, and most of his guests have never actually met him. He throws them hoping Daisy will wander in one night: they were in love five years earlier, before he went to war.\n\nThe green light at the end of Daisy's dock: Gatsby stares at it from across the water. It stands for the future he wants and can't reach.\n\nGatsby's real name is James Gatz, the son of poor farmers from North Dakota. His money comes from shady deals with Meyer Wolfsheim, the man said to have fixed the 1919 World Series. Bootlegging, according to Tom.\n\nBetween the Eggs and the city lies the valley of ashes, watched over by the giant eyes of Doctor T. J. Eckleburg on an old billboard.\n\nTom's mistress is Myrtle Wilson, the wife of a garage owner in the valley. Driving back from New York, Daisy is at the wheel of Gatsby's car when it hits and kills Myrtle. Gatsby is ready to say he was the one driving.\n\nGeorge Wilson, Myrtle's husband, shoots Gatsby in his pool, then kills himself. Hardly anyone comes to the funeral.\n\nThe last line, copied down: \"So we beat on, boats against the current, borne back ceaselessly into the past.\"",
       "estImage": false,
       "lecture": null,
-      "nature": "FACTUEL",
+      "nature": "FICTION",
       "rejet": null,
       "echec": null,
       "concepts": [
         {
-          "concept": "Around 1450 in Mainz, Johannes Gutenberg combined movable metal type, an oil-based ink that stuck to metal, and a screw press adapted from presses used for wine and paper, into a single printing system.",
-          "tags": ["printing-press", "gutenberg"],
+          "concept": "\"The Great Gatsby\" by F. Scott Fitzgerald was published in 1925 and is set in the summer of 1922 on Long Island, outside New York.",
+          "tags": ["gatsby", "context"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Which combination of elements did Johannes Gutenberg bring together into a single printing system around 1450 in Mainz?",
-              "answerKey": "The system combined movable metal type, an oil-based ink that stuck to metal, and a screw press adapted from presses used for wine and paper.",
+              "question": "Which novel by F. Scott Fitzgerald was published in 1925?",
+              "answerKey": "\"The Great Gatsby\" was published in 1925.",
               "estVraie": null,
               "options": [
-                "Movable metal type, a water-based ink, and a screw press adapted from olive oil presses",
-                "Woodblock type, a water-based ink, and a hydraulic press adapted from textile mills",
-                "Movable metal type, an oil-based ink that stuck to metal, and a screw press adapted from wine and paper presses",
-                "Ceramic type, an oil-based ink, and a lever press adapted from coin minting"
+                "\"The Beautiful and Damned\"",
+                "\"This Side of Paradise\"",
+                "\"Tender Is the Night\"",
+                "\"The Great Gatsby\""
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "When and where is \"The Great Gatsby\" set?",
+              "answerKey": "It is set in the summer of 1922 on Long Island, outside New York.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "BOUNDARY",
+              "question": "\"The Great Gatsby\" is set in the ___ of 1922 on Long Island, outside New York.",
+              "answerKey": "The story takes place during a particular season in 1922, on Long Island near New York.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "\"The Great Gatsby\" is set in the ___ of 1922 on Long Island, outside New York.",
+                "accepted": ["summer"],
+                "leurres": ["winter", "spring", "autumn"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "APPLICATION",
+              "question": "\"The Great Gatsby\" is set in the summer of 1922, three years before its 1925 publication.",
+              "answerKey": "The novel was published in 1925 and set in the summer of 1922, so the gap between the setting and the publication is three years.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "The narrator is Nick Carraway, a young bond salesman from the Midwest who rents a small house next to Gatsby's mansion in West Egg.",
+          "tags": ["gatsby", "characters"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Who narrates \"The Great Gatsby\"?",
+              "answerKey": "Nick Carraway, a young bond salesman from the Midwest, is the narrator.",
+              "estVraie": null,
+              "options": ["Jay Gatsby", "Tom Buchanan", "Nick's cousin", "Nick Carraway"],
+              "correctIndex": 3,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "What is Nick Carraway's background and living situation at the start of the story?",
+              "answerKey": "He is a young bond salesman from the Midwest who rents a small house next to Gatsby's mansion in West Egg.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "BOUNDARY",
+              "question": "Nick rents a small house next to Gatsby's mansion in ___.",
+              "answerKey": "Nick's small rented house sits next to Gatsby's mansion, in the area called West Egg.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Nick rents a small house next to Gatsby's mansion in ___.",
+                "accepted": ["West Egg"],
+                "leurres": ["East Egg", "Long Island City", "New York City"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "APPLICATION",
+              "question": "Nick Carraway is a wealthy old-money heir who owns Gatsby's mansion in West Egg.",
+              "answerKey": "Nick is actually a young bond salesman from the Midwest who merely rents a small house next to Gatsby's mansion; he does not own it and is not described as a wealthy old-money heir.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Daisy Buchanan, Nick's cousin, lives across the bay in old-money East Egg with her husband Tom, who is rich, brutal and openly cheating on her.",
+          "tags": ["gatsby", "characters"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Where does Daisy Buchanan live with her husband Tom?",
+              "answerKey": "Daisy lives across the bay in old-money East Egg with Tom.",
+              "estVraie": null,
+              "options": ["Manhattan", "West Egg", "Long Island City", "East Egg"],
+              "correctIndex": 3,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "What is Tom Buchanan's character like, and what is he doing to Daisy?",
+              "answerKey": "Tom is rich, brutal and openly cheating on Daisy.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "BOUNDARY",
+              "question": "Daisy Buchanan is Nick's ___.",
+              "answerKey": "Daisy is related to Nick as his cousin.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Daisy Buchanan is Nick's ___.",
+                "accepted": ["cousin"],
+                "leurres": ["sister", "aunt", "niece"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "APPLICATION",
+              "question": "Daisy Buchanan lives in old-money East Egg with Tom, who openly cheats on her despite being rich.",
+              "answerKey": "Daisy, Nick's cousin, lives across the bay in old-money East Egg with Tom, who is rich, brutal and openly cheating on her.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Gatsby throws huge parties every weekend, and most of his guests have never actually met him; he throws them hoping Daisy will wander in one night, since they were in love five years earlier, before he went to war.",
+          "tags": ["gatsby", "plot"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "What is the real reason Gatsby throws his huge weekend parties?",
+              "answerKey": "He hopes Daisy will wander in one night, since they were in love five years earlier.",
+              "estVraie": null,
+              "options": [
+                "He is required to host them as part of his business obligations",
+                "He wants to establish himself as the most important businessman in New York",
+                "He enjoys being surrounded by strangers who admire his wealth for its own sake",
+                "He hopes Daisy will wander in one night since they were once in love"
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explain the chain of reasoning that connects Gatsby's parties to his feelings for Daisy.",
+              "answerKey": "Gatsby and Daisy were in love five years earlier, before he went to war. Most of his party guests have never actually met him, which shows the parties aren't about those guests; instead, he throws them hoping Daisy will wander in one night.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Most of the guests at Gatsby's parties are his close personal friends who know him well.",
+              "answerKey": "Most of his guests have never actually met him; the parties are aimed at Daisy, not at his acquaintances.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "APPLICATION",
+              "question": "Gatsby and Daisy were in love five years earlier, before he went to ___.",
+              "answerKey": "Gatsby's parties are driven by a hope rooted in a love that existed before he left for the war, meaning the romance long predates the party scene.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Gatsby and Daisy were in love five years earlier, before he went to ___.",
+                "accepted": ["war"],
+                "leurres": ["college", "prison", "Europe"]
+              }
+            }
+          ]
+        },
+        {
+          "concept": "The green light at the end of Daisy's dock, which Gatsby stares at from across the water, stands for the future he wants and can't reach.",
+          "tags": ["gatsby", "symbolism"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "What does the green light at the end of Daisy's dock represent?",
+              "answerKey": "The future Gatsby wants and can't reach.",
+              "estVraie": null,
+              "options": [
+                "A warning signal that Gatsby should stop pursuing Daisy",
+                "A memory of Gatsby's time at war",
+                "The future Gatsby wants and can't reach",
+                "The wealth Gatsby has already accumulated"
               ],
               "correctIndex": 2,
               "cloze": null
@@ -1929,8 +2416,8 @@
             {
               "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Explain why the screw press used by Gutenberg did not need to be invented from scratch.",
-              "answerKey": "It was adapted from presses already used for wine and paper, so an existing mechanism was repurposed for printing rather than created anew.",
+              "question": "Explain how Gatsby's physical position relative to the green light relates to what it stands for.",
+              "answerKey": "Gatsby stares at the green light from across the water, separated from it by distance; this separation mirrors what the light stands for: the future he wants and can't reach.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
@@ -1939,8 +2426,8 @@
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "Johannes Gutenberg developed his printing system in Venice around 1450.",
-              "answerKey": "The system was developed in Mainz, not Venice, around 1450.",
+              "question": "The green light at the end of Daisy's dock stands for a future that Gatsby has already achieved.",
+              "answerKey": "The light stands for the future he wants and can't reach, not one he has already achieved.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
@@ -1949,59 +2436,54 @@
             {
               "format": "CLOZE",
               "facet": "APPLICATION",
-              "question": "Gutenberg's press was a ___ press adapted from presses used for wine and paper.",
-              "answerKey": "The press mechanism Gutenberg used was not invented from nothing; it was taken from existing presses used for wine and paper production and adapted for printing.",
+              "question": "Gatsby stares at the green light from across the ___.",
+              "answerKey": "Gatsby watches the light from a distance across the water, which is tied to why it represents something unreachable.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "Gutenberg's press was a ___ press adapted from presses used for wine and paper.",
-                "accepted": ["screw", "screw press"],
-                "leurres": ["lever", "hydraulic", "rotary"]
+                "sentence": "Gatsby stares at the green light from across the ___.",
+                "accepted": ["water"],
+                "leurres": ["garden", "city", "bridge"]
               }
             }
           ]
         },
         {
-          "concept": "The type mould was Gutenberg's key invention: it let a printer cast large numbers of identical letters quickly from an alloy of lead, tin and antimony, which melts at a low temperature and hardens fast.",
-          "tags": ["printing-press", "gutenberg"],
+          "concept": "Gatsby's real name is James Gatz, the son of poor farmers from North Dakota.",
+          "tags": ["gatsby", "characters"],
           "uncertain": false,
           "variants": [
             {
               "format": "CLOZE",
               "facet": "RECOGNITION",
-              "question": "The ___ was Gutenberg's key invention, letting a printer cast large numbers of identical letters quickly.",
-              "answerKey": "The device that let a printer cast large numbers of identical letters quickly was the type mould.",
+              "question": "Gatsby's real name is ___, the son of poor farmers from North Dakota.",
+              "answerKey": "This is the name Gatsby was born with, before he became known as Gatsby.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "The ___ was Gutenberg's key invention, letting a printer cast large numbers of identical letters quickly.",
-                "accepted": ["type mould", "type mold", "mould", "mold"],
-                "leurres": ["ink roller", "screw press", "engraving plate"]
+                "sentence": "Gatsby's real name is ___, the son of poor farmers from North Dakota.",
+                "accepted": ["James Gatz", "James Gatz", "Gatz, James"],
+                "leurres": ["Jay Gatsby", "Henry Carraway", "Thomas Buchanan"]
               }
             },
             {
-              "format": "MCQ",
+              "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Why could the type mould cast large numbers of identical letters quickly?",
-              "answerKey": "It used an alloy of lead, tin and antimony that melts at a low temperature and hardens fast, which suited rapid, repeated casting.",
+              "question": "Explain what the fact about Gatsby's real name and origins implies about who he actually was before becoming known as Gatsby.",
+              "answerKey": "His real name was James Gatz, and he was the son of poor farmers from North Dakota, meaning the man known as Gatsby originated from a poor, humble farming background rather than the wealthy identity he later presented.",
               "estVraie": null,
-              "options": [
-                "Because it was carved from a single block of hardened steel",
-                "Because it used an alloy of lead, tin and antimony that melts at low temperature and hardens fast",
-                "Because it used a water-cooled copper alloy that hardened slowly for precision",
-                "Because the letters were pressed from wet clay before firing"
-              ],
-              "correctIndex": 1,
+              "options": null,
+              "correctIndex": null,
               "cloze": null
             },
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "The alloy used in Gutenberg's type mould, made of lead, tin and antimony, melts at a high temperature and hardens slowly.",
-              "answerKey": "The alloy melts at a low temperature and hardens fast, not at a high temperature and slowly.",
-              "estVraie": false,
+              "question": "Gatsby's real name is James Gatz, and he came from a poor farming family in North Dakota.",
+              "answerKey": "His real name is James Gatz, the son of poor farmers from North Dakota.",
+              "estVraie": true,
               "options": null,
               "correctIndex": null,
               "cloze": null
@@ -2009,35 +2491,35 @@
             {
               "format": "CLOZE",
               "facet": "APPLICATION",
-              "question": "The type mould used an alloy of lead, tin and ___, which melts at a low temperature and hardens fast.",
-              "answerKey": "The alloy combined three metals, one of which was antimony, alongside lead and tin, chosen for its low melting point and fast hardening.",
+              "question": "James Gatz was the son of poor farmers from ___.",
+              "answerKey": "This is the state where Gatsby's parents, who were poor farmers, were from.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "The type mould used an alloy of lead, tin and ___, which melts at a low temperature and hardens fast.",
-                "accepted": ["antimony"],
-                "leurres": ["mercury", "zinc", "copper"]
+                "sentence": "James Gatz was the son of poor farmers from ___.",
+                "accepted": ["North Dakota"],
+                "leurres": ["South Carolina", "West Virginia", "New Hampshire"]
               }
             }
           ]
         },
         {
-          "concept": "The Gutenberg Bible, Gutenberg's most famous work, was finished around 1455; about 180 copies were printed, some on paper and some on vellum, and fewer than fifty survive today.",
-          "tags": ["gutenberg", "gutenberg-bible"],
+          "concept": "Gatsby's money comes from shady deals with Meyer Wolfsheim, the man said to have fixed the 1919 World Series; according to Tom, it comes from bootlegging.",
+          "tags": ["gatsby", "plot"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "What is the Gutenberg Bible, as described in relation to Gutenberg's work?",
-              "answerKey": "It was Gutenberg's most famous work, finished around 1455.",
+              "question": "Who is the man said to have fixed the 1919 World Series, linked to Gatsby's shady business dealings?",
+              "answerKey": "Meyer Wolfsheim is named as the man said to have fixed the 1919 World Series.",
               "estVraie": null,
               "options": [
-                "A manuscript Gutenberg copied by hand before inventing the press",
-                "Gutenberg's most famous work, finished around 1455",
-                "The first book Gutenberg printed using woodblock type",
-                "A collection of Gutenberg's early experimental prints from the 1440s"
+                "George Wilson",
+                "Meyer Wolfsheim",
+                "Nick Carraway",
+                "Doctor T. J. Eckleburg"
               ],
               "correctIndex": 1,
               "cloze": null
@@ -2045,348 +2527,166 @@
             {
               "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Explain what materials the copies of the Gutenberg Bible were printed on, and what this implies about the total printing.",
-              "answerKey": "About 180 copies were printed, some on paper and some on vellum, meaning the print run included two different materials rather than just one.",
+              "question": "Explain the two different accounts given for where Gatsby's money comes from, and who provides each account.",
+              "answerKey": "Gatsby's money is said to come from shady deals with Meyer Wolfsheim, the man said to have fixed the 1919 World Series. According to Tom, however, Gatsby's money comes from bootlegging.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": null
             },
             {
-              "format": "TRUE_FALSE",
+              "format": "CLOZE",
               "facet": "BOUNDARY",
-              "question": "More than half of the roughly 180 copies of the Gutenberg Bible survive today.",
-              "answerKey": "Fewer than fifty copies survive today out of about 180 printed, which is less than half.",
-              "estVraie": false,
+              "question": "According to Tom, Gatsby's money comes from ___.",
+              "answerKey": "This is the explanation Tom gives, distinct from the shady dealings with Meyer Wolfsheim.",
+              "estVraie": null,
               "options": null,
               "correctIndex": null,
-              "cloze": null
+              "cloze": {
+                "sentence": "According to Tom, Gatsby's money comes from ___.",
+                "accepted": ["bootlegging"],
+                "leurres": ["gambling", "inheritance", "banking"]
+              }
             },
             {
-              "format": "CLOZE",
+              "format": "TRUE_FALSE",
               "facet": "APPLICATION",
-              "question": "Of the roughly 180 copies of the Gutenberg Bible printed, fewer than ___ survive today.",
-              "answerKey": "Out of about 180 copies printed, the number that survive today is well below that original total.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Of the roughly 180 copies of the Gutenberg Bible printed, fewer than ___ survive today.",
-                "accepted": ["fifty", "50"],
-                "leurres": ["twenty", "one hundred", "seventy"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "Printing spread very fast: by 1500, presses were running in more than 250 European towns.",
-          "tags": ["printing-press"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "What does the claim about printing's spread by 1500 describe?",
-              "answerKey": "Printing presses were running in more than 250 European towns by that year, which is what shows the fast spread.",
-              "estVraie": null,
-              "options": [
-                "A single press invented in one European town around 1500",
-                "Presses running in more than 250 European towns by 1500",
-                "Printing banned in most European towns until 1500",
-                "Presses limited to fewer than 10 towns by 1500"
-              ],
-              "correctIndex": 1,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "MECHANISM",
-              "question": "Printing spread very fast: by 1500, presses were running in more than ___ European towns.",
-              "answerKey": "The claim gives a number of towns reached by a certain year, showing the pace of spread across Europe.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Printing spread very fast: by 1500, presses were running in more than ___ European towns.",
-                "accepted": ["250", "250 towns"],
-                "leurres": ["25", "2,500", "50"]
-              }
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "By 1500, presses were running in more than 250 European towns.",
-              "answerKey": "This matches the stated figure for how widely printing had spread by that year.",
+              "question": "Two different explanations are given for the origin of Gatsby's wealth: one involving Meyer Wolfsheim and shady deals, the other, attributed to Tom, involving bootlegging.",
+              "answerKey": "Gatsby's money is said to come from shady deals with Meyer Wolfsheim, the man said to have fixed the 1919 World Series, while according to Tom, it comes from bootlegging.",
               "estVraie": true,
               "options": null,
               "correctIndex": null,
               "cloze": null
-            },
-            {
-              "format": "MCQ",
-              "facet": "APPLICATION",
-              "question": "Which statement best illustrates the kind of fact given about printing's spread by 1500?",
-              "answerKey": "A count of towns reached by a specific year is the kind of evidence used to show how fast printing spread.",
-              "estVraie": null,
-              "options": [
-                "Latin was the main language of early printed books",
-                "Printing was invented in Germany",
-                "Books became cheaper over time",
-                "Presses were operating in more than 250 European towns by 1500"
-              ],
-              "correctIndex": 3,
-              "cloze": null
             }
           ]
         },
         {
-          "concept": "Books printed before 1501 are called incunabula, from the Latin for \"cradle\".",
-          "tags": ["printing-press", "terminology"],
+          "concept": "Between the Eggs and the city lies the valley of ashes, watched over by the giant eyes of Doctor T. J. Eckleburg on an old billboard.",
+          "tags": ["gatsby", "symbolism"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "What term refers to books printed before 1501?",
-              "answerKey": "Such books are called incunabula.",
-              "estVraie": null,
-              "options": ["Codices", "Incunabula", "Folios", "Manuscripts"],
-              "correctIndex": 1,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "MECHANISM",
-              "question": "Books printed before 1501 are called incunabula, from the Latin for \"___\".",
-              "answerKey": "The word comes from the Latin term for \"cradle,\" reflecting that these books were from printing's earliest period.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Books printed before 1501 are called incunabula, from the Latin for \"___\".",
-                "accepted": ["cradle"],
-                "leurres": ["origin", "beginning", "source"]
-              }
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Books printed before 1501 are called incunabula, from the Latin for \"cradle\".",
-              "answerKey": "This matches both the cutoff date and the Latin origin of the term as stated.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "MCQ",
-              "facet": "APPLICATION",
-              "question": "A book printed in 1498 would fall into which category according to this definition?",
-              "answerKey": "Since it was printed before 1501, it would be classified as incunabula.",
-              "estVraie": null,
-              "options": ["A modern reprint", "Incunabula", "A manuscript", "An undated edition"],
-              "correctIndex": 1,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "Cheaper books changed who could read and argue, widening access to written ideas beyond earlier limits.",
-          "tags": ["printing-press", "social-change"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "What change does the concept describe as resulting from cheaper books?",
-              "answerKey": "Cheaper books widened access to written ideas, changing who could read and argue.",
+              "question": "What lies between the Eggs and the city?",
+              "answerKey": "The valley of ashes lies between the Eggs and the city.",
               "estVraie": null,
               "options": [
-                "Made written ideas available only to clergy",
-                "Restricted reading to a smaller elite than before",
-                "Reduced the number of people who could argue about ideas",
-                "Widened access to written ideas beyond earlier limits"
+                "The valley of ashes",
+                "A billboard factory",
+                "A garage",
+                "Gatsby's mansion"
               ],
-              "correctIndex": 3,
+              "correctIndex": 0,
               "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "MECHANISM",
-              "question": "Cheaper books changed who could read and argue, widening access to written ideas beyond earlier ___.",
-              "answerKey": "Cheaper books changed who could read and argue, extending access to written ideas beyond the limits that existed before.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Cheaper books changed who could read and argue, widening access to written ideas beyond earlier ___.",
-                "accepted": ["limits", "limit"],
-                "leurres": ["languages", "markets", "censors"]
-              }
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Cheaper books narrowed who could read and argue, restricting access to written ideas compared to before.",
-              "answerKey": "The claim describes a widening of access beyond earlier limits, not a narrowing, so this reverses the actual change.",
-              "estVraie": false,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "MCQ",
-              "facet": "APPLICATION",
-              "question": "Which scenario best reflects the kind of change described regarding cheaper books?",
-              "answerKey": "People beyond the groups who previously had access gaining the ability to read and argue over written ideas reflects this widening of access.",
-              "estVraie": null,
-              "options": [
-                "Written ideas disappearing from circulation entirely",
-                "The same small group retaining exclusive access to written ideas",
-                "Fewer people having access to written ideas than before",
-                "More people beyond earlier limits gaining the ability to read and argue over written ideas"
-              ],
-              "correctIndex": 3,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "Martin Luther's pamphlets in the 1520s were printed in huge numbers, in German rather than Latin, and reached people far beyond the universities.",
-          "tags": ["luther", "printing-press"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "CLOZE",
-              "facet": "RECOGNITION",
-              "question": "Martin Luther's pamphlets in the 1520s were printed in huge numbers, in ___ rather than Latin, and reached people far beyond the universities.",
-              "answerKey": "Printing in the vernacular rather than the scholarly language allowed the pamphlets to reach a much wider audience.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Martin Luther's pamphlets in the 1520s were printed in huge numbers, in ___ rather than Latin, and reached people far beyond the universities.",
-                "accepted": ["German"],
-                "leurres": ["French", "Italian", "English"]
-              }
             },
             {
               "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Explain how the language choice and print volume of Luther's pamphlets affected who could access them.",
-              "answerKey": "Because the pamphlets were printed in huge numbers and in German rather than Latin, they were not confined to the small, educated circle that could read Latin or afford scarce manuscripts; this let them reach people far beyond the universities.",
+              "question": "Describe what watches over the valley of ashes and the form it takes.",
+              "answerKey": "The valley of ashes is watched over by the giant eyes of Doctor T. J. Eckleburg on an old billboard.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "BOUNDARY",
+              "question": "The valley of ashes is watched over by the giant eyes of ___ on an old billboard.",
+              "answerKey": "This figure's eyes, depicted on the billboard, oversee the valley of ashes.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "The valley of ashes is watched over by the giant eyes of ___ on an old billboard.",
+                "accepted": ["Doctor T. J. Eckleburg", "T. J. Eckleburg", "Eckleburg"],
+                "leurres": ["Doctor J. T. Ashworth", "Meyer Wolfsheim", "George Wilson"]
+              }
             },
             {
               "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Martin Luther's pamphlets in the 1520s were printed in small numbers in Latin, and circulated mainly within the universities.",
-              "answerKey": "The pamphlets were printed in huge numbers, in German rather than Latin, and reached people far beyond the universities.",
+              "facet": "APPLICATION",
+              "question": "The giant eyes of Doctor T. J. Eckleburg on an old billboard watch over the city itself, rather than the valley of ashes.",
+              "answerKey": "The giant eyes of Doctor T. J. Eckleburg on an old billboard watch over the valley of ashes, which lies between the Eggs and the city, not the city itself.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "MCQ",
-              "facet": "APPLICATION",
-              "question": "A sixteenth-century writer wants a pamphlet to reach ordinary townspeople rather than only university scholars. Based on what made Luther's pamphlets widely reach people, what should the writer do?",
-              "answerKey": "Luther's pamphlets reached far beyond the universities because they were printed in huge numbers and in German rather than Latin.",
-              "estVraie": null,
-              "options": [
-                "Restrict circulation to university scholars in Latin",
-                "Print it in large numbers in the common vernacular language",
-                "Print only a few copies in Latin for careful study",
-                "Write it by hand in Latin for accuracy"
-              ],
-              "correctIndex": 1,
               "cloze": null
             }
           ]
         },
         {
-          "concept": "Before printing, every hand copy of a text introduced new errors, so texts drifted with each copy.",
-          "tags": ["printing-press", "textual-transmission"],
+          "concept": "Tom's mistress is Myrtle Wilson, the wife of a garage owner in the valley of ashes.",
+          "tags": ["gatsby", "characters"],
           "uncertain": false,
           "variants": [
             {
-              "format": "CLOZE",
+              "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Before printing, every hand copy of a text introduced new ___, so texts drifted with each copy.",
-              "answerKey": "Each manual copy of a text was an opportunity for a new mistake to creep in, causing the text to change over successive copies.",
+              "question": "Who is Tom's mistress?",
+              "answerKey": "Myrtle Wilson is Tom's mistress.",
+              "estVraie": null,
+              "options": ["Daisy Buchanan", "Myrtle Wilson", "Jordan Baker", "Catherine"],
+              "correctIndex": 1,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explain who Myrtle Wilson is in relation to Tom and in relation to her husband.",
+              "answerKey": "Myrtle Wilson is Tom's mistress, and she is the wife of a garage owner in the valley of ashes.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "BOUNDARY",
+              "question": "Myrtle Wilson is the wife of a ___ owner in the valley of ashes.",
+              "answerKey": "Her husband owns this type of business, located in the valley of ashes.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "Before printing, every hand copy of a text introduced new ___, so texts drifted with each copy.",
-                "accepted": ["errors", "error"],
-                "leurres": ["chapters", "readers", "editions"]
+                "sentence": "Myrtle Wilson is the wife of a ___ owner in the valley of ashes.",
+                "accepted": ["garage"],
+                "leurres": ["billboard", "mansion", "hotel"]
               }
             },
             {
-              "format": "EXPLAIN",
-              "facet": "MECHANISM",
-              "question": "Explain why texts drifted over time before the invention of printing.",
-              "answerKey": "Because every hand copy of a text introduced new errors, each successive copy accumulated differences from the original, so over many copies the text gradually drifted.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
               "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Before printing, hand copies of a text were always exact reproductions, so texts stayed identical no matter how many times they were copied.",
-              "answerKey": "Every hand copy of a text introduced new errors, so texts drifted with each copy rather than staying identical.",
+              "facet": "APPLICATION",
+              "question": "Myrtle Wilson, Tom's mistress, is married to a billboard owner in the valley of ashes.",
+              "answerKey": "Myrtle Wilson is the wife of a garage owner in the valley of ashes, not a billboard owner.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "MCQ",
-              "facet": "APPLICATION",
-              "question": "A scribe in a pre-printing era copies a manuscript by hand ten times in succession, passing each new copy to the next scribe. Based on how hand-copied texts behaved, what would likely be true of the tenth copy compared to the original?",
-              "answerKey": "Every hand copy introduced new errors, so texts drifted with each copy, meaning errors would accumulate across the ten copies.",
-              "estVraie": null,
-              "options": [
-                "It would have fewer errors than the first copy",
-                "It would contain accumulated errors differing from the original",
-                "It would be printed rather than handwritten",
-                "It would be identical to the original in every detail"
-              ],
-              "correctIndex": 1,
               "cloze": null
             }
           ]
         },
         {
-          "concept": "With movable type, hundreds of readers could look at the same page, and the same page number, fixing texts into a stable, shared form.",
-          "tags": ["printing-press", "textual-transmission"],
+          "concept": "Driving back from New York, Daisy is at the wheel of Gatsby's car when it hits and kills Myrtle; Gatsby is ready to say he was the one driving.",
+          "tags": ["gatsby", "plot"],
           "uncertain": false,
           "variants": [
             {
-              "format": "CLOZE",
+              "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "With movable type, hundreds of readers could look at the same page, and the same page number, fixing texts into a stable, ___ form.",
-              "answerKey": "Movable type let many readers consult identical copies, including matching page numbers, which locked texts into a consistent, common version.",
+              "question": "Who is actually driving the car that hits and kills Myrtle?",
+              "answerKey": "Daisy is driving the car when it strikes and kills Myrtle.",
               "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "With movable type, hundreds of readers could look at the same page, and the same page number, fixing texts into a stable, ___ form.",
-                "accepted": ["shared"],
-                "leurres": ["private", "printed", "ancient"]
-              }
+              "options": ["Gatsby", "George Wilson", "Tom", "Daisy"],
+              "correctIndex": 3,
+              "cloze": null
             },
             {
-              "format": "EXPLAIN",
+              "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Explain how movable type produced a stable, shared text across hundreds of readers.",
-              "answerKey": "With movable type, hundreds of readers could look at the same page and the same page number, which fixed texts into a stable, shared form instead of varying copy to copy.",
+              "question": "Explain why Gatsby intends to claim responsibility for Myrtle's death even though he was not driving.",
+              "answerKey": "Gatsby is ready to say he was the one driving, even though it was actually Daisy at the wheel when the car hit and killed Myrtle, protecting her from the consequences.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
@@ -2395,27 +2695,133 @@
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "With movable type, each reader's copy had different page numbers and different page content, so texts remained unstable and varied between readers.",
-              "answerKey": "With movable type, hundreds of readers could look at the same page and the same page number, fixing texts into a stable, shared form rather than leaving them unstable.",
+              "question": "Gatsby is the one actually driving the car when it strikes and kills Myrtle.",
+              "answerKey": "Daisy is driving at the time; Gatsby only intends to claim he was the driver.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
               "cloze": null
             },
             {
-              "format": "MCQ",
+              "format": "CLOZE",
               "facet": "APPLICATION",
-              "question": "A group of scholars in different cities each own a printed copy of the same book made with movable type and want to discuss a specific passage together. Based on how movable type fixed texts, what can they rely on to find the same passage?",
-              "answerKey": "Movable type let hundreds of readers look at the same page and the same page number, fixing texts into a stable, shared form.",
+              "question": "Driving back from New York, ___ is at the wheel of Gatsby's car when it hits and kills Myrtle.",
+              "answerKey": "The person behind the wheel at the moment of the fatal collision is the one who was actually driving, not the one who later claims to have been.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Driving back from New York, ___ is at the wheel of Gatsby's car when it hits and kills Myrtle.",
+                "accepted": ["Daisy"],
+                "leurres": ["Jordan", "Nick", "Myrtle"]
+              }
+            }
+          ]
+        },
+        {
+          "concept": "George Wilson, Myrtle's husband, shoots Gatsby in his pool, then kills himself; hardly anyone comes to the funeral.",
+          "tags": ["gatsby", "plot"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Where does George Wilson shoot and kill Gatsby?",
+              "answerKey": "George Wilson shoots Gatsby in his pool.",
+              "estVraie": null,
+              "options": ["In his library", "In his garden", "In his car", "In his pool"],
+              "correctIndex": 3,
+              "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explain what George Wilson does after shooting Gatsby, and what happens at the funeral afterward.",
+              "answerKey": "After shooting Gatsby in his pool, George Wilson kills himself; hardly anyone comes to Gatsby's funeral.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "A large crowd of Gatsby's former party guests attends his funeral.",
+              "answerKey": "Hardly anyone comes to the funeral, despite the many people who once attended Gatsby's parties.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "APPLICATION",
+              "question": "George Wilson, Myrtle's husband, shoots Gatsby in his pool, then ___ himself.",
+              "answerKey": "After shooting Gatsby, Wilson's own fate follows immediately, before the sparsely attended funeral.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "George Wilson, Myrtle's husband, shoots Gatsby in his pool, then ___ himself.",
+                "accepted": ["kills", "murders"],
+                "leurres": ["drowns", "shoots", "hangs"]
+              }
+            }
+          ]
+        },
+        {
+          "concept": "The novel's last line is: \"So we beat on, boats against the current, borne back ceaselessly into the past.\"",
+          "tags": ["gatsby", "quotes"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "What is the final line of the novel?",
+              "answerKey": "\"So we beat on, boats against the current, borne back ceaselessly into the past.\"",
               "estVraie": null,
               "options": [
-                "Assuming each copy has a different page layout",
-                "Sending their copy to a central scribe for comparison",
-                "Citing the same page number, since all copies share it",
-                "Describing the passage from memory, since page numbers vary"
+                "\"So we sail on, boats against the wind, drawn back endlessly into the past.\"",
+                "\"So we move on, boats against the current, pushed ahead ceaselessly into the present.\"",
+                "\"So we beat on, boats against the current, borne back ceaselessly into the past.\"",
+                "\"So we drift on, ships against the tide, carried forward endlessly into the future.\""
               ],
               "correctIndex": 2,
               "cloze": null
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Recite the exact closing line that ends the novel.",
+              "answerKey": "\"So we beat on, boats against the current, borne back ceaselessly into the past.\"",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "The novel's last line is: \"So we beat on, boats against the current, borne back ceaselessly into the past.\"",
+              "answerKey": "This is the exact closing line of the novel.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "APPLICATION",
+              "question": "\"So we beat on, boats against the current, borne back ceaselessly into the ___.\"",
+              "answerKey": "The closing image describes boats struggling against a current while being pulled backward in time.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "\"So we beat on, boats against the current, borne back ceaselessly into the ___.\"",
+                "accepted": ["past"],
+                "leurres": ["future", "present", "ocean"]
+              }
             }
           ]
         }
@@ -2423,9 +2829,9 @@
     },
     {
       "cle": "enregistreurs-fr",
-      "titre": "Post enregistré sur git",
+      "titre": "Post enregistré sur Excel",
       "nom": "enregistreurs.fr.txt",
-      "texte": "Post enregistré — 6 commandes git que j'aurais aimé connaître plus tôt\n\n1. git switch -c nom-de-branche\nCrée une branche et s'y place. Plus clair que git checkout -b, qui fait trop de choses à la fois.\n\n2. git restore fichier\nAnnule les modifications non commitées d'un fichier. Avec --staged, ça le retire seulement de l'index, sans toucher à ton travail.\n\n3. git commit --amend\nCorrige le dernier commit : son message, ou un fichier oublié. À éviter sur un commit déjà poussé et partagé, parce que ça réécrit l'historique.\n\n4. git stash push -m \"description\"\nMet ton travail en cours de côté avec un nom. git stash list les affiche, git stash apply en remet un sans l'effacer de la pile.\n\n5. git reflog\nLe filet de sécurité. Il garde la trace de tous les endroits où HEAD est passé, même après un reset raté. On retrouve le commit perdu, puis git reset --hard sur son identifiant.\n\n6. git bisect\nTrouve le commit qui a cassé quelque chose par recherche dichotomique. Tu marques un commit good, un commit bad, et git te fait tester le milieu jusqu'à tomber sur le coupable.",
+      "texte": "Post enregistré — les astuces Excel qu'on ne m'a jamais apprises\n\n1. F4 : dans une formule, ajoute les $ à une référence. A1 devient $A$1.\n2. Le $ bloque la ligne ou la colonne quand on recopie la formule.\n3. Ctrl + ; : insère la date du jour. Elle ne change plus ensuite.\n4. =AUJOURDHUI() : la date du jour, mise à jour chaque jour.\n5. Alt + Entrée : va à la ligne dans la même cellule.\n6. Double-clic sur la poignée de recopie : recopie la formule jusqu'à la dernière ligne remplie de la colonne voisine.\n7. Ctrl + flèche : saute au bout des données. Ctrl + Maj + flèche : sélectionne jusqu'au bout.\n8. RECHERCHEV ne cherche que dans la première colonne du tableau.\n9. Sans son dernier argument, RECHERCHEV fait une recherche approximative.\n10. RECHERCHEX (Excel 365 et 2021) cherche dans n'importe quelle colonne, en exact par défaut.\n11. Une date est un nombre : le 1er janvier 1900 vaut 1.\n12. Soustraire deux dates donne donc un nombre de jours.",
       "estImage": false,
       "lecture": null,
       "nature": "FACTUEL",
@@ -2433,40 +2839,44 @@
       "echec": null,
       "concepts": [
         {
-          "concept": "La commande `git switch -c nom-de-branche` crée une nouvelle branche et s'y positionne directement.",
-          "tags": ["git", "branches"],
+          "concept": "Dans une formule Excel, la touche `F4` ajoute les symboles `$` à une référence sélectionnée : par exemple `A1` devient `$A$1`.",
+          "tags": ["excel", "raccourcis"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Que fait la commande `git switch -c nom-de-branche` ?",
-              "answerKey": "Elle crée une nouvelle branche et s'y positionne directement.",
+              "question": "Dans Excel, que fait la touche `F4` quand une référence de cellule est sélectionnée dans la barre de formule ?",
+              "answerKey": "Elle ajoute les symboles `$` à la référence sélectionnée.",
               "estVraie": null,
               "options": [
-                "Elle supprime la branche courante et en crée une autre",
-                "Elle liste toutes les branches existantes du dépôt",
-                "Elle crée une nouvelle branche et s'y positionne directement",
-                "Elle fusionne la branche courante avec une autre branche"
+                "Elle recalcule toutes les formules de la feuille",
+                "Elle ajoute les symboles `$` à la référence sélectionnée",
+                "Elle supprime la référence sélectionnée",
+                "Elle insère la date du jour dans la cellule"
               ],
-              "correctIndex": 2,
+              "correctIndex": 1,
               "cloze": null
             },
             {
-              "format": "SHORT_ANSWER",
+              "format": "CLOZE",
               "facet": "MECHANISM",
-              "question": "Explique ce qui se passe, dans l'ordre, quand on exécute `git switch -c nom-de-branche`.",
-              "answerKey": "Git crée une nouvelle branche nommée `nom-de-branche`, puis se positionne directement dessus, en une seule commande.",
+              "question": "Avec `F4`, une référence comme `A1` devient ___.",
+              "answerKey": "La touche transforme la référence en ajoutant des symboles `$`, ce qui change sa forme d'écriture.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
-              "cloze": null
+              "cloze": {
+                "sentence": "Avec `F4`, une référence comme `A1` devient ___.",
+                "accepted": ["$A$1"],
+                "leurres": ["$A1$", "A$1$", "$$A1"]
+              }
             },
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "La commande `git switch -c nom-de-branche` crée une nouvelle branche sans jamais s'y positionner, il faut ensuite basculer dessus avec une commande séparée.",
-              "answerKey": "`git switch -c nom-de-branche` crée la branche et s'y positionne directement, sans commande supplémentaire.",
+              "question": "La touche `F4` dans Excel supprime les symboles `$` d'une référence qui en contient déjà, au lieu de les ajouter.",
+              "answerKey": "`F4` ajoute les symboles `$` à une référence sélectionnée, par exemple en transformant `A1` en `$A$1`, elle ne les retire pas.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
@@ -2475,110 +2885,58 @@
             {
               "format": "CLOZE",
               "facet": "APPLICATION",
-              "question": "Pour créer une branche `feature-login` et travailler dessus immédiatement en une seule commande, on tape `git switch -c ___`.",
-              "answerKey": "Le nom de la nouvelle branche se place directement après l'option `-c`, qui crée la branche et y positionne l'utilisateur en une seule étape.",
+              "question": "Après avoir appuyé sur `F4` sur la référence `B2`, celle-ci devient ___.",
+              "answerKey": "Appuyer sur `F4` ajoute les symboles `$` à la référence, ligne et colonne, comme dans l'exemple `A1` devenu `$A$1`.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "Pour créer une branche `feature-login` et travailler dessus immédiatement en une seule commande, on tape `git switch -c ___`.",
-                "accepted": ["feature-login"],
-                "leurres": ["feature-main", "feature-base", "feature-test"]
+                "sentence": "Après avoir appuyé sur `F4` sur la référence `B2`, celle-ci devient ___.",
+                "accepted": ["$B$2"],
+                "leurres": ["$B2$", "B$2$", "$$B2"]
               }
             }
           ]
         },
         {
-          "concept": "`git switch -c` est plus clair que `git checkout -b`, qui fait trop de choses à la fois.",
-          "tags": ["git", "branches"],
+          "concept": "Le symbole `$` dans une référence Excel bloque la ligne ou la colonne concernée pour qu'elle ne change pas quand on recopie la formule.",
+          "tags": ["excel", "references"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Pourquoi `git switch -c` est-il présenté comme plus clair que `git checkout -b` ?",
-              "answerKey": "Parce que `git checkout -b` fait trop de choses à la fois, ce qui le rend moins clair.",
+              "question": "Dans une référence Excel, à quoi sert le symbole `$` ?",
+              "answerKey": "Il bloque la ligne ou la colonne concernée pour qu'elle ne change pas quand on recopie la formule.",
               "estVraie": null,
               "options": [
-                "Parce que `git checkout -b` fait trop de choses à la fois",
-                "Parce que `git checkout -b` nécessite une connexion réseau",
-                "Parce que `git checkout -b` ne crée jamais de branche",
-                "Parce que `git checkout -b` ne fonctionne pas sur toutes les branches"
-              ],
-              "correctIndex": 0,
-              "cloze": null
-            },
-            {
-              "format": "EXPLAIN",
-              "facet": "MECHANISM",
-              "question": "Explique en quoi le reproche fait à `git checkout -b` justifie la préférence pour `git switch -c`.",
-              "answerKey": "`git checkout -b` fait trop de choses à la fois, ce qui le rend moins clair ; `git switch -c` est présenté comme plus clair pour cette raison.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "`git checkout -b` est jugé moins clair que `git switch -c` parce qu'il fait trop de choses à la fois.",
-              "answerKey": "`git checkout -b` fait trop de choses à la fois, ce qui le rend moins clair que `git switch -c`.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "Si on préfère une commande plus claire pour créer et basculer sur une branche plutôt que `git checkout -b`, on choisit `git ___ -c`.",
-              "answerKey": "Entre les deux commandes mentionnées pour créer et basculer sur une branche, celle jugée plus claire parce que l'autre fait trop de choses à la fois est `switch`.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Si on préfère une commande plus claire pour créer et basculer sur une branche plutôt que `git checkout -b`, on choisit `git ___ -c`.",
-                "accepted": ["switch"],
-                "leurres": ["branch", "merge", "status"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "La commande `git restore fichier` annule les modifications non commitées d'un fichier.",
-          "tags": ["git"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Que fait `git restore fichier` ?",
-              "answerKey": "Elle annule les modifications non commitées du fichier.",
-              "estVraie": null,
-              "options": [
-                "Elle envoie le fichier vers le dépôt distant",
-                "Elle crée une nouvelle branche à partir du fichier",
-                "Elle annule les modifications non commitées du fichier",
-                "Elle supprime définitivement le fichier du dépôt"
+                "À insérer automatiquement la date du jour dans la cellule",
+                "À convertir la référence en valeur fixe non modifiable",
+                "À bloquer la ligne ou la colonne concernée pour qu'elle ne change pas quand on recopie la formule",
+                "À recalculer la formule à chaque ouverture du fichier"
               ],
               "correctIndex": 2,
               "cloze": null
             },
             {
-              "format": "SHORT_ANSWER",
+              "format": "CLOZE",
               "facet": "MECHANISM",
-              "question": "Explique ce que produit `git restore fichier` sur l'état de ce fichier.",
-              "answerKey": "Les modifications non commitées du fichier sont annulées, ce qui ramène le fichier à son état précédent.",
+              "question": "Le symbole `$` bloque la ligne ou la colonne concernée pour qu'elle ne change pas quand on ___ la formule.",
+              "answerKey": "Le symbole empêche la partie de la référence qu'il précède, ligne ou colonne, de changer quand la formule est recopiée ailleurs.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
-              "cloze": null
+              "cloze": {
+                "sentence": "Le symbole `$` bloque la ligne ou la colonne concernée pour qu'elle ne change pas quand on ___ la formule.",
+                "accepted": ["recopie", "recopier"],
+                "leurres": ["supprime", "imprime", "sélectionne"]
+              }
             },
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "`git restore fichier` annule les modifications non commitées de ce fichier.",
-              "answerKey": "`git restore fichier` annule les modifications non commitées du fichier concerné.",
+              "question": "Dans une référence Excel, le symbole `$` bloque la ligne ou la colonne concernée pour qu'elle ne change pas quand on recopie la formule.",
+              "answerKey": "Le symbole `$` empêche la ligne ou la colonne qu'il précède de changer lors de la recopie de la formule.",
               "estVraie": true,
               "options": null,
               "correctIndex": null,
@@ -2587,209 +2945,35 @@
             {
               "format": "CLOZE",
               "facet": "APPLICATION",
-              "question": "Pour annuler les modifications non commitées d'un fichier nommé `config.yml`, on tape `git ___ config.yml`.",
-              "answerKey": "La commande qui annule les modifications non commitées d'un fichier donné est `restore`.",
+              "question": "La référence `$A$1` reste ___ lorsqu'on recopie la formule vers d'autres cellules.",
+              "answerKey": "Comme le symbole bloque la ligne et la colonne concernées, la référence reste inchangée lors de la recopie.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "Pour annuler les modifications non commitées d'un fichier nommé `config.yml`, on tape `git ___ config.yml`.",
-                "accepted": ["restore"],
-                "leurres": ["revert", "reset", "clean"]
+                "sentence": "La référence `$A$1` reste ___ lorsqu'on recopie la formule vers d'autres cellules.",
+                "accepted": ["inchangée", "identique", "fixe"],
+                "leurres": ["doublée", "inversée", "décalée"]
               }
             }
           ]
         },
         {
-          "concept": "L'option `--staged` de `git restore` retire un fichier de l'index sans toucher aux modifications du répertoire de travail.",
-          "tags": ["git"],
-          "uncertain": false,
-          "variants": []
-        },
-        {
-          "concept": "La commande `git commit --amend` corrige le dernier commit, que ce soit son message ou un fichier oublié.",
-          "tags": ["git", "commits"],
+          "concept": "Le raccourci `Ctrl + ;` insère la date du jour dans une cellule Excel sous forme de valeur fixe, qui ne change plus ensuite.",
+          "tags": ["excel", "dates"],
           "uncertain": false,
           "variants": [
             {
               "format": "MCQ",
               "facet": "RECOGNITION",
-              "question": "Tu viens de committer mais tu as oublié d'ajouter un fichier qui devait faire partie de ce même commit. Quelle commande permet de corriger cela sans créer un nouveau commit ?",
-              "answerKey": "`git commit --amend` corrige le dernier commit, que ce soit son message ou un fichier oublié.",
+              "question": "Que fait le raccourci `Ctrl + ;` dans Excel ?",
+              "answerKey": "Il insère la date du jour dans une cellule sous forme de valeur fixe.",
               "estVraie": null,
               "options": [
-                "`git commit --amend` seul, sans toucher à l'index",
-                "`git push --force`",
-                "`git add` du fichier puis `git commit --amend`",
-                "`git reset --soft HEAD~1`"
-              ],
-              "correctIndex": 2,
-              "cloze": null
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Que peut corriger `git commit --amend` sur un commit déjà créé ?",
-              "answerKey": "`git commit --amend` corrige le dernier commit, que ce soit son message ou un fichier oublié.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "BOUNDARY",
-              "question": "`git commit --amend` corrige le ___ commit, que ce soit son message ou un fichier oublié.",
-              "answerKey": "Il s'agit du commit concerné par la correction : celui qui vient d'être créé, pas un commit plus ancien.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "`git commit --amend` corrige le ___ commit, que ce soit son message ou un fichier oublié.",
-                "accepted": ["dernier"],
-                "leurres": ["premier", "précédent", "initial"]
-              }
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "APPLICATION",
-              "question": "`git commit --amend` permet de modifier n'importe quel commit de l'historique, pas seulement le dernier.",
-              "answerKey": "`git commit --amend` corrige le dernier commit, que ce soit son message ou un fichier oublié : il ne cible que ce dernier commit.",
-              "estVraie": false,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "Il faut éviter `git commit --amend` sur un commit déjà poussé et partagé, car cela réécrit l'historique.",
-          "tags": ["git", "commits"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Pourquoi déconseille-t-on d'utiliser `git commit --amend` sur un commit déjà poussé et partagé ?",
-              "answerKey": "Parce que cela réécrit l'historique.",
-              "estVraie": null,
-              "options": [
-                "Parce que cela réécrit l'historique",
-                "Parce que cela bloque les futurs commits",
-                "Parce que cela supprime les fichiers du répertoire de travail",
-                "Parce que cela efface les branches distantes"
-              ],
-              "correctIndex": 0,
-              "cloze": null
-            },
-            {
-              "format": "EXPLAIN",
-              "facet": "MECHANISM",
-              "question": "Explique pourquoi `git commit --amend` pose problème sur un commit déjà poussé et partagé.",
-              "answerKey": "Il faut éviter `git commit --amend` sur un commit déjà poussé et partagé, car cela réécrit l'historique.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "BOUNDARY",
-              "question": "Il faut éviter `git commit --amend` sur un commit déjà poussé et ___, car cela réécrit l'historique.",
-              "answerKey": "Il s'agit de la situation qui rend ce commit risqué à modifier : d'autres personnes y ont déjà accès.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Il faut éviter `git commit --amend` sur un commit déjà poussé et ___, car cela réécrit l'historique.",
-                "accepted": ["partagé", "partagée"],
-                "leurres": ["isolé", "local", "temporaire"]
-              }
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "APPLICATION",
-              "question": "Si un commit a déjà été poussé et partagé avec d'autres personnes, utiliser `git commit --amend` dessus revient à réécrire l'historique, ce qui est déconseillé dans cette situation.",
-              "answerKey": "Il faut éviter `git commit --amend` sur un commit déjà poussé et partagé, car cela réécrit l'historique.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "La commande `git stash push -m \"description\"` met de côté le travail en cours sous un nom donné.",
-          "tags": ["git", "stash"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Que fait la commande `git stash push -m \"description\"` ?",
-              "answerKey": "Elle met de côté le travail en cours sous un nom donné.",
-              "estVraie": null,
-              "options": [
-                "Elle met de côté le travail en cours sous un nom donné",
-                "Elle envoie les modifications vers un dépôt distant",
-                "Elle supprime définitivement les modifications en cours",
-                "Elle affiche la liste des travaux mis de côté"
-              ],
-              "correctIndex": 0,
-              "cloze": null
-            },
-            {
-              "format": "CODE",
-              "facet": "MECHANISM",
-              "question": "Dans `git stash push -m \"description\"`, à quoi sert l'option `-m` suivie de `\"description\"` ?",
-              "answerKey": "Elle donne un nom au travail mis de côté.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "`git stash push -m \"description\"` met de côté le travail en cours sous un nom donné.",
-              "answerKey": "Cela correspond à ce que fait la commande : elle met de côté le travail en cours en lui donnant le nom fourni après `-m`.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "git ___ push -m \"correction urgente\"",
-              "answerKey": "Il s'agit de la commande qui met de côté le travail en cours sous un nom donné, suivie de l'option qui porte ce nom.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "git ___ push -m \"correction urgente\"",
-                "accepted": ["stash"],
-                "leurres": ["commit", "merge", "rebase"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "La commande `git stash list` affiche les travaux mis de côté.",
-          "tags": ["git", "stash"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Que fait la commande `git stash list` ?",
-              "answerKey": "Elle affiche les travaux mis de côté.",
-              "estVraie": null,
-              "options": [
-                "Elle supprime tous les travaux mis de côté",
-                "Elle affiche les travaux mis de côté",
-                "Elle met de côté le travail en cours",
-                "Elle remet le dernier travail mis de côté"
+                "Il insère l'heure actuelle qui se met à jour automatiquement",
+                "Il insère la date du jour dans une cellule sous forme de valeur fixe",
+                "Il recopie la formule de la cellule active vers les cellules voisines",
+                "Il ajoute les symboles `$` à la référence sélectionnée"
               ],
               "correctIndex": 1,
               "cloze": null
@@ -2797,8 +2981,8 @@
             {
               "format": "SHORT_ANSWER",
               "facet": "MECHANISM",
-              "question": "Explique ce que produit `git stash list` et pourquoi on l'utiliserait.",
-              "answerKey": "Elle affiche les travaux mis de côté, ce qui permet de voir ce qui a été mis en attente.",
+              "question": "Explique ce qui se passe avec la date insérée par `Ctrl + ;` les jours suivants, une fois la cellule déjà remplie.",
+              "answerKey": "La date insérée est une valeur fixe : elle ne change plus ensuite, même quand le jour change ou que le fichier est rouvert plus tard.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
@@ -2807,8 +2991,8 @@
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "`git stash list` affiche les travaux mis de côté.",
-              "answerKey": "Cela correspond à ce que fait la commande : elle affiche les travaux mis de côté.",
+              "question": "Le raccourci `Ctrl + ;` insère la date du jour sous forme de valeur fixe qui ne change plus ensuite.",
+              "answerKey": "Le raccourci insère bien la date du jour sous forme de valeur fixe, qui reste inchangée par la suite.",
               "estVraie": true,
               "options": null,
               "correctIndex": null,
@@ -2817,109 +3001,66 @@
             {
               "format": "CLOZE",
               "facet": "APPLICATION",
-              "question": "git stash ___",
-              "answerKey": "Il s'agit de la commande qui affiche les travaux mis de côté.",
+              "question": "Une semaine plus tard, la cellule affiche toujours ___.",
+              "answerKey": "Puisque la date insérée par ce raccourci est une valeur fixe qui ne change plus, la cellule continue d'afficher la date du jour où le raccourci a été utilisé.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "git stash ___",
-                "accepted": ["list"],
-                "leurres": ["show", "log", "status"]
+                "sentence": "Une semaine plus tard, la cellule affiche toujours ___.",
+                "accepted": [
+                  "la date du jour où le raccourci a été utilisé",
+                  "la date d'insertion initiale",
+                  "la date du jour de l'insertion"
+                ],
+                "leurres": [
+                  "la date actuelle du jour",
+                  "une cellule vide",
+                  "la date de la dernière ouverture"
+                ]
               }
             }
           ]
         },
         {
-          "concept": "La commande `git stash apply` remet un travail mis de côté sans l'effacer de la pile.",
-          "tags": ["git", "stash"],
+          "concept": "La formule `=AUJOURDHUI()` affiche la date du jour dans Excel et se met à jour automatiquement chaque jour.",
+          "tags": ["excel", "dates"],
           "uncertain": false,
           "variants": [
             {
-              "format": "MCQ",
+              "format": "CLOZE",
               "facet": "RECOGNITION",
-              "question": "Que fait la commande `git stash apply` ?",
-              "answerKey": "Elle remet un travail mis de côté sans l'effacer de la pile.",
+              "question": "La formule ___ affiche la date du jour dans Excel et se met à jour automatiquement chaque jour.",
+              "answerKey": "Il s'agit de la fonction qui affiche la date du jour et se met à jour automatiquement.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "La formule ___ affiche la date du jour dans Excel et se met à jour automatiquement chaque jour.",
+                "accepted": ["=AUJOURDHUI()", "AUJOURDHUI()", "AUJOURDHUI"],
+                "leurres": ["=MAINTENANT()", "=DATEDIF()", "=JOURSEM()"]
+              }
+            },
+            {
+              "format": "MCQ",
+              "facet": "MECHANISM",
+              "question": "Que se passe-t-il si tu rouvres un classeur contenant `=AUJOURDHUI()` le lendemain de sa création ?",
+              "answerKey": "La formule se met à jour automatiquement chaque jour, donc elle affiche la nouvelle date du jour à l'ouverture.",
               "estVraie": null,
               "options": [
-                "Elle remet un travail mis de côté et l'efface de la pile",
-                "Elle affiche la liste des travaux mis de côté",
-                "Elle met de côté le travail en cours sous un nom donné",
-                "Elle remet un travail mis de côté sans l'effacer de la pile"
+                "La cellule reste vide jusqu'à ce qu'on retape la formule",
+                "La cellule affiche une erreur tant qu'on ne la recalcule pas manuellement",
+                "La cellule affiche toujours la date de création du fichier",
+                "La cellule affiche la nouvelle date du jour"
               ],
               "correctIndex": 3,
               "cloze": null
             },
             {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Explique ce qui se passe avec la pile des travaux mis de côté quand on exécute `git stash apply`.",
-              "answerKey": "Le travail mis de côté est remis, mais il n'est pas effacé de la pile : il y reste présent après l'opération.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "`git stash apply` remet un travail mis de côté puis l'efface de la pile.",
-              "answerKey": "Ce n'est pas ce que fait la commande : elle remet le travail mis de côté sans l'effacer de la pile.",
-              "estVraie": false,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "CLOZE",
-              "facet": "APPLICATION",
-              "question": "git stash ___",
-              "answerKey": "Il s'agit de la commande qui remet un travail mis de côté sans l'effacer de la pile.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "git stash ___",
-                "accepted": ["apply"],
-                "leurres": ["pop", "drop", "clear"]
-              }
-            }
-          ]
-        },
-        {
-          "concept": "La commande `git reflog` garde la trace de tous les endroits où `HEAD` est passé, même après un `reset` raté, ce qui en fait un filet de sécurité.",
-          "tags": ["git", "reflog"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "CLOZE",
-              "facet": "RECOGNITION",
-              "question": "La commande `git reflog` garde la trace de tous les endroits où `HEAD` est passé, même après un `reset` raté, ce qui en fait un ___ de sécurité.",
-              "answerKey": "Il s'agit de la fonction protectrice de `git reflog`, qui permet de retrouver un état même après une manipulation ratée.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "La commande `git reflog` garde la trace de tous les endroits où `HEAD` est passé, même après un `reset` raté, ce qui en fait un ___ de sécurité.",
-                "accepted": ["filet", "filet de sécurité"],
-                "leurres": ["journal", "historique", "registre"]
-              }
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Explique pourquoi `git reflog` reste utile même après un `reset` qui s'est mal passé.",
-              "answerKey": "`git reflog` garde la trace de tous les endroits où `HEAD` est passé, y compris avant le `reset` raté, ce qui permet de retrouver où `HEAD` se trouvait avant cette manipulation.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "`git reflog` ne garde la trace des positions de `HEAD` que lorsque les commandes exécutées se sont déroulées sans erreur.",
-              "answerKey": "`git reflog` garde la trace de tous les endroits où `HEAD` est passé, même après un `reset` raté : c'est justement ce qui en fait un filet de sécurité, y compris en cas d'erreur.",
+              "question": "La formule `=AUJOURDHUI()` affiche la date du jour dans Excel mais reste figée à la date où elle a été saisie, sans jamais changer ensuite.",
+              "answerKey": "Cette formule se met à jour automatiquement chaque jour, elle n'affiche donc pas une date figée à sa saisie.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
@@ -2928,166 +3069,110 @@
             {
               "format": "MCQ",
               "facet": "APPLICATION",
-              "question": "Après un `git reset --hard` exécuté par erreur sur le mauvais commit, que permet `git reflog` ?",
-              "answerKey": "`git reflog` garde la trace de tous les endroits où `HEAD` est passé, même après un `reset` raté, ce qui permet de retrouver la position antérieure.",
+              "question": "Tu veux qu'une cellule montre en permanence la date du jour, mise à jour sans intervention de ta part. Quelle formule utiliser ?",
+              "answerKey": "=AUJOURDHUI() affiche la date du jour et se met à jour automatiquement chaque jour.",
               "estVraie": null,
-              "options": [
-                "De supprimer définitivement l'historique des commits",
-                "De recompiler automatiquement le projet",
-                "De fusionner les branches concernées",
-                "De retrouver les endroits où `HEAD` est passé avant l'erreur"
-              ],
-              "correctIndex": 3,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "Pour récupérer un commit perdu retrouvé via `git reflog`, on utilise `git reset --hard` sur son identifiant.",
-          "tags": ["git", "reflog"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "CLOZE",
-              "facet": "RECOGNITION",
-              "question": "Pour récupérer un commit perdu retrouvé via `git reflog`, on utilise `git reset ___` sur son identifiant.",
-              "answerKey": "Il s'agit de l'option de `git reset` employée pour revenir précisément sur le commit retrouvé.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "Pour récupérer un commit perdu retrouvé via `git reflog`, on utilise `git reset ___` sur son identifiant.",
-                "accepted": ["--hard"],
-                "leurres": ["--soft", "--mixed", "--force"]
-              }
-            },
-            {
-              "format": "EXPLAIN",
-              "facet": "MECHANISM",
-              "question": "Décris les deux étapes successives qui permettent de récupérer un commit perdu à l'aide de `git reflog` puis de `git reset --hard`.",
-              "answerKey": "On retrouve d'abord l'identifiant du commit perdu grâce à `git reflog`, puis on utilise `git reset --hard` sur cet identifiant pour récupérer ce commit.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "Pour récupérer un commit perdu retrouvé via `git reflog`, on utilise `git reset --hard` sur son identifiant.",
-              "answerKey": "C'est bien la commande employée : une fois l'identifiant du commit perdu retrouvé avec `git reflog`, `git reset --hard` sur cet identifiant permet de le récupérer.",
-              "estVraie": true,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "MCQ",
-              "facet": "APPLICATION",
-              "question": "Tu as retrouvé dans `git reflog` l'identifiant `a1b2c3d` d'un commit que tu croyais perdu. Que fais-tu pour le récupérer ?",
-              "answerKey": "On utilise `git reset --hard` sur l'identifiant du commit retrouvé via `git reflog`.",
-              "estVraie": null,
-              "options": [
-                "`git branch -d a1b2c3d`",
-                "`git commit --amend a1b2c3d`",
-                "`git reset --hard a1b2c3d`",
-                "`git reflog delete a1b2c3d`"
-              ],
-              "correctIndex": 2,
-              "cloze": null
-            }
-          ]
-        },
-        {
-          "concept": "La commande `git bisect` trouve par recherche dichotomique le commit qui a introduit un problème.",
-          "tags": ["git", "bisect"],
-          "uncertain": false,
-          "variants": [
-            {
-              "format": "CLOZE",
-              "facet": "RECOGNITION",
-              "question": "La commande `git bisect` trouve par recherche ___ le commit qui a introduit un problème.",
-              "answerKey": "Il s'agit de la méthode de recherche employée par `git bisect`, qui divise l'espace de recherche en deux à chaque étape.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": {
-                "sentence": "La commande `git bisect` trouve par recherche ___ le commit qui a introduit un problème.",
-                "accepted": ["dichotomique"],
-                "leurres": ["linéaire", "aléatoire", "séquentielle"]
-              }
-            },
-            {
-              "format": "SHORT_ANSWER",
-              "facet": "MECHANISM",
-              "question": "Explique ce que signifie le fait que `git bisect` procède par recherche dichotomique pour trouver le commit qui a introduit un problème.",
-              "answerKey": "`git bisect` trouve par recherche dichotomique le commit qui a introduit un problème, c'est-à-dire en divisant l'ensemble des commits en deux à chaque étape pour localiser celui qui est responsable.",
-              "estVraie": null,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "TRUE_FALSE",
-              "facet": "BOUNDARY",
-              "question": "`git bisect` trouve le commit qui a introduit un problème en examinant chaque commit un par un, dans l'ordre chronologique.",
-              "answerKey": "`git bisect` trouve le commit par recherche dichotomique, et non en examinant chaque commit un par un dans l'ordre.",
-              "estVraie": false,
-              "options": null,
-              "correctIndex": null,
-              "cloze": null
-            },
-            {
-              "format": "MCQ",
-              "facet": "APPLICATION",
-              "question": "Un bug est apparu quelque part parmi des centaines de commits, mais on ne sait pas lequel l'a introduit. À quoi sert `git bisect` dans cette situation ?",
-              "answerKey": "`git bisect` trouve par recherche dichotomique le commit qui a introduit un problème.",
-              "estVraie": null,
-              "options": [
-                "Trouver par recherche dichotomique le commit qui a introduit le problème",
-                "Fusionner automatiquement tous les commits en un seul",
-                "Comparer le code source avec une version externe",
-                "Annuler tous les commits suspects en une seule commande"
-              ],
+              "options": ["=AUJOURDHUI()", "=DATE(2024;1;1)", "=ANNEE()", "=JOUR(1)"],
               "correctIndex": 0,
               "cloze": null
             }
           ]
         },
         {
-          "concept": "Avec `git bisect`, on marque un commit `good` et un commit `bad`, puis git fait tester le milieu de l'intervalle jusqu'à identifier le commit fautif.",
-          "tags": ["git", "bisect"],
+          "concept": "Le raccourci `Alt + Entrée` permet d'aller à la ligne à l'intérieur d'une même cellule Excel.",
+          "tags": ["excel", "raccourcis"],
           "uncertain": false,
           "variants": [
             {
-              "format": "MCQ",
-              "facet": "RECOGNITION",
-              "question": "Tu cherches le commit qui a introduit un bug dans un historique de plusieurs centaines de commits. Quelle commande Git est conçue pour automatiser cette recherche par dichotomie ?",
-              "answerKey": "`git bisect` permet de marquer un commit `good` et un commit `bad`, puis fait tester le milieu de l'intervalle jusqu'à identifier le commit fautif.",
-              "estVraie": null,
-              "options": ["`git blame`", "`git cherry-pick`", "`git bisect`", "`git revert`"],
-              "correctIndex": 2,
-              "cloze": null
-            },
-            {
               "format": "CLOZE",
-              "facet": "MECHANISM",
-              "question": "Avec `git bisect`, on marque un commit `good` et un commit `bad`, puis git fait tester le ___ de l'intervalle jusqu'à identifier le commit fautif.",
-              "answerKey": "Après avoir marqué un commit `good` et un commit `bad`, Git ne teste pas chaque commit un par un mais réduit l'intervalle en demandant de tester celui qui se trouve en son milieu, ce qui permet de converger rapidement vers le commit fautif.",
+              "facet": "RECOGNITION",
+              "question": "Le raccourci ___ permet d'aller à la ligne à l'intérieur d'une même cellule Excel.",
+              "answerKey": "Il s'agit du raccourci qui permet de passer à la ligne suivante sans quitter la cellule.",
               "estVraie": null,
               "options": null,
               "correctIndex": null,
               "cloze": {
-                "sentence": "Avec `git bisect`, on marque un commit `good` et un commit `bad`, puis git fait tester le ___ de l'intervalle jusqu'à identifier le commit fautif.",
-                "accepted": ["milieu"],
-                "leurres": ["début", "sommet", "dernier"]
+                "sentence": "Le raccourci ___ permet d'aller à la ligne à l'intérieur d'une même cellule Excel.",
+                "accepted": ["Alt + Entrée", "Alt+Entrée", "Alt + Enter"],
+                "leurres": ["Ctrl + Entrée", "Maj + Tab", "Ctrl + Maj"]
               }
+            },
+            {
+              "format": "SHORT_ANSWER",
+              "facet": "MECHANISM",
+              "question": "Explique ce qui se produit concrètement dans une cellule Excel quand tu appuies sur `Alt + Entrée` pendant la saisie de texte.",
+              "answerKey": "Le curseur passe à la ligne à l'intérieur de la même cellule, ce qui permet d'écrire plusieurs lignes de texte sans quitter cette cellule ni valider la saisie.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
             },
             {
               "format": "TRUE_FALSE",
               "facet": "BOUNDARY",
-              "question": "Avec `git bisect`, après avoir marqué un commit `good` et un commit `bad`, il faut tester chaque commit un par un dans l'ordre chronologique jusqu'à trouver le commit fautif.",
-              "answerKey": "Git ne fait pas tester les commits un par un dans l'ordre : il fait tester le milieu de l'intervalle entre le commit `good` et le commit `bad`, ce qui réduit l'espace de recherche par dichotomie à chaque étape.",
+              "question": "Le raccourci `Alt + Entrée` permet d'aller à la ligne à l'intérieur d'une même cellule Excel, sans en sortir ni passer à la cellule suivante.",
+              "answerKey": "Ce raccourci insère un retour à la ligne tout en restant dans la cellule en cours de saisie.",
+              "estVraie": true,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Tu saisis une adresse dans une cellule Excel et tu veux que la rue s'affiche sur une ligne et la ville sur la ligne suivante, dans cette même cellule. Que fais-tu entre les deux ?",
+              "answerKey": "Le raccourci Alt + Entrée permet d'aller à la ligne à l'intérieur d'une même cellule.",
+              "estVraie": null,
+              "options": [
+                "Appuyer sur Ctrl + flèche bas",
+                "Appuyer sur Alt + Entrée",
+                "Appuyer sur Échap",
+                "Appuyer sur Tab"
+              ],
+              "correctIndex": 1,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Un double-clic sur la poignée de recopie d'une cellule Excel recopie automatiquement la formule jusqu'à la dernière ligne remplie de la colonne voisine.",
+          "tags": ["excel", "formules"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "CLOZE",
+              "facet": "RECOGNITION",
+              "question": "Un double-clic sur la ___ d'une cellule Excel recopie automatiquement la formule jusqu'à la dernière ligne remplie de la colonne voisine.",
+              "answerKey": "Il s'agit du double-clic sur la poignée de recopie, qui déclenche la recopie automatique de la formule.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Un double-clic sur la ___ d'une cellule Excel recopie automatiquement la formule jusqu'à la dernière ligne remplie de la colonne voisine.",
+                "accepted": ["poignée de recopie", "poignée"],
+                "leurres": ["barre de formule", "zone de nom", "volet de navigation"]
+              }
+            },
+            {
+              "format": "MCQ",
+              "facet": "MECHANISM",
+              "question": "Sur quelle colonne Excel se base le double-clic sur la poignée de recopie pour déterminer jusqu'où recopier la formule ?",
+              "answerKey": "Il s'appuie sur la dernière ligne remplie de la colonne voisine de la cellule concernée.",
+              "estVraie": null,
+              "options": [
+                "La dernière ligne remplie de la colonne voisine",
+                "La dernière ligne remplie de la feuille entière",
+                "Le nombre total de lignes du classeur",
+                "La première ligne vide de la même colonne"
+              ],
+              "correctIndex": 0,
+              "cloze": null
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Un double-clic sur la poignée de recopie d'une cellule Excel recopie la formule jusqu'à la dernière ligne de la feuille entière, quelle que soit la colonne voisine.",
+              "answerKey": "Cette action se base sur la dernière ligne remplie de la colonne voisine, et non sur la dernière ligne de la feuille entière.",
               "estVraie": false,
               "options": null,
               "correctIndex": null,
@@ -3096,16 +3181,376 @@
             {
               "format": "MCQ",
               "facet": "APPLICATION",
-              "question": "Un bug a été introduit quelque part parmi 500 commits. Le dernier commit connu comme fonctionnel est marqué `good` et le commit actuel, buggé, est marqué `bad`. Quel commit `git bisect` fait-il tester en premier ?",
-              "answerKey": "Git fait tester le commit situé au milieu de l'intervalle entre le commit marqué `good` et le commit marqué `bad`.",
+              "question": "Ta colonne B contient des données jusqu'à la ligne 50, et ta colonne A est vide à partir de la ligne 2. Tu écris une formule en A2 et tu double-cliques sur sa poignée de recopie. Jusqu'où la formule est-elle recopiée ?",
+              "answerKey": "La recopie se fait automatiquement jusqu'à la dernière ligne remplie de la colonne voisine, donc jusqu'à la ligne 50.",
               "estVraie": null,
               "options": [
-                "Un commit choisi au hasard dans l'historique",
-                "Le commit immédiatement avant `bad`",
-                "Le commit situé au milieu de l'intervalle entre `good` et `bad`",
-                "Le commit immédiatement après `good`"
+                "Aucune recopie ne se produit",
+                "Jusqu'à la ligne 2 seulement",
+                "Jusqu'à la dernière ligne du classeur",
+                "Jusqu'à la ligne 50"
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Dans Excel, `Ctrl + flèche` déplace la sélection jusqu'au bout des données dans la direction choisie, tandis que `Ctrl + Maj + flèche` sélectionne toutes les cellules jusqu'à ce point.",
+          "tags": ["excel", "raccourcis"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans Excel, à quoi sert le raccourci `Ctrl + flèche` ?",
+              "answerKey": "Il déplace la sélection jusqu'au bout des données dans la direction choisie.",
+              "estVraie": null,
+              "options": [
+                "Il déplace la sélection jusqu'au bout des données dans la direction choisie",
+                "Il insère une nouvelle ligne ou colonne dans la direction choisie",
+                "Il sélectionne toutes les cellules jusqu'au bout des données dans la direction choisie",
+                "Il copie la cellule active vers la direction choisie"
+              ],
+              "correctIndex": 0,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "`Ctrl + Maj + flèche` sélectionne toutes les cellules jusqu'à ce ___.",
+              "answerKey": "Le raccourci sélectionne l'intervalle de cellules allant de la cellule active jusqu'au bout des données atteint dans la direction choisie, ce point étant celui où `Ctrl + flèche` aurait amené la sélection.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "`Ctrl + Maj + flèche` sélectionne toutes les cellules jusqu'à ce ___.",
+                "accepted": ["point"],
+                "leurres": ["tableau", "fichier", "instant"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "`Ctrl + flèche` et `Ctrl + Maj + flèche` ont exactement le même effet sur la sélection dans Excel.",
+              "answerKey": "`Ctrl + flèche` déplace seulement la sélection jusqu'au bout des données, alors que `Ctrl + Maj + flèche` sélectionne toutes les cellules jusqu'à ce point : le second ajoute une sélection d'intervalle que le premier ne fait pas.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Tu es sur la première cellule d'une longue colonne de données et tu veux sélectionner toutes les cellules jusqu'à la dernière remplie de cette colonne, sans sélectionner seulement la dernière cellule. Quel raccourci utilises-tu ?",
+              "answerKey": "`Ctrl + Maj + flèche` sélectionne toutes les cellules jusqu'au bout des données dans la direction choisie.",
+              "estVraie": null,
+              "options": [
+                "`Maj + flèche`",
+                "`Ctrl + Alt + flèche`",
+                "`Ctrl + flèche`",
+                "`Ctrl + Maj + flèche`"
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "La fonction `RECHERCHEV` dans Excel ne peut chercher que dans la première colonne du tableau donné.",
+          "tags": ["excel", "recherchev"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Dans quelle colonne du tableau donné `RECHERCHEV` peut-elle chercher la valeur recherchée ?",
+              "answerKey": "`RECHERCHEV` ne peut chercher que dans la première colonne du tableau donné.",
+              "estVraie": null,
+              "options": [
+                "Uniquement la dernière colonne du tableau donné",
+                "Uniquement la première colonne du tableau donné",
+                "N'importe quelle colonne du tableau donné",
+                "Toutes les colonnes simultanément"
+              ],
+              "correctIndex": 1,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "`RECHERCHEV` ne peut chercher que dans la ___ colonne du tableau donné.",
+              "answerKey": "La fonction restreint sa recherche à une seule colonne du tableau, celle qui se trouve en tout premier.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "`RECHERCHEV` ne peut chercher que dans la ___ colonne du tableau donné.",
+                "accepted": ["première", "1ère", "1re"],
+                "leurres": ["dernière", "seconde", "centrale"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "`RECHERCHEV` peut chercher la valeur recherchée dans n'importe quelle colonne du tableau donné, pas seulement la première.",
+              "answerKey": "`RECHERCHEV` ne peut chercher que dans la première colonne du tableau donné, ce qui exclut toute recherche dans une autre colonne de ce tableau.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Tu as un tableau Excel où les identifiants produits sont dans la deuxième colonne et tu veux utiliser `RECHERCHEV` pour retrouver une ligne à partir d'un identifiant. Que dois-tu faire pour que `RECHERCHEV` fonctionne ?",
+              "answerKey": "Comme `RECHERCHEV` ne peut chercher que dans la première colonne du tableau donné, il faut organiser le tableau donné de sorte que les identifiants produits soient dans la première colonne.",
+              "estVraie": null,
+              "options": [
+                "Ajouter un argument supplémentaire qui désigne la colonne de recherche",
+                "Organiser le tableau donné pour que les identifiants produits soient dans la première colonne",
+                "Remplacer les identifiants produits par des numéros de ligne",
+                "Utiliser `RECHERCHEV` directement sur la deuxième colonne sans rien changer"
+              ],
+              "correctIndex": 1,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Quand son dernier argument est omis, `RECHERCHEV` effectue une recherche approximative plutôt qu'exacte.",
+          "tags": ["excel", "recherchev"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Que fait `RECHERCHEV` quand son dernier argument est omis ?",
+              "answerKey": "Quand son dernier argument est omis, `RECHERCHEV` effectue une recherche approximative plutôt qu'exacte.",
+              "estVraie": null,
+              "options": [
+                "Elle effectue une recherche exacte plutôt qu'approximative",
+                "Elle effectue une recherche approximative plutôt qu'exacte",
+                "Elle recherche dans toutes les colonnes du tableau",
+                "Elle renvoie une erreur faute d'argument suffisant"
+              ],
+              "correctIndex": 1,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "Quand son dernier argument est omis, `RECHERCHEV` effectue une recherche ___ plutôt qu'exacte.",
+              "answerKey": "L'omission du dernier argument fait basculer le comportement de la fonction vers une correspondance qui n'est pas exacte mais approchée.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Quand son dernier argument est omis, `RECHERCHEV` effectue une recherche ___ plutôt qu'exacte.",
+                "accepted": ["approximative", "approchée"],
+                "leurres": ["inversée", "alphabétique", "récursive"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Quand son dernier argument est omis, `RECHERCHEV` effectue une recherche exacte plutôt qu'approximative.",
+              "answerKey": "Quand son dernier argument est omis, `RECHERCHEV` effectue une recherche approximative plutôt qu'exacte, ce qui est l'inverse de ce qu'affirme cette phrase.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Tu écris une formule `RECHERCHEV` et tu veux absolument éviter une correspondance approximative. Que dois-tu faire par rapport au dernier argument ?",
+              "answerKey": "Comme l'omission du dernier argument entraîne une recherche approximative plutôt qu'exacte, il faut renseigner ce dernier argument pour obtenir une recherche exacte.",
+              "estVraie": null,
+              "options": [
+                "Supprimer l'argument qui précède le dernier",
+                "Omettre le dernier argument comme d'habitude",
+                "Dupliquer le premier argument à la fin de la formule",
+                "Renseigner le dernier argument plutôt que de l'omettre"
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "La fonction `RECHERCHEX`, disponible dans Excel 365 et Excel 2021, peut chercher dans n'importe quelle colonne du tableau et fonctionne en recherche exacte par défaut.",
+          "tags": ["excel", "recherchex"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "MCQ",
+              "facet": "RECOGNITION",
+              "question": "Quelle particularité distingue `RECHERCHEX` par rapport à une fonction de recherche plus ancienne comme `RECHERCHEV` ?",
+              "answerKey": "Le concept précise que `RECHERCHEX` peut chercher dans n'importe quelle colonne du tableau.",
+              "estVraie": null,
+              "options": [
+                "Elle exige de trier le tableau au préalable",
+                "Elle ne fonctionne que sur la première colonne du tableau",
+                "Elle ne fonctionne qu'avec des valeurs numériques",
+                "Elle peut chercher dans n'importe quelle colonne du tableau"
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "La fonction `RECHERCHEX` fonctionne en recherche ___ par défaut.",
+              "answerKey": "Sans paramétrage supplémentaire, `RECHERCHEX` cherche une correspondance parfaite avec la valeur recherchée.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "La fonction `RECHERCHEX` fonctionne en recherche ___ par défaut.",
+                "accepted": ["exacte", "exact"],
+                "leurres": ["approchée", "partielle", "inversée"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "`RECHERCHEX` n'est disponible que dans les versions d'Excel antérieures à Excel 2021.",
+              "answerKey": "Le concept situe la disponibilité de `RECHERCHEX` dans Excel 365 et Excel 2021, pas dans des versions antérieures à celles-ci.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Un classeur Excel 365 contient un tableau où la colonne recherchée se trouve à droite de la colonne de résultat souhaitée. Que permet `RECHERCHEX` dans cette situation, d'après ce que le concept énonce ?",
+              "answerKey": "Le concept énonce que `RECHERCHEX` peut chercher dans n'importe quelle colonne du tableau, ce qui couvre une colonne de recherche à droite ou à gauche de la colonne de résultat.",
+              "estVraie": null,
+              "options": [
+                "De fonctionner uniquement si la colonne recherchée est à gauche",
+                "De ne renvoyer qu'une recherche approchée dans ce cas",
+                "De refuser la recherche tant que les colonnes ne sont pas réordonnées",
+                "De chercher dans cette colonne malgré sa position"
+              ],
+              "correctIndex": 3,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Dans Excel, une date est stockée comme un nombre : le 1er janvier 1900 correspond à la valeur 1.",
+          "tags": ["excel", "dates"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "CLOZE",
+              "facet": "RECOGNITION",
+              "question": "Dans Excel, une date est stockée comme un ___.",
+              "answerKey": "Excel représente en interne chaque date par une valeur numérique plutôt que par un texte ou un format de calendrier.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Dans Excel, une date est stockée comme un ___.",
+                "accepted": ["nombre", "valeur numérique"],
+                "leurres": ["texte", "code", "symbole"]
+              }
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "Le 1er janvier 1900 correspond à la valeur ___.",
+              "answerKey": "Le concept associe explicitement cette date au nombre qui sert de point de départ au système de numérotation des dates dans Excel.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Le 1er janvier 1900 correspond à la valeur ___.",
+                "accepted": ["1"],
+                "leurres": ["0", "100", "365"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Le 1er janvier 1900 correspond, dans le système de stockage des dates d'Excel, à la valeur 0.",
+              "answerKey": "Le concept associe le 1er janvier 1900 à la valeur 1, pas à la valeur 0.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Une cellule Excel affiche une date, mais son contenu réel est en fait un nombre entier. Comment expliquer cela à partir de ce que le concept énonce ?",
+              "answerKey": "Le concept énonce qu'une date est stockée comme un nombre, le 1er janvier 1900 correspondant à la valeur 1, ce qui explique qu'une date affichée corresponde à un nombre entier sous-jacent.",
+              "estVraie": null,
+              "options": [
+                "La cellule contient en réalité un texte formaté pour ressembler à un nombre",
+                "Excel convertit automatiquement les nombres en dates aléatoires à l'ouverture",
+                "La date est en réalité stockée sous forme de nombre, conformément au système où le 1er janvier 1900 vaut 1",
+                "Le format d'affichage a été corrompu par une erreur de saisie"
               ],
               "correctIndex": 2,
+              "cloze": null
+            }
+          ]
+        },
+        {
+          "concept": "Puisqu'une date Excel est un nombre, soustraire deux dates donne directement un nombre de jours entre elles.",
+          "tags": ["excel", "dates"],
+          "uncertain": false,
+          "variants": [
+            {
+              "format": "TRUE_FALSE",
+              "facet": "RECOGNITION",
+              "question": "Soustraire deux dates dans Excel exige une conversion manuelle préalable avant d'obtenir un nombre de jours, puisque les dates ne sont pas stockées sous forme numérique.",
+              "answerKey": "Le concept énonce qu'une date Excel est un nombre, de sorte que soustraire deux dates donne directement un nombre de jours entre elles, sans conversion manuelle préalable.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "CLOZE",
+              "facet": "MECHANISM",
+              "question": "Puisqu'une date Excel est un ___, soustraire deux dates donne directement un nombre de jours entre elles.",
+              "answerKey": "La soustraction s'effectue directement parce que chaque date est en réalité représentée en interne comme une valeur numérique, ce qui permet d'opérer une simple différence arithmétique.",
+              "estVraie": null,
+              "options": null,
+              "correctIndex": null,
+              "cloze": {
+                "sentence": "Puisqu'une date Excel est un ___, soustraire deux dates donne directement un nombre de jours entre elles.",
+                "accepted": ["nombre", "valeur numérique"],
+                "leurres": ["texte", "format", "symbole"]
+              }
+            },
+            {
+              "format": "TRUE_FALSE",
+              "facet": "BOUNDARY",
+              "question": "Soustraire deux dates dans Excel ne donne un résultat directement exploitable que si l'on applique ensuite une fonction supplémentaire pour convertir le résultat en nombre de jours.",
+              "answerKey": "Le concept énonce que soustraire deux dates donne directement un nombre de jours entre elles, sans fonction supplémentaire de conversion.",
+              "estVraie": false,
+              "options": null,
+              "correctIndex": null,
+              "cloze": null
+            },
+            {
+              "format": "MCQ",
+              "facet": "APPLICATION",
+              "question": "Deux cellules Excel contiennent chacune une date. On soustrait la première à la seconde dans une troisième cellule. Que produit cette opération d'après ce que le concept énonce ?",
+              "answerKey": "Le concept énonce que, puisqu'une date Excel est un nombre, soustraire deux dates donne directement un nombre de jours entre elles.",
+              "estVraie": null,
+              "options": [
+                "Directement un nombre de jours entre les deux dates",
+                "Rien, car l'opération nécessite d'abord de convertir les dates en texte",
+                "Un texte représentant la différence sous forme de calendrier",
+                "Une erreur, car les dates ne sont pas des nombres"
+              ],
+              "correctIndex": 0,
               "cloze": null
             }
           ]
