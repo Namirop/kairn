@@ -8,17 +8,17 @@ une nouvelle. Le README, lui, liste ce qu'elles font. Les principes ci-dessous n
 
 ## Les outils, et ce que chacun couvre
 
-| Outil                  | Ce qu'il vérifie                                                                                                        |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **TypeScript** (`tsc`) | Ce qui est vrai à la compilation : formes, exhaustivité des `switch`                                                    |
-| **ESLint**             | Les règles qu'un type ne dit pas, dont les frontières entre dossiers                                                    |
-| **Prettier**           | La forme du code, pour que les diffs ne portent que du sens                                                             |
-| **Vitest**             | La logique pure de `lib/domain/` et quelques modules purs de `lib/ai/`, `lib/paiement/` et du banc, sans base ni réseau |
-| **fast-check**         | Les règles vraies pour **toutes** les entrées, pas trois exemples choisis                                               |
-| **knip**               | Le code mort : fichiers, exports et dépendances que rien n'atteint (en CI)                                              |
-| **tsx**                | Exécute un `.ts` directement, sans étape de build — tous les scripts                                                    |
-| **Prisma CLI**         | Le schéma, les migrations, la console de base                                                                           |
-| **Stripe CLI**         | Le tunnel de webhooks vers la machine locale, et le catalogue                                                           |
+| Outil                  | Ce qu'il vérifie                                                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **TypeScript** (`tsc`) | Ce qui est vrai à la compilation : formes, exhaustivité des `switch`                                                                     |
+| **ESLint**             | Les règles qu'un type ne dit pas, dont les frontières entre dossiers                                                                     |
+| **Prettier**           | La forme du code, pour que les diffs ne portent que du sens                                                                              |
+| **Vitest**             | La logique pure de `lib/domain/` et quelques modules purs de `lib/ai/`, `lib/paiement/` et du banc, plus `proxy.ts`, sans base ni réseau |
+| **fast-check**         | Les règles vraies pour **toutes** les entrées, pas trois exemples choisis                                                                |
+| **knip**               | Le code mort : fichiers, exports et dépendances que rien n'atteint (en CI)                                                               |
+| **tsx**                | Exécute un `.ts` directement, sans étape de build — tous les scripts                                                                     |
+| **Prisma CLI**         | Le schéma, les migrations, la console de base                                                                                            |
+| **Stripe CLI**         | Le tunnel de webhooks vers la machine locale, et le catalogue                                                                            |
 
 `tsx` mérite un mot : c'est lui qui rend les scripts possibles. Sans lui, chaque vérification
 demanderait une compilation séparée ou un fichier JavaScript à part, et personne n'en écrirait.

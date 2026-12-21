@@ -23,7 +23,7 @@ export const confidentialite = {
     p1: "Voici la liste complète. Aucun ne te suit d'un site à l'autre, aucun ne sert à la publicité : il n'y a donc pas de bandeau à accepter.",
     p2: "Les cookies de connexion, dont le nom contient « better-auth. ». « session_token » te maintient connecté : un mois, renouvelé à chaque visite. « state » protège l'aller-retour quand tu te connectes avec Google : cinq minutes.",
     p3: "« kairn_visite » retient l'essai que tu fais sans compte, le temps de te permettre de le récupérer en créant un compte. Sept jours, la même durée que ce qu'il désigne.",
-    p4: "« kairn-langue » retient la langue dans laquelle te montrer le site, quand tu la choisis ou que tu arrives par une adresse en anglais. Un an.",
+    p4: "« kairn-langue » retient la langue dans laquelle te montrer le site, quand tu la choisis ou que tu arrives par une adresse qui en fixe une. Un an.",
     p5: "« kairn_arrivee » retient par quel lien tu es arrivé la première fois (TikTok, Instagram, ou directement) et si ta visite est déjà comptée. Trente jours. Il ne porte aucun identifiant : tous ceux qui viennent du même lien ont la même valeur. C'est le seul cookie de mesure, décrit juste en dessous, et le service marche aussi bien sans lui.",
     p6: "Aucun traceur publicitaire, aucun partage à des tiers en dehors des sous-traitants techniques listés plus bas.",
     p7: "Le contenu que tu déposes n'apparaît jamais dans les journaux du serveur : ils ne portent que des identifiants.",

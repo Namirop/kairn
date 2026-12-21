@@ -230,6 +230,10 @@ Chaque bio a son lien court (`/tt`, `/en/tt`, `/ig`, `/en/ig`, dans
 chaque canal amène sans suivre personne : `ArriveeQuotidienne` tient une ligne par jour UTC et par
 canal, trois compteurs, et aucun lien vers une visite ou un compte.
 
+Le lien court impose aussi sa langue et la retient dans le cookie `kairn-langue`, comme `/en` et
+`/fr`. La création du compte ne connaît pas l'adresse d'arrivée : sans ce cookie, elle suivrait le
+navigateur et pourrait ouvrir en anglais le compte d'un essai fait en français.
+
 | Étape       | Comptée                                                             | Par                                                               |
 | ----------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | Visite      | une fois par visiteur, quand l'accueil s'affiche dans un navigateur | [`POST /api/arrivee`](../app/api/arrivee/route.ts)                |
