@@ -14,6 +14,8 @@ import { defineConfig } from "vitest/config";
  * - `scripts/evaluation/mesures/` : la géométrie du banc et ses seuils
  *   calibrés. Une segmentation qui dérive rend deux rapports incomparables. Le
  *   client d'embeddings et son cache restent hors périmètre.
+ * - `proxy.test.ts` : la langue d'une adresse doit survivre jusqu'au compte. La
+ *   perdre n'affiche aucune erreur, seulement un produit qui change de langue.
  * - `scripts/docs/` : la carte des docs que lit `npm run docs:check`.
  *
  * Le fuseau du processus est fixé, et sur un décalage non entier : un test qui
@@ -25,6 +27,7 @@ process.env.TZ = "Asia/Kathmandu";
 export default defineConfig({
   test: {
     include: [
+      "proxy.test.ts",
       "lib/domain/**/*.test.ts",
       "lib/ai/*.test.ts",
       "lib/ai/schemas/**/*.test.ts",
