@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/client";
+import { lireLesSeriesEnCours } from "@/lib/db/serie";
 import { type Plan, planEffectif } from "@/lib/domain/plafond-du-plan";
 
 /**
@@ -18,6 +19,7 @@ export type CompteInscrit = {
   dernierPassage: Date | null;
   depots: number;
   concepts: number;
+  /** Zéro une fois perdue. */
   serie: number;
   /** À l'instant de la lecture : un terme passé rend au gratuit. */
   plan: Plan;
@@ -32,7 +34,6 @@ type Ligne = {
   dernier: Date | null;
   depots: number;
   concepts: number;
-  serie: number;
   plan: Plan | null;
   currentPeriodEnd: Date | null;
 };
@@ -43,7 +44,8 @@ export const COMPTES_AU_PLUS = 200;
 export async function lireLaListeDesComptes(
   maintenant: Date = new Date(),
 ): Promise<CompteInscrit[]> {
-  const lignes = await prisma.$queryRaw<Ligne[]>`
+  const [lignes, series] = await Promise.all([
+    prisma.$queryRaw<Ligne[]>`
     SELECT
       u."id",
       u."email",
@@ -52,16 +54,16 @@ export async function lireLaListeDesComptes(
       u."createdAt",
       s."plan",
       s."currentPeriodEnd",
-      coalesce(st."currentStreak", 0)::int AS serie,
       (SELECT count(*) FROM "Input" i WHERE i."userId" = u."id")::int AS depots,
       (SELECT count(*) FROM "Atom" a WHERE a."userId" = u."id")::int AS concepts,
       (SELECT max(r."reviewedAt") FROM "Review" r WHERE r."userId" = u."id") AS dernier
     FROM "User" u
     LEFT JOIN "Subscription" s ON s."userId" = u."id"
-    LEFT JOIN "UserStats" st ON st."userId" = u."id"
     ORDER BY u."createdAt" DESC
     LIMIT ${COMPTES_AU_PLUS}
-  `;
+  `,
+    lireLesSeriesEnCours(maintenant),
+  ]);
 
   return lignes.map((ligne) => ({
     id: ligne.id,
@@ -72,7 +74,7 @@ export async function lireLaListeDesComptes(
     dernierPassage: ligne.dernier,
     depots: ligne.depots,
     concepts: ligne.concepts,
-    serie: ligne.serie,
+    serie: series.get(ligne.id) ?? 0,
     // Règle du domaine plutôt que SQL : le même verdict qu'ailleurs dans le produit.
     plan: planEffectif(
       { plan: ligne.plan ?? "GRATUIT", finDePeriode: ligne.currentPeriodEnd },

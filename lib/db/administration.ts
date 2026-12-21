@@ -1,8 +1,12 @@
 import { lireLaDepenseDuJour, type BlocDepense } from "@/lib/db/administration-depense";
 import { prisma } from "@/lib/db/client";
+import { lireLesSeriesEnCours } from "@/lib/db/serie";
 import { debutDuJourUtc, ilYA } from "@/lib/domain/fenetre-utc";
 
-/** Tout en UTC : deux calendriers sur un écran rendraient les lignes incomparables. */
+/**
+ * Tout en UTC : deux calendriers sur un écran rendraient les lignes
+ * incomparables. Sauf les séries, tenues dans le calendrier de chacun.
+ */
 
 /** Une seule fenêtre pour tous, sinon deux séries côte à côte se comparent à tort. */
 export const JOURS_MONTRES = 14;
@@ -45,8 +49,6 @@ type LigneDeComptes = {
   nouveaux30j: number;
   actifs7j: number;
   actifs30j: number;
-  series: number;
-  plus_longue: number | null;
 };
 
 /**
@@ -57,16 +59,17 @@ export async function lireLesComptes(maintenant: Date = new Date()): Promise<Blo
   const sept = ilYA(maintenant, 7);
   const trente = ilYA(maintenant, 30);
 
-  const [ligne] = await prisma.$queryRaw<LigneDeComptes[]>`
+  const [[ligne], series] = await Promise.all([
+    prisma.$queryRaw<LigneDeComptes[]>`
     SELECT
       (SELECT count(*) FROM "User")::int AS total,
       (SELECT count(*) FROM "User" WHERE "createdAt" >= ${sept})::int AS nouveaux7j,
       (SELECT count(*) FROM "User" WHERE "createdAt" >= ${trente})::int AS nouveaux30j,
       (SELECT count(DISTINCT "userId") FROM "Review" WHERE "reviewedAt" >= ${sept})::int AS actifs7j,
-      (SELECT count(DISTINCT "userId") FROM "Review" WHERE "reviewedAt" >= ${trente})::int AS actifs30j,
-      (SELECT count(*) FROM "UserStats" WHERE "currentStreak" > 0)::int AS series,
-      (SELECT max("currentStreak") FROM "UserStats")::int AS plus_longue
-  `;
+      (SELECT count(DISTINCT "userId") FROM "Review" WHERE "reviewedAt" >= ${trente})::int AS actifs30j
+  `,
+    lireLesSeriesEnCours(maintenant),
+  ]);
 
   return {
     total: ligne?.total ?? 0,
@@ -74,8 +77,8 @@ export async function lireLesComptes(maintenant: Date = new Date()): Promise<Blo
     nouveaux30j: ligne?.nouveaux30j ?? 0,
     actifs7j: ligne?.actifs7j ?? 0,
     actifs30j: ligne?.actifs30j ?? 0,
-    seriesEnCours: ligne?.series ?? 0,
-    plusLongueSerieEnCours: ligne?.plus_longue ?? 0,
+    seriesEnCours: series.size,
+    plusLongueSerieEnCours: Math.max(0, ...series.values()),
   };
 }
 

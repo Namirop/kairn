@@ -1,6 +1,8 @@
-import { lireLAdministration } from "@/lib/db/administration";
+import { lireLAdministration, lireLesComptes } from "@/lib/db/administration";
 import { prisma } from "@/lib/db/client";
-import { jourLocal } from "@/lib/domain/jour-local";
+import { lireLaListeDesComptes } from "@/lib/db/liste-des-comptes";
+import { lireLaSerieEnCours } from "@/lib/db/serie";
+import { jourEnDateUtc, jourLocal } from "@/lib/domain/jour-local";
 import { noter } from "./journal";
 
 /**
@@ -127,5 +129,92 @@ export async function casMoyenneCalculee(userId: string, maintenant: Date): Prom
     );
   } finally {
     await prisma.input.delete({ where: { id: depot.id } });
+  }
+}
+
+const SERIE_PERDUE = "verification-serie-perdue";
+const SERIE_TENUE = "verification-serie-tenue";
+
+/** Trop longue pour être vraie : elle serait la plus longue si elle comptait encore. */
+const LONGUEUR_PERDUE = 100_000;
+
+/**
+ * Deux comptes absents depuis le même jour. Un concept attendait le premier
+ * pendant le trou, rien n'attendait le second avant aujourd'hui.
+ */
+export async function casSeriesPerduesEcartees(maintenant: Date): Promise<void> {
+  const ids = [SERIE_PERDUE, SERIE_TENUE];
+  const ilYAJours = (jours: number) => new Date(maintenant.getTime() - jours * 24 * 60 * 60 * 1000);
+  const jourAbsent = jourLocal(ilYAJours(3), "Europe/Paris");
+  const creer = async (id: string, currentStreak: number, due: Date) => {
+    await prisma.user.create({
+      data: {
+        id,
+        email: `${id}@cairn.test`,
+        name: id,
+        emailVerified: true,
+        settings: { create: { timezone: "Europe/Paris" } },
+        stats: { create: { currentStreak, lastReviewedOn: jourEnDateUtc(jourAbsent) } },
+      },
+    });
+    await prisma.input.create({
+      data: {
+        userId: id,
+        sourceType: "TEXT",
+        rawContent: "Vérification des séries de l'administration.",
+        status: "READY",
+        atoms: {
+          create: {
+            userId: id,
+            concept: "Concept en attente",
+            due,
+            variants: {
+              create: {
+                format: "SHORT_ANSWER",
+                facet: "RECOGNITION",
+                question: "Question en attente ?",
+                answerKey: "Une réponse.",
+              },
+            },
+          },
+        },
+      },
+    });
+  };
+
+  await prisma.user.deleteMany({ where: { id: { in: ids } } });
+
+  try {
+    const avant = await lireLesComptes(maintenant);
+
+    await creer(SERIE_PERDUE, LONGUEUR_PERDUE, ilYAJours(2));
+    await creer(SERIE_TENUE, 9, maintenant);
+
+    const apres = await lireLesComptes(maintenant);
+    const inscrits = await lireLaListeDesComptes(maintenant);
+    const serieDe = (id: string) => inscrits.find((compte) => compte.id === id)?.serie;
+
+    noter(
+      "Administration — seule la série encore tenue s'ajoute aux séries en cours",
+      apres.seriesEnCours === avant.seriesEnCours + 1,
+      `${avant.seriesEnCours} puis ${apres.seriesEnCours}`,
+    );
+
+    noter(
+      "Administration — une série perdue n'est jamais la plus longue en cours",
+      apres.plusLongueSerieEnCours >= 9 && apres.plusLongueSerieEnCours < LONGUEUR_PERDUE,
+      `${apres.plusLongueSerieEnCours}`,
+    );
+
+    noter(
+      "Administration — la liste montre la même série que le compte lui-même",
+      serieDe(SERIE_PERDUE) === 0 &&
+        serieDe(SERIE_TENUE) === 9 &&
+        (await lireLaSerieEnCours(SERIE_PERDUE, maintenant)) === 0 &&
+        (await lireLaSerieEnCours(SERIE_TENUE, maintenant)) === 9,
+      `perdue ${serieDe(SERIE_PERDUE)}, tenue ${serieDe(SERIE_TENUE)}`,
+    );
+  } finally {
+    await prisma.user.deleteMany({ where: { id: { in: ids } } });
   }
 }
