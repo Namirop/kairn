@@ -156,6 +156,7 @@ async function main(): Promise<void> {
     await administration.casChiffresLisibles(maintenant);
     await administration.casJoursVidesMontres(maintenant);
     await administration.casMoyenneCalculee(utilisateur.id, maintenant);
+    await administration.casSeriesPerduesEcartees(maintenant);
     await entonnoir.casEntonnoirCompte(maintenant);
 
     // Les réglages en base l'emportent sur l'environnement : un reste oublié
