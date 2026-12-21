@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/client";
+import { lireLaSerieEnCours } from "@/lib/db/serie";
 
 /** Emporter ses données ou les effacer, sans condition ni délai. */
 
@@ -65,7 +66,6 @@ export async function exporterLeCompte(userId: string): Promise<CompteExporte | 
         select: {
           xp: true,
           level: true,
-          currentStreak: true,
           longestStreak: true,
           atomsConsolidated: true,
         },
@@ -74,6 +74,8 @@ export async function exporterLeCompte(userId: string): Promise<CompteExporte | 
   });
 
   if (!compte) return null;
+
+  const serie = compte.stats ? await lireLaSerieEnCours(userId, new Date()) : 0;
 
   const retours = await prisma.retour.findMany({
     where: { userId },
@@ -123,7 +125,7 @@ export async function exporterLeCompte(userId: string): Promise<CompteExporte | 
       ? {
           xp: compte.stats.xp,
           niveau: compte.stats.level,
-          serieEnCours: compte.stats.currentStreak,
+          serieEnCours: serie,
           plusLongueSerie: compte.stats.longestStreak,
           conceptsConsolides: compte.stats.atomsConsolidated,
         }

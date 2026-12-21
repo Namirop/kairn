@@ -4,11 +4,14 @@ import {
   avancementDuNiveau,
   progressionPourXp,
   serieApresPassage,
+  serieEnCours,
   unRendezVousManque,
   xpDuNiveau,
   xpDuPassage,
   XP_DU_PREMIER_PALIER,
 } from "./progression";
+import { jourLocal } from "./jour-local";
+import { unFuseau, unInstant } from "./jour-local.test";
 
 describe("xpDuPassage", () => {
   it("donne une unité pour être venu, quel que soit le résultat", () => {
@@ -220,6 +223,67 @@ describe("unRendezVousManque", () => {
         },
       ),
       { numRuns: 200 },
+    );
+  });
+});
+
+describe("serieEnCours", () => {
+  it("est nulle pour qui n'a jamais révisé", () => {
+    expect(
+      serieEnCours(new Date("2026-03-10T12:00:00Z"), {
+        timezone: "UTC",
+        currentStreak: 3,
+        dernierJourRevise: null,
+        echeances: [],
+      }),
+    ).toBe(0);
+  });
+
+  it("garde le compte écrit quand la journée est faite", () => {
+    fc.assert(
+      fc.property(unInstant, unFuseau, fc.nat({ max: 400 }), (instant, timezone, currentStreak) => {
+        const compte = {
+          timezone,
+          currentStreak,
+          dernierJourRevise: jourLocal(instant, timezone),
+          echeances: [new Date(0)],
+        };
+
+        return serieEnCours(instant, compte) === currentStreak;
+      }),
+      { numRuns: 300 },
+    );
+  });
+
+  it("annonce ce que le passage suivant écrira, moins le jour qu'il ajoute", () => {
+    const unJour = 24 * 60 * 60 * 1000;
+
+    fc.assert(
+      fc.property(
+        unInstant,
+        unFuseau,
+        fc.integer({ min: 1, max: 400 }),
+        fc.integer({ min: 1, max: 10 }),
+        fc.array(fc.integer({ min: -12, max: 2 }), { maxLength: 6 }),
+        (instant, timezone, currentStreak, absence, decalages) => {
+          const jour = jourLocal(instant, timezone);
+          const dernier = jourLocal(new Date(instant.getTime() - absence * unJour), timezone);
+          fc.pre(dernier < jour);
+
+          const echeances = decalages.map((n) => new Date(instant.getTime() + n * unJour));
+          const manque = unRendezVousManque(
+            echeances.map((echeance) => jourLocal(echeance, timezone)),
+            dernier,
+            jour,
+          );
+          const compte = { timezone, currentStreak, dernierJourRevise: dernier, echeances };
+
+          expect(serieEnCours(instant, compte) + 1).toBe(
+            serieApresPassage(dernier, jour, currentStreak, manque),
+          );
+        },
+      ),
+      { numRuns: 500 },
     );
   });
 });

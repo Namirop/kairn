@@ -269,8 +269,11 @@ Deux emails partent de cette route, et chacun a son réglage par compte. Le rapp
 quotidien ne part que s'il y a au moins un concept dû : à zéro il n'a rien à dire,
 et un message quotidien qui annonce régulièrement qu'il n'y a rien à faire est un
 message qu'on apprend à ne plus ouvrir. L'alerte de série ne part que si une série
-est en cours, que rien n'a été revu dans la journée locale et qu'il reste quelque
-chose à faire — la plupart des jours, elle ne part pas.
+est encore en cours, que rien n'a été revu dans la journée locale et qu'il reste
+quelque chose à faire — la plupart des jours, elle ne part pas. Une série est perdue
+dès qu'un jour a été sauté alors qu'un concept attendait : l'alerte se tait alors
+jusqu'à la prochaine révision, même si `UserStats.currentStreak` garde l'ancien
+compte jusque-là.
 
 Les deux sont idempotents par compte, par type et par jour local : `EmailDelivery`
 est consultée avant l'envoi et écrite après. Un passage rejoué à la même heure

@@ -8,7 +8,8 @@ import { SessionDeRevision } from "@/components/revision/session-de-revision";
 import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { lireSessionDuJour } from "@/lib/db/session-du-jour";
-import { trouverLesCompteurs, lireReglages } from "@/lib/db/reglages-du-compte";
+import { lireReglages } from "@/lib/db/reglages-du-compte";
+import { lireLaSerieEnCours } from "@/lib/db/serie";
 import { prochainRappel } from "@/lib/domain/prochain-rappel";
 import { langueDeLaRequete } from "@/lib/i18n/langue-de-la-requete";
 import { ETIQUETTE_INTL } from "@/lib/i18n/langues";
@@ -28,10 +29,10 @@ export default async function PageReviser() {
   if (!utilisateur) redirect(ROUTES.connexion);
 
   const maintenant = new Date();
-  const [session, reglages, compteurs] = await Promise.all([
+  const [session, reglages, serie] = await Promise.all([
     lireSessionDuJour(utilisateur.id, maintenant),
     lireReglages(utilisateur.id),
-    trouverLesCompteurs(utilisateur.id),
+    lireLaSerieEnCours(utilisateur.id, maintenant),
   ]);
 
   // Sans rappel actif, annoncer une heure promettrait un email qui ne part pas.
@@ -59,7 +60,7 @@ export default async function PageReviser() {
         </PileDePanneaux>
       }
       jour={jourDeLaSession(maintenant, session.fuseau, ETIQUETTE_INTL[await langueDeLaRequete()])}
-      serie={compteurs?.currentStreak ?? 0}
+      serie={serie}
       rappel={
         rappelActif ? prochainRappel(maintenant, reglages.dailyReminderHour, session.fuseau) : null
       }
