@@ -7,6 +7,15 @@
 /** `--surface-papier`. */
 export const PAPIER = "#eef5f7";
 
+/** `--surface-craie`. */
+export const CRAIE = "#ebe8e1";
+
+/** `--ciel-zenith`. */
+export const CIEL = "#163f96";
+
+/** `--surface-feuille`. */
+export const FEUILLE = "#fffefc";
+
 /** `--stone-900`, `--stone-800`, `--stone-700`. */
 export const PIERRES_SOMBRES = ["#0d2236", "#143049", "#1f4360"] as const;
 

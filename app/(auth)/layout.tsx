@@ -1,4 +1,9 @@
+import type { Viewport } from "next";
 import { CoquilleSansNavigation } from "@/components/coquille/coquille-sans-navigation";
+import { CRAIE } from "@/lib/design/couleurs-hors-css";
+
+/** Sans en-tête, la barre d'état du téléphone touche le sol de l'écran. */
+export const viewport: Viewport = { themeColor: CRAIE };
 
 /**
  * Coquille des écrans d'entrée : celle de l'application, sans navigation. On

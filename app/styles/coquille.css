@@ -30,6 +30,56 @@
 }
 
 /*
+  Le fond que l'iPhone découvre quand on tire la page au-delà de son bout : celui
+  de `body`, pas celui de la coquille. Il reprend donc le sol de l'écran en vue,
+  la craie sur téléphone, le cadre de roche sur bureau.
+*/
+body:has([data-sol="craie"]) {
+  background-color: var(--surface-craie);
+}
+
+@media (min-width: 48rem) {
+  body:has([data-sol="craie"]) {
+    background-color: var(--surface-roche);
+  }
+}
+
+/* Le site public n'a pas de cadre de roche : la craie va d'un bord à l'autre. */
+body:has([data-sol="site"]) {
+  background-color: var(--surface-craie);
+}
+
+/*
+  L'accueil va du ciel à la roche, et `body` n'a qu'une couleur : elle sert le
+  bas, et le ciel se prolonge au-dessus de la page, hors de ce qui défile.
+*/
+body:has(.ciel) {
+  background-color: var(--surface-roche);
+}
+
+body:has(.ciel) [data-sol="site"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 100dvh;
+  background: var(--ombre-du-versant), var(--ciel-zenith);
+}
+
+/*
+  L'en-tête descend avec la page qu'on tire vers le bas. Prolongé au-dessus de
+  lui-même, il reste accroché au bord de l'écran au lieu de flotter.
+*/
+[data-coquille="en-tete"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 100dvh;
+  background-color: inherit;
+}
+
+/*
   Une session prend l'écran, et la coquille (rail et en-tête) se retire : c'est
   le seul moment où l'on ne navigue pas. La sortie est « Arrêter là », dans la
   scène. Sur téléphone, la barre basse reste : c'est la seule navigation de

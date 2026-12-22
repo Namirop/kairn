@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { redirect } from "next/navigation";
 import { AccordFuseau } from "@/components/compte/accord-fuseau";
 import { BarreBasse } from "@/components/coquille/barre-basse";
@@ -8,6 +9,10 @@ import { estAdministrateur } from "@/lib/auth/admin";
 import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { lireFuseauUtilisateur } from "@/lib/db/reglages-du-compte";
+import { FEUILLE } from "@/lib/design/couleurs-hors-css";
+
+/** La barre d'état du téléphone prolonge l'en-tête, posé juste dessous. */
+export const viewport: Viewport = { themeColor: FEUILLE };
 
 /** `proxy.ts` n'a regardé que le cookie ; ici la session est vérifiée pour de bon. */
 export default async function CoquilleApplication({ children }: { children: React.ReactNode }) {
@@ -25,7 +30,10 @@ export default async function CoquilleApplication({ children }: { children: Reac
       {/* Sur téléphone, la page défile avec la fenêtre. Sur bureau, l'écran
           entier est un cadre fixe : la feuille garde ses quatre coins en vue,
           comme un écran dans son boîtier, et c'est son contenu qui défile. */}
-      <div className="bg-surface-craie md:bg-surface-roche flex min-h-dvh flex-col md:h-dvh md:overflow-hidden">
+      <div
+        data-sol="craie"
+        className="bg-surface-craie md:bg-surface-roche flex min-h-dvh flex-col md:h-dvh md:overflow-hidden"
+      >
         {/* Le cadre de roche : le rail s'y pose sans fond propre. `data-surface`
             lui donne la lumière de la roche. */}
         <div
