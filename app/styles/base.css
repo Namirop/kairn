@@ -84,6 +84,11 @@
     font-family: var(--police-texte), ui-sans-serif, system-ui, sans-serif;
     font-size: var(--t-corps);
     line-height: 1.55;
+    /* Une adresse ou un type collé n'a aucune espace où se couper. `break-word`
+       et non `anywhere` : celui-ci laisserait un tableau ou une étiquette se
+       réduire à une lettre par ligne. Une grille a donc besoin de `grid-cols-1`,
+       et un élément de rangée de `min-w-0`, pour ne pas s'élargir au mot. */
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
   }
 

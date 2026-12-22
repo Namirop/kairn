@@ -88,7 +88,7 @@ export function ReponseFermee({
               <kbd aria-hidden className="touche-de-note shrink-0">
                 {TOUCHES[rang]}
               </kbd>
-              <span className="text-corps">
+              <span className="text-corps min-w-0">
                 <TexteTechnique>{option}</TexteTechnique>
               </span>
               {repondu ? <span className="sr-only">{marque ? t(marque) : ""}</span> : null}

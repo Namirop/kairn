@@ -65,7 +65,7 @@ export default async function PageDepot({ params }: { params: Promise<{ id: stri
         {/* Le chapeau : ce que le dépôt a donné, en titre, et à sa droite ce
             que ça change à la journée. Centré sur téléphone, où il est seul
             dans la largeur, comme le compteur de l'accueil. */}
-        <div className="gap-pas-6 lg:gap-pas-8 grid lg:grid-cols-12 lg:items-end">
+        <div className="gap-pas-6 lg:gap-pas-8 grid grid-cols-1 lg:grid-cols-12 lg:items-end">
           <div className="max-md:flex max-md:flex-col max-md:items-center max-md:text-center lg:col-span-7">
             <Link
               href={ROUTES.depots}
@@ -116,7 +116,7 @@ export default async function PageDepot({ params }: { params: Promise<{ id: stri
         {/* Deux colonnes sur grand écran : le texte déposé, qui reste sous les
             yeux pendant qu'on parcourt ce qu'on en a tiré. L'ordre du document
             est celui du téléphone : le texte d'abord, puis les concepts. */}
-        <div className="mt-pas-12 gap-pas-8 grid lg:grid-cols-12 lg:items-start">
+        <div className="mt-pas-12 gap-pas-8 grid grid-cols-1 lg:grid-cols-12 lg:items-start">
           {texte ? (
             <section
               aria-labelledby="titre-texte"
