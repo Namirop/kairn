@@ -3,7 +3,7 @@ import type { ConceptPose } from "./contenus";
 /**
  * Ce qu'un vrai dépôt finit toujours par contenir et qu'un exemple soigné ne
  * montre jamais : mots insécables, code, syntaxe brute, textes démesurés ou d'un
- * mot. Une question par concept : la session les sert toutes, chacune à son format.
+ * mot. Une question par concept, sauf secours : la session les sert toutes, chacune à son format.
  */
 
 const ADRESSE_SANS_COUPURE =
@@ -21,6 +21,13 @@ export const CONCEPTS_PIEGES: readonly ConceptPose[] = [
       format: "CODE",
       question: "Un programme exécute `writeFileSync(",
       answerKey: "Il attend la fin de l'écriture avant de passer à la suite.",
+    },
+    // La question coupée doit s'effacer devant celle-ci, sans perdre le concept.
+    secours: {
+      format: "TRUE_FALSE",
+      question: "`writeFileSync` rend la main avant la fin de l'écriture.",
+      answerKey: "Non : le programme attend.",
+      payload: { expected: false },
     },
   },
   {

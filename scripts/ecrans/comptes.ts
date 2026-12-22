@@ -33,7 +33,7 @@ export async function deposerDesConcepts(
     select: { id: true },
   });
 
-  for (const { concept, tags, question } of concepts) {
+  for (const { concept, tags, question, secours } of concepts) {
     await prisma.atom.create({
       data: {
         inputId,
@@ -52,7 +52,12 @@ export async function deposerDesConcepts(
               lastReview: new Date(echeance.getTime() - 9 * JOUR_MS),
             }
           : {}),
-        variants: { create: { facet: "RECOGNITION", ...question } },
+        variants: {
+          create: [question, ...(secours ? [secours] : [])].map((posee) => ({
+            facet: "RECOGNITION" as const,
+            ...posee,
+          })),
+        },
       },
     });
   }

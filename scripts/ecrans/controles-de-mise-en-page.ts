@@ -52,12 +52,18 @@ export function chercherLesDebordements(): Constat[] {
 
 export function chercherLesTextesCoupes(): Constat[] {
   return textesAffiches().flatMap(({ element, cadres }) => {
+    // Les lignes au-delà des points de suspension gardent un cadre, mais ne se
+    // voient pas : un ancêtre qui les rogne ne coupe rien.
+    if (lignee(element).some((ancetre) => getComputedStyle(ancetre).webkitLineClamp !== "none")) {
+      return [];
+    }
+
     const rogneur = ligneeSansDefiler(element).find((ancetre) => {
       const style = getComputedStyle(ancetre);
 
       if (!/hidden|clip/.test(`${style.overflowX} ${style.overflowY}`)) return false;
       // Une coupe annoncée par des points de suspension est voulue.
-      if (style.textOverflow === "ellipsis" || style.webkitLineClamp !== "none") return false;
+      if (style.textOverflow === "ellipsis") return false;
 
       const bord = ancetre.getBoundingClientRect();
 
@@ -129,6 +135,10 @@ export function chercherCeQuiDepasseDeSaCarte(): Constat[] {
 /** Ce que l'iPhone découvre en tirant la page : le fond de `body`, sous le sol de l'écran. */
 export function comparerLesFonds(): Constat[] {
   const page = fondSous(document.body) ?? { r: 255, v: 255, b: 255, a: 1 };
+  // L'accueil prolonge son ciel par un bloc posé au-dessus de la page. Un dégradé
+  // ne se compare pas à une couleur : on vérifie seulement que ce bloc est peint.
+  const site = document.querySelector('[data-sol="site"]');
+  const ciel = site ? lireLaCouleur(getComputedStyle(site, "::before").backgroundColor) : null;
   const defile = zoneQuiDefile();
   const constats: Constat[] = [];
 
@@ -145,7 +155,7 @@ export function comparerLesFonds(): Constat[] {
       .map((element) => fondSous(element))
       .find((couleur) => couleur !== null);
 
-    if (!sol) continue;
+    if (!sol || (bord === "haut" && ciel && ciel.a > 0)) continue;
 
     const ecart = Math.abs(sol.r - page.r) + Math.abs(sol.v - page.v) + Math.abs(sol.b - page.b);
 

@@ -11,7 +11,13 @@ export type QuestionPosee = {
   payload?: { [cle: string]: string | number | boolean | string[] };
 };
 
-export type ConceptPose = { concept: string; tags: string[]; question: QuestionPosee };
+export type ConceptPose = {
+  concept: string;
+  tags: string[];
+  question: QuestionPosee;
+  /** Une seconde question saine, quand la première est cassée exprès. */
+  secours?: QuestionPosee;
+};
 
 type VariantFige = (typeof fige)["depots"][number]["concepts"][number]["variants"][number];
 
