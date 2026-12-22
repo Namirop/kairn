@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db/client";
 import { demanderDesQuestions } from "@/lib/db/demande-de-questions";
+import { PASSAGES_DE_SESSION } from "@/lib/db/passages-de-session";
 import { recompterLesPierres } from "@/lib/db/pierres-du-cairn";
 import { retirerQuestions } from "@/lib/db/variants";
 import { compterReussitesConsecutives, etatApresRevision } from "@/lib/domain/etat-maitrise";
@@ -91,7 +92,7 @@ export async function desarchiverConcept(
     where: { id: atomId, userId, archivedByUser: true },
     select: {
       scheduledDays: true,
-      reviews: { orderBy: { reviewedAt: "desc" }, take: 10, select: { rating: true } },
+      reviews: { ...PASSAGES_DE_SESSION, take: 10, select: { rating: true } },
     },
   });
 
