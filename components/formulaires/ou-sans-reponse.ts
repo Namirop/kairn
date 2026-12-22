@@ -11,7 +11,7 @@ export async function ouSansReponse<T, const R>(appel: Promise<T>, repli: R): Pr
   } catch (erreur) {
     // Une redirection demandée par l'action arrive aussi par un rejet.
     unstable_rethrow(erreur);
-    console.error("Une action est restée sans réponse", erreur);
+    console.warn("Une action est restée sans réponse", erreur);
 
     return repli;
   }
