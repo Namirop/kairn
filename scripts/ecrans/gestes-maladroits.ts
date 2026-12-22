@@ -130,18 +130,39 @@ const GESTES_MALADROITS: readonly GesteMaladroit[] = [
   },
   {
     nom: "reseau-coupe-au-depot",
-    regle: "Sans réseau, le texte à déposer reste à l'écran",
+    regle: "Sans réseau, le texte à déposer reste à l'écran, et repart avec son image",
     chemin: ROUTES.depotNouveau,
     faire: async ({ page, contexte }) => {
-      await page.locator("textarea#texte").fill(PHRASE.repeat(4));
-      await contexte.setOffline(true);
-      await page.locator("button[type='submit']").click();
-      await page.waitForTimeout(3000);
       const champ = page.locator("textarea#texte");
 
-      return (await champ.count()) > 0 && (await champ.inputValue()).startsWith("Le lichen")
-        ? null
-        : "le texte a disparu";
+      await champ.fill(PHRASE.repeat(4));
+      await page.locator("input#image").setInputFiles({
+        name: "capture.png",
+        mimeType: "image/png",
+        buffer: await page.screenshot(),
+      });
+      await page.waitForTimeout(1500);
+      await contexte.setOffline(true);
+      await page.locator("button[type='submit']").click();
+      await page.waitForTimeout(2500);
+
+      if ((await champ.count()) === 0 || !(await champ.inputValue()).startsWith("Le lichen")) {
+        return "le texte a disparu";
+      }
+
+      const image = await page
+        .locator("input#image")
+        .evaluate((element) => (element instanceof HTMLInputElement ? element.files?.length : 0));
+
+      if (image !== 1) return "l'image jointe a disparu";
+
+      await contexte.setOffline(false);
+      await page.locator("button[type='submit']").click();
+
+      return page.waitForURL(/\/depots\/(?!nouveau)/, { timeout: 8000 }).then(
+        () => null,
+        () => "le dépôt ne repart pas",
+      );
     },
   },
   {
