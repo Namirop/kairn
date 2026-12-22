@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/client";
+import { travauxDifferes } from "@/lib/db/depot-detaille";
 import type { InputSourceType } from "@/lib/db/types";
 import { apercuDeProse } from "@/lib/domain/apercu-de-prose";
 import { etatDuDepot, type EtatDepot } from "@/lib/domain/etat-depot";
@@ -31,11 +32,13 @@ export async function listerDepots(userId: string, limite = 50): Promise<DepotLi
       createdAt: true,
       jobs: {
         where: { status: { in: ["QUEUED", "RUNNING"] } },
-        select: { kind: true },
+        select: { kind: true, notBefore: true },
       },
       _count: { select: { atoms: true } },
     },
   });
+
+  const maintenant = new Date();
 
   return lignes.map((ligne) => ({
     id: ligne.id,
@@ -45,7 +48,7 @@ export async function listerDepots(userId: string, limite = 50): Promise<DepotLi
     sourceType: ligne.sourceType,
     etat: etatDuDepot({
       status: ligne.status,
-      travaux: ligne.jobs,
+      travaux: travauxDifferes(ligne.jobs, maintenant),
       concepts: ligne._count.atoms,
     }),
     motif: ligne.failureReason,

@@ -10,7 +10,7 @@ export const liste: Messages["depots"]["liste"] = {
 export const depot: Messages["depots"]["depot"] = {
   metaTitre: "Drop",
   retour: "Back to drops",
-  titre: "{nombre, plural, one {# concept} other {# concepts}}",
+  titre: "{nombre, plural, =0 {Your drop} one {# concept} other {# concepts}}",
   depose: "Dropped in {quand}",
   ceQueTuAsDepose: "What you dropped in",
   consigneEcartait:
@@ -43,7 +43,7 @@ export const depot: Messages["depots"]["depot"] = {
     unInstant: "One moment",
     redecouper: "Split again",
     explication:
-      "Splitting again runs a new extraction on the same text, and uses up one of today's drops.",
+      "Splitting again runs a new extraction on the same text, and counts toward this month's limit like a drop.",
   },
   vide: {
     rejete: {

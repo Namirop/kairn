@@ -42,8 +42,37 @@ describe("apercuDeProse", () => {
     expect(apercuDeProse("Le dossier `android/` sert d'hôte.", 220)).toContain("`android/`");
   });
 
-  it("coupe à la longueur demandée", () => {
-    expect(apercuDeProse("## Un titre assez long pour dépasser", 12)).toBe("Un titre ass");
+  it("coupe entre deux mots, et le dit", () => {
+    expect(apercuDeProse("## Un titre assez long pour dépasser", 12)).toBe("Un titre…");
+  });
+
+  it("garde le dernier mot quand il tombe juste", () => {
+    expect(apercuDeProse("Un titre assez long", 9)).toBe("Un titre…");
+  });
+
+  it("ne laisse ni guillemet, ni séparateur, ni accent grave ouvert", () => {
+    expect(apercuDeProse("O'Brien, dans « 1984 », ment", 17)).toBe("O'Brien, dans…");
+    expect(apercuDeProse("- une\n- deux", 7)).toBe("une…");
+    expect(apercuDeProse("Le dossier `mon projet android` sert", 24)).toBe("Le dossier…");
+  });
+
+  it("coupe une adresse plus longue que la place", () => {
+    expect(apercuDeProse("https://exemple.org/documentation", 12)).toBe("https://exe…");
+  });
+
+  /** La règle du découpage : un extrait est un début du texte, à un mot entier près. */
+  it("ne coupe jamais un mot quand une espace le permet", () => {
+    fc.assert(
+      fc.property(
+        fc.array(fc.stringMatching(/^[a-z]{1,9}$/), { minLength: 1, maxLength: 40 }),
+        fc.integer({ min: 12, max: 80 }),
+        (mots, longueur) => {
+          const extrait = apercuDeProse(mots.join(" "), longueur).replace(/…$/, "").split(" ");
+
+          expect(extrait).toEqual(mots.slice(0, extrait.length));
+        },
+      ),
+    );
   });
 
   it("ne rend rien d'un dépôt vide", () => {

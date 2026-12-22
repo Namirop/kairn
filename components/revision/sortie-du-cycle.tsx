@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { annulerMaitriseAction } from "@/app/(app)/depots/actions";
 import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import { Button } from "@/components/ui/button";
+import { TexteTechnique } from "@/components/typographie/texte-technique";
 
 /**
  * Le rattrapage d'un « je maîtrise ça » : le mauvais clic le plus probable est
@@ -60,7 +61,9 @@ export function SortiDuCycle({
       </div>
 
       {/* Plus d'une ligne, et la bande chasse la question. */}
-      <p className="text-petit line-clamp-1 max-w-4xl text-stone-500">{concept.concept}</p>
+      <p className="text-petit line-clamp-1 max-w-4xl text-stone-500">
+        <TexteTechnique>{concept.concept}</TexteTechnique>
+      </p>
     </div>
   );
 }

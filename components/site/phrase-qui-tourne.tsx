@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { EtapeDeLAttente } from "@/lib/domain/catalogue-dattente";
 import { phraseDattente, RELEVE_MS } from "@/lib/domain/phrases-dattente";
+import { tirageDe } from "@/lib/domain/tirage-deterministe";
 import { useLangue } from "@/lib/i18n/use-langue";
 import { cn } from "@/lib/fusion-des-classes";
 
@@ -19,10 +20,13 @@ import { cn } from "@/lib/fusion-des-classes";
  * montage, varie la séquence d'un dépôt à l'autre. Le minuteur bat à la relève,
  * jamais plus vite, pour qu'un changement de palier ne remplace pas une phrase
  * une seconde après son apparition.
+ *
+ * `graine` est obligatoire dès que l'écran se rend au serveur : tirée deux fois,
+ * la phrase différerait entre le serveur et le navigateur.
  */
-export function usePhraseQuiTourne(etape: EtapeDeLAttente): string {
+export function usePhraseQuiTourne(etape: EtapeDeLAttente, graine?: string): string {
   const langue = useLangue();
-  const [tirage] = useState(() => Math.random());
+  const [tirage] = useState(() => (graine ? tirageDe(graine)() : Math.random()));
   const [ecoule, setEcoule] = useState(0);
 
   useEffect(() => {

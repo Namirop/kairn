@@ -9,7 +9,8 @@ export const liste = {
 export const depot = {
   metaTitre: "Dépôt",
   retour: "Retour aux dépôts",
-  titre: "{nombre, plural, one {# concept} other {# concepts}}",
+  /** Sans concept, le badge dit pourquoi : « 0 concept » passerait pour un résultat. */
+  titre: "{nombre, plural, =0 {Ton dépôt} one {# concept} other {# concepts}}",
   /** `quand` vient de `temps.anciennete`. */
   depose: "Déposé {quand}",
   ceQueTuAsDepose: "Ce que tu as déposé",
@@ -43,7 +44,7 @@ export const depot = {
     unInstant: "Un instant",
     redecouper: "Redécouper",
     explication:
-      "Redécouper relance une extraction sur le même texte, et prend une place de la journée comme un dépôt.",
+      "Redécouper relance une extraction sur le même texte, et compte dans ta limite du mois comme un dépôt.",
   },
   /** Voir `components/depots/vide-du-depot.tsx`. */
   vide: {
