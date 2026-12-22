@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Link } from "@/components/coquille/lien";
 import { ROUTES } from "@/lib/auth/routes";
 import { PLAFOND_SESSION } from "@/lib/domain/selection-session";
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/components/coquille/lien";
 import { Marque } from "@/components/coquille/marque";
 import { BoutonGoogle } from "@/components/compte/bouton-google";
 import { FormulaireConnexion } from "@/components/compte/formulaire-connexion";

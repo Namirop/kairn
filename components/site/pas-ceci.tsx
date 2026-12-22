@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { SilhouetteDeCairn } from "@/components/cairn/silhouette-de-cairn";
+import { Link } from "@/components/coquille/lien";
 import { PierreDuPoint } from "@/components/coquille/mot-de-marque";
 import { Panneau } from "@/components/coquille/panneau";
 import { Apparition, Temps } from "@/components/site/apparition";

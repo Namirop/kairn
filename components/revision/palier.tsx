@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { Link } from "@/components/coquille/lien";
 import { Button } from "@/components/ui/button";
 
 /**

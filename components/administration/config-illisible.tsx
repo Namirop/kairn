@@ -1,5 +1,5 @@
 // i18n-ignore-fichier — outil de l'administrateur, qui reste en français par décision du 08/10/2026.
-import Link from "next/link";
+import { Link } from "@/components/coquille/lien";
 import { ROUTES } from "@/lib/auth/routes";
 
 /** Le motif tel quel : variable et valeur reçue, qu'une reformulation perdrait. */

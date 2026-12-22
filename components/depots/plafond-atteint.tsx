@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { BlocDetache } from "@/components/coquille/bloc-detache";
+import { Link } from "@/components/coquille/lien";
 import { ListeDattente } from "@/components/depots/liste-dattente";
 import { ROUTES } from "@/lib/auth/routes";
 import { PLAFOND_PAYANT } from "@/lib/domain/plafond-du-plan";

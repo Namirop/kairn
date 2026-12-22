@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Cairn } from "@/components/cairn/cairn";
+import { Link } from "@/components/coquille/lien";
 import { Apparition, Temps } from "@/components/site/apparition";
 import { PorteDeSortie } from "@/components/site/porte-de-sortie";
 import { Button } from "@/components/ui/button";

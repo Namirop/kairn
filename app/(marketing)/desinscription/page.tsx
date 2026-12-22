@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { FormulaireDesinscription } from "@/components/compte/formulaire-desinscription";
 import { PierreAVenir } from "@/components/cairn/pierre-a-venir";
+import { Link } from "@/components/coquille/lien";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
 import { Button } from "@/components/ui/button";

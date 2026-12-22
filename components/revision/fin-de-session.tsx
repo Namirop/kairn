@@ -1,10 +1,10 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { compterDemainAction, relireLeTableauAction } from "@/app/(app)/reviser/actions";
+import { Link } from "@/components/coquille/lien";
 import { ENTRAINEMENT_LIBRE } from "@/components/revision/entrainement-libre";
 import { heureLue } from "@/components/revision/heure-lue";
 import { Palier } from "@/components/revision/palier";
