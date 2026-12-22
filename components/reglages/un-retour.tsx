@@ -1,11 +1,12 @@
 "use client";
 
-import { useActionState, useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { envoyerUnRetourAction, type EtatDuRetour } from "@/app/(app)/reglages/retour-action";
 import { ChoixDuSujet } from "@/components/reglages/choix-du-sujet";
 import { Button } from "@/components/ui/button";
 import { ChampDePieceJointe } from "@/components/formulaires/champ-de-piece-jointe";
+import { envoyerSansVider, useEnvoi } from "@/components/formulaires/use-envoi";
 import { Input } from "@/components/ui/input";
 import type { SujetDeRetour } from "@/lib/db/types";
 import { MESSAGE_MAX } from "@/lib/domain/retour-sur-le-produit";
@@ -21,10 +22,7 @@ function sansAbonnement(): () => void {
 }
 
 export function UnRetour() {
-  const [etat, envoyer, enCours] = useActionState<EtatDuRetour, FormData>(
-    envoyerUnRetourAction,
-    {},
-  );
+  const [etat, envoyer, enCours] = useEnvoi<EtatDuRetour>(envoyerUnRetourAction, {});
 
   const [sujet, setSujet] = useState<SujetDeRetour>("COMPORTEMENT");
   const [capture, setCapture] = useState<string | null>(null);
@@ -64,7 +62,7 @@ export function UnRetour() {
   }
 
   return (
-    <form action={envoyer} className="gap-pas-4 flex flex-col">
+    <form action={envoyer} onSubmit={envoyerSansVider(envoyer)} className="gap-pas-4 flex flex-col">
       <ChoixDuSujet choisi={sujet} onChoisir={setSujet} fige={enCours} />
 
       <div>

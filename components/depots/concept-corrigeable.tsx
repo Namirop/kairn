@@ -11,6 +11,7 @@ import {
 } from "@/app/(app)/depots/actions";
 import { BlocDetache } from "@/components/coquille/bloc-detache";
 import { SuppressionEnDeuxTemps } from "@/components/depots/suppression-en-deux-temps";
+import { FormulaireDeGeste } from "@/components/formulaires/formulaire-de-geste";
 import { CheminDeThemes } from "@/components/typographie/chemin-de-themes";
 import { TexteRiche } from "@/components/typographie/texte-riche";
 import { Badge } from "@/components/ui/badge";
@@ -60,6 +61,7 @@ export function ConceptCorrigeable({
   const t = useTranslations("depots.concept");
   const [edition, setEdition] = useState(false);
   const [texte, setTexte] = useState(concept.concept);
+  const champs = { atomId: concept.id, inputId };
 
   return (
     // Le dégagement de l'ancre vaut la barre collante du haut, qui sinon
@@ -69,9 +71,11 @@ export function ConceptCorrigeable({
       className="p-pas-6 md:p-pas-8 rounded-carte bg-surface-feuille scroll-mt-20 shadow-(--profondeur-carte) md:scroll-mt-24"
     >
       {edition ? (
-        <form action={modifierConceptAction} className="gap-pas-3 flex flex-col">
-          <input type="hidden" name="atomId" value={concept.id} />
-          <input type="hidden" name="inputId" value={inputId} />
+        <FormulaireDeGeste
+          action={modifierConceptAction}
+          champs={champs}
+          className="gap-pas-3 flex flex-col"
+        >
           <label htmlFor={`concept-${concept.id}`} className="sr-only">
             {t("reecrire")}
           </label>
@@ -93,7 +97,7 @@ export function ConceptCorrigeable({
               {t("annuler")}
             </Button>
           </div>
-        </form>
+        </FormulaireDeGeste>
       ) : (
         <>
           <div className="gap-pas-3 flex flex-wrap items-start justify-between">
@@ -122,13 +126,11 @@ export function ConceptCorrigeable({
           {concept.archivedByUser ? (
             <div className="mt-pas-4 gap-pas-3 flex flex-wrap items-center">
               <p className="text-petit text-stone-500">{t("declareSu")}</p>
-              <form action={desarchiverConceptAction}>
-                <input type="hidden" name="atomId" value={concept.id} />
-                <input type="hidden" name="inputId" value={inputId} />
+              <FormulaireDeGeste action={desarchiverConceptAction} champs={champs}>
                 <Button type="submit" size="sm" variant="outline">
                   {t("remettreEnRevision")}
                 </Button>
-              </form>
+              </FormulaireDeGeste>
             </div>
           ) : null}
 
@@ -140,7 +142,7 @@ export function ConceptCorrigeable({
             className="mt-pas-6 pt-pas-4 border-t border-stone-900/8"
             gauche={concept.uncertain ? null : <Questions nombre={concept.questions} />}
             action={supprimerConceptAction}
-            champs={{ atomId: concept.id, inputId }}
+            champs={champs}
             declencheur={t("supprimer")}
             confirmation={t("supprimerCeConcept")}
             consequence={t("consequence")}
@@ -148,13 +150,11 @@ export function ConceptCorrigeable({
             avant={
               <>
                 {concept.uncertain ? (
-                  <form action={confirmerConceptAction}>
-                    <input type="hidden" name="atomId" value={concept.id} />
-                    <input type="hidden" name="inputId" value={inputId} />
+                  <FormulaireDeGeste action={confirmerConceptAction} champs={champs}>
                     <Button type="submit" size="sm" variant="outline">
                       {t("garderTelQuel")}
                     </Button>
-                  </form>
+                  </FormulaireDeGeste>
                 ) : null}
 
                 <Button type="button" size="sm" variant="outline" onClick={() => setEdition(true)}>

@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { deposerAction, type EtatDepot } from "@/app/(app)/depots/actions";
 import { BoutonDeConsigne, ChampDeConsigne } from "@/components/depots/consigne-du-depot";
 import { ExemplesDeDepot } from "@/components/depots/exemples-de-depot";
 import { PieceJointe } from "@/components/depots/piece-jointe";
 import { useCaptureDuDepot } from "@/components/depots/use-capture-du-depot";
+import { envoyerSansVider, useEnvoi } from "@/components/formulaires/use-envoi";
 import { Button } from "@/components/ui/button";
 import {
   CARACTERES_MAXIMUM,
@@ -23,15 +24,13 @@ import {
 /** Avant, le compteur n'apprend rien à personne. */
 const SEUIL_COMPTEUR = Math.floor(CARACTERES_MAXIMUM * 0.75);
 
-/** Un refus à la fois, celui du serveur d'abord ; mêmes phrases que lui. */
+/** Ce qui se refuse avant l'envoi, avec les phrases du serveur. */
 function refusDuFormulaire(
   t: TraduireLesRefus,
-  erreur: string | undefined,
   capture: File | null,
   texte: string,
   consigne: string,
 ) {
-  if (erreur) return erreur;
   if (capture && capture.size > TAILLE_MAXIMALE_OCTETS) return t("imageTropLourde");
   if (texte.length > CARACTERES_MAXIMUM) {
     return t("texteTropLong", { caracteres: texte.length, maximum: CARACTERES_MAXIMUM });
@@ -61,17 +60,24 @@ export function FormulaireDepot({
 }) {
   const t = useTranslations("depots.formulaire");
   const tRefus = useTranslations("depots.refus");
-  const [etat, action, enCours] = useActionState<EtatDepot, FormData>(deposerAction, {});
+  const [etat, action, enCours] = useEnvoi<EtatDepot>(deposerAction, {});
   const [texte, setTexte] = useState("");
   const [consigne, setConsigne] = useState("");
   const [consigneOuverte, setConsigneOuverte] = useState(false);
   const [lienSeul, setLienSeul] = useState(false);
   const { capture, preparation, choisirLaCapture } = useCaptureDuDepot({ setTexte, setLienSeul });
 
-  const refus = refusDuFormulaire(tRefus, etat.erreur, capture, texte, consigne);
+  const refus = refusDuFormulaire(tRefus, capture, texte, consigne);
+  // Seul le refus local bloque l'envoi : celui du serveur doit pouvoir se retenter.
+  const affiche = refus ?? etat.erreur;
 
   return (
-    <form action={action} noValidate className="gap-pas-4 flex max-w-3xl flex-col">
+    <form
+      action={action}
+      onSubmit={envoyerSansVider(action)}
+      noValidate
+      className="gap-pas-4 flex max-w-3xl flex-col"
+    >
       <input type="hidden" name="cleEnvoi" value={cleEnvoi} />
 
       {premierDepot ? <ExemplesDeDepot onChoisir={setTexte} /> : null}
@@ -137,8 +143,8 @@ export function FormulaireDepot({
 
       {/* Place réservée : une erreur qui apparaît ne décale rien. */}
       <p className="text-petit min-h-5 text-stone-500" role="status" aria-live="polite">
-        {refus ? (
-          <span className="text-alerte">{refus}</span>
+        {affiche ? (
+          <span className="text-alerte">{affiche}</span>
         ) : (
           <Conseil {...{ lienSeul, partageManque, restants }} />
         )}

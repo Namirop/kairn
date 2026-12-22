@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { annulerMaitriseAction } from "@/app/(app)/depots/actions";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -23,7 +24,7 @@ export function SortiDuCycle({
   async function annuler() {
     setEnCours(true);
 
-    if (await annulerMaitriseAction(concept.atomId)) onAnnule();
+    if (await ouSansReponse(annulerMaitriseAction(concept.atomId), false)) onAnnule();
     else setEnCours(false);
   }
 

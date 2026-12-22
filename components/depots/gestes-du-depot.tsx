@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { redecouperAction, supprimerDepotAction } from "@/app/(app)/depots/actions";
 import { SuppressionEnDeuxTemps } from "@/components/depots/suppression-en-deux-temps";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -20,6 +21,7 @@ export function GestesDuDepot({
   concepts: number;
 }) {
   const t = useTranslations("depots.depot.gestes");
+  const tReseau = useTranslations("reseau");
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -27,7 +29,10 @@ export function GestesDuDepot({
     setEnCours(true);
     setErreur(null);
 
-    const resultat = await redecouperAction(inputId);
+    const resultat = await ouSansReponse(redecouperAction(inputId), {
+      ok: false as const,
+      motif: tReseau("sansReponse"),
+    });
 
     setEnCours(false);
     if (!resultat.ok) setErreur(resultat.motif);

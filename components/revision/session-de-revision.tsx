@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { reclamerMaitriseAction, repondreAction } from "@/app/(app)/reviser/actions";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import { DerouleQuestions, type PassageDonne } from "@/components/revision/deroule-questions";
 import { EnTeteDeScene } from "@/components/revision/en-tete-de-scene";
 import { EtatDeSession } from "@/components/revision/etat-de-session";
@@ -66,15 +67,18 @@ export function SessionDeRevision({
   }, []);
 
   const repondre = useCallback(async (passage: PassageDonne): Promise<boolean> => {
-    const resultat = await repondreAction({
-      atomId: passage.question.atomId,
-      variantId: passage.question.variantId,
-      note: passage.note,
-      tempsMs: passage.tempsMs,
-      maitrise: passage.maitrise,
-    });
+    const resultat = await ouSansReponse(
+      repondreAction({
+        atomId: passage.question.atomId,
+        variantId: passage.question.variantId,
+        note: passage.note,
+        tempsMs: passage.tempsMs,
+        maitrise: passage.maitrise,
+      }),
+      null,
+    );
 
-    if (!resultat.ok) return false;
+    if (!resultat?.ok) return false;
 
     if (resultat.signal) eligibles.current = [...eligibles.current, passage.question.atomId];
 
@@ -88,8 +92,11 @@ export function SessionDeRevision({
   }, []);
 
   const terminer = useCallback(async (comptes: number) => {
+    // Sans réponse, la session se termine sans la carte : elle ne reste pas figée.
     const reclamee =
-      eligibles.current.length > 0 ? await reclamerMaitriseAction(eligibles.current) : null;
+      eligibles.current.length > 0
+        ? await ouSansReponse(reclamerMaitriseAction(eligibles.current), null)
+        : null;
 
     setCarte(reclamee);
     setRevus(comptes);

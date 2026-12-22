@@ -1,8 +1,9 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useState } from "react";
 import { useTranslations } from "next-intl";
 import { enregistrerLesReglagesAction, type EtatDesReglages } from "@/app/(app)/reglages/actions";
+import { useEnvoi } from "@/components/formulaires/use-envoi";
 import { BarreDEnregistrement } from "@/components/reglages/barre-denregistrement";
 import { GroupeDeReglages, Reglage } from "@/components/reglages/reglage";
 import { Input } from "@/components/ui/input";
@@ -31,10 +32,7 @@ export function FormulaireDeReglages({
   alerteActive: boolean;
   emailsActifs: boolean;
 }) {
-  const [etat, envoyer, enCours] = useActionState<EtatDesReglages, FormData>(
-    enregistrerLesReglagesAction,
-    {},
-  );
+  const [etat, envoyer, enCours] = useEnvoi<EtatDesReglages>(enregistrerLesReglagesAction, {});
 
   const [emails, setEmails] = useState(emailsActifs);
   const [rappel, setRappel] = useState(rappelActif);

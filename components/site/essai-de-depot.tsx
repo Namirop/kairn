@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { essayerAction, type EtatEssai } from "@/app/(marketing)/actions";
+import { useEnvoi } from "@/components/formulaires/use-envoi";
 import { EssaiRepris } from "@/components/site/essai-repris";
 import { FenetreDeLEssai } from "@/components/site/fenetre-de-lessai";
 import { FormulaireDEssai } from "@/components/site/formulaire-dessai";
@@ -26,7 +27,7 @@ export function EssaiDeDepot({
   /** Ce qu'une visite antérieure a déjà produit. Lu côté serveur au chargement. */
   essaiPrecedent: AvancementDeLEssai | null;
 }) {
-  const [etat, action, enCours] = useActionState<EtatEssai, FormData>(essayerAction, {});
+  const [etat, action, enCours] = useEnvoi<EtatEssai>(essayerAction, {});
   // Rouvre le champ sur un essai déjà rendu ; la base tranche (deux essais par
   // vingt-quatre heures, quoi qu'ils aient donné).
   const [recommence, setRecommence] = useState(false);
@@ -47,6 +48,15 @@ export function EssaiDeDepot({
     setDernierEssai(etat.inputId);
     setRecommence(false);
     repartirDeZero();
+  }
+
+  // Un refus se lit sous le champ : la fenêtre, ouverte à l'envoi, le cacherait
+  // derrière une attente sans fin.
+  const [etatVu, setEtatVu] = useState(etat);
+
+  if (etat !== etatVu) {
+    setEtatVu(etat);
+    if (etat.erreur) setFenetreOuverte(false);
   }
 
   const fermerLaFenetre = () => {

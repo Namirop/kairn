@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { relireLeTableauAction } from "@/app/(app)/reviser/actions";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -53,7 +54,7 @@ export function ArreterLa({
     if (avantDeSortir) await avantDeSortir();
 
     // Attendu : c'est ce qui garantit que la page d'arrivée sera relue, pas resservie.
-    if (rafraichirLeTableau) await relireLeTableauAction();
+    if (rafraichirLeTableau) await ouSansReponse(relireLeTableauAction(), undefined);
 
     router.push(ROUTES.aujourdhui);
   }
