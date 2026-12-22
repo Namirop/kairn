@@ -86,7 +86,7 @@ export default async function PageAujourdhui() {
               {tableau.depots.length > 0 ? (
                 <Link
                   href={ROUTES.depots}
-                  className="text-petit rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-700 transition-colors hover:text-stone-900"
+                  className="text-petit cible-au-doigt rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-700 transition-colors hover:text-stone-900"
                 >
                   {tDepots("toutVoir")}
                   <ArrowRight aria-hidden className="size-4" />
@@ -100,9 +100,10 @@ export default async function PageAujourdhui() {
         <CaseDuJour zone="cairn" surface="roche">
           {/* Le texte et les mesures à gauche, le dessin à droite, posé à même
               la roche et au bas de la case : un cairn repose sur le sol du
-              panneau, il n'est pas encadré. */}
-          <div className="gap-pas-6 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <div className="gap-pas-6 md:p-pas-2 flex flex-col">
+              panneau, il n'est pas encadré. Sous `lg`, le rail ne laisse pas
+              la largeur de deux colonnes : tout s'empile, comme au téléphone. */}
+          <div className="gap-pas-6 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="gap-pas-6 lg:p-pas-2 flex flex-col">
               <div>
                 <TitreDuCairn retenus={retenus} />
                 <p className="mt-pas-3 text-corps max-w-md leading-relaxed text-stone-300">
@@ -110,14 +111,14 @@ export default async function PageAujourdhui() {
                 </p>
               </div>
 
-              <div className="md:mt-auto">
+              <div className="lg:mt-auto">
                 <ProgressionDuCairn streak={tableau.serie} xp={tableau.stats?.xp ?? 0} />
               </div>
             </div>
 
-            {/* Sur téléphone, la boîte prend la hauteur du dessin : une hauteur
+            {/* Empilée, la boîte prend la hauteur du dessin : une hauteur
                 minimale laissait un vide entre la progression et le cairn. */}
-            <div className="md:pt-pas-6 flex md:min-h-56">
+            <div className="lg:pt-pas-6 flex lg:min-h-56">
               <ColonneCairn retenus={retenus} graines={tableau.grainesDuCairn} />
             </div>
           </div>

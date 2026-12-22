@@ -1,0 +1,17 @@
+/*
+  Un lien de texte est plus bas que le doigt. La zone qui répond déborde de 8 px
+  autour de lui sans rien déplacer ; deux liens voisins gardent donc 16 px entre
+  eux, sinon leurs zones se recouvrent.
+*/
+@utility cible-au-doigt {
+  position: relative;
+  min-height: 1.5rem;
+
+  @media (pointer: coarse) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -0.5rem;
+    }
+  }
+}

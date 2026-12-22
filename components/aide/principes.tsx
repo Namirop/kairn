@@ -25,7 +25,14 @@ const PARAGRAPHES = ["un", "deux"] as const;
 export function Principes({ sections }: { sections: Section[] }) {
   const t = useTranslations("tableau.commentCaMarche");
   const [ouverte, setOuverte] = useState(0);
+  const [repliee, setRepliee] = useState(false);
   const courante = sections[ouverte];
+
+  // Grand écran compris : l'article y reste affiché, seul le téléphone replie.
+  const choisir = (rang: number) => {
+    setRepliee(rang === ouverte && !repliee);
+    setOuverte(rang);
+  };
 
   return (
     <div className="gap-pas-6 lg:gap-pas-8 grid lg:grid-cols-12 lg:items-start">
@@ -36,14 +43,15 @@ export function Principes({ sections }: { sections: Section[] }) {
         <ol className="gap-pas-1 relative z-10 flex flex-col">
           {sections.map((section, rang) => {
             const active = rang === ouverte;
+            const depliee = active && !repliee;
 
             return (
               <li key={section}>
                 <button
                   type="button"
-                  aria-expanded={active}
+                  aria-expanded={depliee}
                   aria-controls={`principe-${section}`}
-                  onClick={() => setOuverte(rang)}
+                  onClick={() => choisir(rang)}
                   className={cn(
                     "rounded-champ px-pas-4 py-pas-3 gap-pas-3 flex w-full items-baseline text-left transition-colors",
                     active
@@ -59,13 +67,13 @@ export function Principes({ sections }: { sections: Section[] }) {
                     aria-hidden
                     className={cn(
                       "size-4 shrink-0 self-center transition-transform lg:hidden",
-                      active && "rotate-180",
+                      depliee && "rotate-180",
                     )}
                   />
                 </button>
 
                 {/* Sur téléphone, le principe s'ouvre sous son titre. */}
-                {active ? (
+                {depliee ? (
                   <div className="px-pas-4 pb-pas-4 pt-pas-2 lg:hidden">
                     <Texte section={section} clair />
                   </div>

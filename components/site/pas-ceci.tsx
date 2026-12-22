@@ -94,7 +94,7 @@ function PiedDePage({ langue }: { langue: LangueDuProduit }) {
         <div className="gap-x-pas-8 gap-y-pas-4 py-pas-6 flex flex-wrap items-baseline justify-between border-t border-stone-50/10">
           <p className="text-petit text-balance text-stone-400">{tPied("devise")}</p>
 
-          <nav className="gap-x-pas-4 md:gap-x-pas-6 gap-y-pas-2 text-petit flex flex-wrap">
+          <nav className="gap-x-pas-4 md:gap-x-pas-6 gap-y-pas-4 text-petit flex flex-wrap">
             <LienDuPied href={adressePublique(ROUTES.tarifs, langue)}>{tPied("tarifs")}</LienDuPied>
             <LienDuPied href={adressePublique(ROUTES.mentionsLegales, langue)}>
               {tPied("mentionsLegales")}
@@ -127,7 +127,7 @@ function LienDuPied({ href, children }: { href: string; children: string }) {
   return (
     <Link
       href={href}
-      className="rounded-galet text-stone-400 underline-offset-4 hover:text-stone-50 hover:underline focus-visible:underline"
+      className="cible-au-doigt rounded-galet inline-flex items-center text-stone-400 underline-offset-4 hover:text-stone-50 hover:underline focus-visible:underline"
     >
       {children}
     </Link>

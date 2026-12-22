@@ -26,7 +26,7 @@ export function LienDeLangue() {
       href={cible}
       hrefLang={langue === "EN" ? "fr" : "en"}
       lang={langue === "EN" ? "fr" : "en"}
-      className="rounded-galet text-stone-400 underline-offset-4 hover:text-stone-50 hover:underline focus-visible:underline"
+      className="cible-au-doigt rounded-galet inline-flex items-center text-stone-400 underline-offset-4 hover:text-stone-50 hover:underline focus-visible:underline"
     >
       {/* i18n-ignore — l'autre langue se nomme dans sa propre langue */}
       {langue === "EN" ? "Français" : "English"}
