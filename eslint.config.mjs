@@ -57,7 +57,8 @@ const eslintConfig = [
     rules: restrict(prismaClient, resend),
   },
   {
-    files: ["lib/db/**"],
+    // La simulation ouvre son propre client, sur sa base locale.
+    files: ["lib/db/**", "scripts/simulation/connexion.ts"],
     rules: restrict(anthropic, resend),
   },
   {

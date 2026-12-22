@@ -75,3 +75,6 @@ scripts/evaluation/vecteurs/
 /.impeccable/
 # Fiche produit lue par l'outil de design : contient le modèle économique, reste locale.
 /PRODUCT.md
+
+# Rapports de la simulation longue durée : produits localement, jamais commités.
+/scripts/simulation/rapports/

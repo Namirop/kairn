@@ -14,6 +14,8 @@ import { defineConfig } from "vitest/config";
  * - `scripts/evaluation/mesures/` : la géométrie du banc et ses seuils
  *   calibrés. Une segmentation qui dérive rend deux rapports incomparables. Le
  *   client d'embeddings et son cache restent hors périmètre.
+ * - `scripts/simulation/` : son calendrier seulement. Une heure locale mal
+ *   convertie fausserait soixante jours simulés sans que rien ne casse.
  * - `proxy.test.ts` : la langue d'une adresse doit survivre jusqu'au compte. La
  *   perdre n'affiche aucune erreur, seulement un produit qui change de langue.
  * - `scripts/docs/` : la carte des docs que lit `npm run docs:check`.
@@ -33,6 +35,7 @@ export default defineConfig({
       "lib/ai/schemas/**/*.test.ts",
       "lib/paiement/*.test.ts",
       "scripts/evaluation/mesures/**/*.test.ts",
+      "scripts/simulation/*.test.ts",
       "scripts/docs/*.test.ts",
     ],
     environment: "node",
