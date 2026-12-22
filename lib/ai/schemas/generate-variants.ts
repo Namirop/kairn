@@ -3,6 +3,7 @@ import type { FacetteDuLot } from "@/lib/domain/emplacement-du-trou";
 import { normaliserLesOptions, optionsDistinguables } from "@/lib/domain/options-de-qcm";
 import { questionServable } from "@/lib/domain/question-servable";
 import { TROU } from "@/lib/domain/reponse-cloze";
+import { codeJamaisReferme, estCoupe } from "@/lib/domain/texte-coupe";
 import type { ContratDeSortie } from "./contrat-de-sortie";
 import {
   FORMATS_DU_MECANISME,
@@ -118,8 +119,8 @@ function chargesDe(posee: QuestionLue) {
 /**
  * Servie, elle noterait faux quelqu'un qui a raison ou montrerait une carte vide.
  * C'est le vide, pas une longueur hors bornes : texte sans lettre ni chiffre (le
- * modèle abrège parfois un lot en « ... »), QCM indistinguable ou sans bonne
- * réponse, phrase à trou sans trou.
+ * modèle abrège parfois un lot en « ... ») ou arrêté au milieu, QCM indistinguable
+ * ou sans bonne réponse, phrase à trou sans trou.
  */
 function inexploitable(posee: QuestionLue): boolean {
   const { mcq, cloze } = chargesDe(posee);
@@ -129,12 +130,17 @@ function inexploitable(posee: QuestionLue): boolean {
   if (posee.format === "MCQ") {
     return (
       mcq === null ||
+      // Une option peut être un code incomplet, proposé exprès comme mauvaise réponse.
+      mcq.options.some(codeJamaisReferme) ||
       !optionsDistinguables(mcq.options) ||
       normaliserLesOptions(mcq.options, mcq.correctIndex) === null
     );
   }
 
-  return posee.format === "CLOZE" && (cloze === null || !cloze.sentence.includes(TROU));
+  return (
+    posee.format === "CLOZE" &&
+    (cloze === null || !cloze.sentence.includes(TROU) || estCoupe(cloze.sentence))
+  );
 }
 
 function optionsDe(posee: QuestionLue) {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import { porteDuTexte, questionServable } from "./question-servable";
+import { estCoupe } from "./texte-coupe";
 
 describe("porteDuTexte", () => {
   it("accepte une lettre, accentuée ou non", () => {
@@ -55,14 +56,22 @@ describe("questionServable", () => {
     expect(questionServable({ question: "...", answerKey: "Le dernier." })).toBe(false);
   });
 
-  it("ne rend vrai que si les deux champs portent quelque chose à lire", () => {
+  /** Le cas signalé le 13/12 : la phrase s'arrête sur un guillemet mal échappé. */
+  it("refuse une question ou une réponse coupée", () => {
+    const coupe = "Un programme exécute `writeFileSync(";
+
+    expect(questionServable({ question: coupe, answerKey: "Il écrit le fichier." })).toBe(false);
+    expect(questionServable({ question: "Que se passe-t-il ?", answerKey: coupe })).toBe(false);
+  });
+
+  it("ne rend vrai que si les deux champs portent un texte entier", () => {
     fc.assert(
       fc.property(
         fc.string(),
         fc.string(),
         (question, answerKey) =>
           questionServable({ question, answerKey }) ===
-          (porteDuTexte(question) && porteDuTexte(answerKey)),
+          [question, answerKey].every((texte) => porteDuTexte(texte) && !estCoupe(texte)),
       ),
       { numRuns: 500 },
     );

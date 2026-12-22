@@ -1,6 +1,8 @@
+import { estCoupe } from "./texte-coupe";
+
 /**
- * Le dernier filet contre la carte blanche : la génération écarte déjà les
- * questions vides (`inexploitable`), mais des lignes anciennes dorment en base.
+ * Le dernier filet contre la carte blanche ou coupée : la génération écarte déjà les
+ * questions vides ou coupées (`inexploitable`), mais des lignes anciennes dorment en base.
  * L'étalon compte aussi : un format abîmé retombe sur la question ouverte
  * (`ZoneDeReponse`), dont « Voir la réponse » n'aurait rien à montrer. Le format
  * est ignoré exprès, pour la même raison.
@@ -16,5 +18,7 @@ export function porteDuTexte(texte: string): boolean {
 }
 
 export function questionServable(variante: FormulationLisible): boolean {
-  return porteDuTexte(variante.question) && porteDuTexte(variante.answerKey);
+  return [variante.question, variante.answerKey].every(
+    (texte) => porteDuTexte(texte) && !estCoupe(texte),
+  );
 }

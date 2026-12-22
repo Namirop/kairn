@@ -2,10 +2,11 @@ import type { VariantAControler } from "./controle-question";
 import type { Manquement } from "./manquement";
 import { motsNormalises } from "./mots-normalises";
 import { renvoiAuConcept } from "./renvoi-au-concept";
+import { estCoupe } from "./texte-coupe";
 
 /**
  * Ce que l'énoncé affiché laisse lire : une coquille à la place de la question,
- * un renvoi au concept qu'on ne montre pas, ou la réponse elle-même.
+ * une phrase coupée, un renvoi au concept qu'on ne montre pas, ou la réponse elle-même.
  */
 
 /** Nombre de mots en deçà duquel une réponse citée ne prouve rien. */
@@ -50,6 +51,15 @@ function controlerCoquille(variant: VariantAControler): Manquement[] {
   ];
 }
 
+/** Refusée à la génération ; comptée ici pour comparer les modèles sur ce défaut. */
+function controlerCoupure(variant: VariantAControler): Manquement[] {
+  const affiche = variant.format === "CLOZE" ? (variant.cloze?.sentence ?? "") : variant.question;
+
+  if (!estCoupe(affiche)) return [];
+
+  return [{ regle: "énoncé coupé", detail: `l'énoncé s'arrête sur « ${affiche.slice(-60)} »` }];
+}
+
 /**
  * Un renvoi au concept, que la révision ne montre jamais. Signalé, pas refusé :
  * la tournure est maladroite, pas fausse, et jeter l'appel coûterait plus.
@@ -85,6 +95,7 @@ function controlerReponseCachee(variant: VariantAControler): Manquement[] {
 export function controlerLEnonce(variant: VariantAControler): Manquement[] {
   return [
     ...controlerCoquille(variant),
+    ...controlerCoupure(variant),
     ...controlerRenvoi(variant),
     ...controlerReponseCachee(variant),
   ];
