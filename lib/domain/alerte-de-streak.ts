@@ -1,4 +1,5 @@
 import { jourLocal, heureLocale } from "./jour-local";
+import { serieEnCours, type EtatDeLaSerie } from "./progression";
 
 /** Quand une série est en sursis, et quand le dire. */
 
@@ -15,15 +16,10 @@ export function estLHeureDeLAlerte(
   return heureLocale(maintenant, cible.timezone) === HEURE_DE_LALERTE;
 }
 
-/**
- * En cours, sans passage dans la journée locale. Les jours se comparent en
- * étiquettes `AAAA-MM-JJ`, insensibles aux changements d'heure.
- */
-export function serieEnSursis(
-  maintenant: Date,
-  compte: { timezone: string; currentStreak: number; dernierJourRevise: string | null },
-): boolean {
-  if (compte.currentStreak <= 0) return false;
+/** Encore en cours, sans passage dans la journée locale. Une série déjà perdue n'est plus à sauver. */
+export function serieEnSursis(maintenant: Date, compte: EtatDeLaSerie): boolean {
+  if (compte.dernierJourRevise === null) return false;
+  if (compte.dernierJourRevise >= jourLocal(maintenant, compte.timezone)) return false;
 
-  return compte.dernierJourRevise !== jourLocal(maintenant, compte.timezone);
+  return serieEnCours(maintenant, compte) > 0;
 }

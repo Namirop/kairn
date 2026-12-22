@@ -29,7 +29,7 @@ export const confidentialite: Messages["legal"]["confidentialite"] = {
     p1: "Here is the full list. None of them follows you from one site to another, none is used for advertising: so there's no banner to accept.",
     p2: "The sign-in cookies, whose names contain “better-auth.”. “session_token” keeps you signed in: one month, renewed on every visit. “state” protects the round trip when you sign in with Google: five minutes.",
     p3: "“kairn_visite” remembers the trial you do without an account, long enough for you to recover it by creating an account. Seven days, the same lifetime as what it points to.",
-    p4: "“kairn-langue” remembers which language to show you the site in, when you choose one or arrive through an English address. One year.",
+    p4: "“kairn-langue” remembers which language to show you the site in, when you choose one or arrive through an address that sets one. One year.",
     p5: "“kairn_arrivee” remembers which link first brought you here (TikTok, Instagram, or directly) and whether your visit has been counted yet. Thirty days. It carries no identifier: everyone who comes through the same link has the same value. It's the only measurement cookie, described just below, and the service works just as well without it.",
     p6: "No advertising trackers, no sharing with third parties beyond the technical processors listed below.",
     p7: "What you drop in never appears in the server logs: they carry only identifiers.",

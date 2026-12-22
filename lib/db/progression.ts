@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/client";
+import { lireLesEcheancesEnAttente } from "@/lib/db/serie";
 import { ETATS_QUI_POSENT_UNE_PIERRE } from "@/lib/domain/etat-maitrise";
 import { jourLocal } from "@/lib/domain/jour-local";
 import {
@@ -105,23 +106,11 @@ export async function compterLePassage(
   });
 }
 
-/** Celle du concept revu et celles en attente. Borne SQL large, jour local en mémoire. */
+/** Celle du concept revu et celles en attente. */
 async function echeancesPassees(passage: PassageCompte, maintenant: Date): Promise<string[]> {
-  const enAttente = await prisma.atom.findMany({
-    where: {
-      userId: passage.userId,
-      uncertain: false,
-      state: { not: "ARCHIVED" },
-      // Comme pour être servable : sans question active, aucun rendez-vous manqué.
-      variants: { some: { retiredAt: null } },
-      due: { lte: maintenant },
-    },
-    select: { due: true },
-    // = `PLAFOND_PAYANT`, tout arriéré réel ; seule compte une échéance dans le trou.
-    take: 500,
-  });
+  const enAttente = await lireLesEcheancesEnAttente(passage.userId, maintenant);
 
-  return [passage.echeanceAvant, ...enAttente.map((atome) => atome.due)].map((echeance) =>
+  return [passage.echeanceAvant, ...enAttente].map((echeance) =>
     jourLocal(echeance, passage.fuseau),
   );
 }

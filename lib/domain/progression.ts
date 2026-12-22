@@ -1,4 +1,4 @@
-import { jourSuivant } from "./jour-local";
+import { jourLocal, jourSuivant } from "./jour-local";
 
 /**
  * XP, niveaux et série. Rien ne mesure la justesse : punir l'échec pousse à
@@ -105,4 +105,30 @@ export function serieApresPassage(
   if (dernierJour === null || dernierJour > jour) return 1;
 
   return rendezVousManque ? 1 : Math.max(1, serieActuelle) + 1;
+}
+
+export type EtatDeLaSerie = {
+  timezone: string;
+  /** Tel qu'écrit au dernier passage. */
+  currentStreak: number;
+  dernierJourRevise: string | null;
+  /** Celles des concepts en attente. */
+  echeances: Date[];
+};
+
+/**
+ * Zéro dès que la série est perdue. `UserStats` n'est réécrit qu'au passage
+ * suivant : lu tel quel, `currentStreak` annonce une série qui n'existe plus.
+ */
+export function serieEnCours(maintenant: Date, compte: EtatDeLaSerie): number {
+  const { timezone, currentStreak, dernierJourRevise } = compte;
+  if (dernierJourRevise === null) return 0;
+
+  const jour = jourLocal(maintenant, timezone);
+  // Postérieur après un voyage vers l'ouest : la journée est déjà faite.
+  if (dernierJourRevise >= jour) return currentStreak;
+
+  const joursDEcheance = compte.echeances.map((echeance) => jourLocal(echeance, timezone));
+
+  return unRendezVousManque(joursDEcheance, dernierJourRevise, jour) ? 0 : currentStreak;
 }

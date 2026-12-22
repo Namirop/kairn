@@ -13,7 +13,8 @@ import path from "node:path";
 
 const CONTENEUR = "kairn-simulation";
 const IMAGE = "postgres:17-alpine";
-const PORT = 54329;
+/** Sous 49152 : au-dessus, Windows réserve des plages au hasard à chaque démarrage. */
+const PORT = 25439;
 const MOT_DE_PASSE = "simulation";
 
 /**

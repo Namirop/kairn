@@ -230,6 +230,10 @@ Chaque bio a son lien court (`/tt`, `/en/tt`, `/ig`, `/en/ig`, dans
 chaque canal amène sans suivre personne : `ArriveeQuotidienne` tient une ligne par jour UTC et par
 canal, trois compteurs, et aucun lien vers une visite ou un compte.
 
+Le lien court impose aussi sa langue et la retient dans le cookie `kairn-langue`, comme `/en` et
+`/fr`. La création du compte ne connaît pas l'adresse d'arrivée : sans ce cookie, elle suivrait le
+navigateur et pourrait ouvrir en anglais le compte d'un essai fait en français.
+
 | Étape       | Comptée                                                             | Par                                                               |
 | ----------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | Visite      | une fois par visiteur, quand l'accueil s'affiche dans un navigateur | [`POST /api/arrivee`](../app/api/arrivee/route.ts)                |
@@ -273,7 +277,7 @@ dépôt (`marquerPretSiPlusRienEnAttente`) et elle garde les concepts déjà éc
 | Route                                                   | Rôle                                                                                                                 |
 | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | [`/api/cron/jobs`](../app/api/cron/jobs/route.ts)       | Ferme les jobs épuisés, efface les visites non réclamées et les fenêtres de codes closes, reprend trois jobs au plus |
-| [`/api/cron/rappels`](../app/api/cron/rappels/route.ts) | Rappel à l'heure locale si un concept est dû, alerte de série à 21 h, relance des comptes vides                      |
+| [`/api/cron/rappels`](../app/api/cron/rappels/route.ts) | Rappel à l'heure locale si un concept est dû, alerte de série à 21 h si elle tient encore, relance des comptes vides |
 
 Les deux exigent `Authorization: Bearer $CRON_SECRET` ([autorisation.ts](../lib/cron/autorisation.ts))
 et signalent un battement à chaque passage abouti : c'est le silence qui alerte. Un email part une

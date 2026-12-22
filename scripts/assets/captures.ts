@@ -210,19 +210,34 @@ async function ouvrirLesConcepts(page: Page, inputId: string) {
 }
 
 /**
+ * Les noms d'écran de la n-ième question cadrée (à partir de 1). La première
+ * garde aussi le nom sans numéro, celui que le studio lisait avant la liste.
+ */
+function ecransDeLaQuestionCadree(rang: number): string[] {
+  const numerote = `question-cadree-${rang}`;
+
+  return rang === 1 ? ["question-cadree", numerote] : [numerote];
+}
+
+/**
  * La question et ses deux réponses, seules : de quoi remplir l'écran d'un grand
  * téléphone sur une slide, avec des textes lisibles dans un fil. La rangée des
  * thèmes et du signalement, trop petite pour ça, reste hors cadre. Rien d'autre
  * n'est coupé : la zone s'arrête à l'air qui suit la dernière réponse.
  */
-async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
+async function capturerLaQuestionCadree(
+  navigateur: Browser,
+  serie: Serie,
+  question: string,
+  ecrans: string[],
+) {
   const { sujet, depot } = serie;
   const variante = await prisma.variant.findFirst({
-    where: { question: sujet.questionCadree, atom: { inputId: depot.id }, retiredAt: null },
+    where: { question, atom: { inputId: depot.id }, retiredAt: null },
     select: { id: true },
   });
 
-  if (!variante) throw new Error(`${sujet.cle} : question cadrée absente du figé.`);
+  if (!variante) throw new Error(`${sujet.cle} : question cadrée absente du figé : ${question}`);
 
   const ctx = await contexte(navigateur, "mobile", true);
   const page = await ctx.newPage();
@@ -242,31 +257,127 @@ async function capturerLaQuestionCadree(navigateur: Browser, serie: Serie) {
   const AIR = 14;
   const haut = carte.y - AIR;
 
-  await tirer(page, {
-    cible: sujet.cible,
-    langue: sujet.langue,
-    ecran: "question-cadree",
-    viewport: "mobile",
-    format: "TRUE_FALSE",
-    depotSource: sujet.cle,
-    zone: {
-      x: 0,
-      y: haut,
-      width: VIEWPORTS.mobile.width,
-      height: reponses.y + reponses.height + AIR - haut,
-    },
-  });
+  for (const ecran of ecrans) {
+    await tirer(page, {
+      cible: sujet.cible,
+      langue: sujet.langue,
+      ecran,
+      viewport: "mobile",
+      format: "TRUE_FALSE",
+      depotSource: sujet.cle,
+      zone: {
+        x: 0,
+        y: haut,
+        width: VIEWPORTS.mobile.width,
+        height: reponses.y + reponses.height + AIR - haut,
+      },
+    });
+  }
   await ctx.close();
 }
 
-/** La landing, au téléphone et au bureau. */
+/** Chaque question cadrée du sujet, dans l'ordre de la liste, si le filtre garde l'un de ses écrans. */
+async function capturerLesQuestionsCadrees(navigateur: Browser, serie: Serie, garde: Garde) {
+  for (const [index, question] of serie.sujet.questionsCadrees.entries()) {
+    const ecrans = ecransDeLaQuestionCadree(index + 1).filter(garde);
+
+    if (ecrans.length > 0) await capturerLaQuestionCadree(navigateur, serie, question, ecrans);
+  }
+}
+
+/** Une section de la landing : l'élément à cadrer, et sa place dans la fenêtre. */
+type SectionDeLanding = { ecran: string; selecteur: string; marge: number };
+
+/** La marge qui amène la feuille à sa place collée, donc sur son bas. */
+const FEUILLE_EN_PLACE = Number.NEGATIVE_INFINITY;
+
+/**
+ * Au bureau une feuille tient entière ; au téléphone, l'essai se lit en deux
+ * écrans et le sentier en un par carte.
+ */
+const SECTIONS_DE_LA_LANDING: Record<Viewport, SectionDeLanding[]> = {
+  bureau: [
+    { ecran: "landing-essai", selecteur: "#depot", marge: FEUILLE_EN_PLACE },
+    { ecran: "landing-gestes", selecteur: ".carte-de-geste", marge: FEUILLE_EN_PLACE },
+  ],
+  mobile: [
+    { ecran: "landing-essai", selecteur: "[data-feuille]:nth-child(2) h2", marge: 96 },
+    {
+      ecran: "landing-exemple",
+      selecteur: "[data-feuille]:nth-child(2) h2",
+      marge: FEUILLE_EN_PLACE,
+    },
+    { ecran: "landing-geste-deposer", selecteur: ".carte-de-geste:has(.scene-depot)", marge: 190 },
+    {
+      ecran: "landing-geste-decouper",
+      selecteur: ".carte-de-geste:has(.scene-decoupe)",
+      marge: 60,
+    },
+    {
+      ecran: "landing-geste-revenir",
+      selecteur: ".carte-de-geste:has(.scene-retour)",
+      marge: FEUILLE_EN_PLACE,
+    },
+  ],
+};
+
+/** Le temps que les négations du bas de page se barrent, l'une après l'autre. */
+const DELAI_DES_NEGATIONS_MS = 5000;
+
+/**
+ * Amène un élément à `marge` pixels du haut, sans dépasser le point où sa
+ * feuille colle : au-delà, la suivante la recouvrirait. Se mesure page en haut,
+ * quand aucune feuille n'est encore collée.
+ */
+async function cadrerLaSection(page: Page, { selecteur, marge }: SectionDeLanding) {
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(200);
+  await page
+    .locator(selecteur)
+    .first()
+    .evaluate((element, marge) => {
+      const feuille = element.closest<HTMLElement>("[data-feuille]");
+
+      if (!feuille) throw new Error("Section hors de la pile de feuilles.");
+
+      const colle =
+        feuille.getBoundingClientRect().top - (window.innerHeight - feuille.offsetHeight);
+
+      window.scrollTo({
+        top: Math.min(element.getBoundingClientRect().top - marge, colle),
+        behavior: "instant",
+      });
+    }, marge);
+  // Les scènes du sentier se jouent en entrant dans la vue : on attend leur image finale.
+  await page.waitForTimeout(600);
+  await page.waitForFunction(() => document.querySelector("[data-joue]") === null);
+}
+
+/** La landing, au téléphone et au bureau : l'ouverture, puis chaque section jusqu'au pied. */
 export async function capturerLaLanding(navigateur: Browser, langue: Langue, garde: Garde) {
   for (const viewport of ["mobile", "bureau"] as const satisfies Viewport[]) {
     const ctx = await contexte(navigateur, viewport, false);
     const page = await ctx.newPage();
-    const options = { cible: SANS_CIBLE, langue, ecran: "landing", viewport };
+    const options = { cible: SANS_CIBLE, langue, viewport };
 
-    await allerEtTirer(page, langue === "EN" ? "/en" : "/fr", options, garde);
+    await aller(page, langue === "EN" ? "/en" : "/fr");
+    if (garde("landing")) await tirer(page, { ...options, ecran: "landing" });
+
+    for (const section of SECTIONS_DE_LA_LANDING[viewport]) {
+      if (!garde(section.ecran)) continue;
+
+      await cadrerLaSection(page, section);
+      await tirer(page, { ...options, ecran: section.ecran });
+    }
+
+    if (garde("landing-fin")) {
+      await page.evaluate(() =>
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+      );
+      await page.waitForTimeout(DELAI_DES_NEGATIONS_MS);
+      await tirer(page, { ...options, ecran: "landing-fin" });
+    }
+
     await ctx.close();
   }
 }
@@ -328,7 +439,7 @@ export async function capturerLaSerie(navigateur: Browser, serie: Serie, garde: 
     }
   }
 
-  if (garde("question-cadree")) await capturerLaQuestionCadree(navigateur, serie);
+  await capturerLesQuestionsCadrees(navigateur, serie, garde);
 
   await allerEtTirer(page, "/aujourdhui", { ...base, ecran: "aujourdhui" }, garde);
 

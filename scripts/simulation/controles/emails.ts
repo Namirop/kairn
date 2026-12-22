@@ -3,6 +3,7 @@ import { heureLocale, jourLocal } from "@/lib/domain/jour-local";
 import type { Anomalie } from "../anomalies";
 import { estRevisable, type EtatEnBase } from "../etat-en-base";
 import type { Livre } from "../livre";
+import { serieAttendue } from "./serie";
 
 /** Un e-mail part quand il y a quelque chose à dire, une seule fois. */
 
@@ -26,8 +27,8 @@ export async function emailsDusMaintenant(
   if (heure !== heureDuRappel && heure !== HEURE_DE_LALERTE) return [];
 
   const jour = jourLocal(instant, fuseau);
-  const { concepts } = await lireLEtat();
-  const attend = concepts.some(
+  const etat = await lireLEtat();
+  const attend = etat.concepts.some(
     (concept) =>
       estRevisable(concept) &&
       jourLocal(concept.due, fuseau) <= jour &&
@@ -37,7 +38,9 @@ export async function emailsDusMaintenant(
   if (!attend) return [];
   if (heure === heureDuRappel) return [`DAILY_REMINDER|${jour}`];
 
-  return livre.serie > 0 && livre.dernierJour !== jour ? [`STREAK_ALERT|${jour}`] : [];
+  return livre.dernierJour !== jour && serieAttendue(etat, livre, instant, fuseau) > 0
+    ? [`STREAK_ALERT|${jour}`]
+    : [];
 }
 
 export function controlerLesEmails(
@@ -62,7 +65,7 @@ export function controlerLesEmails(
       .map((cle) => anomalie("grave", "Un rappel dû part", cle)),
     ...quotidiens
       .filter((cle) => !attendus.has(cle))
-      .map((cle) => anomalie("grave", "Aucun rappel ne part sans rien à réviser", cle)),
+      .map((cle) => anomalie("grave", "Aucun e-mail ne part sans raison", cle)),
     ...UNE_FOIS_DANS_LA_VIE.filter(
       (type) => etat.emails.filter((email) => email.type === type).length > 1,
     ).map((type) => anomalie("grave", "L'accueil et la relance partent une fois", type)),

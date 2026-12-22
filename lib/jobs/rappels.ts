@@ -1,6 +1,6 @@
 import { compterDusAujourdhui } from "@/lib/db/session-du-jour";
 import { trouverLesDestinataires } from "@/lib/db/destinataires-des-rappels";
-import { trouverLesCompteurs } from "@/lib/db/reglages-du-compte";
+import { lireLaSerieEnCours, lireLEtatDeLaSerie } from "@/lib/db/serie";
 import { envoyerLaNotification } from "@/lib/email/notifications";
 import { aNotifier, journaliser, passage, type Passage } from "./passage-de-notification";
 import { estLHeureDeLAlerte, serieEnSursis } from "@/lib/domain/alerte-de-streak";
@@ -28,10 +28,10 @@ export async function envoyerLesRappels(maintenant: Date = new Date()): Promise<
       continue;
     }
 
-    const stats = await trouverLesCompteurs(cible.userId);
+    const currentStreak = await lireLaSerieEnCours(cible.userId, maintenant);
     const envoi = await envoyerLaNotification(cible.userId, {
       type: "DAILY_REMINDER",
-      payload: { dus, currentStreak: stats?.currentStreak ?? 0 },
+      payload: { dus, currentStreak },
     });
 
     if (envoi.status === "SENT") resultat.envoyes += 1;
@@ -43,7 +43,7 @@ export async function envoyerLesRappels(maintenant: Date = new Date()): Promise<
   return resultat;
 }
 
-/** Sans rien de dû, la série casse quoi qu'on fasse : l'alerte se tait. */
+/** Sans rien de dû, aucun rendez-vous à manquer : la série tient, l'alerte se tait. */
 export async function envoyerLesAlertesDeStreak(maintenant: Date = new Date()): Promise<Passage> {
   const candidats = await trouverLesDestinataires("STREAK_ALERT");
   const alHeure = candidats
@@ -54,16 +54,9 @@ export async function envoyerLesAlertesDeStreak(maintenant: Date = new Date()): 
   const resultat = passage(candidats.length, alHeure.length, deja);
 
   for (const { cible } of restants) {
-    const stats = await trouverLesCompteurs(cible.userId);
-    const enSursis = serieEnSursis(maintenant, {
-      timezone: cible.timezone,
-      currentStreak: stats?.currentStreak ?? 0,
-      dernierJourRevise: stats?.lastReviewedOn
-        ? stats.lastReviewedOn.toISOString().slice(0, 10)
-        : null,
-    });
+    const serie = await lireLEtatDeLaSerie(cible.userId, maintenant);
 
-    if (!enSursis) {
+    if (!serieEnSursis(maintenant, serie)) {
       resultat.ignores += 1;
       continue;
     }
@@ -77,7 +70,7 @@ export async function envoyerLesAlertesDeStreak(maintenant: Date = new Date()): 
 
     const envoi = await envoyerLaNotification(cible.userId, {
       type: "STREAK_ALERT",
-      payload: { currentStreak: stats?.currentStreak ?? 0, dus },
+      payload: { currentStreak: serie.currentStreak, dus },
     });
 
     if (envoi.status === "SENT") resultat.envoyes += 1;

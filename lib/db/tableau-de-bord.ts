@@ -1,6 +1,7 @@
 import { suivreLArriere, type ArriereSuivi } from "@/lib/db/arriere-de-revision";
 import { prisma } from "@/lib/db/client";
 import { listerDepots } from "@/lib/db/depots";
+import { lireLaSerieEnCours } from "@/lib/db/serie";
 import { lireChargeDuJour } from "@/lib/db/session-du-jour";
 import { ETATS_QUI_POSENT_UNE_PIERRE } from "@/lib/domain/etat-maitrise";
 import { JOURS_A_VENIR, retoursAVenir, type RetourDuJour } from "@/lib/domain/retours-a-venir";
@@ -16,6 +17,8 @@ export type TableauDeBord = {
   /** Toute échéance se lit dans le calendrier de l'utilisateur. */
   fuseau: string;
   stats: UserStats | null;
+  /** Zéro une fois perdue, là où `stats.currentStreak` garde l'ancien compte. */
+  serie: number;
   /** Une pierre par Atom consolidé. */
   grainesDuCairn: string[];
   depots: DepotListe[];
@@ -41,29 +44,31 @@ export async function lireTableauDeBord(
   userId: string,
   maintenant: Date = new Date(),
 ): Promise<TableauDeBord> {
-  const [duJour, stats, consolides, depots, totalAtoms, sansQuestions, aVenir] = await Promise.all([
-    // Le même compte que la session : « est dû » n'a qu'une définition.
-    lireChargeDuJour(userId, maintenant),
-    prisma.userStats.findUnique({ where: { userId } }),
-    prisma.atom.findMany({
-      where: { userId, state: { in: ETATS_QUI_POSENT_UNE_PIERRE } },
-      orderBy: { updatedAt: "asc" },
-      select: { id: true },
-    }),
-    listerDepots(userId, 3),
-    prisma.atom.count({ where: { userId } }),
-    prisma.atom.count({ where: { userId, uncertain: false, variants: { none: {} } } }),
-    // Les mêmes concepts que la session : sans question, rien ne revient.
-    prisma.atom.findMany({
-      where: {
-        userId,
-        uncertain: false,
-        variants: { some: { retiredAt: null } },
-        due: { lte: new Date(maintenant.getTime() + HORIZON_MS) },
-      },
-      select: { due: true, lastReview: true },
-    }),
-  ]);
+  const [duJour, stats, serie, consolides, depots, totalAtoms, sansQuestions, aVenir] =
+    await Promise.all([
+      // Le même compte que la session : « est dû » n'a qu'une définition.
+      lireChargeDuJour(userId, maintenant),
+      prisma.userStats.findUnique({ where: { userId } }),
+      lireLaSerieEnCours(userId, maintenant),
+      prisma.atom.findMany({
+        where: { userId, state: { in: ETATS_QUI_POSENT_UNE_PIERRE } },
+        orderBy: { updatedAt: "asc" },
+        select: { id: true },
+      }),
+      listerDepots(userId, 3),
+      prisma.atom.count({ where: { userId } }),
+      prisma.atom.count({ where: { userId, uncertain: false, variants: { none: {} } } }),
+      // Les mêmes concepts que la session : sans question, rien ne revient.
+      prisma.atom.findMany({
+        where: {
+          userId,
+          uncertain: false,
+          variants: { some: { retiredAt: null } },
+          due: { lte: new Date(maintenant.getTime() + HORIZON_MS) },
+        },
+        select: { due: true, lastReview: true },
+      }),
+    ]);
 
   const { charge, plafond, faitsAujourdhui, fuseau } = duJour;
   const arriere = await suivreLArriere(userId, charge.enAttente > 0, fuseau, maintenant);
@@ -72,6 +77,7 @@ export async function lireTableauDeBord(
     charge,
     fuseau,
     stats,
+    serie,
     grainesDuCairn: consolides.map((atom) => atom.id),
     totalAtoms,
     depots,

@@ -57,8 +57,9 @@ function servirUnLienCourt(request: NextRequest, { langue, arrivee }: LienCourt)
 
   retenirLArrivee(request, reponse, arrivee);
 
-  // Le compte anglais retient l'anglais, comme `/en` ; le français ne pose rien.
-  return langue === "EN" ? retenir(reponse, langue) : reponse;
+  // Dans les deux langues : la connexion et la création du compte ne voient pas
+  // cette adresse, et un navigateur anglais y rouvrirait tout en anglais.
+  return retenir(reponse, langue);
 }
 
 /**

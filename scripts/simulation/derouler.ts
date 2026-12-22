@@ -1,6 +1,7 @@
 import { GET as passerLesJobs } from "@/app/api/cron/jobs/route";
 import { GET as passerLesRappels } from "@/app/api/cron/rappels/route";
 import { prisma } from "@/lib/db/client";
+import { lireLaSerieEnCours } from "@/lib/db/serie";
 import { tirageDe } from "@/lib/domain/tirage-deterministe";
 import { RegistreDesAnomalies, type Anomalie } from "./anomalies";
 import { instantLocal, jourDecale } from "./calendrier";
@@ -9,6 +10,7 @@ import { controlerLesCompteurs } from "./controles/compteurs";
 import { controlerLesDepots } from "./controles/depots";
 import { controlerLesEcheances } from "./controles/echeances";
 import { controlerLesEmails, emailsDusMaintenant } from "./controles/emails";
+import { controlerLaSerieAffichee, serieAttendue } from "./controles/serie";
 import { JETON_DES_CRONS, refuserLesClesRevenues } from "./environnement";
 import { lireLEtat, type EtatEnBase } from "./etat-en-base";
 import { Journaux } from "./journaux";
@@ -77,8 +79,14 @@ export async function derouler(options: Options, tentativesReseau: string[]): Pr
 
     const etat = await lireLEtat(utilisateur.id);
 
+    const serie = await lireLaSerieEnCours(utilisateur.id, temps.maintenant);
+
     registre.noter(rang, [
       ...journee.anomalies,
+      ...controlerLaSerieAffichee(
+        serie,
+        serieAttendue(etat, utilisateur.livre, temps.maintenant, profil.fuseau),
+      ),
       ...controlerLesDepots(etat, utilisateur.livre, temps.maintenant),
       ...controlerLesEcheances(etat, utilisateur.livre, temps.maintenant),
       ...controlerLesCompteurs(etat, utilisateur.livre, { inscription, fuseau: profil.fuseau }),
@@ -86,7 +94,7 @@ export async function derouler(options: Options, tentativesReseau: string[]): Pr
       ...anomaliesDesJournaux(journaux.relever()),
       ...anomaliesDuReseau(tentativesReseau),
     ]);
-    journees.push({ ...journee, ...relever(etat, jour) });
+    journees.push({ ...journee, ...relever(etat, serie, jour) });
   }
 
   const etat = await lireLEtat(utilisateur.id);
@@ -97,10 +105,10 @@ export async function derouler(options: Options, tentativesReseau: string[]): Pr
 }
 
 /** Le relevé du soir, tel que le tableau de bord le montrerait. */
-function relever(etat: EtatEnBase, jour: string) {
+function relever(etat: EtatEnBase, serie: number, jour: string) {
   return {
     concepts: etat.concepts.length,
-    serie: etat.compteurs.currentStreak,
+    serie,
     xp: etat.compteurs.xp,
     pierres: etat.compteurs.atomsConsolidated,
     emails: etat.emails.filter(({ day }) => day.toISOString().slice(0, 10) === jour).length,
