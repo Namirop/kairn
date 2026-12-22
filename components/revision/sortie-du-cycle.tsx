@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { annulerMaitriseAction } from "@/app/(app)/depots/actions";
-import { TexteTechnique } from "@/components/typographie/texte-technique";
 import { Button } from "@/components/ui/button";
+import { TexteTechnique } from "@/components/typographie/texte-technique";
 
 /**
  * Le rattrapage d'un « je maîtrise ça » : le mauvais clic le plus probable est
