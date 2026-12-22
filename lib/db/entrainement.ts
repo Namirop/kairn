@@ -30,8 +30,9 @@ export async function lireTourDentrainement(
       archivedByUser: false,
       variants: { some: { retiredAt: null } },
     },
-    // `trainedAt` fait tourner la fenêtre sur un corpus plus grand qu'elle.
-    orderBy: { trainedAt: { sort: "asc", nulls: "first" } },
+    // `trainedAt` fait tourner la fenêtre sur un corpus plus grand qu'elle ; `id`
+    // départage les concepts jamais entraînés, que la base rendrait au hasard.
+    orderBy: [{ trainedAt: { sort: "asc", nulls: "first" } }, { id: "asc" }],
     take: CONCEPTS_PAR_TOUR,
     select: {
       id: true,

@@ -145,7 +145,9 @@ export async function enregistrerRevision(
         ...plan.carte,
         due: echeance,
         state: etat,
-        ...(revision.maitrise ? { archivedAt: maintenant, archivedByUser: true } : {}),
+        // Répondu normalement, un concept déclaré maîtrisé rentre dans le cycle.
+        archivedAt: revision.maitrise ? maintenant : null,
+        archivedByUser: revision.maitrise,
       },
     }),
   ]);

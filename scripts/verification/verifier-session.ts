@@ -143,6 +143,7 @@ async function main(): Promise<void> {
     await session.casRotationDesFacettes(utilisateur.id, maintenant);
     await signaux.casSignalDeMaitrise(utilisateur.id, maintenant);
     await signaux.casArchivageDeclare(utilisateur.id, maintenant);
+    await signaux.casRetourApresMaitrise(utilisateur.id, maintenant);
     await entrainement.casEntrainementEtanche(entraine.id, maintenant);
     await usure.casRegenerationParUsure(entraine.id, maintenant);
 
