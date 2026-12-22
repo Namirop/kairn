@@ -22,9 +22,15 @@ export function CoquilleSansNavigation({
   children: ReactNode;
 }) {
   return (
-    <div className="bg-surface-craie md:bg-surface-roche md:p-pas-3 flex min-h-dvh flex-1 flex-col in-data-ecran:min-h-0 in-data-ecran:bg-transparent! in-data-ecran:p-0!">
+    <div
+      data-sol="craie"
+      className="bg-surface-craie md:bg-surface-roche md:p-pas-3 flex min-h-dvh flex-1 flex-col in-data-ecran:min-h-0 in-data-ecran:bg-transparent! in-data-ecran:p-0!"
+    >
       {marque ? (
-        <header className="bg-surface-feuille rounded-b-feuille sticky top-0 z-30 flex h-14 items-center justify-center shadow-(--profondeur-en-tete) in-data-ecran:hidden! md:hidden">
+        <header
+          data-coquille="en-tete"
+          className="bg-surface-feuille rounded-b-feuille sticky top-0 z-30 flex h-14 items-center justify-center shadow-(--profondeur-en-tete) in-data-ecran:hidden! md:hidden"
+        >
           <Link href={ROUTES.accueil} className="rounded-galet">
             <Marque taille={32} />
           </Link>
