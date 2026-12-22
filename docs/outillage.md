@@ -39,7 +39,7 @@ projet, tout le monde les connaît, elles ne bougent jamais. Rien à décider.
 Elles exercent des invariants que les tests unitaires **ne peuvent pas** atteindre, et elles
 restent tant que le sujet existe. Chez Kairn : `verifier:ai`, `verifier:ingestion`,
 `verifier:session`, `verifier:abus`, `verifier:abonnement`, `verifier:contrastes`,
-`verifier:depot-anonyme`, `verifier:openrouter`, `verifier:duree`, `eprouver:paiement`.
+`verifier:emails`, `verifier:depot-anonyme`, `verifier:openrouter`, `verifier:duree`, `eprouver:paiement`.
 
 ### 3. Les chantiers ponctuels
 
@@ -66,6 +66,7 @@ l'application.
 | `brand/`        | L'export de la marque et des icônes depuis la géométrie du cairn                     |
 | `assets/`       | La banque de captures et de vidéos (voir son `README.md`)                            |
 | `simulation/`   | La simulation de longue durée : son horloge, ses profils, ses contrôles              |
+| `emails/`       | Le rendu local de chaque email, et ses contrôles                                     |
 | `docs/`         | Le contrôle des docs à relire                                                        |
 
 ---
@@ -122,6 +123,18 @@ Le rapport va dans `scripts/simulation/rapports/`, hors de git. Même graine, m�
 rapport : son empreinte le dit, et une anomalie se rejoue donc à l'identique. Changer `--graine`
 change les réponses, les absences et les dépôts ; certaines anomalies n'apparaissent que sous
 certaines graines. La commande sort en erreur tant qu'il reste une anomalie.
+
+#### Les emails, que personne ne relit
+
+`verifier:emails` compose chaque email sur des données inventées, dans les deux langues (les alertes internes en français seulement), et le
+photographie sur ordinateur, à 375 px, en mode sombre et images bloquées. Il échoue sur un
+débordement, un contraste sous AA, une couleur qui s'écarte de son jeton, un lien absent de la
+version texte ou un message que Gmail couperait. Les rendus vont dans `scripts/emails/rendus/`,
+hors de git. Il n'importe pas le client d'envoi : rien ne peut partir.
+
+Il ne dit rien du rendu d'une vraie messagerie. Le navigateur est Chrome, et son mode sombre forcé
+n'est qu'une approximation de celui de Gmail et d'Outlook. Un gabarit qui change se regarde aussi
+dans une boîte réelle avant d'être tenu pour bon.
 
 ### Étage 3 — Les épreuves contre un vrai service
 

@@ -1,5 +1,6 @@
 // i18n-ignore-fichier — outil de l'administrateur, qui reste en français.
-import { STYLE_DES_EMAILS as S, bouton, envelopper, type EmailRendu } from "./gabarit";
+import { bouton, feuille, note, paragraphe, titre } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
 import { echapper } from "./echapper";
 
 /**
@@ -33,10 +34,13 @@ export function composerLAlerteDeRetour(payload: AlerteDeRetourPayload): EmailRe
     .filter((part): part is string => part !== null && part.length > 0)
     .join(" · ");
 
-  const corps = `<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:${S.secondaire};">${echapper(entete)}</p>
-<p style="margin:0 0 24px;font-size:17px;line-height:26px;color:${S.encre};white-space:pre-wrap;">${echapper(court)}</p>
-${pied ? `<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;color:${S.secondaire};">${echapper(pied)}</p>` : ""}
-${bouton(lien, "Ouvrir les retours")}`;
+  const corps = [
+    titre(echapper(entete)),
+    // `<br>` plutôt que `pre-wrap`, que l'ancien Outlook ignore.
+    feuille(paragraphe(echapper(court).replace(/\r?\n/g, "<br>"), 0)),
+    ...(pied ? [note(echapper(pied), 24)] : []),
+    bouton(lien, "Ouvrir les retours"),
+  ].join("\n");
 
   const text = [entete, "", court, ...(pied ? ["", pied] : []), "", `Les retours : ${lien}`].join(
     "\n",

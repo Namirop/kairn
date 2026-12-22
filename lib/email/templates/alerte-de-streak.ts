@@ -1,8 +1,9 @@
 import type { Langue } from "@/lib/db/types";
 import { textesDEmail } from "../traduction";
-import { STYLE_DES_EMAILS as S, bouton, envelopper, type EmailRendu } from "./gabarit";
+import { bouton, paragraphe, titreChiffre } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
 
-/** Constate, ne presse pas. Seule occurrence de l'ember dans les emails. */
+/** Constate, ne presse pas. */
 
 export type AlerteDeStreakPayload = {
   /** Au moins une, sinon rien n'est en jeu. */
@@ -21,13 +22,18 @@ export function composerLAlerteDeStreak(
   const unite = t("commun.uniteDeSerie", { nombre: currentStreak });
   const constat = t("serie.constat", { nombre: dus });
 
-  const corps = `<p style="margin:0 0 4px;font-family:${S.MONO};font-size:44px;line-height:1;color:${S.ember};">${currentStreak}</p>
-<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;color:${S.ember};">${unite}</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${constat}</p>
-${bouton(liens.lienDeSession, t("commun.commencer"))}`;
+  const corps = [
+    titreChiffre(currentStreak, unite, "ember-deep"),
+    paragraphe(constat, 28),
+    bouton(liens.lienDeSession, t("commun.commencer")),
+  ].join("\n");
 
-  const nePlusRecevoir = t("serie.nePlusRecevoir", { url: liens.lienDeDesinscription });
-  const text = `${currentStreak} ${unite}.\n\n${constat}\n\n${liens.lienDeSession}\n\n${nePlusRecevoir}`;
+  const text = [
+    `${currentStreak} ${unite}.`,
+    constat,
+    t("commun.geste", { libelle: t("commun.commencer"), url: liens.lienDeSession }),
+    t("serie.nePlusRecevoir", { url: liens.lienDeDesinscription }),
+  ].join("\n\n");
 
   return {
     subject,

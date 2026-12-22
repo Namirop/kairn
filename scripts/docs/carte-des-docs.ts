@@ -31,6 +31,7 @@ export const CARTE_DES_DOCS: CarteDesDocs = {
     "components/cairn/",
     "components/typographie/",
     "lib/design/",
+    "lib/email/templates/",
   ],
   "docs/architecture.md": [
     "lib/ai/client.ts",

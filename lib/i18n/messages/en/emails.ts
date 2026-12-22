@@ -5,6 +5,7 @@ export const emails: Messages["emails"] = {
     uniteDeSerie: "{nombre, plural, =1 {session} other {sessions in a row}}",
     commencer: "Start reviewing",
     deposer: "Drop it in",
+    geste: "{libelle}: {url}",
     nePlusRecevoirEmails: "Stop receiving emails from Kairn: {url}",
   },
   pied: {
@@ -15,8 +16,9 @@ export const emails: Messages["emails"] = {
   accueil: {
     sujetPlein: "{nombre, plural, =1 {1 concept is} other {# concepts are}} waiting for you",
     sujetVide: "Your Kairn account is open",
-    arrives:
-      "{nombre, plural, =1 {1 concept} other {# concepts}} came in with you. Their questions are being written, and your first session is waiting.",
+    arrives: "{nombre, plural, =1 {concept} other {concepts}} came in with you.",
+    questions:
+      "{nombre, plural, =1 {Its} other {Their}} questions are being written, and your first session is waiting.",
     ouvert: "Your account is open.",
     premierePierre:
       "It's waiting for its first stone. Drop in something you want to keep — a sentence you heard, a paragraph you copied, a screenshot. It doesn't have to be tidy or long.",
@@ -26,8 +28,7 @@ export const emails: Messages["emails"] = {
   },
   rappel: {
     sujet: "{nombre, plural, =1 {1 concept} other {# concepts}} to review today",
-    echeance: "{nombre, plural, =1 {1 concept is} other {# concepts are}} due today.",
-    serieTexte: "{nombre, plural, =1 {1 day} other {# days}} in a row.",
+    echeance: "{nombre, plural, =1 {concept is} other {concepts are}} due today.",
     nePlusRecevoir: "Stop this reminder: {url}",
   },
   serie: {
