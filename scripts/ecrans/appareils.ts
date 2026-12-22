@@ -43,7 +43,12 @@ function ecouter(page: Page): Fenetre["relever"] {
   const noter = (regle: string, detail: string) =>
     constats.push({ regle, gravite: "grave", ou: "navigateur", detail: detail.slice(0, 220) });
 
-  page.on("pageerror", (erreur) => noter("Aucune erreur dans la page", erreur.message));
+  page.on("pageerror", ({ message }) => {
+    // WebKit nomme ainsi un préchargement de Next coupé par le changement de page.
+    if (/_rsc=.*access control checks/.test(message)) return;
+
+    noter("Aucune erreur dans la page", message);
+  });
   page.on("console", (message) => {
     // Chaque réponse en échec écrit aussi une ligne ici : `response` la dit mieux.
     const texte = message.text();
