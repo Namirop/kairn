@@ -10,6 +10,9 @@ export const PAPIER = "#eef5f7";
 /** `--surface-craie`. */
 export const CRAIE = "#ebe8e1";
 
+/** `--ciel-zenith`. */
+export const CIEL = "#163f96";
+
 /** `--surface-feuille`. */
 export const FEUILLE = "#fffefc";
 

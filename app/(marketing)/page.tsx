@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import { Strates } from "@/components/coquille/strates";
 import { CompteurDeVisite } from "@/components/site/compteur-de-visite";
 import { Essai } from "@/components/site/essai";
@@ -8,8 +9,12 @@ import { Sentier } from "@/components/site/sentier";
 import { visiteACompter } from "@/lib/auth/arrivee";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { lireLEssaiEnCours } from "@/lib/depots/essai-en-cours";
+import { CIEL } from "@/lib/design/couleurs-hors-css";
 import { inviteDeDepot } from "@/lib/domain/invites-de-depot";
 import { langueDeLaRequete } from "@/lib/i18n/langue-de-la-requete";
+
+/** L'accueil s'ouvre sur le ciel, jusque sous la barre d'état. */
+export const viewport: Viewport = { themeColor: CIEL };
 
 /**
  * La page publique : une pile de feuilles qui se recouvrent au défilement,

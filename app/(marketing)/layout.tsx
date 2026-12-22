@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -7,12 +7,16 @@ import { CapsuleDuSite } from "@/components/site/capsule-du-site";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
+import { CRAIE } from "@/lib/design/couleurs-hors-css";
 import { langueDepuisCode } from "@/lib/domain/langue-devinee";
 import { EN_TETE_DU_CHEMIN, adressePublique, versionsDeLaPage } from "@/lib/i18n/adresses";
 import { langueDeLaRequete } from "@/lib/i18n/langue-de-la-requete";
 import { EN_TETE_DE_LANGUE } from "@/lib/i18n/langues";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { TAILLE_DE_PARTAGE } from "@/lib/site/dessin-de-partage";
+
+/** La barre d'état du téléphone prolonge le sol de la page. */
+export const viewport: Viewport = { themeColor: CRAIE };
 
 /**
  * La coquille publique.
@@ -63,7 +67,7 @@ export default async function CoquilleSite({ children }: { children: React.React
   const t = await getTranslations("site.accueil.entete");
 
   return (
-    <div className="bg-surface-papier flex min-h-dvh flex-col">
+    <div data-sol="site" className="bg-surface-papier relative flex min-h-dvh flex-col">
       {/* L'en-tête colle en haut et laisse voir ce qui défile autour de sa
           capsule. Sa hauteur (`h-20`) est reprise par la pile de la page
           d'accueil, qui remonte dessous pour que le ciel passe derrière : les

@@ -44,6 +44,28 @@ body:has([data-sol="craie"]) {
   }
 }
 
+/* Le site public n'a pas de cadre de roche : la craie va d'un bord à l'autre. */
+body:has([data-sol="site"]) {
+  background-color: var(--surface-craie);
+}
+
+/*
+  L'accueil va du ciel à la roche, et `body` n'a qu'une couleur : elle sert le
+  bas, et le ciel se prolonge au-dessus de la page, hors de ce qui défile.
+*/
+body:has(.ciel) {
+  background-color: var(--surface-roche);
+}
+
+body:has(.ciel) [data-sol="site"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 100dvh;
+  background: var(--ombre-du-versant), var(--ciel-zenith);
+}
+
 /*
   L'en-tête descend avec la page qu'on tire vers le bas. Prolongé au-dessus de
   lui-même, il reste accroché au bord de l'écran au lieu de flotter.

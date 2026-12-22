@@ -12,9 +12,11 @@
     rgb(6 21 60 / 0.26) 46%,
     rgb(6 21 60 / 0) 84%
   );
+  /* Le haut du ciel, d'où part le lavis : la page tirée vers le bas le prolonge. */
+  --ciel-zenith: #163f96;
   --ciel:
     var(--ombre-du-versant),
-    linear-gradient(177deg, #163f96 0%, #1a4aa6 26%, #1e5cc4 66%, #3a86c9 100%);
+    linear-gradient(177deg, var(--ciel-zenith) 0%, #1a4aa6 26%, #1e5cc4 66%, #3a86c9 100%);
   /*
     Le ciel en couleur plate : `color-mix` n'accepte pas de dégradé, et les
     lointains du paysage virent vers cette teinte (la brume). Calculée pour
