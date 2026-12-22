@@ -1,6 +1,7 @@
-import { createEmptyCard, fsrs, generatorParameters, Rating, type Card } from "ts-fsrs";
+import { createEmptyCard, Rating, type Card } from "ts-fsrs";
 import { depuisLaCarte, type ChampsDeCarte } from "@/lib/db/carte-fsrs";
 import type { ReviewRating } from "@/lib/db/types";
+import { planificateur } from "@/lib/domain/ordonnanceur-du-passage";
 import type { AtomDuCorpus } from "./types-du-corpus";
 
 /**
@@ -10,7 +11,7 @@ import type { AtomDuCorpus } from "./types-du-corpus";
  *
  * Le brouillage aléatoire est coupé : deux exécutions du seed donnent la même base.
  */
-const ordonnanceur = fsrs(generatorParameters({ enable_fuzz: false }));
+const suivante = planificateur({ etaler: false });
 
 const NOTE = {
   AGAIN: Rating.Again,
@@ -54,7 +55,7 @@ export function rejouer(atom: AtomDuCorpus, maintenant: Date): AtomRejoue {
   atom.historique.forEach(([ilYAJours, rating], rang) => {
     const reviewedAt = joursAvant(maintenant, ilYAJours);
     const stabilityBefore = card.stability;
-    card = ordonnanceur.next(card, reviewedAt, NOTE[rating]).card;
+    card = suivante(card, reviewedAt, NOTE[rating]);
 
     reviews.push({
       rating,

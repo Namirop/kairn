@@ -1,14 +1,14 @@
-import { fsrs, generatorParameters, Rating, type Card } from "ts-fsrs";
+import { Rating, type Card } from "ts-fsrs";
 import { depuisLaCarte, versLaCarte, type ChampsDeCarte } from "@/lib/db/carte-fsrs";
 import type { ReviewRating } from "@/lib/db/types";
+import { planificateur } from "@/lib/domain/ordonnanceur-du-passage";
 
 /**
- * Seul appel à l'ordonnanceur ts-fsrs ; la carte stockée est celle qu'il rend.
- * `enable_fuzz`, désactivé par défaut, étale les retours d'une même journée et
- * lisse la charge des sessions. Le seed (`prisma/seed/rejeu.ts`) le coupe.
+ * Seul appel à l'ordonnanceur ; la carte stockée est celle qu'il rend. Le seed
+ * (`prisma/seed/rejeu.ts`) en rejoue un sans étalement.
  */
 
-const ordonnanceur = fsrs(generatorParameters({ enable_fuzz: true }));
+const suivante = planificateur({ etaler: true });
 
 const NOTES: Record<ReviewRating, Rating.Again | Rating.Hard | Rating.Good | Rating.Easy> = {
   AGAIN: Rating.Again,
@@ -31,7 +31,7 @@ export function planifier(
   maintenant: Date,
 ): Planification {
   const avant: Card = versLaCarte(atom);
-  const { card } = ordonnanceur.next(avant, maintenant, NOTES[note]);
+  const card = suivante(avant, maintenant, NOTES[note]);
 
   return {
     carte: depuisLaCarte(card),
