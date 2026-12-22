@@ -63,6 +63,13 @@ export class Livre {
     this.passages.push(passage);
   }
 
+  /** Déclaré après la réponse : le dernier passage le dit, aucun autre ne s'ajoute. */
+  noterLaMaitrise(atomId: string): void {
+    const dernier = this.sessionsDe(atomId).at(-1);
+
+    if (dernier) dernier.maitrise = true;
+  }
+
   /** Ses passages partent avec lui ; l'XP et la série qu'ils ont donnés restent acquis. */
   oublier(atomId: string, inputId: string): void {
     const depot = this.depots.find((candidat) => candidat.inputId === inputId);
