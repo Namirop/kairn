@@ -58,7 +58,7 @@ export function InviteInstallation() {
           <button
             type="button"
             onClick={confirmer}
-            className="mt-pas-4 text-petit rounded-xs text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-stone-900"
+            className="mt-pas-4 cible-au-doigt text-petit rounded-xs text-stone-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-stone-900"
           >
             {t("cestFait")}
           </button>

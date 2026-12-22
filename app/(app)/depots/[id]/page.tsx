@@ -69,7 +69,7 @@ export default async function PageDepot({ params }: { params: Promise<{ id: stri
           <div className="max-md:flex max-md:flex-col max-md:items-center max-md:text-center lg:col-span-7">
             <Link
               href={ROUTES.depots}
-              className="text-petit rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-500 transition-colors hover:text-stone-900"
+              className="text-petit cible-au-doigt rounded-galet gap-pas-1 inline-flex items-center font-semibold text-stone-500 transition-colors hover:text-stone-900"
             >
               <ArrowLeft aria-hidden className="size-4" />
               {t("retour")}

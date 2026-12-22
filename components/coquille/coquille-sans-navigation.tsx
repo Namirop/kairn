@@ -47,7 +47,7 @@ export function CoquilleSansNavigation({
           </Link>
         ) : null}
 
-        <div className="px-pas-4 py-pas-8 md:py-pas-16 relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center">
+        <div className="px-pas-4 py-pas-8 md:py-pas-16 relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col justify-center max-md:in-data-ecran:pb-[calc(var(--barre-basse)+var(--pas-8))]">
           {children}
         </div>
       </div>

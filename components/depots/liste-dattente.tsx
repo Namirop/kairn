@@ -33,7 +33,7 @@ export function ListeDattente({
   return (
     <form action={rejoindre}>
       <Button type="submit" variant="outline" size="sm" disabled={enCours}>
-        {t("prevenir", { motif })}
+        {t("prevenir")}
       </Button>
       {etat.erreur ? (
         <p role="status" className="text-petit text-alerte mt-pas-2">

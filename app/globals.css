@@ -21,5 +21,6 @@
 @import "./styles/aujourdhui.css";
 @import "./styles/base.css";
 @import "./styles/utilities/barres-de-defilement.css";
+@import "./styles/utilities/cible-au-doigt.css";
 @import "./styles/utilities/mouvement.css";
 @import "./styles/utilities/titre-creux.css";

@@ -50,7 +50,6 @@ export const formulaire = {
   /** Le bouton nomme la limite : voir `components/depots/liste-dattente.tsx`. */
   listeDattente: {
     note: "C'est noté. Tu seras prévenu si la limite de {motif, select, concepts {concepts} other {dépôts}} change.",
-    prevenir:
-      "Me prévenir si la limite de {motif, select, concepts {concepts} other {dépôts}} change",
+    prevenir: "Me prévenir si la limite change",
   },
 };

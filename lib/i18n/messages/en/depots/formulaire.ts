@@ -44,6 +44,6 @@ export const formulaire: Messages["depots"]["formulaire"] = {
   },
   listeDattente: {
     note: "Noted. We'll let you know if the {motif, select, concepts {concept} other {drop}} limit changes.",
-    prevenir: "Tell me if the {motif, select, concepts {concept} other {drop}} limit changes",
+    prevenir: "Tell me if the limit changes",
   },
 };
