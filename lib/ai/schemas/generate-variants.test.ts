@@ -322,6 +322,46 @@ describe("forme de sortie de generate_variants", () => {
  * voit — une énumération à une valeur et une charge requise, les deux seuls
  * mots-clés que le décodage contraint fait respecter.
  */
+describe("un texte arrêté au milieu", () => {
+  const COUPE = "Un programme exécute `writeFileSync(";
+
+  function rangsServis(abime: object) {
+    const lu = CONTRAT_DE_GENERATION.validation.parse({
+      lots: [{ ...lot(1), ...abime }, lot(2)],
+    });
+
+    return { servis: lu.lots.map((entree) => entree.rang), ecartes: lu.ecartes };
+  }
+
+  /** Signalé en production le 13/12 : le JSON restait valide, la question partait en base. */
+  it("écarte le lot d'une question coupée, et garde les autres", () => {
+    const coupee = { ...question("TRUE_FALSE"), question: COUPE };
+
+    expect(rangsServis({ recognition: coupee })).toEqual({ servis: [2], ecartes: [1] });
+  });
+
+  it("écarte le lot d'une phrase à trou coupée", () => {
+    const coupee = {
+      ...question("CLOZE"),
+      cloze: { sentence: "Pour écrire, ___ appelle `writeFileSync(", accepted: ["Node"] },
+    };
+
+    expect(rangsServis({ boundary: coupee })).toEqual({ servis: [2], ecartes: [1] });
+  });
+
+  it("écarte le lot d'une option coupée, mais pas d'un code incomplet proposé exprès", () => {
+    const avec = (option: string) => ({
+      application: {
+        ...question("MCQ"),
+        mcq: { options: ["une", "deux", "trois", option], correctIndex: 0 },
+      },
+    });
+
+    expect(rangsServis(avec("`writeFileSync("))).toEqual({ servis: [2], ecartes: [1] });
+    expect(rangsServis(avec("if (x")).ecartes).toEqual([]);
+  });
+});
+
 describe("l'emplacement du texte à trou", () => {
   const facetteDe = (trou: FacetteDuLot, cle: string) =>
     chemin(

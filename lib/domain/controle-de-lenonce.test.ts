@@ -29,6 +29,12 @@ describe("controlerLEnonce", () => {
     ]);
   });
 
+  it("signale une phrase arrêtée au milieu", () => {
+    const coupee = question({ question: "Un programme exécute `writeFileSync(" });
+
+    expect(controlerLEnonce(coupee).map((m) => m.regle)).toEqual(["énoncé coupé"]);
+  });
+
   it("lit la phrase trouée d'un CLOZE, pas son texte de question", () => {
     const cloze = question({
       format: "CLOZE",
