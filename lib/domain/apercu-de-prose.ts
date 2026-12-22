@@ -29,13 +29,29 @@ function aPlat(element: ElementDeProse): string {
   return element.texte;
 }
 
+/**
+ * Coupé entre deux mots, et la coupe se dit : « pour qu'ell » se lit comme un
+ * bug. Rien ne reste ouvert en fin d'extrait, ni guillemet ni accent grave. Un
+ * mot plus long que la place, une adresse, se coupe quand même.
+ */
+function couper(texte: string, longueur: number): string {
+  if (texte.length <= longueur) return texte;
+
+  const place = texte.slice(0, Math.max(0, longueur - 1));
+  const espace = texte[place.length] === " " ? place.length : place.lastIndexOf(" ");
+  const mots = espace > 0 ? place.slice(0, espace) : place;
+  const code = mots.split("`").length % 2 === 0 ? mots.lastIndexOf("`") : mots.length;
+
+  return `${mots.slice(0, code).replace(/[\s·«“"([,;:—–-]+$/, "")}…`;
+}
+
 export function apercuDeProse(texte: string, longueur: number): string {
   const morceaux = blocsDeTexte(texte.slice(0, PREFIXE)).flatMap((bloc) =>
     // Un extrait cité garde ses mots mais perd ses lignes.
     bloc.type === "code" ? [bloc.texte] : elementsDeProse(bloc.texte).map(aPlat),
   );
 
-  return sansGras(morceaux.join(SEPARATEUR)).replace(/\s+/g, " ").trim().slice(0, longueur).trim();
+  return couper(sansGras(morceaux.join(SEPARATEUR)).replace(/\s+/g, " ").trim(), longueur);
 }
 
 /**

@@ -36,7 +36,7 @@ export type DepotDetaille = {
 };
 
 /** `differe` tant que `notBefore` n'est pas échu. */
-function travauxDifferes(
+export function travauxDifferes(
   jobs: { kind: GenerationKind; notBefore: Date | null }[],
   maintenant: Date,
 ): { kind: GenerationKind; differe: boolean }[] {

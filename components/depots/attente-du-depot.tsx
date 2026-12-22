@@ -20,7 +20,7 @@ export function AttenteDuDepot({
   contexte: string;
   graine: string;
 }) {
-  const phrase = usePhraseQuiTourne(etape);
+  const phrase = usePhraseQuiTourne(etape, graine);
 
   return (
     <div className="gap-pas-4 py-pas-6 flex items-start">
