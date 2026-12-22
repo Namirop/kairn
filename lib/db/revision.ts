@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/client";
+import { PASSAGES_DE_SESSION } from "@/lib/db/passages-de-session";
 import { planifier } from "@/lib/db/planification";
 import { compterLePassage, type ProgressionEcrite } from "@/lib/db/progression";
 import { regenererSiUsees } from "@/lib/db/regeneration";
@@ -80,7 +81,7 @@ export async function enregistrerRevision(
         },
       },
       reviews: {
-        orderBy: { reviewedAt: "desc" },
+        ...PASSAGES_DE_SESSION,
         take: PASSAGES_RELUS,
         select: { rating: true, responseTimeMs: true },
       },

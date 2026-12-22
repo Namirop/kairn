@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db/client";
+import { PASSAGES_DE_SESSION } from "@/lib/db/passages-de-session";
 import { questionServie, type QuestionServie } from "@/lib/db/question-servie";
 import { lireCadreDeSession, lireFuseauUtilisateur } from "@/lib/db/reglages-du-compte";
 import { jourSuivant, jourLocal } from "@/lib/domain/jour-local";
@@ -74,7 +75,7 @@ export async function lireSessionDuJour(
         },
         // Le dernier passage donne la facette à ne pas resservir.
         reviews: {
-          orderBy: { reviewedAt: "desc" },
+          ...PASSAGES_DE_SESSION,
           take: 1,
           select: { variant: { select: { facet: true } } },
         },
