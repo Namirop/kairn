@@ -1,6 +1,7 @@
 import { etatDepot } from "./etat-depot";
 import { navigation } from "./navigation";
 import { racine } from "./racine";
+import { reseau } from "./reseau";
 import { temps } from "./temps";
 import { revision } from "./revision";
 import { depots } from "./depots";
@@ -26,6 +27,7 @@ export const fr = {
   etatDepot,
   navigation,
   racine,
+  reseau,
   temps,
 };
 

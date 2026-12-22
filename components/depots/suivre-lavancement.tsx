@@ -4,8 +4,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { avancementDuDepotAction } from "@/app/(app)/depots/actions";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import type { EtatDepot } from "@/lib/domain/etat-depot";
 import { ABANDON_MS, AVEU_MS, pauseApres } from "@/lib/depots/rythme-de-lattente";
+
+/** Un tour perdu n'arrête pas la boucle : le réseau revient, le découpage a continué. */
+const SANS_REPONSE = "SANS_REPONSE" as const;
 
 /**
  * Recharge le détail quand le découpage aboutit, par `router.refresh()` : le
@@ -33,7 +37,7 @@ export function SuivreLAvancement({
 
     // Pas de `setInterval` : le rythme ralentit en route.
     const tour = async () => {
-      const suite = await avancementDuDepotAction(inputId);
+      const suite = await ouSansReponse(avancementDuDepotAction(inputId), SANS_REPONSE);
 
       if (!vivant) return;
 
@@ -43,7 +47,7 @@ export function SuivreLAvancement({
         return;
       }
 
-      if (suite.etat !== etat || suite.concepts !== concepts) {
+      if (suite !== SANS_REPONSE && (suite.etat !== etat || suite.concepts !== concepts)) {
         router.refresh();
         return;
       }

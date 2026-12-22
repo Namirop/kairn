@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { changerDeLangueAction } from "@/app/(app)/reglages/langue-action";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import type { Langue } from "@/lib/db/types";
 import { LANGUES } from "@/lib/i18n/langues";
 import { Reglage } from "./reglage";
@@ -29,7 +30,7 @@ export function ChoixDeLaLangue({ langue }: { langue: Langue }) {
     setChoisie(suivante);
     setEchec(false);
     demarrer(async () => {
-      const { ok } = await changerDeLangueAction(suivante);
+      const { ok } = await ouSansReponse(changerDeLangueAction(suivante), { ok: false });
 
       if (!ok) {
         setChoisie(langue);

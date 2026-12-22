@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { rejoindreListeDattenteAction } from "@/app/(app)/depots/actions";
+import { useEnvoi } from "@/components/formulaires/use-envoi";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -18,12 +18,15 @@ export function ListeDattente({
   motif: "concepts" | "depots";
 }) {
   const t = useTranslations("depots.formulaire.listeDattente");
-  const [fait, rejoindre, enCours] = useActionState(async () => {
-    await rejoindreListeDattenteAction();
-    return true;
-  }, inscrit);
+  const [etat, rejoindre, enCours] = useEnvoi<{ fait: boolean; erreur?: string }>(
+    async () => {
+      await rejoindreListeDattenteAction();
+      return { fait: true };
+    },
+    { fait: inscrit },
+  );
 
-  if (fait) {
+  if (etat.fait) {
     return <p className="text-petit text-pretty text-stone-500">{t("note", { motif })}</p>;
   }
 
@@ -32,6 +35,11 @@ export function ListeDattente({
       <Button type="submit" variant="outline" size="sm" disabled={enCours}>
         {t("prevenir", { motif })}
       </Button>
+      {etat.erreur ? (
+        <p role="status" className="text-petit text-alerte mt-pas-2">
+          {etat.erreur}
+        </p>
+      ) : null}
     </form>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Download, Trash2 } from "lucide-react";
 import { supprimerMonCompteAction, type EtatSuppression } from "@/app/(app)/reglages/actions";
+import { useEnvoi } from "@/components/formulaires/use-envoi";
 import { GroupeDeReglages, RANGEE } from "@/components/reglages/reglage";
 import { Button } from "@/components/ui/button";
 import { MOT_DE_CONFIRMATION } from "@/lib/domain/confirmation-de-suppression";
@@ -19,10 +20,7 @@ import { useLangue } from "@/lib/i18n/use-langue";
  */
 export function MesDonnees() {
   const [ouvert, setOuvert] = useState(false);
-  const [etat, action, enCours] = useActionState<EtatSuppression, FormData>(
-    supprimerMonCompteAction,
-    {},
-  );
+  const [etat, action, enCours] = useEnvoi<EtatSuppression>(supprimerMonCompteAction, {});
   const t = useTranslations("compte.donnees");
   const mot = MOT_DE_CONFIRMATION[useLangue()];
 

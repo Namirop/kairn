@@ -1,6 +1,5 @@
 "use client";
 
-import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import {
   type EtatDuPaiement,
@@ -9,6 +8,7 @@ import {
   renouvellementAction,
 } from "@/app/(app)/reglages/paiement";
 import { ReceiptText } from "lucide-react";
+import { useEnvoi } from "@/components/formulaires/use-envoi";
 import { Button } from "@/components/ui/button";
 import { PRIX_ANNUEL, PRIX_MENSUEL } from "@/lib/domain/prix";
 
@@ -16,7 +16,7 @@ import { PRIX_ANNUEL, PRIX_MENSUEL } from "@/lib/domain/prix";
 
 /** Paiement fermé : l'écran hôte dit quoi afficher à la place. */
 export function Achat({ ouvert }: { ouvert: boolean }) {
-  const [etat, action, enCours] = useActionState<EtatDuPaiement, FormData>(payerAction, {});
+  const [etat, action, enCours] = useEnvoi<EtatDuPaiement>(payerAction, {});
   const t = useTranslations("compte.offre.achat");
 
   if (!ouvert) return null;
@@ -64,10 +64,7 @@ function Cadence({
 
 /** Arrêter, ou revenir sur son arrêt : jamais les deux. */
 export function Renouvellement({ resilieALaFin }: { resilieALaFin: boolean }) {
-  const [etat, action, enCours] = useActionState<EtatDuPaiement, FormData>(
-    renouvellementAction,
-    {},
-  );
+  const [etat, action, enCours] = useEnvoi<EtatDuPaiement>(renouvellementAction, {});
   const t = useTranslations("compte.offre");
 
   return (
@@ -95,7 +92,7 @@ export function Renouvellement({ resilieALaFin }: { resilieALaFin: boolean }) {
  * configuration du portail autorise.
  */
 export function Portail() {
-  const [etat, action, enCours] = useActionState<EtatDuPaiement, FormData>(portailAction, {});
+  const [etat, action, enCours] = useEnvoi<EtatDuPaiement>(portailAction, {});
   const t = useTranslations("compte.offre");
 
   return (

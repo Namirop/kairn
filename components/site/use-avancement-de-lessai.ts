@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { avancementDeLEssaiAction } from "@/app/(marketing)/actions";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import {
   etatDeLAttente,
   type EtatDeLAttente,
@@ -9,6 +10,9 @@ import {
   RYTHME_VIF_MS,
 } from "@/lib/depots/rythme-de-lattente";
 import type { AvancementDeLEssai } from "@/lib/depots/essai-en-cours";
+
+/** Un tour perdu n'arrête pas la boucle : le réseau revient, le découpage a continué. */
+const SANS_REPONSE = "SANS_REPONSE" as const;
 
 /** Redemande où en est le découpage de l'essai, au rythme de `rythme-de-lattente.ts`. */
 export function useAvancementDeLEssai({
@@ -39,13 +43,15 @@ export function useAvancementDeLEssai({
 
     // Des délais enchaînés : le rythme ralentit, ce que `setInterval` ne sait pas.
     const tour = async () => {
-      const suite = await avancementDeLEssaiAction();
+      const suite = await ouSansReponse(avancementDeLEssaiAction(), SANS_REPONSE);
 
       if (!vivant) return;
 
-      setAvancement(suite);
+      if (suite !== SANS_REPONSE) {
+        setAvancement(suite);
 
-      if (!suite?.enCours) return;
+        if (!suite?.enCours) return;
+      }
 
       const ou = etatDeLAttente(ecoule);
 

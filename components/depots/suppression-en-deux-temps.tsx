@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
+import { FormulaireDeGeste } from "@/components/formulaires/formulaire-de-geste";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/fusion-des-classes";
 
@@ -83,16 +84,13 @@ export function SuppressionEnDeuxTemps({
             >
               {t("annuler")}
             </Button>
-            <form action={action}>
-              {Object.entries(champs).map(([nom, valeur]) => (
-                <input key={nom} type="hidden" name={nom} value={valeur} />
-              ))}
+            <FormulaireDeGeste action={action} champs={champs}>
               {/* Sans icône : la rangée doit tenir les deux réponses sur un
                   téléphone. */}
               <Button type="submit" size={taille} variant="destructive">
                 {confirmation}
               </Button>
-            </form>
+            </FormulaireDeGeste>
           </div>
         </>
       ) : (

@@ -10,6 +10,7 @@ import {
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
 import { PrincipeDeLentrainement } from "@/components/entrainement/principe-de-lentrainement";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import { DerouleQuestions, type PassageDonne } from "@/components/revision/deroule-questions";
 import { EnTeteDeScene } from "@/components/revision/en-tete-de-scene";
 import { Palier } from "@/components/revision/palier";
@@ -48,30 +49,39 @@ export function TourDentrainement({
   principeVu: boolean;
 }) {
   const t = useTranslations("revision.entrainement");
+  const tReseau = useTranslations("reseau");
   const [explique, setExplique] = useState(principeVu);
   const [questions, setQuestions] = useState(premierTour);
   const [tourFini, setTourFini] = useState(false);
   const [charge, setCharge] = useState(false);
+  const [echec, setEchec] = useState(false);
 
   const repondre = useCallback(
     (passage: PassageDonne) =>
-      sentrainerAction({
-        atomId: passage.question.atomId,
-        variantId: passage.question.variantId,
-        note: passage.note,
-        tempsMs: passage.tempsMs,
-      }),
+      ouSansReponse(
+        sentrainerAction({
+          atomId: passage.question.atomId,
+          variantId: passage.question.variantId,
+          note: passage.note,
+          tempsMs: passage.tempsMs,
+        }),
+        false,
+      ),
     [],
   );
 
   const encore = useCallback(async () => {
     setCharge(true);
 
-    const suivant = await tourSuivantAction();
+    const suivant = await ouSansReponse(tourSuivantAction(), null);
+
+    setCharge(false);
+    setEchec(suivant === null);
+
+    if (suivant === null) return;
 
     setQuestions(suivant);
     setTourFini(false);
-    setCharge(false);
   }, []);
 
   if (!explique) {
@@ -95,7 +105,7 @@ export function TourDentrainement({
         <Palier
           intitule={t("intitule")}
           titre={vide ? t("fin.videTitre") : t("fin.titre")}
-          explication={vide ? t("fin.vide") : t("fin.texte")}
+          explication={echec ? tReseau("sansReponse") : vide ? t("fin.vide") : t("fin.texte")}
           bouton={
             vide ? undefined : (
               <Button type="button" disabled={charge} onClick={() => void encore()}>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { signalerAction } from "@/app/(app)/reviser/actions";
 import { Flag } from "lucide-react";
+import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
@@ -26,22 +27,28 @@ const MOTIFS: MotifDeSignalement[] = ["INCOMPREHENSIBLE", "FAUSSE", "HORS_SUJET"
 
 export function SignalerLaQuestion({ variantId }: { variantId: string }) {
   const t = useTranslations("revision.signalement");
+  const tReseau = useTranslations("reseau");
   const [ouvert, setOuvert] = useState(false);
   const [motif, setMotif] = useState<MotifDeSignalement | null>(null);
   const [commentaire, setCommentaire] = useState("");
   const [envoi, setEnvoi] = useState(false);
+  const [echec, setEchec] = useState(false);
   const [remercie, setRemercie] = useState(false);
 
   async function signaler() {
     if (motif === null) return;
 
     setEnvoi(true);
+    setEchec(false);
 
-    const parti = await signalerAction({ variantId, motif, commentaire });
+    const parti = await ouSansReponse(signalerAction({ variantId, motif, commentaire }), false);
 
     setEnvoi(false);
 
-    if (!parti) return;
+    if (!parti) {
+      setEchec(true);
+      return;
+    }
 
     setOuvert(false);
     setRemercie(true);
@@ -63,7 +70,10 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
       onOpenChange={(etat) => {
         setOuvert(etat);
         // Refermer sans envoyer efface le choix.
-        if (!etat) setMotif(null);
+        if (!etat) {
+          setMotif(null);
+          setEchec(false);
+        }
       }}
     >
       {/* Un drapeau dans le coin de la carte : le nom se lit au survol et
@@ -156,6 +166,12 @@ export function SignalerLaQuestion({ variantId }: { variantId: string }) {
             className="rounded-champ mt-pas-2 px-pas-4 py-pas-3 md:text-petit focus-visible:border-accent bg-craie-creux w-full resize-none border border-transparent text-base text-stone-900 shadow-(--profondeur-creux) outline-none hover:border-stone-900/20 disabled:opacity-45"
           />
         </div>
+
+        {echec ? (
+          <p role="status" className="text-petit text-alerte">
+            {tReseau("sansReponse")}
+          </p>
+        ) : null}
 
         <DialogFooter>
           <Button type="button" variant="ghost" disabled={envoi} onClick={() => setOuvert(false)}>
