@@ -39,7 +39,7 @@ projet, tout le monde les connaît, elles ne bougent jamais. Rien à décider.
 Elles exercent des invariants que les tests unitaires **ne peuvent pas** atteindre, et elles
 restent tant que le sujet existe. Chez Kairn : `verifier:ai`, `verifier:ingestion`,
 `verifier:session`, `verifier:abus`, `verifier:abonnement`, `verifier:contrastes`,
-`verifier:depot-anonyme`, `verifier:openrouter`, `verifier:duree`, `eprouver:paiement`.
+`verifier:depot-anonyme`, `verifier:openrouter`, `verifier:duree`, `verifier:ecrans`, `eprouver:paiement`.
 
 ### 3. Les chantiers ponctuels
 
@@ -66,6 +66,7 @@ l'application.
 | `brand/`        | L'export de la marque et des icônes depuis la géométrie du cairn                     |
 | `assets/`       | La banque de captures et de vidéos (voir son `README.md`)                            |
 | `simulation/`   | La simulation de longue durée : son horloge, ses profils, ses contrôles              |
+| `ecrans/`       | Le parcours des écrans : ses comptes, ses gestes, ses contrôles, ses captures        |
 | `docs/`         | Le contrôle des docs à relire                                                        |
 
 ---
@@ -122,6 +123,31 @@ Le rapport va dans `scripts/simulation/rapports/`, hors de git. Même graine, m�
 rapport : son empreinte le dit, et une anomalie se rejoue donc à l'identique. Changer `--graine`
 change les réponses, les absences et les dépôts ; certaines anomalies n'apparaissent que sous
 certaines graines. La commande sort en erreur tant qu'il reste une anomalie.
+
+#### Les écrans, que personne ne visite tous
+
+Une adresse trop longue dans un dépôt, un réseau qui tombe au mauvais moment, un compte revenu
+après un mois : aucun de ces cas ne se présente en développant. `npm run verifier:ecrans` ouvre
+l'application construite dans un vrai navigateur et s'en sert comme quelqu'un d'ordinaire.
+
+- **Toutes les pages, dans toutes les situations** : compte vide, premier dépôt, contenus piégeux,
+  dépôt arrêté à chaque étape, retour d'absence, limite atteinte, offre complète, soixante jours de
+  vécu, administration. En français et en anglais, sur petit téléphone, iPhone (WebKit, le moteur
+  de Safari), tablette et ordinateur.
+- **Des sessions entières**, contrôlées à chaque état de chaque question, et des **gestes
+  maladroits** : double appui, rechargement, retour arrière, réseau coupé, connexion expirée. Puis
+  chaque bouton de chaque page, qui doit avoir un effet.
+- **Ce qui se mesure est mesuré** : débordement, texte coupé ou caché, contraste, syntaxe brute,
+  cible trop petite, fond qui jure, erreur du navigateur. Ce qui est laid sans être faux se voit
+  seulement sur les captures, rangées avec le rapport.
+- **Une base locale**, dans le même conteneur que la simulation, copiée de son dernier passage de
+  soixante jours, qu'elle lance s'il n'y en a pas. Les clés du `.env` sont posées vides : Next relit
+  ce fichier, et une clé seulement retirée y reviendrait.
+
+Il faut Docker et, une fois, `npx playwright install chromium webkit`. Compter trois à quatre
+minutes ; `--seulement=pages`, `sessions` ou `gestes` en rejoue une partie, `--sans-construire`
+reprend la dernière construction. Le rapport va dans `scripts/ecrans/rapports/`, hors de git. La
+commande sort en erreur tant qu'il reste un constat.
 
 ### Étage 3 — Les épreuves contre un vrai service
 

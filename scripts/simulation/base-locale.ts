@@ -56,7 +56,7 @@ function lancer(commande: string, parametres: string[], env?: NodeJS.ProcessEnv)
   return resultat.stdout.trim();
 }
 
-function sql(base: string, requete: string): string {
+export function sql(base: string, requete: string): string {
   return lancer("docker", [
     "exec",
     CONTENEUR,
@@ -114,15 +114,23 @@ async function attendreLaBase(): Promise<void> {
 
 export type BaseDeSimulation = { nom: string; url: string };
 
+export function adresseDeLaBase(nom: string): string {
+  return `postgresql://postgres:${MOT_DE_PASSE}@127.0.0.1:${PORT}/${nom}`;
+}
+
+export async function demarrerPostgres(): Promise<void> {
+  demarrerLeConteneur();
+  await attendreLaBase();
+}
+
 /** Une base neuve, migrée comme en production, dont l'horloge est prête à avancer. */
 export async function preparerLaBase(nom: string): Promise<BaseDeSimulation> {
   if (!/^[a-z0-9_]+$/.test(nom)) throw new Error(`Nom de base refusé : ${nom}`);
 
-  demarrerLeConteneur();
-  await attendreLaBase();
+  await demarrerPostgres();
   sql("postgres", `CREATE DATABASE ${nom}`);
 
-  const url = `postgresql://postgres:${MOT_DE_PASSE}@127.0.0.1:${PORT}/${nom}`;
+  const url = adresseDeLaBase(nom);
 
   lancer(
     process.execPath,

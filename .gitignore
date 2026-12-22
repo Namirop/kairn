@@ -78,3 +78,6 @@ scripts/evaluation/vecteurs/
 
 # Rapports de la simulation longue durée : produits localement, jamais commités.
 /scripts/simulation/rapports/
+
+# Rapports et captures du parcours d’écran : produits localement, jamais commités.
+/scripts/ecrans/rapports/
