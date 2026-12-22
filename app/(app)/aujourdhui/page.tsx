@@ -41,6 +41,7 @@ export default async function PageAujourdhui() {
   // `atomsConsolidated` compte aussi les archivés, qui posent une pierre : le
   // nom de colonne est resté pour éviter une migration.
   const retenus = tableau.stats?.atomsConsolidated ?? 0;
+  const semaineVide = tableau.retours.every((retour) => retour.nombre === 0);
 
   return (
     <PileDePanneaux sol="craie">
@@ -70,7 +71,9 @@ export default async function PageAujourdhui() {
           <InviteInstallation />
         </CaseDuJour>
 
-        <CaseDuJour zone="semaine">
+        {/* Sans retour, la case n'a qu'une phrase : étirée à la hauteur du
+            compteur, elle ne serait qu'un grand cadre vide. */}
+        <CaseDuJour zone="semaine" className={semaineVide ? "self-start" : undefined}>
           <RetoursDeLaSemaine retours={tableau.retours} />
         </CaseDuJour>
 
