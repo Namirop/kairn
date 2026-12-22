@@ -7,6 +7,7 @@ import { ROUTES } from "@/lib/auth/routes";
 import { lireLUtilisateur } from "@/lib/auth/session";
 import { reclamerSignalDeMaitrise } from "@/lib/db/carte-de-maitrise";
 import { prendreUnGeste } from "@/lib/db/limite-de-gestes";
+import { declarerLaMaitrise } from "@/lib/db/maitrise-declaree";
 import { enregistrerRevision } from "@/lib/db/revision";
 import { compterDusDemain } from "@/lib/db/session-du-jour";
 import { signalerUneQuestion } from "@/lib/db/signalement";
@@ -63,6 +64,32 @@ export async function repondreAction(donnees: ReponseDonnee): Promise<ResultatRe
   revalidatePath(ROUTES.depots);
 
   return { ok: true, signal: resultat.signal };
+}
+
+const maitriseSchema = z.object({ atomId: z.string().min(1), variantId: z.string().min(1) });
+
+/** « Je maîtrise ça » après une réponse déjà partie ; avant, le geste passe par `repondreAction`. */
+export async function declarerLaMaitriseAction(
+  donnees: z.input<typeof maitriseSchema>,
+): Promise<boolean> {
+  const utilisateur = await lireLUtilisateur();
+
+  if (!utilisateur) return false;
+
+  const valide = maitriseSchema.safeParse(donnees);
+
+  if (!valide.success) return false;
+
+  if (!(await prendreUnGeste(utilisateur.id, await lireFuseauUtilisateur(utilisateur.id)))) {
+    return false;
+  }
+
+  if (!(await declarerLaMaitrise({ userId: utilisateur.id, ...valide.data }))) return false;
+
+  revalidatePath(ROUTES.aujourdhui);
+  revalidatePath(ROUTES.depots);
+
+  return true;
 }
 
 const signalementSchema = z.object({

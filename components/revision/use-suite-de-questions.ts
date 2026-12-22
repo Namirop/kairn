@@ -19,6 +19,8 @@ export type PassageDonne = {
   tempsMs: number;
   /** La personne a déclaré maîtriser le concept. Session du jour seulement. */
   maitrise: boolean;
+  /** La réponse est déjà écrite : il ne reste que la maîtrise à lui ajouter. */
+  dejaEcrit: boolean;
 };
 
 /** Écrit le passage et enchaîne. Ce qu'un mode ajoute sous la carte s'en sert. */
@@ -89,7 +91,13 @@ export function useSuiteDeQuestions({
       setEnCours(true);
       setErreur(null);
 
-      const ok = await onRepondre({ question, note, tempsMs: chronometre.mesure(), maitrise });
+      const ok = await onRepondre({
+        question,
+        note,
+        tempsMs: chronometre.mesure(),
+        maitrise,
+        dejaEcrit: ecrit,
+      });
 
       setEnCours(false);
 
@@ -98,12 +106,12 @@ export function useSuiteDeQuestions({
         return false;
       }
 
-      setRevus((compte) => compte + 1);
+      if (!ecrit) setRevus((compte) => compte + 1);
       setEcrit(true);
 
       return true;
     },
-    [arreter, chronometre, enCours, onRepondre, question, t],
+    [arreter, chronometre, ecrit, enCours, onRepondre, question, t],
   );
 
   const avancer = useCallback(
@@ -147,7 +155,7 @@ export function useSuiteDeQuestions({
       return;
     }
 
-    if (await enregistrer(note, maitrise)) avancer(revus + 1);
+    if (await enregistrer(note, maitrise)) avancer(ecrit ? revus : revus + 1);
   };
 
   return {

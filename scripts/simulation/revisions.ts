@@ -2,6 +2,7 @@ import { reclamerSignalDeMaitrise } from "@/lib/db/carte-de-maitrise";
 import { prisma } from "@/lib/db/client";
 import { prendreUnGeste } from "@/lib/db/limite-de-gestes";
 import type { QuestionServie } from "@/lib/db/question-servie";
+import { declarerLaMaitrise } from "@/lib/db/maitrise-declaree";
 import { marquerEspacementVu } from "@/lib/db/reglages-du-compte";
 import { enregistrerRevision } from "@/lib/db/revision";
 import type { ReviewRating } from "@/lib/db/types";
@@ -89,16 +90,15 @@ export async function reviser(
       (intentions.maitriser === "la question" || question.options !== null);
 
     // Un format à choix part dès le clic : le bouton vient donc après un passage écrit.
-    if (maitrise && intentions.maitriser === "la réponse") {
-      await passerUneQuestion(utilisateur, question, { note: "GOOD", maitrise: false });
-    }
+    const apresCoup = maitrise && intentions.maitriser === "la réponse";
+    const impose = apresCoup
+      ? ({ note: "GOOD", maitrise: false } as const)
+      : // La note que le bouton envoie, quelle que soit la réponse.
+        ({ note: "EASY", maitrise } as const);
 
-    const passage = await passerUneQuestion(
-      utilisateur,
-      question,
-      // La note que le bouton envoie, quelle que soit la réponse.
-      maitrise ? { note: "EASY", maitrise } : null,
-    );
+    const passage = await passerUneQuestion(utilisateur, question, maitrise ? impose : null);
+
+    if (apresCoup) await declarerApresCoup(utilisateur, question);
 
     bilan.servies += 1;
     if (passage.note === "AGAIN") bilan.ratees += 1;
@@ -125,6 +125,19 @@ export async function reviser(
   }
 
   return bilan;
+}
+
+async function declarerApresCoup(
+  utilisateur: Utilisateur,
+  { atomId, variantId, concept }: QuestionServie,
+): Promise<void> {
+  await compterUnGeste(utilisateur);
+
+  if (!(await declarerLaMaitrise({ userId: utilisateur.id, atomId, variantId }))) {
+    throw new Error(`Maîtrise refusée : ${court(concept)}`);
+  }
+
+  utilisateur.livre.noterLaMaitrise(atomId);
 }
 
 async function passerUneQuestion(
