@@ -1,6 +1,7 @@
 import type { Langue } from "@/lib/db/types";
 import { textesDEmail } from "../traduction";
-import { STYLE_DES_EMAILS, envelopper, type EmailRendu } from "./gabarit";
+import { feuille, note, paragraphe, titre } from "./blocs";
+import { PALETTE, SANS, envelopper, type EmailRendu } from "./gabarit";
 
 /**
  * Un code, pas un lien : un lien s'ouvre dans le navigateur, jamais dans l'app
@@ -18,24 +19,16 @@ export function composerLeCodeDeConnexion(
   langue: Langue,
 ): EmailRendu {
   const t = textesDEmail(langue);
-  const { SANS, MONO, encre, secondaire, filet, ombre } = STYLE_DES_EMAILS;
 
   // i18n-ignore — balisage HTML ; ses textes viennent de t().
-  const corps = `
-<p style="margin:0 0 20px;font-family:${SANS};font-size:15px;line-height:24px;color:${encre};">
-${t("code.intro")}
-</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;background:${ombre};border:1px solid ${filet};">
-<tr><td align="center" style="padding:20px 16px;">
-<div style="font-family:${MONO};font-size:32px;line-height:40px;font-weight:600;letter-spacing:0.22em;color:${encre};text-indent:0.22em;">${code}</div>
-</td></tr>
-</table>
-<p style="margin:0 0 8px;font-family:${SANS};font-size:13px;line-height:20px;color:${secondaire};">
-${t("code.retape", { minutes })}
-</p>
-<p style="margin:0;font-family:${SANS};font-size:13px;line-height:20px;color:${secondaire};">
-${t("code.ignore")}
-</p>`;
+  const chiffres = `<div style="font-family:${SANS};font-size:44px;line-height:48px;font-weight:700;letter-spacing:0.12em;text-indent:0.12em;color:${PALETTE["stone-900"]};">${code}</div>`;
+
+  const corps = [
+    titre(t("code.intro")),
+    feuille(chiffres, { centre: true }),
+    paragraphe(t("code.retape", { minutes })),
+    note(t("code.ignore")),
+  ].join("\n");
 
   return {
     subject: t("code.sujet", { code }),

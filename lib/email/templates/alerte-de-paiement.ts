@@ -1,7 +1,8 @@
 // i18n-ignore-fichier — outil de l'administrateur, qui reste en français.
 import { echapper } from "./echapper";
-import { STYLE_DES_EMAILS as S, envelopper, type EmailRendu } from "./gabarit";
-import { heureUtc, lignesDeValeurs } from "./blocs-d-alerte";
+import { feuille, note, paragraphe, titre, valeurTechnique } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
+import { abreger, feuilleDeValeurs, heureUtc } from "./blocs-d-alerte";
 
 /** Sans cet email, le seul signe d'un compte payé resté gratuit serait une ligne de journal. */
 
@@ -13,9 +14,6 @@ export type AlerteDePaiementPayload = {
   instant: Date;
 };
 
-/** Un indice pour reconnaître la panne, pas la trace. */
-const MOTIF_MAXIMUM = 500;
-
 export function composerLAlerteDePaiement(payload: AlerteDePaiementPayload): EmailRendu {
   const { type, code, motif, instant } = payload;
 
@@ -25,21 +23,21 @@ export function composerLAlerteDePaiement(payload: AlerteDePaiementPayload): Ema
     "Le tableau de bord Stripe garde chaque livraison et sait la renvoyer : Developers → Webhooks → l'endpoint → l'événement → Resend.";
 
   const lignes: [string, string][] = [
-    [type, "type d'événement"],
-    [code, "code de l'échec"],
-    [heureUtc(instant), "heure de la première alerte du jour"],
+    [type, "Type d'événement"],
+    [code, "Code de l'échec"],
+    [heureUtc(instant), "Heure de la première alerte du jour"],
   ];
 
-  const tableau = lignesDeValeurs(lignes);
+  const motifCourt = abreger(motif);
 
-  const motifCourt = motif.length > MOTIF_MAXIMUM ? `${motif.slice(0, MOTIF_MAXIMUM)}…` : motif;
-
-  const corps = `<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;color:${S.alerte};">Webhook de paiement en échec</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${constat}</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">${tableau}</table>
-<p style="margin:0 0 4px;font-size:14px;color:${S.secondaire};">Ce que l'erreur dit :</p>
-<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;line-height:19px;color:${S.encre};word-break:break-all;">${echapper(motifCourt)}</p>
-<p style="margin:0;font-size:15px;line-height:23px;color:${S.secondaire};">${reparation}</p>`;
+  const corps = [
+    titre("Webhook de paiement en échec", "alerte"),
+    paragraphe(constat, 24),
+    feuilleDeValeurs(lignes),
+    note("Ce que l'erreur dit", 8),
+    feuille(valeurTechnique(echapper(motifCourt))),
+    paragraphe(reparation, 0),
+  ].join("\n");
 
   const text = [
     "Webhook de paiement en échec.",

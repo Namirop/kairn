@@ -1,6 +1,7 @@
 // i18n-ignore-fichier — outil de l'administrateur, qui reste en français.
-import { STYLE_DES_EMAILS as S, envelopper, type EmailRendu } from "./gabarit";
-import { heureUtc, lignesDeValeurs } from "./blocs-d-alerte";
+import { feuille, note, paragraphe, titreChiffre, valeurTechnique } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
+import { abreger, feuilleDeValeurs, heureUtc } from "./blocs-d-alerte";
 import { echapper } from "./echapper";
 
 /**
@@ -30,21 +31,20 @@ export function composerLAlerteDeBascule(payload: AlerteDeBasculePayload): Email
     "Le repli sert : les dépôts continuent de partir. Mais Luna tombe plus souvent que le seuil accepté, il faut regarder ce qu'il fait.";
 
   const lignes: [string, string][] = [
-    [String(bascules), `bascules aujourd'hui (seuil ${seuil})`],
-    [heureUtc(instant), "heure de la journée qui compte"],
-    ["AI_FOURNISSEUR=anthropic", "restaure Sonnet natif en une variable"],
+    [String(seuil), "Seuil accepté par jour"],
+    [heureUtc(instant), "Heure de la journée qui compte"],
+    ["AI_FOURNISSEUR=anthropic", "Restaure Sonnet natif en une variable"],
   ];
 
-  const tableau = lignesDeValeurs(lignes);
+  const motifCourt = abreger(motif);
 
-  const motifCourt = motif.length > 500 ? `${motif.slice(0, 500)}…` : motif;
-
-  const corps = `<p style="margin:0 0 4px;font-family:${S.MONO};font-size:44px;line-height:1;color:${S.alerte};">${bascules}</p>
-<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;color:${S.alerte};">bascules Luna → Sonnet aujourd'hui</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${constat}</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">${tableau}</table>
-<p style="margin:0 0 4px;font-size:14px;color:${S.secondaire};">Motif de la dernière bascule :</p>
-<p style="margin:0;font-family:${S.MONO};font-size:13px;line-height:19px;color:${S.encre};word-break:break-all;">${echapper(motifCourt)}</p>`;
+  const corps = [
+    titreChiffre(bascules, "bascules Luna → Sonnet aujourd'hui", "alerte"),
+    paragraphe(constat, 24),
+    feuilleDeValeurs(lignes),
+    note("Motif de la dernière bascule", 8),
+    feuille(valeurTechnique(echapper(motifCourt)), { bas: 0 }),
+  ].join("\n");
 
   const text = [
     `${bascules} bascules Luna → Sonnet aujourd'hui (seuil ${seuil}).`,

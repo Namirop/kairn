@@ -1,6 +1,7 @@
 import type { Langue } from "@/lib/db/types";
 import { textesDEmail } from "../traduction";
-import { STYLE_DES_EMAILS as S, bouton, envelopper, type EmailRendu } from "./gabarit";
+import { bouton, paragraphe, titre } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
 
 /**
  * Constate sans reprocher : souvent on n'a pas vu quoi déposer, d'où des
@@ -17,16 +18,18 @@ export function composerLaRelanceDuCompteVide(
   const t = textesDEmail(langue);
   const subject = t("relance.sujet");
 
-  const corps = `<p style="margin:0 0 16px;font-size:17px;line-height:25px;font-weight:600;letter-spacing:-0.01em;color:${S.encre};">${t("relance.titre")}</p>
-<p style="margin:0 0 12px;font-size:15px;line-height:23px;color:${S.secondaire};">${t("relance.exemples")}</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${t("relance.retour")}</p>
-${bouton(liens.lienDeDepot, t("commun.deposer"))}`;
+  const corps = [
+    titre(t("relance.titre")),
+    paragraphe(t("relance.exemples")),
+    paragraphe(t("relance.retour"), 28),
+    bouton(liens.lienDeDepot, t("commun.deposer")),
+  ].join("\n");
 
   const text = [
     t("relance.titre"),
     t("relance.exemples"),
     t("relance.retour"),
-    liens.lienDeDepot,
+    t("commun.geste", { libelle: t("commun.deposer"), url: liens.lienDeDepot }),
     t("commun.nePlusRecevoirEmails", { url: liens.lienDeDesinscription }),
   ].join("\n\n");
 

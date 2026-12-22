@@ -27,6 +27,7 @@
     "verifier:abus": "tsx scripts/verification/verifier-abus.ts",
     "verifier:abonnement": "tsx scripts/verification/verifier-abonnement.ts",
     "verifier:contrastes": "tsx scripts/verification/verifier-contrastes.ts",
+    "verifier:emails": "tsx scripts/emails/verifier-les-emails.ts",
     "verifier:depot-anonyme": "tsx scripts/verification/verifier-le-depot-anonyme.ts",
     "verifier:duree": "tsx scripts/simulation/verifier-la-duree.ts",
     "verifier:openrouter": "tsx scripts/verification/verifier-openrouter.ts",

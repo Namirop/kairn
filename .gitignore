@@ -78,3 +78,4 @@ scripts/evaluation/vecteurs/
 
 # Rapports de la simulation longue durée : produits localement, jamais commités.
 /scripts/simulation/rapports/
+/scripts/emails/rendus/
