@@ -34,7 +34,7 @@ export function GrilleDepots({
   }
 
   return (
-    <ul className="gap-pas-4 grid sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="gap-pas-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
       {depots.map((depot) => (
         <li key={depot.id}>
           <Link
