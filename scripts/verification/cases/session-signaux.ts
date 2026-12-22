@@ -117,6 +117,32 @@ export async function casSignalDeMaitrise(userId: string, maintenant: Date): Pro
   );
 }
 
+/** Revenu au bout de trois mois et répondu normalement, le concept rentre dans le cycle. */
+export async function casRetourApresMaitrise(userId: string, maintenant: Date): Promise<void> {
+  const cible = await conceptSeul(userId, "Concept revenu de trois mois", maintenant);
+  const auRetour = new Date(maintenant.getTime() + (JOURS_AVANT_ARCHIVAGE + 1) * JOUR_MS);
+
+  await enregistrerRevision(
+    { userId, ...cible, note: "EASY", tempsMs: 2_000, maitrise: true },
+    maintenant,
+  );
+  await enregistrerRevision(
+    { userId, ...cible, note: "AGAIN", tempsMs: 9_000, maitrise: false },
+    auRetour,
+  );
+
+  const atome = await prisma.atom.findUniqueOrThrow({
+    where: { id: cible.atomId },
+    select: { state: true, archivedByUser: true, archivedAt: true },
+  });
+
+  noter(
+    "Archivage — une réponse normale au retour remet le concept dans le cycle",
+    atome.state !== "ARCHIVED" && !atome.archivedByUser && atome.archivedAt === null,
+    `${atome.state}, déclaré : ${atome.archivedByUser}`,
+  );
+}
+
 /** « Je maîtrise ça » : le concept sort du cycle sans sortir de la base. */
 export async function casArchivageDeclare(userId: string, maintenant: Date): Promise<void> {
   const cible = await conceptSeul(userId, "Concept déclaré su", maintenant);
