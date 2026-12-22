@@ -42,6 +42,9 @@ dans [lib/ai/client.ts](../lib/ai/client.ts) et [son pont](../lib/ai/fournisseur
 le client Prisma que dans `lib/db/`, Resend que dans `lib/email/`, et `lib/domain/` n'importe ni
 Next ni React.
 
+La même règle refuse `next/link` hors de [lien.tsx](../components/coquille/lien.tsx) : tout lien passe
+par ce composant, qui montre l'attente quand la page suivante tarde.
+
 ## Appels au modèle
 
 ### Un seul point d'entrée
