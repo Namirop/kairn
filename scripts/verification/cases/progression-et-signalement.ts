@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { prisma } from "@/lib/db/client";
 import { enregistrerEntrainement } from "@/lib/db/entrainement";
+import { declarerLaMaitrise } from "@/lib/db/maitrise-declaree";
 import { enregistrerRevision } from "@/lib/db/revision";
 import { listerLesSignalements, signalerUneQuestion } from "@/lib/db/signalement";
 import { estAdministrateur } from "@/lib/auth/admin";
@@ -98,6 +99,49 @@ export async function casProgressionComptee(userId: string, maintenant: Date): P
     "Progression — le chemin de l'entraînement ne connaît pas le compteur",
     !entrainement.includes("progression"),
     entrainement.includes("progression") ? "il l'importe" : "aucun import",
+  );
+}
+
+/**
+ * Une question à choix part au premier clic : « Je maîtrise ça », pressé ensuite,
+ * complète ce passage. Un second fausserait la mémoire et l'XP.
+ */
+export async function casMaitriseApresReponse(userId: string, maintenant: Date): Promise<void> {
+  await prisma.userStats.deleteMany({ where: { userId } });
+  await prisma.input.deleteMany({ where: { userId } });
+
+  const { atomId, variantIds } = await fabriquerConcept(userId, { libelle: "Un concept su" });
+  const variantId = variantIds[0] ?? "";
+
+  await reviser(userId, { atomId, variantIds }, "GOOD", maintenant);
+
+  const etrangere = await declarerLaMaitrise(
+    { userId, atomId, variantId: variantIds[1] ?? "" },
+    maintenant,
+  );
+  const declaree = await declarerLaMaitrise({ userId, atomId, variantId }, maintenant);
+
+  const [passages, atome, stats] = await Promise.all([
+    prisma.review.findMany({ where: { atomId }, select: { selfMastered: true } }),
+    prisma.atom.findUnique({ where: { id: atomId } }),
+    statsDe(userId),
+  ]);
+  const jours = Math.round(((atome?.due.getTime() ?? 0) - maintenant.getTime()) / JOUR_MS);
+
+  noter(
+    "Maîtrise — déclarée après la réponse, elle complète le passage sans en ajouter",
+    declaree && passages.length === 1 && passages[0]?.selfMastered === true && stats?.xp === 1,
+    `${passages.length} passage(s), ${stats?.xp} XP`,
+  );
+  noter(
+    "Maîtrise — le concept sort du cycle pour trois mois et pose sa pierre",
+    atome?.state === "ARCHIVED" && jours === 90 && stats?.atomsConsolidated === 1,
+    `${atome?.state}, dans ${jours} jours, ${stats?.atomsConsolidated} pierre(s)`,
+  );
+  noter(
+    "Maîtrise — une autre question du concept ne la déclare pas",
+    !etrangere,
+    String(etrangere),
   );
 }
 

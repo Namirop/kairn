@@ -39,7 +39,8 @@ export type ResultatRevision = {
   progression: ProgressionEcrite | null;
 };
 
-function dansTroisMois(maintenant: Date): Date {
+/** Où « je maîtrise ça » repousse un concept. */
+export function dansTroisMois(maintenant: Date): Date {
   return new Date(maintenant.getTime() + JOURS_AVANT_ARCHIVAGE * 24 * 60 * 60 * 1000);
 }
 

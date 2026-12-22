@@ -2,7 +2,11 @@
 
 import { useCallback, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { reclamerMaitriseAction, repondreAction } from "@/app/(app)/reviser/actions";
+import {
+  declarerLaMaitriseAction,
+  reclamerMaitriseAction,
+  repondreAction,
+} from "@/app/(app)/reviser/actions";
 import { Panneau } from "@/components/coquille/panneau";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";
 import { ouSansReponse } from "@/components/formulaires/ou-sans-reponse";
@@ -67,10 +71,20 @@ export function SessionDeRevision({
   }, []);
 
   const repondre = useCallback(async (passage: PassageDonne): Promise<boolean> => {
+    const { atomId, variantId, concept } = passage.question;
+
+    if (passage.dejaEcrit) {
+      const declaree = await ouSansReponse(declarerLaMaitriseAction({ atomId, variantId }), false);
+
+      if (declaree) setSorti({ atomId, concept });
+
+      return declaree;
+    }
+
     const resultat = await ouSansReponse(
       repondreAction({
-        atomId: passage.question.atomId,
-        variantId: passage.question.variantId,
+        atomId,
+        variantId,
         note: passage.note,
         tempsMs: passage.tempsMs,
         maitrise: passage.maitrise,
@@ -80,13 +94,9 @@ export function SessionDeRevision({
 
     if (!resultat?.ok) return false;
 
-    if (resultat.signal) eligibles.current = [...eligibles.current, passage.question.atomId];
+    if (resultat.signal) eligibles.current = [...eligibles.current, atomId];
 
-    if (passage.maitrise) {
-      setSorti({ atomId: passage.question.atomId, concept: passage.question.concept });
-    } else {
-      setSorti(null);
-    }
+    setSorti(passage.maitrise ? { atomId, concept } : null);
 
     return true;
   }, []);

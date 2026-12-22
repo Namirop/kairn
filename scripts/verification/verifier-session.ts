@@ -147,6 +147,7 @@ async function main(): Promise<void> {
     await usure.casRegenerationParUsure(entraine.id, maintenant);
 
     await phase4.casProgressionComptee(utilisateur.id, maintenant);
+    await phase4.casMaitriseApresReponse(utilisateur.id, maintenant);
     await phase4.casSerieAutourDeMinuit(utilisateur.id);
     await phase4.casSignalementTrace(utilisateur.id);
     phase4.casAdministrationFermee();
