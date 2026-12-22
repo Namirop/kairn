@@ -1,6 +1,7 @@
 import type { Langue } from "@/lib/db/types";
 import { textesDEmail } from "../traduction";
-import { STYLE_DES_EMAILS as S, bouton, envelopper, type EmailRendu } from "./gabarit";
+import { bouton, serie, titreChiffre } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
 
 /**
  * Énonce ce qui attend, ne motive pas. Pas de version « rien à revoir » : elle
@@ -23,19 +24,23 @@ export function composerLeRappelQuotidien(
   const subject = t("rappel.sujet", { nombre: dus });
   const echeance = t("rappel.echeance", { nombre: dus });
 
-  const serie =
+  const enCours =
     currentStreak > 0
-      ? `<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;color:${S.ember};">${currentStreak} ${t("commun.uniteDeSerie", { nombre: currentStreak })}</p>`
-      : "";
+      ? `${currentStreak} ${t("commun.uniteDeSerie", { nombre: currentStreak })}`
+      : null;
 
-  const corps = `<p style="margin:0 0 4px;font-family:${S.MONO};font-size:44px;line-height:1;color:${S.encre};">${dus}</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${echeance}</p>
-${serie}
-${bouton(liens.lienDeSession, t("commun.commencer"))}`;
+  const corps = [
+    titreChiffre(dus, echeance),
+    ...(enCours ? [serie(enCours)] : []),
+    bouton(liens.lienDeSession, t("commun.commencer")),
+  ].join("\n");
 
-  const text = `${echeance}${
-    currentStreak > 0 ? `\n${t("rappel.serieTexte", { nombre: currentStreak })}` : ""
-  }\n\n${liens.lienDeSession}\n\n${t("rappel.nePlusRecevoir", { url: liens.lienDeDesinscription })}`;
+  const text = [
+    `${dus} ${echeance}`,
+    ...(enCours ? [`${enCours}.`] : []),
+    t("commun.geste", { libelle: t("commun.commencer"), url: liens.lienDeSession }),
+    t("rappel.nePlusRecevoir", { url: liens.lienDeDesinscription }),
+  ].join("\n\n");
 
   return {
     subject,

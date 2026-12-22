@@ -1,7 +1,8 @@
 // i18n-ignore-fichier — outil de l'administrateur, qui reste en français.
 import type { CompteurDeQuota } from "@/lib/db/types";
-import { STYLE_DES_EMAILS as S, envelopper, type EmailRendu } from "./gabarit";
-import { heureUtc, lignesDeValeurs } from "./blocs-d-alerte";
+import { note, paragraphe, titreChiffre } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
+import { feuilleDeValeurs, heureUtc } from "./blocs-d-alerte";
 
 /**
  * Quand un compteur d'appels se remplit. Doit permettre de décider sans ouvrir le
@@ -68,30 +69,23 @@ export function composerLAlerteDePlafond(payload: AlerteDePlafondPayload): Email
     payload;
 
   const atteint = seuil >= 100;
-  const teinte = atteint ? S.alerte : S.encre;
   const constat = atteint
     ? "Des dépôts échouent en ce moment. Ils reprendront demain sans rien perdre, mais la journée est fermée."
     : "Il reste de quoi décider : relever le plafond, ou regarder ce qui consomme.";
 
   const lignes: [string, string][] = [
-    [`${utilisees} appels sur ${plafond}`, COMPTEURS[compteur].nom.toLowerCase()],
-    [heureUtc(instant), "heure de la journée qui compte"],
-    [dollars(depenseDuJourUsd), "dépensé aujourd'hui, au registre"],
-    [variable, "la variable à changer"],
+    [`${utilisees} appels sur ${plafond}`, "Consommé"],
+    [heureUtc(instant), "Heure de la journée qui compte"],
+    [dollars(depenseDuJourUsd), "Dépensé aujourd'hui, au registre"],
+    [variable, "La variable à changer"],
   ];
 
-  const tableau = lignesDeValeurs(lignes);
-
-  const compteConcerne =
-    compteur === "COMPTE" && cible
-      ? `<p style="margin:0 0 8px;font-family:${S.MONO};font-size:13px;color:${S.secondaire};">compte ${cible}</p>`
-      : "";
-
-  const corps = `<p style="margin:0 0 4px;font-family:${S.MONO};font-size:44px;line-height:1;color:${teinte};">${seuil} %</p>
-<p style="margin:0 0 24px;font-family:${S.MONO};font-size:13px;color:${teinte};">${COMPTEURS[compteur].nom.toLowerCase()}</p>
-${compteConcerne}
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${constat} ${COMPTEURS[compteur].protege}</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0;">${tableau}</table>`;
+  const corps = [
+    titreChiffre(`${seuil} %`, COMPTEURS[compteur].nom, atteint ? "alerte" : "stone-900"),
+    ...(compteur === "COMPTE" && cible ? [note(`Compte ${cible}`, 12)] : []),
+    paragraphe(`${constat} ${COMPTEURS[compteur].protege}`, 24),
+    feuilleDeValeurs(lignes),
+  ].join("\n");
 
   // Les chaînes vides séparent les blocs : seul `null` disparaît.
   const text = [

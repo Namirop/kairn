@@ -3,13 +3,14 @@ import React from "react";
 import { ImageResponse } from "next/og";
 import { LICHEN, PAPIER, ROCHE } from "@/lib/design/couleurs-hors-css";
 import { CORPS_MINIMAL_DE_LA_PIERRE } from "@/components/coquille/mot-de-marque";
-import { PIERRES_DENSE, COTE_DU_POINT, pierreDuPoint } from "@/lib/design/marque";
+import { PIERRES_DENSE, PIERRES_REDUITE, COTE_DU_POINT, pierreDuPoint } from "@/lib/design/marque";
 import { symboleSeul } from "@/lib/design/symbole-svg";
+import { LOGO } from "@/lib/email/templates/gabarit";
 
 /**
  * Les trois variantes de la marque en images, pour les usages hors application
- * (`npm run exporter:marque`). L'application ne les sert jamais : elle rend le
- * composant.
+ * (`npm run exporter:marque`), et celle du bandeau des emails. L'application ne
+ * les sert jamais : elle rend le composant.
  *
  * Le mot demande une police, donc le moteur de rendu de Next, avec la fonte
  * lue dans le dépôt et embarquée.
@@ -162,12 +163,57 @@ function planches(): { nom: string; largeur: number; hauteur: number; vue: React
   return planches;
 }
 
+/** Un écran de téléphone affiche trois points par pixel. */
+const DENSITE_DE_LEMAIL = 3;
+
+/** Le verrouillage du bandeau des emails, serré à gauche : le bandeau fait la marge. */
+function bandeauDEmail(): {
+  nom: string;
+  largeur: number;
+  hauteur: number;
+  vue: React.ReactElement;
+} {
+  const corps = 28 * DENSITE_DE_LEMAIL;
+  const svg = symboleSeul({ pierres: PIERRES_REDUITE, clair: true, hauteurPx: corps });
+
+  return {
+    nom: "entete-email",
+    largeur: LOGO.largeur * DENSITE_DE_LEMAIL,
+    hauteur: LOGO.hauteur * DENSITE_DE_LEMAIL,
+    vue: (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          gap: 8 * DENSITE_DE_LEMAIL,
+          background: ROCHE,
+          fontFamily: "Bricolage",
+        }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- idem. */}
+        <img
+          src={`data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`}
+          height={corps}
+          alt=""
+        />
+        <div
+          style={{ fontSize: corps, lineHeight: 1, color: PAPIER, letterSpacing: -0.02 * corps }}
+        >
+          Kairn
+        </div>
+      </div>
+    ),
+  };
+}
+
 async function main(): Promise<void> {
   const police = await readFile("app/fonts/BricolageGrotesque-600.ttf");
 
   await mkdir(DOSSIER, { recursive: true });
 
-  for (const planche of planches()) {
+  for (const planche of [...planches(), bandeauDEmail()]) {
     const image = new ImageResponse(planche.vue, {
       width: planche.largeur,
       height: planche.hauteur,

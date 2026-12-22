@@ -319,6 +319,9 @@ améliore la remise.
   d'indésirable à lui tout seul.
 - Un préheader dans chaque message, pour que l'aperçu de la boîte ne montre pas le
   début du gabarit.
+- Un message lisible sans ses images. La seule est le logo du bandeau, servie par
+  l'application (`public/marque/entete-email.png`) : bloquée, elle laisse le mot
+  « Kairn » à sa place.
 - `List-Unsubscribe` et `List-Unsubscribe-Post` sur les envois périodiques, et sur
   eux seuls : un code de connexion qui les porterait serait rangé avec les envois
   de masse.
@@ -330,7 +333,7 @@ améliore la remise.
 ### Ce qui reste hors de portée du code
 
 `BETTER_AUTH_URL` doit valoir le domaine de production : les liens de session et de
-désinscription en dérivent, et un lien vers `localhost` dans un email suffit à le
+désinscription en dérivent, l'adresse du logo aussi, et un lien vers `localhost` dans un email suffit à le
 faire classer. Et un premier envoi depuis un domaine neuf tombe souvent en
 indésirable quelle que soit la configuration — c'est de la réputation, elle se
 construit avec le volume et les ouvertures.

@@ -10,6 +10,8 @@ export const emails = {
     /** Le mot de l'interface, le même dans tout le flux. */
     commencer: "Commencer",
     deposer: "Déposer",
+    /** Le bouton, dans la version texte. */
+    geste: "{libelle} : {url}",
     nePlusRecevoirEmails: "Ne plus recevoir d'emails de Kairn : {url}",
   },
   pied: {
@@ -20,8 +22,11 @@ export const emails = {
   accueil: {
     sujetPlein: "{nombre, plural, one {# concept t'attend} other {# concepts t'attendent}}",
     sujetVide: "Ton compte Kairn est ouvert",
+    /** Suit le nombre, comme `rappel.echeance`. */
     arrives:
-      "{nombre, plural, one {# concept est arrivé avec toi. Ses questions s'écrivent} other {# concepts sont arrivés avec toi. Leurs questions s'écrivent}}, et la première session t'attend.",
+      "{nombre, plural, one {concept est arrivé avec toi} other {concepts sont arrivés avec toi}}.",
+    questions:
+      "{nombre, plural, one {Ses questions} other {Leurs questions}} s'écrivent, et la première session t'attend.",
     ouvert: "Ton compte est ouvert.",
     premierePierre:
       "Il attend sa première pierre. Dépose une information que tu veux garder — une phrase entendue, un paragraphe copié, une capture d'écran. Elle n'a pas à être propre ni longue.",
@@ -31,9 +36,9 @@ export const emails = {
   },
   rappel: {
     sujet: "{nombre, plural, =1 {1 concept} other {# concepts}} à revoir aujourd'hui",
+    /** Suit le nombre, affiché en grand au-dessus. */
     echeance:
-      "{nombre, plural, one {# concept arrive} other {# concepts arrivent}} à échéance aujourd'hui.",
-    serieTexte: "{nombre, plural, one {# jour} other {# jours}} d'affilée.",
+      "{nombre, plural, one {concept arrive} other {concepts arrivent}} à échéance aujourd'hui.",
     nePlusRecevoir: "Ne plus recevoir ce rappel : {url}",
   },
   serie: {

@@ -1,6 +1,7 @@
 import type { Langue } from "@/lib/db/types";
 import { textesDEmail } from "../traduction";
-import { STYLE_DES_EMAILS as S, bouton, envelopper, type EmailRendu } from "./gabarit";
+import { bouton, paragraphe, titre, titreChiffre } from "./blocs";
+import { envelopper, type EmailRendu } from "./gabarit";
 
 /**
  * Dit quoi faire maintenant, rien d'autre. Deux corps : un compte peut naître
@@ -15,16 +16,20 @@ export type AccueilPayload = {
 type Textes = ReturnType<typeof textesDEmail>;
 
 function corpsAvecConcepts(t: Textes, nombre: number, lienDeSession: string): string {
-  return `<p style="margin:0 0 4px;font-family:${S.MONO};font-size:44px;line-height:1;color:${S.encre};">${nombre}</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${t("accueil.arrives", { nombre })}</p>
-${bouton(lienDeSession, t("commun.commencer"))}`;
+  return [
+    titreChiffre(nombre, t("accueil.arrives", { nombre })),
+    paragraphe(t("accueil.questions", { nombre }), 28),
+    bouton(lienDeSession, t("commun.commencer")),
+  ].join("\n");
 }
 
 function corpsSansConcept(t: Textes, lienDeDepot: string): string {
-  return `<p style="margin:0 0 16px;font-size:17px;line-height:25px;font-weight:600;letter-spacing:-0.01em;color:${S.encre};">${t("accueil.ouvert")}</p>
-<p style="margin:0 0 12px;font-size:15px;line-height:23px;color:${S.secondaire};">${t("accueil.premierePierre")}</p>
-<p style="margin:0 0 24px;font-size:15px;line-height:23px;color:${S.secondaire};">${t("accueil.decoupe")}</p>
-${bouton(lienDeDepot, t("commun.deposer"))}`;
+  return [
+    titre(t("accueil.ouvert")),
+    paragraphe(t("accueil.premierePierre")),
+    paragraphe(t("accueil.decoupe"), 28),
+    bouton(lienDeDepot, t("commun.deposer")),
+  ].join("\n");
 }
 
 function texte(
@@ -32,11 +37,20 @@ function texte(
   nombre: number,
   liens: { lienDeSession: string; lienDeDepot: string },
 ): string {
-  if (nombre > 0) return `${t("accueil.arrives", { nombre })}\n\n${liens.lienDeSession}`;
+  if (nombre > 0) {
+    return [
+      `${nombre} ${t("accueil.arrives", { nombre })}`,
+      t("accueil.questions", { nombre }),
+      t("commun.geste", { libelle: t("commun.commencer"), url: liens.lienDeSession }),
+    ].join("\n\n");
+  }
 
   const paragraphes = [t("accueil.ouvert"), t("accueil.premierePierre"), t("accueil.decoupe")];
 
-  return [...paragraphes, liens.lienDeDepot].join("\n\n");
+  return [
+    ...paragraphes,
+    t("commun.geste", { libelle: t("commun.deposer"), url: liens.lienDeDepot }),
+  ].join("\n\n");
 }
 
 export function composerLAccueil(

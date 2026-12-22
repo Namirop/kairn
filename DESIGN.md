@@ -604,6 +604,29 @@ cinq ne disent pas.
   `PileEnConstruction`, `PriseDuCairn`, `SilhouetteDeCairn` dans
   `components/cairn/`.
 
+### Emails
+
+- **Rôle** : ce que le produit écrit hors de chez lui. Un seul cadre
+  (`lib/email/templates/gabarit.ts`) et ses blocs (`blocs.ts`), alertes
+  d'exploitation comprises.
+- **Forme** : une carte de 520 px au plus, à 28 px d'arrondi, comme la feuille de
+  l'application dans son cadre. Un bandeau de roche porte le logo clair ; le corps
+  est sur la craie (`--surface-craie` #ebe8e1). Rien n'est peint autour : la
+  messagerie a déjà sa page, et un fond y ferait un aplat large comme l'écran.
+- **Feuille** (`--surface-feuille` #fffefc, 20 px) : un objet qu'on vient
+  chercher — le code, les valeurs d'une alerte, le message de quelqu'un. Un simple
+  paragraphe reste sur la craie.
+- **Geste** : le galet `--stone-900` de l'application, un seul par email.
+- **Texte** : police du système, parce que Gmail et Outlook ne chargent pas les
+  nôtres ; seul le logo, une image, garde le Bricolage. Échelle fermée : 64 px (le
+  nombre d'un titre), 44 (le code), 26 (titre), 20 (suite d'un nombre), 16 (corps),
+  15 (valeur technique), 14 (note), 13 (pied).
+- **Série** : en `--ember-deep`, l'ember du papier ne donnant que 4,01:1 sur la
+  craie.
+- **Mode sombre** : une messagerie y repeint les fonds, jamais les images. Le logo
+  est donc cuit sur la roche, sans transparence.
+- **Contrôle** : `npm run verifier:emails`.
+
 ## Do's and Don'ts
 
 ### Do:
