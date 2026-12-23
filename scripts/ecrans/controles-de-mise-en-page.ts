@@ -2,6 +2,7 @@ import type { Constat } from "./constat";
 import {
   estVu,
   fondSous,
+  largeurDeLEcran,
   lignee,
   ligneeSansDefiler,
   lireLaCouleur,
@@ -17,18 +18,18 @@ export function chercherLesDebordements(): Constat[] {
   const racine = document.documentElement;
   const constats: Constat[] = [];
 
-  if (racine.scrollWidth > innerWidth + 1) {
+  if (racine.scrollWidth > largeurDeLEcran() + 1) {
     constats.push({
       regle: "La page ne défile jamais de côté",
       gravite: "grave",
       ou: "page",
-      detail: `${racine.scrollWidth - innerWidth} px de trop en largeur`,
+      detail: `${racine.scrollWidth - largeurDeLEcran()} px de trop en largeur`,
     });
   }
 
   for (const { element, cadres } of textesAffiches()) {
     const dehors = Math.max(
-      ...cadres.map((cadre) => Math.max(cadre.right - innerWidth, -cadre.left)),
+      ...cadres.map((cadre) => Math.max(cadre.right - largeurDeLEcran(), -cadre.left)),
     );
 
     if (dehors <= 1) continue;
@@ -191,7 +192,7 @@ export function chercherLesRecouvrements(): Constat[] {
     const y = cadre.bottom - cadre.height / 4;
 
     // En haut, un texte qui passe sous l'en-tête collé en ressort en remontant.
-    if (x < 0 || x > innerWidth || y < innerHeight / 2 || y > innerHeight) return [];
+    if (x < 0 || x > largeurDeLEcran() || y < innerHeight / 2 || y > innerHeight) return [];
 
     const dessus = document.elementFromPoint(x, y);
 
