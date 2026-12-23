@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { destinationsPour, estActive, railInterne } from "./destinations";
+import { Link } from "@/components/coquille/lien";
 import { cn } from "@/lib/fusion-des-classes";
 
 /**

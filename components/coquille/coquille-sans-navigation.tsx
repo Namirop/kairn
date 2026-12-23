@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { Link } from "@/components/coquille/lien";
 import { Marque } from "@/components/coquille/marque";
 import { ROUTES } from "@/lib/auth/routes";
 

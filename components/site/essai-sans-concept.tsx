@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Link } from "@/components/coquille/lien";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";
 import { CARACTERES_MAXIMUM, longueurEnClairAvec } from "@/lib/depots/bornes-du-depot";

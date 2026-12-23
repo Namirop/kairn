@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Link } from "@/components/coquille/lien";
 import { PorteDeSortie } from "@/components/site/porte-de-sortie";
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/auth/routes";

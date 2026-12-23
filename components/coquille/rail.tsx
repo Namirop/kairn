@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { Link } from "@/components/coquille/lien";
 import { ROUTES } from "@/lib/auth/routes";
 import { destinationsPour, estActive, railInterne } from "./destinations";
 import { Marque } from "./marque";

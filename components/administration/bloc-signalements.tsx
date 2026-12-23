@@ -1,6 +1,6 @@
 // i18n-ignore-fichier — outil de l'administrateur, qui reste en français.
-import Link from "next/link";
 import { Section } from "@/components/administration/section";
+import { Link } from "@/components/coquille/lien";
 import { LigneDeSignalement } from "@/components/signalements/ligne-de-signalement";
 import { ROUTES } from "@/lib/auth/routes";
 import type { PageDeSignalements } from "@/lib/db/signalement";

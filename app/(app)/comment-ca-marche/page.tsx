@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/components/coquille/lien";
 import { Panneau } from "@/components/coquille/panneau";
 import { Principes } from "@/components/aide/principes";
 import { PileDePanneaux } from "@/components/coquille/pile-de-panneaux";

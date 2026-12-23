@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { Image as Capture } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/components/coquille/lien";
 import { EtatVide } from "@/components/etats/etat-vide";
 import { Avancement } from "@/components/tableau/liste-depots";
 import { TexteTechnique } from "@/components/typographie/texte-technique";

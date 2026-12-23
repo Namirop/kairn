@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { Link } from "@/components/coquille/lien";
 import { AttenteDuPaiement } from "@/components/reglages/attente-du-paiement";
 import { Portail, Renouvellement } from "@/components/reglages/gestes-de-loffre";
 import { OffreComplete } from "@/components/reglages/offre-complete";

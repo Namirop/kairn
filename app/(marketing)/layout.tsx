@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/components/coquille/lien";
 import { Marque } from "@/components/coquille/marque";
 import { CapsuleDuSite } from "@/components/site/capsule-du-site";
 import { Button } from "@/components/ui/button";

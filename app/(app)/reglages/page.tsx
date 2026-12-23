@@ -1,6 +1,6 @@
+import { Link } from "@/components/coquille/lien";
 import { cn } from "@/lib/fusion-des-classes";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Archive, BookOpen, Gem, Globe, MessageSquareText, Repeat, UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";

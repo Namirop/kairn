@@ -137,6 +137,50 @@
   }
 }
 
+/* Le trait du haut de l'écran pendant qu'une page tarde (`TemoinDAttente`).
+
+   Le retard tait les pages rapides, où il ne serait qu'un clignotement. La course
+   ralentit et s'arrête avant le bord : on ne sait pas quand la page arrivera, et
+   un trait plein dirait que c'est fini. Mouvement refusé : la coupure générale le
+   pose d'emblée à son point d'arrêt.
+
+   L'accent sur un fond de pierre claire, pour se lire sur la craie, sur le ciel et
+   sur la roche. */
+@utility trait-dattente {
+  position: fixed;
+  inset: env(safe-area-inset-top) 0 auto;
+  z-index: 60;
+  height: 3px;
+  background-color: var(--stone-50);
+  pointer-events: none;
+  animation: trait-dattente 120ms ease-out 200ms both;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--accent);
+    transform-origin: left;
+    animation: course-du-trait 8s cubic-bezier(0.1, 0.7, 0.2, 1) 200ms both;
+  }
+}
+
+@keyframes trait-dattente {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes course-du-trait {
+  from {
+    transform: scaleX(0.08);
+  }
+
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

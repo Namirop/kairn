@@ -28,6 +28,12 @@ const resend = {
   message: "Resend ne s'importe que dans lib/email/.",
 };
 
+const lienDeNext = {
+  group: ["next/link"],
+  importNames: ["default"],
+  message: "Un lien passe par components/coquille/lien.tsx, qui montre l'attente d'une page lente.",
+};
+
 const nextRuntime = {
   group: ["next", "next/**", "server-only", "react", "react-dom"],
   message: "lib/domain/ est du TypeScript pur : ni Next, ni React, ni accès données.",
@@ -42,7 +48,7 @@ const eslintConfig = [
   ...nextTs,
   {
     rules: {
-      ...restrict(anthropic, prismaClient, resend),
+      ...restrict(anthropic, prismaClient, resend, lienDeNext),
       "@typescript-eslint/no-explicit-any": "error",
       // Écarter une clé par déstructuration est une façon lisible de la retirer.
       "@typescript-eslint/no-unused-vars": ["error", { ignoreRestSiblings: true }],
@@ -60,6 +66,10 @@ const eslintConfig = [
     // La simulation ouvre son propre client, sur sa base locale.
     files: ["lib/db/**", "scripts/simulation/connexion.ts"],
     rules: restrict(anthropic, resend),
+  },
+  {
+    files: ["components/coquille/lien.tsx"],
+    rules: restrict(anthropic, prismaClient, resend),
   },
   {
     files: ["lib/email/**"],

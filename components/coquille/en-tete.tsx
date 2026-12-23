@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/coquille/lien";
 import { ROUTES } from "@/lib/auth/routes";
 import { Marque } from "./marque";
 
