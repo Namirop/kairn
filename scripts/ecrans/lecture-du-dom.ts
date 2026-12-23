@@ -12,6 +12,14 @@ export function nommer(element: Element): string {
   return `${element.tagName.toLowerCase()}${role ? `[${role}]` : ""}${classe ? `.${classe}` : ""} « ${texte} »`;
 }
 
+/**
+ * La largeur de l'appareil. Sur téléphone et tablette, `innerWidth` grandit avec une page trop
+ * large : s'y fier, c'est ne jamais la voir déborder.
+ */
+export function largeurDeLEcran(): number {
+  return Math.min(innerWidth, screen.width);
+}
+
 /** Les ancêtres, de l'élément lui-même à `body`. */
 export function lignee(element: Element): Element[] {
   const chaine: Element[] = [];
