@@ -12,6 +12,9 @@ import { cn } from "@/lib/fusion-des-classes";
  * qu'elle enregistre, et le quitte avec lui au lieu de couvrir les sections
  * suivantes. Elle se range au-dessus de la navigation basse.
  *
+ * Un refus la fait paraître aussi, même sans rien de modifié : on peut
+ * enregistrer sans avoir touché à rien, et l'échec doit se voir.
+ *
  * Elle doit rester l'enfant direct du formulaire : c'est lui qui borne la
  * course d'un élément collant.
  */
@@ -27,11 +30,12 @@ export function BarreDEnregistrement({
   erreur?: string;
 }) {
   const t = useTranslations("compte.reglages.formulaire");
+  const enBarre = modifie || Boolean(erreur);
 
   return (
     <div
       className={cn(
-        modifie && "md:bottom-pas-6 sticky bottom-[calc(var(--barre-basse)+var(--pas-2))] z-20",
+        enBarre && "md:bottom-pas-6 sticky bottom-[calc(var(--barre-basse)+var(--pas-2))] z-20",
       )}
     >
       {/* Le rembourrage est là au repos aussi, rattrapé par la marge négative :
@@ -40,7 +44,7 @@ export function BarreDEnregistrement({
       <div
         className={cn(
           "px-pas-4 py-pas-3 rounded-carte -mx-pas-4 relative flex items-center overflow-hidden transition-colors duration-150",
-          modifie &&
+          enBarre &&
             "gap-pas-4 bg-surface-roche grain grain-clair justify-between text-stone-50 shadow-(--profondeur-carte-haute)",
         )}
       >
@@ -51,7 +55,7 @@ export function BarreDEnregistrement({
         <p
           className={cn(
             "text-petit relative z-10 min-w-0",
-            modifie ? (erreur ? "text-alerte-surface" : "text-stone-300") : "sr-only",
+            enBarre ? (erreur ? "text-alerte-surface" : "text-stone-300") : "sr-only",
           )}
         >
           {erreur ?? t("modifie")}
@@ -62,7 +66,7 @@ export function BarreDEnregistrement({
           disabled={enCours}
           className={cn(
             "relative z-10",
-            modifie && "bg-stone-50 text-stone-900 hover:bg-stone-300",
+            enBarre && "bg-stone-50 text-stone-900 hover:bg-stone-300",
           )}
         >
           {enCours ? t("unInstant") : t("enregistrer")}
@@ -70,10 +74,9 @@ export function BarreDEnregistrement({
       </div>
 
       {/* L'espace de la réussite est réservé : elle ne fait pas sauter la page.
-          Le refus, lui, est dans la barre — un refus laisse le formulaire
-          modifié, et la condition `!modifie` le tairait ici. */}
+          Le refus, lui, se lit dans la barre. */}
       <p
-        className={cn("text-petit min-h-5", modifie && "sr-only")}
+        className={cn("text-petit min-h-5", enBarre && "sr-only")}
         role="status"
         aria-live="polite"
       >

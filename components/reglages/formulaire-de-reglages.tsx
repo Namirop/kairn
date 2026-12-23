@@ -43,12 +43,13 @@ export function FormulaireDeReglages({
   const heureEcrite = ecrireHeureDeRappel(heureDuRappel, useLangue());
 
   // Un refus garde la barre, pour dire quoi corriger ; seule une réussite la
-  // remet au repos.
+  // remet au repos. Un envoi resté sans réponse garde le message de la réussite
+  // d'avant (`useEnvoi`) : le message seul ne prouve donc rien.
   const [etatVu, setEtatVu] = useState(etat);
 
   if (etat !== etatVu) {
     setEtatVu(etat);
-    if (etat.message) setModifie(false);
+    if (etat.message && !etat.erreur) setModifie(false);
   }
 
   // `input` remonte des champs de texte ; les interrupteurs n'émettent rien qui
